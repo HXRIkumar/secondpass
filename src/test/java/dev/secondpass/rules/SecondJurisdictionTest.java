@@ -69,6 +69,24 @@ class SecondJurisdictionTest {
     }
 
     @Test
+    void germanSelfBilledInvoicePassesOnlyUnderTheNewVersion() throws IOException {
+        // Type code 389 between two German parties: 3.0.22 rejects the code, 3.1.0 accepts it.
+        String xml = Files.readString(vendor.resolve(BIS_NEW_EXAMPLE));
+        String sellerLegal = "<cbc:CompanyID>GB983294</cbc:CompanyID>\n            </cac:PartyLegalEntity>";
+        assertTrue(xml.contains(sellerLegal));
+        byte[] edited = xml
+                .replace("<cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>", "<cbc:InvoiceTypeCode>389</cbc:InvoiceTypeCode>")
+                .replaceFirst("<cbc:IdentificationCode>GB</cbc:IdentificationCode>", "<cbc:IdentificationCode>DE</cbc:IdentificationCode>")
+                .replaceFirst("<cbc:IdentificationCode>SE</cbc:IdentificationCode>", "<cbc:IdentificationCode>DE</cbc:IdentificationCode>")
+                .replace(sellerLegal, sellerLegal + "<cac:Contact><cbc:Name>Seller Contact</cbc:Name>"
+                        + "<cbc:Telephone>12345</cbc:Telephone><cbc:ElectronicMail>seller@example.com</cbc:ElectronicMail></cac:Contact>")
+                .getBytes(StandardCharsets.UTF_8);
+
+        assertEquals(Set.of("PEPPOL-EN16931-P0100"), validator.check("peppol-bis3", "3.0.22", edited).fatalRuleIds());
+        assertEquals(Set.of(), validator.check("peppol-bis3", "3.1.0", edited).fatalRuleIds());
+    }
+
+    @Test
     void aePacksAreUnchanged() throws IOException {
         assertEquals(Set.of(), validator.check("pint-ae", "1.0.5", read(AE_NEW_EXAMPLE)).fatalRuleIds());
         assertEquals(Set.of(), validator.check("pint-ae", "1.0.4", read(AE_OLD_EXAMPLE)).fatalRuleIds());
