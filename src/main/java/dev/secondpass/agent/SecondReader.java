@@ -14,6 +14,7 @@ final class SecondReader implements Checker.Reader {
     private final Evidence ev;
     private final Trace trace;
     private final String effort;
+    private final java.util.Map<String, String> seen = new java.util.HashMap<>();
 
     SecondReader(Llm llm, Evidence ev, Trace trace, String effort) {
         this.llm = llm;
@@ -24,6 +25,15 @@ final class SecondReader implements Checker.Reader {
 
     @Override
     public String read(Tenant.Doc doc, String path, String subject) {
+        // The checker re-verifies a change each time it rebuilds the invoice; one reading per document and field is enough.
+        String key = doc.id() + "|" + path + "|" + subject;
+        if (seen.containsKey(key)) return seen.get(key);
+        String value = ask(doc, path, subject);
+        seen.put(key, value);
+        return value;
+    }
+
+    private String ask(Tenant.Doc doc, String path, String subject) {
         Evidence.Rec rec = ev.records().get(subject);
         String user = "Fact wanted: the value that belongs at this e-invoice address: " + path + "\n"
                 + "Company it must be about (from the records): " + (rec == null ? subject : rec.data().toString()) + "\n\n"
