@@ -702,6 +702,33 @@ def gen_split(split, seed, verbose=True):
     return summary
 
 
+def final_hash_lines():
+    """One `shasum -a 256` line per file under truth/final/, paths relative to exam/, sorted."""
+    import hashlib
+    root = os.path.join(EXAM, "truth", "final")
+    out = []
+    for d, _, files in os.walk(root):
+        for f in files:
+            full = os.path.join(d, f)
+            rel = os.path.relpath(full, EXAM).replace(os.sep, "/")
+            with open(full, "rb") as fh:
+                out.append(f"{hashlib.sha256(fh.read()).hexdigest()}  {rel}")
+    return sorted(out, key=lambda ln: ln[66:])
+
+
+def write_final_hash():
+    with open(os.path.join(EXAM, "FINAL.sha256"), "w") as fh:
+        fh.write("\n".join(final_hash_lines()) + "\n")
+
+
+def final_hash_ok():
+    try:
+        with open(os.path.join(EXAM, "FINAL.sha256")) as fh:
+            return fh.read().split("\n")[:-1] == final_hash_lines()
+    except FileNotFoundError:
+        return False
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--split", choices=["dev", "final", "both"], default="both")
@@ -713,6 +740,8 @@ def main(argv=None):
             shutil.rmtree(tdir)
     for s in splits:
         gen_split(s, SEEDS[s])
+    if "final" in splits:
+        write_final_hash()
 
 
 if __name__ == "__main__":
