@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Download the official e-invoicing rule packs into vendor/, check each archive
-# against a pinned sha256, and unpack it. Safe to re-run: anything already on
-# disk and verified is skipped. Nothing inside an archive is ever executed.
+# against a pinned sha256, and unpack it. Then make the plain-text release notes
+# the version comparison reads. Safe to re-run: anything already on disk and
+# verified is skipped. Nothing inside an archive is ever executed.
 #
 # Usage: scripts/fetch-rules.sh            (VENDOR_DIR overrides the target dir)
 #
@@ -13,7 +14,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VENDOR_DIR="${VENDOR_DIR:-$ROOT/vendor}"
 
-# pack|version|file|unpack-dir|sha256|url
+# pack|version|file|unpack-dir|sha256|url|only
+# unpack-dir "-" means the file is kept as downloaded (not an archive).
+# "only" (optional) unpacks just that folder of the archive.
 # Unversioned URLs (marked below) change in place when a new release ships;
 # a hash mismatch on them means "new upstream release", not a broken download.
 MANIFEST='
@@ -31,8 +34,14 @@ pint-my|1.3.1|resources.zip|unpacked|bcfa311ffcb082f535c911d12a6b8537115b55e630c
 pint-my-sb|1.3.1|resources.zip|unpacked|a071cddd2c3ab3e9f9a81fa430b06d52c0ef35625d092cd19059939e8730d80f|https://docs.peppol.eu/poac/my/pint-my-sb/resources.zip
 pint-ae|1.0.4|resources.zip|unpacked|1e8b0bd595c672ac9d6fc886ddd0eb8027cb39a1d26bebdcb1ada37b7eee491f|https://docs.peppol.eu/poac/ae/pint-ae/resources.zip
 pint-ae|1.0.5|resources.zip|unpacked|93197ec3f64e644a71ca0753e830a99f859054797d149556970e1e1c1741fbb9|https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/resources.zip
+peppol-bis3|3.0.22|release-notes.html|-|ab0c26f78c9f04862e2be77d168948d289b06edf56ce44b08cb2ec78843ee9b6|https://docs.peppol.eu/poacc/billing/3.0/release-notes/
+peppol-bis3|3.1.0|release-notes.html|-|d2abf0e8ddcb3fca5df92896eb61b1369364b9d1476ced80b85679df02c28ef1|https://docs.peppol.eu/poacc/billing/3.0/2026-Q4/release-notes/
+ubl-2.1||UBL-2.1.zip|unpacked|60b80d76394a8a2add90723ecb8e0e2e9d826775de9749df37a72d60703f86ed|https://docs.oasis-open.org/ubl/os-UBL-2.1/UBL-2.1.zip|xsd/
+lib||schxslt2-1.11.4.zip|schxslt2|86037e6ed49460d8b84f8ee877ff53f913362ce4c95d3c3ad7869b8e05d2090e|https://codeberg.org/SchXslt/schxslt2/releases/download/v1.11.4/schxslt2-1.11.4.zip
 '
-# Unversioned: peppol-bis3 3.0.22 examples, pint-my, pint-my-sb, pint-ae 1.0.4.
+# Unversioned: peppol-bis3 3.0.22 examples and release notes, pint-my, pint-my-sb, pint-ae 1.0.4.
+# SchXslt2 (MIT licence) compiles the Peppol BIS Schematron, which ships without XSLT. The
+# compile itself happens on first use and is cached in vendor/compiled/.
 
 sha256_of() {
   if command -v shasum >/dev/null 2>&1; then
@@ -45,9 +54,10 @@ sha256_of() {
   fi
 }
 
-# Number of regular files listed in a zip (directory entries end in /).
+# Number of regular files listed in a zip (directory entries end in /),
+# optionally only those under one folder.
 zip_file_count() {
-  unzip -Z1 "$1" | grep -vc '/$' || true
+  unzip -Z1 "$1" | grep -v '/$' | grep -c "^${2:-}" || true
 }
 
 # Refuse archives with absolute paths, .. components or symlinks (zip-slip).
@@ -63,10 +73,10 @@ zip_is_safe() {
 }
 
 unpack() {
-  local zip="$1" dest="$2" tmp
+  local zip="$1" dest="$2" only="${3:-}" tmp
   zip_is_safe "$zip" || return 1
   tmp="$(mktemp -d "$(dirname "$dest")/.unpack.XXXXXX")"
-  if ! unzip -q -o "$zip" -d "$tmp"; then
+  if ! unzip -q -o "$zip" ${only:+"$only*"} -d "$tmp"; then
     rm -rf "$tmp"
     echo "  unzip failed for $zip" >&2
     return 1
@@ -75,8 +85,8 @@ unpack() {
 }
 
 process() {
-  local pack="$1" version="$2" file="$3" sub="$4" want="$5" url="$6"
-  local dir="$VENDOR_DIR/$pack/$version"
+  local pack="$1" version="$2" file="$3" sub="$4" want="$5" url="$6" only="${7:-}"
+  local dir="$VENDOR_DIR/$pack${version:+/$version}"
   local zip="$dir/$file" dest="$dir/$sub" got tmp expected actual
 
   echo "== $pack $version $file"
@@ -110,7 +120,8 @@ process() {
     echo "  downloaded, sha256 ok"
   fi
 
-  expected="$(zip_file_count "$zip")"
+  [ "$sub" = "-" ] && return 0
+  expected="$(zip_file_count "$zip" "$only")"
   if [ -d "$dest" ] && [ -n "$(ls -A "$dest")" ]; then
     actual="$(find "$dest" -type f | wc -l | tr -d ' ')"
     if [ "$actual" = "$expected" ]; then
@@ -121,7 +132,7 @@ process() {
     return 1
   fi
   [ -d "$dest" ] && rmdir "$dest"
-  unpack "$zip" "$dest" || return 1
+  unpack "$zip" "$dest" "$only" || return 1
   echo "  unpacked into $dest ($expected files)"
 }
 
@@ -132,9 +143,9 @@ mkdir -p "$VENDOR_DIR"
 ok=0
 failed=0
 failures=''
-while IFS='|' read -r pack version file sub sha url; do
+while IFS='|' read -r pack version file sub sha url only; do
   [ -z "$pack" ] && continue
-  if process "$pack" "$version" "$file" "$sub" "$sha" "$url"; then
+  if process "$pack" "$version" "$file" "$sub" "$sha" "$url" "$only"; then
     ok=$((ok + 1))
   else
     failed=$((failed + 1))
@@ -142,6 +153,50 @@ while IFS='|' read -r pack version file sub sha url; do
   fi
 done <<EOF
 $MANIFEST
+EOF
+
+# Plain-text release notes, read by the version comparison to check rule ids.
+# Made once; delete a .txt to make it again.
+text_from() {
+  local kind="$1" src="$2" out="$3"
+  echo "== text $out"
+  if [ -f "$out" ]; then echo "  present"; return 0; fi
+  if [ ! -f "$src" ]; then echo "  FAIL: $src is missing" >&2; return 1; fi
+  case "$kind" in
+    pdf)
+      if ! command -v pdftotext >/dev/null 2>&1; then
+        echo "  SKIP: pdftotext not found. Install poppler (macOS: brew install poppler;" >&2
+        echo "  Debian/Ubuntu: sudo apt install poppler-utils) and re-run." >&2
+        return 0
+      fi
+      pdftotext "$src" "$out.tmp" ;;
+    html)
+      if ! command -v python3 >/dev/null 2>&1; then
+        echo "  SKIP: python3 not found. Install Python 3 and re-run." >&2
+        return 0
+      fi
+      python3 -I "$ROOT/scripts/html-to-text.py" "$src" "$out.tmp" ;;
+  esac || { rm -f "$out.tmp"; echo "  FAIL: could not convert $src" >&2; return 1; }
+  mv "$out.tmp" "$out"
+  echo "  made from $src"
+}
+
+TEXTS='
+pdf|pint-ae/1.0.4/unpacked/common/docs/specialized-release-notes.pdf|pint-ae/1.0.4/release-notes.txt
+pdf|pint-ae/1.0.5/unpacked/common/docs/specialized-release-notes.pdf|pint-ae/1.0.5/release-notes.txt
+html|peppol-bis3/3.0.22/release-notes.html|peppol-bis3/3.0.22/release-notes.txt
+html|peppol-bis3/3.1.0/release-notes.html|peppol-bis3/3.1.0/release-notes.txt
+'
+while IFS='|' read -r kind src out; do
+  [ -z "$kind" ] && continue
+  if text_from "$kind" "$VENDOR_DIR/$src" "$VENDOR_DIR/$out"; then
+    ok=$((ok + 1))
+  else
+    failed=$((failed + 1))
+    failures="$failures  text $out"$'\n'
+  fi
+done <<EOF
+$TEXTS
 EOF
 
 echo

@@ -1,0 +1,26 @@
+{"version": "3.0.22", "folder": "examples/rules/examples", "file": "Allowance-example.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.0.22", "folder": "examples/rules/examples", "file": "Vat-category-S.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.0.22", "folder": "examples/rules/examples", "file": "base-creditnote-correction.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.0.22", "folder": "examples/rules/examples", "file": "base-example.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.0.22", "folder": "examples/rules/examples", "file": "base-example_profile02.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.0.22", "folder": "examples/rules/examples", "file": "base-negative-inv-correction.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.0.22", "folder": "examples/rules/examples", "file": "sales-order-example.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.0.22", "folder": "examples/rules/examples", "file": "vat-category-E.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.0.22", "folder": "examples/rules/examples", "file": "vat-category-O.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.0.22", "folder": "examples/rules/examples", "file": "vat-category-Z.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.0.22", "folder": "src/peppol-bis-invoice-3-3.0.22/rules/national-examples", "file": "GR/GR-base-example-TaxRepresentative.xml", "passes": false, "fatal": ["BR-06", "SP-XSD"], "warning": ["GR-S-011"]}
+{"version": "3.0.22", "folder": "src/peppol-bis-invoice-3-3.0.22/rules/national-examples", "file": "GR/GR-base-example-correct.xml", "passes": false, "fatal": ["SP-XSD"], "warning": ["GR-S-008-1"]}
+{"version": "3.0.22", "folder": "src/peppol-bis-invoice-3-3.0.22/rules/national-examples", "file": "NO/Norwegian-example-1.xml", "passes": true, "fatal": [], "warning": ["UBL-CR-679"]}
+{"version": "3.1.0", "folder": "examples/rules/examples", "file": "Allowance-example.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.1.0", "folder": "examples/rules/examples", "file": "Vat-category-S.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.1.0", "folder": "examples/rules/examples", "file": "base-creditnote-correction.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.1.0", "folder": "examples/rules/examples", "file": "base-example.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.1.0", "folder": "examples/rules/examples", "file": "base-example_profile02.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.1.0", "folder": "examples/rules/examples", "file": "base-negative-inv-correction.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.1.0", "folder": "examples/rules/examples", "file": "sales-order-example.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.1.0", "folder": "examples/rules/examples", "file": "vat-category-E.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.1.0", "folder": "examples/rules/examples", "file": "vat-category-O.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.1.0", "folder": "examples/rules/examples", "file": "vat-category-Z.xml", "passes": true, "fatal": [], "warning": []}
+{"version": "3.1.0", "folder": "src/peppol-bis-invoice-3-3.1.0/rules/national-examples", "file": "GR/GR-base-example-TaxRepresentative.xml", "passes": false, "fatal": ["BR-06", "BR-CO-09", "PEPPOL-EN16931-R221", "SP-XSD"], "warning": ["GR-S-011"]}
+{"version": "3.1.0", "folder": "src/peppol-bis-invoice-3-3.1.0/rules/national-examples", "file": "GR/GR-base-example-correct.xml", "passes": false, "fatal": ["BR-CO-09", "SP-XSD"], "warning": ["GR-S-008-1"]}
+{"version": "3.1.0", "folder": "src/peppol-bis-invoice-3-3.1.0/rules/national-examples", "file": "NO/Norwegian-example-1.xml", "passes": true, "fatal": [], "warning": ["UBL-CR-679"]}

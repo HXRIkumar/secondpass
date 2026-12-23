@@ -23,6 +23,7 @@ public final class Main {
                       exp-swap <pack> <version> <out.json>   evidence A: does the validator notice a wrong value?
                       case --case <dir> --tenant <dir> --out <dir> [--answers <file>] [--arm <name>]
                                                              correct one rejected invoice (arm from --arm or SECONDPASS_ARM, default full)
+                      unit-tests <pack> <version> <dir> <out.json> run the publisher's unit tests under a folder
                     """);
             System.exit(2);
         }
@@ -66,6 +67,12 @@ public final class Main {
                         + " questions=" + answer.path("questions").size() + " calls=" + answer.path("usage").path("model_calls").asInt());
             }
             case "exp-swap" -> SwapExperiment.run(validator, args[1], args[2], Path.of(args[3]));
+            case "unit-tests" -> {
+                var result = dev.secondpass.rules.UnitTests.run(validator, args[1], args[2], Path.of(args[3]));
+                JSON.writeValue(Path.of(args[4]).toFile(), result);
+                result.remove("problems");
+                System.out.println(JSON.writeValueAsString(result));
+            }
             default -> throw new IllegalArgumentException("Unknown command " + args[0]);
         }
     }
