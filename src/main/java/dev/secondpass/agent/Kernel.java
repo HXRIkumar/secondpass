@@ -109,6 +109,16 @@ public final class Kernel {
             r = checker.check(original, ops);
             ops = kept(r);
         }
+
+        // 4. A number that the other numbers of the same invoice decide.
+        for (int pass = 0; pass < 8 && !r.report().passes(); pass++) {
+            Op op = Arithmetic.find(checker, ev, r.doc(), r.report(), ops);
+            if (op == null) break;
+            ops.add(op);
+            r = checker.check(original, ops);
+            ops = kept(r);
+            if (!ops.contains(op)) break;
+        }
         return new Result(r, ops, open(r, docType), causes);
     }
 
