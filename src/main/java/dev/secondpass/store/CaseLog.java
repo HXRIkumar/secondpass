@@ -122,7 +122,8 @@ public final class CaseLog {
         return b.build();
     }
 
-    private static ObjectNode report(Report r) {
+    /** A rule report as it is written to the log: which rules ran, and what they said. */
+    public static ObjectNode report(Report r) {
         ObjectNode b = obj();
         b.put("rule_pack", r.pack());
         b.put("rule_version", r.version());

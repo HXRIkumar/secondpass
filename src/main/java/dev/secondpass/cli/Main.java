@@ -26,6 +26,8 @@ public final class Main {
                       unit-tests <pack> <version> <dir> <out.json> run the publisher's unit tests under a folder
                       batch --batch <dir> --tenant <dir> --out <dir>
                                                              find the one cause behind a batch of rejections, prove the fix by replay
+                      serve --data <dir> [--port 8080] [--arm <name>] [--tenants <dir> --cases <dir>] [--per-company 40]
+                                                             run the case desk and its screens on this machine
                     """);
             System.exit(2);
         }
@@ -75,6 +77,32 @@ public final class Main {
                 JSON.writeValue(Path.of(args[4]).toFile(), result);
                 result.remove("problems");
                 System.out.println(JSON.writeValueAsString(result));
+            }
+            case "serve" -> {
+                var opt = options(args);
+                var home = Validator.defaultHome();
+                String armName = opt.getOrDefault("arm", System.getenv().getOrDefault("SECONDPASS_ARM", "full"));
+                var arm = dev.secondpass.agent.Arm.of(armName);
+                var llm = arm.model() ? dev.secondpass.llm.Llm.fromEnv(home) : null;
+                var settings = dev.secondpass.web.App.Settings.defaults(Path.of(opt.getOrDefault("data", "var/desk")).toAbsolutePath(), arm);
+                var app = new dev.secondpass.web.App(validator, llm, settings);
+                app.restore();
+                if (opt.containsKey("cases")) {
+                    int n = app.seed(Path.of(opt.get("tenants")), Path.of(opt.get("cases")), Integer.parseInt(opt.getOrDefault("per-company", "40")));
+                    System.err.println("Loaded " + n + " rejected invoices for " + app.desk().tenants().size() + " companies.");
+                }
+                app.resume();
+                dev.secondpass.web.Http http;
+                try {
+                    http = new dev.secondpass.web.Http(app, Integer.parseInt(opt.getOrDefault("port", "8080")));
+                } catch (java.net.BindException e) {
+                    System.err.println("Port " + opt.getOrDefault("port", "8080") + " is taken. Choose another with --port.");
+                    System.exit(1);
+                    return;
+                }
+                System.err.println("SecondPass is running at http://127.0.0.1:" + http.port() + "  (arm " + armName
+                        + (llm == null ? ", no model" : ", model " + llm.model() + (llm.available() ? "" : " not reachable")) + ")");
+                Thread.currentThread().join();
             }
             default -> throw new IllegalArgumentException("Unknown command " + args[0]);
         }

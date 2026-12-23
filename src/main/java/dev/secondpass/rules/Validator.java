@@ -74,6 +74,31 @@ public final class Validator {
         return processor;
     }
 
+    private final Map<String, String> fingerprints = new ConcurrentHashMap<>();
+
+    /**
+     * A hash of the rule files of one pack version. Recorded with every verdict, it names exactly
+     * which published rules judged a document, even after newer versions have replaced them.
+     */
+    public String fingerprint(String packId, String version) {
+        return fingerprints.computeIfAbsent(packId + "@" + version, k -> {
+            RulePack pack = pack(packId, version);
+            var sheets = new java.util.TreeSet<String>();
+            pack.docTypes().values().forEach(sheets::addAll);
+            byte[][] parts = new byte[sheets.size() * 2][];
+            int i = 0;
+            try {
+                for (String sheet : sheets) {
+                    parts[i++] = sheet.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                    parts[i++] = Files.readAllBytes(root(pack).resolve(sheet));
+                }
+            } catch (IOException e) {
+                throw new IllegalStateException("Rule file missing for " + k + ". Run scripts/fetch-rules.sh first.", e);
+            }
+            return sha256(parts);
+        });
+    }
+
     private final Map<String, UblSchema> schemas = new ConcurrentHashMap<>();
 
     /** The structure schema the pack is built on, or null when the pack names none. */
