@@ -71,6 +71,16 @@ public final class Radar {
             ruleCounts.put(docType + " " + after, b.size());
             for (RuleDiff.Change c : RuleDiff.diff(a, b)) changes.computeIfAbsent(c.id(), k -> new ArrayList<>()).add(c);
         }
+        // A pack can be built from several rule files (a common layer and a local one); count each.
+        Map<String, Integer> sourceCounts = new TreeMap<>();
+        Map<String, Set<String>> sourceOf = new TreeMap<>();
+        for (RulePack p : List.of(oldPack, newPack)) {
+            for (String file : new TreeSet<>(p.sources().values().stream().flatMap(List::stream).toList())) {
+                Set<String> found = RuleIndex.load("", paths(validator, p, List.of(file))).keySet();
+                sourceCounts.put(p.version() + " " + file, found.size());
+                for (String id : found) sourceOf.computeIfAbsent(id, k -> new TreeSet<>()).add(Path.of(file).getFileName().toString());
+            }
+        }
         String notes = releaseNotes(validator, newPack);
         List<Mutator.Hint> hints = new ArrayList<>();
         changes.values().forEach(list -> list.forEach(c -> {
@@ -136,6 +146,7 @@ public final class Radar {
             row.put("id", id);
             row.put("source_change", cs.isEmpty() ? "NONE" : strongest(cs).name());
             row.put("doc_types", cs.stream().map(RuleDiff.Change::docType).toList());
+            row.put("sources", sourceOf.getOrDefault(id, Set.of()));
             if (!cs.isEmpty()) {
                 RuleDiff.Change c = cs.get(0);
                 row.put("flag_before", c.oldFlag());
@@ -161,6 +172,7 @@ public final class Radar {
         out.put("before", before);
         out.put("after", after);
         out.put("rule_counts", ruleCounts);
+        out.put("rule_counts_by_source", sourceCounts);
         out.put("release_notes_checked", notes != null);
         out.put("examples", examples.size());
         out.put("seconds", Math.round(seconds * 10) / 10.0);
