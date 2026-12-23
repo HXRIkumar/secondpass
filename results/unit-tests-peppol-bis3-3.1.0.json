@@ -1,0 +1,34 @@
+{
+  "pack" : "peppol-bis3",
+  "version" : "3.1.0",
+  "test_files" : 251,
+  "tests_run" : 711,
+  "tests_skipped_no_rules_for_root" : {
+    "CrossIndustryInvoice" : 360,
+    "Order" : 4,
+    "StandardBusinessDocument" : 23
+  },
+  "assertions" : {
+    "success" : {
+      "expected" : 379,
+      "as_expected" : 379,
+      "not_as_expected" : 0
+    },
+    "error" : {
+      "expected" : 335,
+      "as_expected" : 335,
+      "not_as_expected" : 0
+    },
+    "warning" : {
+      "expected" : 48,
+      "as_expected" : 48,
+      "not_as_expected" : 0
+    }
+  },
+  "tests_expecting_a_failure" : {
+    "tests" : 374,
+    "every_expected_rule_fired" : 374,
+    "not_as_expected" : 0
+  },
+  "problems" : [ ]
+}
