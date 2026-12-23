@@ -259,18 +259,41 @@ public final class Kernel {
             String address = Locations.address(f.location());
             if (address == null) continue;
             Set<String> literals = Checker.literals(f.test());
-            if (literals.isEmpty() || literals.size() > 40) continue;
+            if (literals.size() > 200) continue;
+            // A long code list is only tried on the value the rule sits on and its attributes.
+            boolean longList = literals.size() > 40;
             List<Op> hits = new ArrayList<>();
             for (String path : targets(doc, address, f.test())) {
+                if (longList && !path.equals(address) && !path.startsWith(address + "/@")) continue;
                 if (taken(s.ops, path) || mapped(path, docType) != null && mapped(path, docType).ref() != null) continue;
+                if (doc.exists(path) && !checker.constrains(doc, path, f.ruleId())) continue;
                 for (String lit : literals) {
                     Op op = doc.exists(path) ? Op.set(path, lit, Proof.rule(f.ruleId())) : Op.add(path, lit, Proof.rule(f.ruleId()));
-                    if (checker.improves(doc, op, lit, before)) hits.add(op);
+                    if (checker.settles(doc, path, lit, before)) hits.add(op);
                 }
             }
-            if (hits.size() == 1 && out.stream().noneMatch(o -> o.path().equals(hits.get(0).path()))) out.add(hits.get(0));
+            if (hits.isEmpty()) {
+                // No value the rule names works. Try the slips of one keystroke on the short values it is about.
+                for (String path : targets(doc, address, f.test())) {
+                    if (!doc.exists(path) || taken(s.ops, path) || mapped(path, docType) != null && mapped(path, docType).ref() != null) continue;
+                    if (!Checker.aboutOnly(f.test(), path) || !checker.constrains(doc, path, f.ruleId())) continue;
+                    for (String c : Checker.oneKeystroke(doc.get(path))) {
+                        if (checker.settles(doc, path, c, before)) hits.add(Op.set(path, c, Proof.rule(f.ruleId())));
+                    }
+                }
+                if (hits.size() > 1) continue;
+            }
+            Op hit = hits.size() == 1 ? hits.get(0) : closest(doc, hits);
+            if (hit != null && out.stream().noneMatch(o -> o.path().equals(hit.path()))) out.add(hit);
         }
         return out;
+    }
+
+    /** Several allowed values for one field that already holds something: the one closest to what it holds. */
+    private static Op closest(InvoiceDoc doc, List<Op> hits) {
+        if (hits.isEmpty() || hits.stream().anyMatch(h -> !h.path().equals(hits.get(0).path()))) return null;
+        String near = Checker.nearest(doc.get(hits.get(0).path()), hits.stream().map(Op::value).toList());
+        return hits.stream().filter(h -> h.value().equals(near)).findFirst().orElse(null);
     }
 
     /**

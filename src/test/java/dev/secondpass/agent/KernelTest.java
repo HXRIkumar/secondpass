@@ -62,4 +62,17 @@ class KernelTest {
         assertEquals("services[2].hs", Kernel.oneBased("services[1].hs"));
         assertEquals("trn", Kernel.oneBased("trn"));
     }
+
+    @Test
+    void doesNotEscapeARuleByChangingWhoItAppliesTo() throws IOException {
+        assumeTrue(Fixture.available(), "official rule files not downloaded");
+        InvoiceDoc original = InvoiceDoc.parse(Fixture.buyerWithoutTaxNumber().getBytes(StandardCharsets.UTF_8));
+        Evidence ev = Evidence.link(new Tenant(Fixture.tenant(tmp.resolve("t"), "")), original);
+        Checker checker = new Checker(Fixture.validator(), Fixture.PACK, Fixture.VERSION, ev, Map.of(), null);
+        Kernel.Result k = new Kernel(checker, ev, true, false).run(original, List.of());
+
+        assertFalse(k.checked().report().passes(), "nothing on file gives the buyer's tax number, so the invoice stays rejected");
+        assertEquals("0235", k.checked().doc().get(BUYER + "/cbc:EndpointID[1]/@schemeID"));
+        assertTrue(k.open().stream().anyMatch(o -> o.ruleId().equals("ibr-135-ae")), "the failure is left for a person");
+    }
 }
