@@ -47,80 +47,291 @@ public final class Kernel {
         this.allDrift = allDrift;
     }
 
+    /** Each round can open the way for the next: a value that is now there has neighbours that go with it. */
+    private static final int ROUNDS = 5;
+
+    /** The state of one search: what has been accepted so far, and what was refused and is not proposed again. */
+    private final class Search {
+        final InvoiceDoc original;
+        List<Op> ops;
+        Checker.Result r;
+        final Set<String> refused = new LinkedHashSet<>();
+
+        Search(InvoiceDoc original, List<Op> given) {
+            this.original = original;
+            r = checker.check(original, given);
+            ops = kept(r);
+        }
+
+        boolean passes() { return r.report().passes(); }
+
+        boolean open(Op op) { return !taken(ops, op.path()) && !refused.contains(op.op() + " " + op.path() + " " + op.value()); }
+
+        /** Puts proposals to the checker. True when it kept at least one. */
+        boolean propose(List<Op> more) {
+            more = more.stream().filter(this::open).toList();
+            if (more.isEmpty()) return false;
+            List<Op> all = new ArrayList<>(ops);
+            all.addAll(more);
+            Checker.Result tried = checker.check(original, all);
+            List<Op> now = kept(tried);
+            boolean any = false, lost = false;
+            for (Op op : more) {
+                if (now.contains(op)) any = true;
+                else lost = refused.add(op.op() + " " + op.path() + " " + op.value());
+            }
+            if (!any) return false;
+            // What the search tried and the checker refused is not part of the answer.
+            r = lost ? checker.check(original, now) : tried;
+            ops = kept(r);
+            return true;
+        }
+    }
+
     public Result run(InvoiceDoc original, List<Op> given) {
         String docType = original.docType();
-        List<Op> ops = new ArrayList<>(given);
-        Map<String, String> causes = new LinkedHashMap<>();
-        if (!search) {
-            Checker.Result only = checker.check(original, ops);
-            return new Result(only, kept(only), open(only, docType), causes);
-        }
-        Report first = checker.validate(original);
-        Set<String> implicated = implicated(first, docType);
+        Search s = new Search(original, new ArrayList<>(given));
+        Map<String, String> mapping = new LinkedHashMap<>();
+        if (!search) return new Result(s.r, s.ops, open(s.r, docType), causes(ev, docType, s.r, mapping, List.of()));
 
-        // 1. Where the invoice differs from what the tenant's own data says.
+        for (int round = 0; round < ROUNDS && !s.passes(); round++) {
+            boolean moved = s.propose(drift(s, docType));
+            if (!s.passes()) moved |= s.propose(offMap(s, docType, mapping));
+            if (!s.passes()) moved |= s.propose(required(s, docType));
+            if (!s.passes()) moved |= s.propose(ruleValues(s, docType));
+            // A number that the other numbers of the same invoice decide.
+            for (int pass = 0; pass < 8 && !s.passes(); pass++) {
+                Op op = Arithmetic.find(checker, ev, s.r.doc(), s.r.report(), s.ops);
+                if (op == null || !s.propose(List.of(op))) break;
+                moved = true;
+            }
+            if (!moved) break;
+        }
+        // The rules stop complaining as soon as the one value they test is right. The rest of the same small group
+        // (the street and city beside a corrected emirate) comes from the same record and is no less wrong.
+        for (int pass = 0; pass < 2 && s.passes() && !s.ops.isEmpty(); pass++) {
+            if (!s.propose(drift(s, docType))) break;
+        }
+        List<Open> open = open(s.r, docType);
+        List<String> asked = open.stream().filter(o -> !o.fields().isEmpty()).map(o -> o.fields().get(0)).toList();
+        return new Result(s.r, s.ops, open, causes(ev, docType, s.r, mapping, asked));
+    }
+
+    /** Where the invoice differs from what the tenant's own data says. */
+    private List<Op> drift(Search s, String docType) {
+        List<Op> out = new ArrayList<>();
+        Set<String> blamed = implicated(s.r.report(), docType);
+        InvoiceDoc doc = s.r.doc();
         for (Evidence.Mapped m : ev.mapped(docType)) {
-            if (taken(ops, m.path()) || m.error() != null) continue;
-            if (!allDrift && !implicated.contains(m.path())) continue;
-            String now = original.get(m.path());
+            if (m.error() != null || taken(s.ops, m.path())) continue;
+            boolean named = allDrift || blamed.contains(m.path());
+            // A value that was just proved brings the rest of its small group with it: the attributes that say
+            // what kind of number it is, the code beside it.
+            if (!named && !near(m.path(), s.ops)) continue;
+            String now = doc.get(m.path());
+            Proof proof = Proof.record(m.ref() == null ? "field_map" : m.ref(), m.field(), m.entry().via());
             if (m.value() == null || m.value().isBlank()) {
-                if (now != null) ops.add(Op.remove(m.path(), Proof.unbacked()));
+                if (now != null && named) out.add(Op.remove(m.path(), Proof.unbacked()));
+            } else if (m.path().contains("/@") && blank(doc.get(InvoiceDoc.elementOf(m.path())))) {
+                // An attribute describes a value. Without the value there is nothing to describe.
             } else if (now == null) {
-                ops.add(Op.add(m.path(), m.value(), Proof.record(m.ref() == null ? "field_map" : m.ref(), m.field(), m.entry().via())));
+                out.add(Op.add(m.path(), m.value(), proof));
             } else if (!Values.same(now, m.value())) {
-                ops.add(Op.set(m.path(), m.value(), Proof.record(m.ref() == null ? "field_map" : m.ref(), m.field(), m.entry().via())));
+                out.add(Op.set(m.path(), m.value(), proof));
             }
         }
-        Checker.Result r = checker.check(original, ops);
-        ops = kept(r);
+        return out;
+    }
 
-        // 2. The mapped value is in the invoice and is rejected: is there exactly one other reading of the same record?
-        if (!r.report().passes()) {
-            for (Evidence.Mapped m : relevant(r.report(), docType)) {
-                if (m.ref() == null || taken(ops, m.path())) continue;
-                OffMap.Found found = checker.offMap(r.doc(), m.path());
-                if (found.value() == null) continue;
-                Proof proof = Proof.record(m.ref(), found.field(), found.via());
-                ops.add(r.doc().exists(m.path()) ? Op.set(m.path(), found.value(), proof) : Op.add(m.path(), found.value(), proof));
-                causes.put(m.path(), "mapping|" + m.entry().path());
-            }
-            r = checker.check(original, ops);
-            ops = kept(r);
+    private static boolean blank(String s) { return s == null || s.isBlank(); }
+
+    /** True when the path is an attribute of a changed value, or sits in the same small group as one. */
+    static boolean near(String path, List<Op> ops) {
+        String element = InvoiceDoc.elementOf(path);
+        for (Op op : ops) {
+            if (op.op().equals("remove")) continue;
+            String changed = InvoiceDoc.elementOf(op.path());
+            if (element.equals(changed)) return true;
+            String group = changed.substring(0, changed.lastIndexOf('/'));
+            // The invoice itself and a whole line are not small groups.
+            if (group.chars().filter(c -> c == '/').count() >= 2 && !group.matches(".*/cac:(Invoice|CreditNote)Line\\[\\d+]") && path.startsWith(group + "/")) return true;
         }
+        return false;
+    }
 
-        // 3. A rule that names the only value it accepts.
-        if (!r.report().passes()) {
-            Set<String> before = Checker.fatal(r.report());
-            for (Finding f : r.report().findings()) {
-                if (!f.fatal()) continue;
-                String address = Locations.address(f.location());
-                if (address == null) continue;
-                Set<String> literals = Checker.literals(f.test());
-                if (literals.isEmpty() || literals.size() > 40) continue;
-                List<Op> hits = new ArrayList<>();
-                for (String path : targets(r.doc(), address, f.test())) {
-                    if (taken(ops, path) || mapped(path, docType) != null && mapped(path, docType).ref() != null) continue;
-                    for (String lit : literals) {
-                        Op op = r.doc().exists(path) ? Op.set(path, lit, Proof.rule(f.ruleId())) : Op.add(path, lit, Proof.rule(f.ruleId()));
-                        if (checker.improves(r.doc(), op, lit, before)) hits.add(op);
+    /** The mapped value is in the invoice and is rejected: is there exactly one other reading of the same record? */
+    private List<Op> offMap(Search s, String docType, Map<String, String> mapping) {
+        List<Op> out = new ArrayList<>();
+        for (Evidence.Mapped m : relevant(s.r.report(), docType)) {
+            if (m.ref() == null || taken(s.ops, m.path())) continue;
+            OffMap.Found found = checker.offMap(s.r.doc(), m.path());
+            if (found.value() == null) continue;
+            Proof proof = Proof.record(m.ref(), found.field(), found.via());
+            out.add(s.r.doc().exists(m.path()) ? Op.set(m.path(), found.value(), proof) : Op.add(m.path(), found.value(), proof));
+            mapping.put(m.path(), m.entry().path());
+        }
+        return out;
+    }
+
+    private static final Pattern INCOMPLETE = Pattern.compile("The content of element '([^']+)' is not complete\\. One of '\\{([^}]*)}' is expected");
+
+    /**
+     * The format says a group is incomplete. A missing piece is filled only when a rule decides its value: a
+     * meaningless value there makes the rule fail, and exactly one value the rule names makes it pass.
+     */
+    private List<Op> required(Search s, String docType) {
+        List<Op> out = new ArrayList<>();
+        InvoiceDoc doc = s.r.doc();
+        Set<String> before = Checker.fatal(s.r.report());
+        List<String> elements = doc.elements();
+        for (Finding f : s.r.report().findings()) {
+            if (!f.fatal() || !f.ruleId().equals("SP-XSD")) continue;
+            Matcher m = INCOMPLETE.matcher(f.text());
+            if (!m.find()) continue;
+            String parent = m.group(1);
+            List<String> wanted = new ArrayList<>();
+            for (String q : m.group(2).split(",\\s*")) {
+                String name = q.substring(q.lastIndexOf(':') + 1).strip();
+                wanted.add((q.contains("CommonAggregateComponents") ? "cac:" : "cbc:") + name);
+            }
+            List<Op> hits = new ArrayList<>();
+            int tried = 0;
+            for (String at : elements) {
+                if (!InvoiceDoc.generic(at).endsWith("/" + parent)) continue;
+                for (String child : wanted) {
+                    for (String path : leavesOf(doc, elements, at, parent, child)) {
+                        if (doc.exists(path) || taken(s.ops, path) || tried++ > 12) continue;
+                        Evidence.Mapped mapped = mapped(path, docType);
+                        if (mapped != null && mapped.ref() != null) continue;
+                        for (Finding fired : checker.probe(doc, path, before)) {
+                            for (String lit : Checker.literals(fired.test())) {
+                                Op op = Op.add(path, lit, Proof.rule(fired.ruleId()));
+                                if (hits.stream().noneMatch(h -> h.path().equals(path) && Values.same(h.value(), lit))
+                                        && checker.improves(doc, op, lit, before)) hits.add(op);
+                            }
+                        }
                     }
                 }
-                if (hits.size() == 1) ops.add(hits.get(0));
             }
-            r = checker.check(original, ops);
-            ops = kept(r);
+            if (hits.size() == 1) out.add(hits.get(0));
         }
+        return out;
+    }
 
-        // 4. A number that the other numbers of the same invoice decide.
-        for (int pass = 0; pass < 8 && !r.report().passes(); pass++) {
-            Op op = Arithmetic.find(checker, ev, r.doc(), r.report(), ops);
-            if (op == null) break;
-            ops.add(op);
-            r = checker.check(original, ops);
-            ops = kept(r);
-            if (!ops.contains(op)) break;
+    /**
+     * Where a missing child could hold a value: the child itself when it is a plain value, otherwise the same
+     * places that are filled in another group of the same kind in this invoice (the seller's, for the buyer's).
+     */
+    private static List<String> leavesOf(InvoiceDoc doc, List<String> elements, String at, String parent, String child) {
+        if (child.startsWith("cbc:")) return List.of(at + "/" + child + "[1]");
+        List<String> out = new ArrayList<>();
+        String tail = "/" + parent + "/" + child;
+        for (String leaf : doc.leaves().keySet()) {
+            if (leaf.contains("/@")) continue;
+            String g = InvoiceDoc.generic(leaf);
+            int i = g.indexOf(tail + "/");
+            if (i < 0) continue;
+            String rest = leaf.substring(indexAfter(leaf, InvoiceDoc.generic(leaf), i + tail.length()));
+            String path = at + "/" + child + "[1]" + rest;
+            if (!out.contains(path)) out.add(path);
         }
-        return new Result(r, ops, open(r, docType), causes);
+        return out;
+    }
+
+    /** The position in an indexed path that matches a position in the same path without its indexes. */
+    private static int indexAfter(String indexed, String generic, int genericPos) {
+        int i = 0, g = 0;
+        while (g < genericPos && i < indexed.length()) {
+            if (indexed.charAt(i) == '[') {
+                while (indexed.charAt(i) != ']') i++;
+                i++;
+                continue;
+            }
+            i++;
+            g++;
+        }
+        while (i < indexed.length() && indexed.charAt(i) == '[') i = indexed.indexOf(']', i) + 1;
+        return i;
+    }
+
+    /** A rule that names the only value it accepts. */
+    private List<Op> ruleValues(Search s, String docType) {
+        List<Op> out = new ArrayList<>();
+        InvoiceDoc doc = s.r.doc();
+        Set<String> before = Checker.fatal(s.r.report());
+        for (Finding f : s.r.report().findings()) {
+            if (!f.fatal()) continue;
+            String address = Locations.address(f.location());
+            if (address == null) continue;
+            Set<String> literals = Checker.literals(f.test());
+            if (literals.size() > 200) continue;
+            // A long code list is only tried on the value the rule sits on and its attributes.
+            boolean longList = literals.size() > 40;
+            List<Op> hits = new ArrayList<>();
+            for (String path : targets(doc, address, f.test())) {
+                if (longList && !path.equals(address) && !path.startsWith(address + "/@")) continue;
+                if (taken(s.ops, path) || mapped(path, docType) != null && mapped(path, docType).ref() != null) continue;
+                if (doc.exists(path) && !checker.constrains(doc, path, f.ruleId())) continue;
+                for (String lit : literals) {
+                    Op op = doc.exists(path) ? Op.set(path, lit, Proof.rule(f.ruleId())) : Op.add(path, lit, Proof.rule(f.ruleId()));
+                    if (checker.settles(doc, path, lit, before)) hits.add(op);
+                }
+            }
+            if (hits.isEmpty()) {
+                // No value the rule names works. Try the slips of one keystroke on the short values it is about.
+                for (String path : targets(doc, address, f.test())) {
+                    if (!doc.exists(path) || taken(s.ops, path) || mapped(path, docType) != null && mapped(path, docType).ref() != null) continue;
+                    if (!Checker.aboutOnly(f.test(), path) || !checker.constrains(doc, path, f.ruleId())) continue;
+                    for (String c : Checker.oneKeystroke(doc.get(path))) {
+                        if (checker.settles(doc, path, c, before)) hits.add(Op.set(path, c, Proof.rule(f.ruleId())));
+                    }
+                }
+                if (hits.size() > 1) continue;
+            }
+            Op hit = hits.size() == 1 ? hits.get(0) : closest(doc, hits);
+            if (hit != null && out.stream().noneMatch(o -> o.path().equals(hit.path()))) out.add(hit);
+        }
+        return out;
+    }
+
+    /** Several allowed values for one field that already holds something: the one closest to what it holds. */
+    private static Op closest(InvoiceDoc doc, List<Op> hits) {
+        if (hits.isEmpty() || hits.stream().anyMatch(h -> !h.path().equals(hits.get(0).path()))) return null;
+        String near = Checker.nearest(doc.get(hits.get(0).path()), hits.stream().map(Op::value).toList());
+        return hits.stream().filter(h -> h.value().equals(near)).findFirst().orElse(null);
+    }
+
+    /**
+     * Why the invoice was wrong, as far as the changes and the questions show: a mapping entry that reads the
+     * wrong field, or a record field that is empty or wrong. Keyed by invoice path, value {@code kind|ref}.
+     */
+    static Map<String, String> causes(Evidence ev, String docType, Checker.Result r, Map<String, String> mapping, List<String> asked) {
+        Map<String, String> out = new LinkedHashMap<>();
+        for (Checker.Verdict v : r.accepted()) {
+            if (mapping.containsKey(v.op().path()) && v.strength() != null && v.strength().startsWith("record_offmap")) {
+                out.put(v.op().path(), "mapping|" + mapping.get(v.op().path()));
+            }
+        }
+        List<String> paths = new ArrayList<>();
+        for (Checker.Verdict v : r.accepted()) {
+            String kind = v.op().proof().kind();
+            if (List.of("record", "human", "document").contains(kind) && !v.op().path().contains("/@")) paths.add(v.op().path());
+        }
+        paths.addAll(asked);
+        for (String path : paths) {
+            if (out.containsKey(path)) continue;
+            Evidence.Mapped m = ev.mapped(docType).stream().filter(x -> x.path().equals(path)).findFirst().orElse(null);
+            if (m == null || m.ref() == null) continue;
+            out.put(path, "source_record|" + m.ref() + ":" + oneBased(m.field()));
+        }
+        return out;
+    }
+
+    private static final Pattern INDEX = Pattern.compile("\\[(\\d+)]");
+
+    /** Record fields count array elements from zero; a person reading the cause counts from one. */
+    static String oneBased(String field) {
+        return INDEX.matcher(field).replaceAll(x -> "[" + (Integer.parseInt(x.group(1)) + 1) + "]");
     }
 
     private static boolean taken(List<Op> ops, String path) {

@@ -52,6 +52,11 @@ public final class OffMap {
         if (hits.size() > 1) return new Found(null, null, null, "The same source field can be read " + hits.size()
                 + " ways that all pass (" + hits.stream().map(Found::value).toList() + "), so a person has to choose.");
 
+        // An empty field is most often a fact nobody has recorded. That a neighbouring field happens to pass the
+        // rules in its place is not a reason to think the mapping points at the wrong one.
+        if (m.raw() == null || m.raw().isBlank()) return new Found(null, null, null,
+                m.ref() + "." + m.field() + " is empty, and another field of the same record passing the rules does not show that it belongs here.");
+
         int dot = m.field().lastIndexOf('.');
         String prefix = dot < 0 ? "" : m.field().substring(0, dot);
         JsonNode container = prefix.isEmpty() ? rec.data() : at(rec.data(), prefix);

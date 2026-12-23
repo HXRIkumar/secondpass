@@ -25,8 +25,12 @@ class OffMapTest {
     @TempDir Path tmp;
 
     private OffMap.Found find(Predicate<String> works) throws IOException {
+        return find("TL-0042", works);
+    }
+
+    private OffMap.Found find(String trn, Predicate<String> works) throws IOException {
         InvoiceDoc invoice = InvoiceDoc.parse(Fixture.brokenTrn().getBytes(StandardCharsets.UTF_8));
-        Evidence ev = Evidence.link(new Tenant(Fixture.tenant(tmp.resolve("t"), "")), invoice);
+        Evidence ev = Evidence.link(new Tenant(Fixture.tenant(tmp.resolve("t"), trn)), invoice);
         Evidence.Mapped m = ev.mapped("Invoice").stream().filter(x -> x.path().equals(TRN_PATH)).findFirst().orElseThrow();
         return OffMap.unique(ev, m, works);
     }
@@ -34,7 +38,7 @@ class OffMapTest {
     @Test
     void aRuleThatOnlyAsksForPresenceProvesNothing() throws IOException {
         // "must be present" is satisfied by the customer's name as well as by any tax number
-        OffMap.Found found = find(v -> !v.isBlank());
+        OffMap.Found found = find("", v -> !v.isBlank());
         assertNull(found.value(), "the customer's name must not become a tax number");
         assertTrue(found.why().contains("accept any value"), found.why());
     }
@@ -43,6 +47,14 @@ class OffMapTest {
     void aRuleThatLooksAtTheValueStillRefusesAFieldThatDoesNotFit() throws IOException {
         OffMap.Found found = find(v -> v.matches("\\d{15}"));
         assertNull(found.value());
+    }
+
+    @Test
+    void anEmptyFieldIsAMissingFactNotAWrongMapping() throws IOException {
+        // the neighbour fits the rule, but nothing says the mapping should have read it
+        OffMap.Found found = find("", v -> v.equals("Noor Electronics"));
+        assertNull(found.value());
+        assertTrue(found.why().contains("is empty"), found.why());
     }
 
     @Test
