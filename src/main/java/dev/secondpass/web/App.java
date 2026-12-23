@@ -173,6 +173,7 @@ public final class App implements AutoCloseable {
             } catch (RuntimeException e) {
                 lastError.put(key, e.getClass().getSimpleName() + ": " + e.getMessage());
                 System.err.println("work " + key + ": " + e);
+                e.printStackTrace();
             } finally {
                 busy.remove(key);
             }
