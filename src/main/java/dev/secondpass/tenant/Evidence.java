@@ -150,31 +150,36 @@ public final class Evidence {
     public List<Mapped> mapped(String docType) {
         if (mapped != null) return mapped;
         List<Mapped> out = new ArrayList<>();
-        for (Connector.MapEntry e : connector.fieldMap()) {
-            String via = e.via() == null ? "identity" : e.via();
-            if (Transforms.name(via).equals("const")) {
-                out.add(new Mapped(canonical(e.path(), docType), e, null, null, null, Transforms.arg(via), null));
-                continue;
-            }
-            if (e.from() == null || e.from().indexOf('.') < 0) continue;
-            String type = e.from().substring(0, e.from().indexOf('.'));
-            String pattern = e.from().substring(e.from().indexOf('.') + 1);
-            Rec rec = only(type);
-            if (rec == null) continue;
-            List<List<Integer>> bindings = new ArrayList<>();
-            expand(rec.data(), pattern, new ArrayList<>(), bindings);
-            for (List<Integer> idx : bindings) {
-                String field = fill(pattern, idx, 0);
-                String path = canonical(fill(e.path(), idx, 1), docType);
-                String raw = read(rec.data(), field);
-                try {
-                    out.add(new Mapped(path, e, rec.ref(), field, raw, Transforms.apply(via, raw, connector.lookups()), null));
-                } catch (Transforms.Failed f) {
-                    out.add(new Mapped(path, e, rec.ref(), field, raw, null, f.getMessage()));
-                }
+        for (Connector.MapEntry e : connector.fieldMap()) out.addAll(mapped(e, docType));
+        mapped = out;
+        return out;
+    }
+
+    /** The invoice values one field-map entry (which need not be in the tenant's map) gives for this invoice. */
+    public List<Mapped> mapped(Connector.MapEntry e, String docType) {
+        List<Mapped> out = new ArrayList<>();
+        String via = e.via() == null ? "identity" : e.via();
+        if (Transforms.name(via).equals("const")) {
+            out.add(new Mapped(canonical(e.path(), docType), e, null, null, null, Transforms.arg(via), null));
+            return out;
+        }
+        if (e.from() == null || e.from().indexOf('.') < 0) return out;
+        String type = e.from().substring(0, e.from().indexOf('.'));
+        String pattern = e.from().substring(e.from().indexOf('.') + 1);
+        Rec rec = only(type);
+        if (rec == null) return out;
+        List<List<Integer>> bindings = new ArrayList<>();
+        expand(rec.data(), pattern, new ArrayList<>(), bindings);
+        for (List<Integer> idx : bindings) {
+            String field = fill(pattern, idx, 0);
+            String path = canonical(fill(e.path(), idx, 1), docType);
+            String raw = read(rec.data(), field);
+            try {
+                out.add(new Mapped(path, e, rec.ref(), field, raw, Transforms.apply(via, raw, connector.lookups()), null));
+            } catch (Transforms.Failed f) {
+                out.add(new Mapped(path, e, rec.ref(), field, raw, null, f.getMessage()));
             }
         }
-        mapped = out;
         return out;
     }
 
