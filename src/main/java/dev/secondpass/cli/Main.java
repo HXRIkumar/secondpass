@@ -92,7 +92,14 @@ public final class Main {
                     System.err.println("Loaded " + n + " rejected invoices for " + app.desk().tenants().size() + " companies.");
                 }
                 app.resume();
-                var http = new dev.secondpass.web.Http(app, Integer.parseInt(opt.getOrDefault("port", "8080")));
+                dev.secondpass.web.Http http;
+                try {
+                    http = new dev.secondpass.web.Http(app, Integer.parseInt(opt.getOrDefault("port", "8080")));
+                } catch (java.net.BindException e) {
+                    System.err.println("Port " + opt.getOrDefault("port", "8080") + " is taken. Choose another with --port.");
+                    System.exit(1);
+                    return;
+                }
                 System.err.println("SecondPass is running at http://127.0.0.1:" + http.port() + "  (arm " + armName
                         + (llm == null ? ", no model" : ", model " + llm.model() + (llm.available() ? "" : " not reachable")) + ")");
                 Thread.currentThread().join();
