@@ -77,21 +77,35 @@ public final class TenantStore implements AutoCloseable {
     /**
      * WAL so readers never block the writer; synchronous=FULL so a commit is on disk when it returns;
      * a busy timeout so writers from several processes queue instead of failing; no ATTACH, so a
-     * connection to this file cannot reach any other file.
+     * connection to this file cannot reach any other file. The busy timeout is set before switching
+     * to WAL, because the switch itself needs the lock when several handles open a new file at once.
      */
-    static SQLiteConfig config() {
-        SQLiteConfig c = new SQLiteConfig();
-        c.setJournalMode(SQLiteConfig.JournalMode.WAL);
-        c.setSynchronous(SQLiteConfig.SynchronousMode.FULL);
-        c.setBusyTimeout(30_000);
+    static Connection connect(Path file) throws SQLException {
+        SQLiteConfig config = new SQLiteConfig();
+        config.setBusyTimeout(30_000);
+        Connection c = DriverManager.getConnection("jdbc:sqlite:" + file, config.toProperties());
+        c.unwrap(SQLiteConnection.class).setLimit(SQLiteLimits.SQLITE_LIMIT_ATTACHED, 0);
+        try (Statement s = c.createStatement()) {
+            for (int attempt = 1; ; attempt++) {
+                try {
+                    s.execute("PRAGMA journal_mode=WAL");
+                    break;
+                } catch (SQLException busy) {
+                    if (attempt == 50 || !busy.getMessage().contains("SQLITE_BUSY")) throw busy;
+                    sleep(20);
+                }
+            }
+            s.execute("PRAGMA synchronous=FULL");
+        }
         return c;
     }
 
-    /** Opens a connection to one file with {@link #config()} and ATTACH switched off. */
-    static Connection connect(Path file) throws SQLException {
-        Connection c = DriverManager.getConnection("jdbc:sqlite:" + file, config().toProperties());
-        c.unwrap(SQLiteConnection.class).setLimit(SQLiteLimits.SQLITE_LIMIT_ATTACHED, 0);
-        return c;
+    private static void sleep(long ms) {
+        try {
+            Thread.sleep(ms);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     public String tenantId() {
