@@ -1,0 +1,348 @@
+{
+  "experiment" : "chaos-kill9",
+  "started_at" : "2026-12-23T21:47:40.560619Z",
+  "invoices" : 300,
+  "worker_processes" : 4,
+  "threads_per_worker" : 2,
+  "seed" : 42,
+  "templates" : 31,
+  "setup" : {
+    "lease_ms" : 3000,
+    "request_timeout_ms" : 2000,
+    "ap_slow_ms" : 300,
+    "ap_slow_share" : 0.3,
+    "drop_after_store_share_when_on" : 0.3,
+    "rule_pack" : "pint-ae 1.0.5",
+    "kill_signal" : "SIGKILL via kill -9 <pid>"
+  },
+  "keys_on" : {
+    "idempotency_keys" : true,
+    "timeline" : [ {
+      "t_s" : 0,
+      "live" : 300,
+      "sent" : 0
+    }, {
+      "t_s" : 1,
+      "live" : 300,
+      "sent" : 0
+    }, {
+      "t_s" : 6,
+      "live" : 289,
+      "sent" : 11
+    }, {
+      "t_s" : 9,
+      "live" : 270,
+      "sent" : 30
+    }, {
+      "t_s" : 10,
+      "live" : 267,
+      "sent" : 33
+    }, {
+      "t_s" : 15,
+      "live" : 235,
+      "sent" : 65
+    }, {
+      "t_s" : 16,
+      "live" : 182,
+      "sent" : 118
+    }, {
+      "t_s" : 17,
+      "live" : 136,
+      "sent" : 164
+    }, {
+      "t_s" : 18,
+      "live" : 105,
+      "sent" : 195
+    }, {
+      "t_s" : 19,
+      "live" : 90,
+      "sent" : 210
+    }, {
+      "t_s" : 20,
+      "live" : 71,
+      "sent" : 229
+    }, {
+      "t_s" : 21,
+      "live" : 63,
+      "sent" : 237
+    }, {
+      "t_s" : 24,
+      "live" : 62,
+      "sent" : 238
+    }, {
+      "t_s" : 25,
+      "live" : 57,
+      "sent" : 243
+    }, {
+      "t_s" : 26,
+      "live" : 11,
+      "sent" : 289
+    }, {
+      "t_s" : 27,
+      "live" : 7,
+      "sent" : 293
+    }, {
+      "t_s" : 28,
+      "live" : 7,
+      "sent" : 293
+    }, {
+      "t_s" : 30,
+      "live" : 7,
+      "sent" : 293
+    }, {
+      "t_s" : 31,
+      "live" : 5,
+      "sent" : 295
+    }, {
+      "t_s" : 32,
+      "live" : 3,
+      "sent" : 297
+    }, {
+      "t_s" : 33,
+      "live" : 2,
+      "sent" : 298
+    }, {
+      "t_s" : 34,
+      "live" : 2,
+      "sent" : 298
+    }, {
+      "t_s" : 35,
+      "live" : 2,
+      "sent" : 298
+    }, {
+      "t_s" : 36,
+      "live" : 2,
+      "sent" : 298
+    }, {
+      "t_s" : 37,
+      "live" : 2,
+      "sent" : 298
+    }, {
+      "t_s" : 40,
+      "live" : 0,
+      "sent" : 300
+    } ],
+    "timed_out" : false,
+    "drain_seconds" : 40.7,
+    "chaos" : {
+      "worker_kills" : 46,
+      "rows_in_flight_at_worker_kills" : 36,
+      "ap_kills" : 6,
+      "rows_in_flight_at_ap_kills" : 41,
+      "drop_after_store_toggles" : 26,
+      "throttle_or_outage_bursts" : 10,
+      "workers_that_exited_unexpectedly" : 0
+    },
+    "ap_stats" : {
+      "failed_before_store" : 0,
+      "unavailable_503" : 0,
+      "slow" : 0,
+      "invalid" : 0,
+      "throttled_429" : 0,
+      "requests" : 0,
+      "stored" : 300,
+      "dropped_after_store" : 59,
+      "duplicates_suppressed" : 103,
+      "deliveries" : 300
+    },
+    "counts" : {
+      "invoices_seeded" : 300,
+      "outbox_rows" : 300,
+      "outbox_states" : {
+        "pending" : 0,
+        "sending" : 0,
+        "sent" : 300,
+        "dead" : 0
+      },
+      "deliveries_at_ap" : 300,
+      "invoices_delivered" : 300,
+      "invoices_never_delivered" : 0,
+      "max_deliveries_per_invoice" : 1,
+      "invoices_delivered_more_than_once" : 0,
+      "double_deliveries" : 0,
+      "deliveries_per_invoice_histogram" : {
+        "1" : 300
+      },
+      "invoices_in_two_versions_delivered" : 0,
+      "invoices_with_two_live_rows" : 0,
+      "deliveries_for_unknown_invoices" : 0,
+      "rows_lost" : 0,
+      "rows_with_wrong_sent_event_count" : 0,
+      "rows_with_wrong_approval_event_count" : 0,
+      "receipt_mismatches" : 0,
+      "second_versions_tried" : 34,
+      "second_versions_refused" : 34,
+      "second_versions_queued" : 0,
+      "send_attempts_total" : 5274,
+      "send_attempts_max_per_row" : 33,
+      "duplicates_suppressed_by_ap" : 103,
+      "dropped_after_store" : 59
+    },
+    "chain" : {
+      "ok" : true,
+      "events_checked" : 900
+    },
+    "passed" : true,
+    "failures" : [ ],
+    "buyer_feed" : {
+      "events_read" : 300,
+      "events_recorded_on_cases" : 300,
+      "events_without_a_matching_row" : 0,
+      "cases_with_more_than_one_outcome" : 0
+    }
+  },
+  "keys_off" : {
+    "idempotency_keys" : false,
+    "timeline" : [ {
+      "t_s" : 0,
+      "live" : 300,
+      "sent" : 0
+    }, {
+      "t_s" : 1,
+      "live" : 300,
+      "sent" : 0
+    }, {
+      "t_s" : 4,
+      "live" : 287,
+      "sent" : 13
+    }, {
+      "t_s" : 5,
+      "live" : 286,
+      "sent" : 14
+    }, {
+      "t_s" : 8,
+      "live" : 268,
+      "sent" : 32
+    }, {
+      "t_s" : 9,
+      "live" : 238,
+      "sent" : 62
+    }, {
+      "t_s" : 12,
+      "live" : 211,
+      "sent" : 89
+    }, {
+      "t_s" : 13,
+      "live" : 201,
+      "sent" : 99
+    }, {
+      "t_s" : 14,
+      "live" : 189,
+      "sent" : 111
+    }, {
+      "t_s" : 15,
+      "live" : 142,
+      "sent" : 158
+    }, {
+      "t_s" : 16,
+      "live" : 128,
+      "sent" : 172
+    }, {
+      "t_s" : 17,
+      "live" : 117,
+      "sent" : 183
+    }, {
+      "t_s" : 18,
+      "live" : 110,
+      "sent" : 190
+    }, {
+      "t_s" : 19,
+      "live" : 110,
+      "sent" : 190
+    }, {
+      "t_s" : 23,
+      "live" : 105,
+      "sent" : 195
+    }, {
+      "t_s" : 24,
+      "live" : 45,
+      "sent" : 255
+    }, {
+      "t_s" : 25,
+      "live" : 11,
+      "sent" : 289
+    }, {
+      "t_s" : 26,
+      "live" : 7,
+      "sent" : 293
+    }, {
+      "t_s" : 29,
+      "live" : 7,
+      "sent" : 293
+    }, {
+      "t_s" : 30,
+      "live" : 4,
+      "sent" : 296
+    } ],
+    "timed_out" : false,
+    "drain_seconds" : 30.6,
+    "chaos" : {
+      "worker_kills" : 31,
+      "rows_in_flight_at_worker_kills" : 25,
+      "ap_kills" : 5,
+      "rows_in_flight_at_ap_kills" : 32,
+      "drop_after_store_toggles" : 20,
+      "throttle_or_outage_bursts" : 7,
+      "workers_that_exited_unexpectedly" : 0
+    },
+    "ap_stats" : {
+      "failed_before_store" : 0,
+      "unavailable_503" : 3,
+      "slow" : 3,
+      "invalid" : 0,
+      "throttled_429" : 0,
+      "requests" : 11,
+      "stored" : 400,
+      "dropped_after_store" : 67,
+      "deliveries" : 400
+    },
+    "counts" : {
+      "invoices_seeded" : 300,
+      "outbox_rows" : 300,
+      "outbox_states" : {
+        "pending" : 0,
+        "sending" : 0,
+        "sent" : 300,
+        "dead" : 0
+      },
+      "deliveries_at_ap" : 400,
+      "invoices_delivered" : 300,
+      "invoices_never_delivered" : 0,
+      "max_deliveries_per_invoice" : 5,
+      "invoices_delivered_more_than_once" : 78,
+      "double_deliveries" : 100,
+      "deliveries_per_invoice_histogram" : {
+        "1" : 222,
+        "2" : 62,
+        "3" : 12,
+        "4" : 2,
+        "5" : 2
+      },
+      "invoices_in_two_versions_delivered" : 0,
+      "invoices_with_two_live_rows" : 0,
+      "deliveries_for_unknown_invoices" : 0,
+      "rows_lost" : 0,
+      "rows_with_wrong_sent_event_count" : 0,
+      "rows_with_wrong_approval_event_count" : 0,
+      "receipt_mismatches" : 0,
+      "second_versions_tried" : 34,
+      "second_versions_refused" : 34,
+      "second_versions_queued" : 0,
+      "send_attempts_total" : 4441,
+      "send_attempts_max_per_row" : 28,
+      "duplicates_suppressed_by_ap" : 0,
+      "dropped_after_store" : 67
+    },
+    "chain" : {
+      "ok" : true,
+      "events_checked" : 900
+    },
+    "buyer_feed" : {
+      "events_read" : 400,
+      "events_recorded_on_cases" : 300,
+      "events_without_a_matching_row" : 100,
+      "cases_with_more_than_one_outcome" : 0
+    }
+  },
+  "finished_at" : "2026-12-23T21:49:01.727140Z"
+}
