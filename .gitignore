@@ -9,6 +9,11 @@ notes/
 # official rule files: downloaded by script, never committed
 vendor/
 
+# build output and local state
+target/
+var/
+*.swaps.json
+
 .DS_Store
 node_modules/
 __pycache__/

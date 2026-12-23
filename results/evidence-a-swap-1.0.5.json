@@ -1,0 +1,646 @@
+{
+  "experiment" : "one-value swap between official examples",
+  "pack" : "pint-ae@1.0.5",
+  "examples_total" : 31,
+  "examples_passing_before_any_change" : 31,
+  "examples_failing_before_any_change" : { },
+  "swaps" : 15330,
+  "accepted" : 6726,
+  "by_class" : {
+    "amount" : {
+      "swaps" : 7851,
+      "accepted" : 1016
+    },
+    "code" : {
+      "swaps" : 2031,
+      "accepted" : 476
+    },
+    "date" : {
+      "swaps" : 459,
+      "accepted" : 359
+    },
+    "free_text" : {
+      "swaps" : 1188,
+      "accepted" : 1185
+    },
+    "identity" : {
+      "swaps" : 834,
+      "accepted" : 751
+    },
+    "party_text" : {
+      "swaps" : 1169,
+      "accepted" : 1141
+    },
+    "reference" : {
+      "swaps" : 1798,
+      "accepted" : 1798
+    }
+  },
+  "by_field" : {
+    "/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:ElectronicMail" : {
+      "swaps" : 135,
+      "accepted" : 135
+    },
+    "/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Name" : {
+      "swaps" : 27,
+      "accepted" : 27
+    },
+    "/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Telephone" : {
+      "swaps" : 72,
+      "accepted" : 72
+    },
+    "/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID" : {
+      "swaps" : 56,
+      "accepted" : 56
+    },
+    "/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID/@schemeAgencyID" : {
+      "swaps" : 27,
+      "accepted" : 2
+    },
+    "/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID/@schemeAgencyName" : {
+      "swaps" : 54,
+      "accepted" : 52
+    },
+    "/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName" : {
+      "swaps" : 112,
+      "accepted" : 112
+    },
+    "/cac:AccountingCustomerParty/cac:Party/cac:PartyName/cbc:Name" : {
+      "swaps" : 22,
+      "accepted" : 22
+    },
+    "/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID" : {
+      "swaps" : 100,
+      "accepted" : 100
+    },
+    "/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode" : {
+      "swaps" : 28,
+      "accepted" : 26
+    },
+    "/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName" : {
+      "swaps" : 112,
+      "accepted" : 112
+    },
+    "/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity" : {
+      "swaps" : 84,
+      "accepted" : 58
+    },
+    "/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone" : {
+      "swaps" : 6,
+      "accepted" : 6
+    },
+    "/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName" : {
+      "swaps" : 56,
+      "accepted" : 56
+    },
+    "/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID" : {
+      "swaps" : 224,
+      "accepted" : 211
+    },
+    "/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID/@schemeID" : {
+      "swaps" : 28,
+      "accepted" : 0
+    },
+    "/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:ElectronicMail" : {
+      "swaps" : 108,
+      "accepted" : 108
+    },
+    "/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Name" : {
+      "swaps" : 27,
+      "accepted" : 27
+    },
+    "/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Telephone" : {
+      "swaps" : 108,
+      "accepted" : 108
+    },
+    "/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID" : {
+      "swaps" : 28,
+      "accepted" : 28
+    },
+    "/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID/@schemeAgencyID" : {
+      "swaps" : 28,
+      "accepted" : 1
+    },
+    "/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID/@schemeAgencyName" : {
+      "swaps" : 28,
+      "accepted" : 27
+    },
+    "/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName" : {
+      "swaps" : 28,
+      "accepted" : 28
+    },
+    "/cac:AccountingSupplierParty/cac:Party/cac:PartyName/cbc:Name" : {
+      "swaps" : 48,
+      "accepted" : 48
+    },
+    "/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:ID" : {
+      "swaps" : 60,
+      "accepted" : 2
+    },
+    "/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID" : {
+      "swaps" : 240,
+      "accepted" : 170
+    },
+    "/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CityName" : {
+      "swaps" : 84,
+      "accepted" : 84
+    },
+    "/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity" : {
+      "swaps" : 56,
+      "accepted" : 56
+    },
+    "/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:StreetName" : {
+      "swaps" : 56,
+      "accepted" : 56
+    },
+    "/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID" : {
+      "swaps" : 140,
+      "accepted" : 140
+    },
+    "/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:URI" : {
+      "swaps" : 45,
+      "accepted" : 45
+    },
+    "/cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject/@filename" : {
+      "swaps" : 27,
+      "accepted" : 27
+    },
+    "/cac:AdditionalDocumentReference/cbc:DocumentDescription" : {
+      "swaps" : 3,
+      "accepted" : 3
+    },
+    "/cac:AdditionalDocumentReference/cbc:ID" : {
+      "swaps" : 180,
+      "accepted" : 180
+    },
+    "/cac:AllowanceCharge/cac:TaxCategory/cbc:ID" : {
+      "swaps" : 88,
+      "accepted" : 0
+    },
+    "/cac:AllowanceCharge/cac:TaxCategory/cbc:Percent" : {
+      "swaps" : 20,
+      "accepted" : 0
+    },
+    "/cac:AllowanceCharge/cbc:AllowanceChargeReason" : {
+      "swaps" : 138,
+      "accepted" : 138
+    },
+    "/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode" : {
+      "swaps" : 94,
+      "accepted" : 31
+    },
+    "/cac:AllowanceCharge/cbc:Amount" : {
+      "swaps" : 292,
+      "accepted" : 0
+    },
+    "/cac:AllowanceCharge/cbc:BaseAmount" : {
+      "swaps" : 126,
+      "accepted" : 0
+    },
+    "/cac:AllowanceCharge/cbc:ChargeIndicator" : {
+      "swaps" : 28,
+      "accepted" : 0
+    },
+    "/cac:AllowanceCharge/cbc:MultiplierFactorNumeric" : {
+      "swaps" : 76,
+      "accepted" : 0
+    },
+    "/cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID" : {
+      "swaps" : 3,
+      "accepted" : 3
+    },
+    "/cac:BillingReference/cac:InvoiceDocumentReference/cbc:IssueDate" : {
+      "swaps" : 3,
+      "accepted" : 3
+    },
+    "/cac:ContractDocumentReference/cbc:DocumentDescription" : {
+      "swaps" : 2,
+      "accepted" : 2
+    },
+    "/cac:ContractDocumentReference/cbc:ID" : {
+      "swaps" : 2,
+      "accepted" : 2
+    },
+    "/cac:CreditNoteLine/cac:AllowanceCharge/cbc:AllowanceChargeReason" : {
+      "swaps" : 6,
+      "accepted" : 6
+    },
+    "/cac:CreditNoteLine/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode" : {
+      "swaps" : 6,
+      "accepted" : 0
+    },
+    "/cac:CreditNoteLine/cac:AllowanceCharge/cbc:Amount" : {
+      "swaps" : 6,
+      "accepted" : 0
+    },
+    "/cac:CreditNoteLine/cac:AllowanceCharge/cbc:ChargeIndicator" : {
+      "swaps" : 6,
+      "accepted" : 0
+    },
+    "/cac:CreditNoteLine/cac:AllowanceCharge/cbc:MultiplierFactorNumeric" : {
+      "swaps" : 6,
+      "accepted" : 0
+    },
+    "/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine/cbc:Line" : {
+      "swaps" : 2,
+      "accepted" : 2
+    },
+    "/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:Country/cbc:IdentificationCode" : {
+      "swaps" : 4,
+      "accepted" : 2
+    },
+    "/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CityName" : {
+      "swaps" : 4,
+      "accepted" : 4
+    },
+    "/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CountrySubentity" : {
+      "swaps" : 4,
+      "accepted" : 2
+    },
+    "/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:StreetName" : {
+      "swaps" : 8,
+      "accepted" : 8
+    },
+    "/cac:Delivery/cac:DeliveryLocation/cbc:ID/@schemeID" : {
+      "swaps" : 2,
+      "accepted" : 2
+    },
+    "/cac:Delivery/cbc:ActualDeliveryDate" : {
+      "swaps" : 2,
+      "accepted" : 2
+    },
+    "/cac:DespatchDocumentReference/cbc:ID" : {
+      "swaps" : 3,
+      "accepted" : 3
+    },
+    "/cac:DiscrepancyResponse/cbc:ResponseCode" : {
+      "swaps" : 3,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cac:AllowanceCharge/cbc:AllowanceChargeReason" : {
+      "swaps" : 34,
+      "accepted" : 34
+    },
+    "/cac:InvoiceLine/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode" : {
+      "swaps" : 34,
+      "accepted" : 9
+    },
+    "/cac:InvoiceLine/cac:AllowanceCharge/cbc:Amount" : {
+      "swaps" : 238,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cac:AllowanceCharge/cbc:BaseAmount" : {
+      "swaps" : 104,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cac:AllowanceCharge/cbc:ChargeIndicator" : {
+      "swaps" : 17,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cac:AllowanceCharge/cbc:MultiplierFactorNumeric" : {
+      "swaps" : 78,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cac:InvoicePeriod/cbc:EndDate" : {
+      "swaps" : 24,
+      "accepted" : 6
+    },
+    "/cac:InvoiceLine/cac:InvoicePeriod/cbc:StartDate" : {
+      "swaps" : 12,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cac:Item/cac:AdditionalItemProperty/cbc:Name" : {
+      "swaps" : 12,
+      "accepted" : 12
+    },
+    "/cac:InvoiceLine/cac:Item/cac:AdditionalItemProperty/cbc:Value" : {
+      "swaps" : 12,
+      "accepted" : 12
+    },
+    "/cac:InvoiceLine/cac:Item/cac:BuyersItemIdentification/cbc:ID" : {
+      "swaps" : 6,
+      "accepted" : 6
+    },
+    "/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:ID" : {
+      "swaps" : 180,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:PerUnitAmount" : {
+      "swaps" : 2,
+      "accepted" : 2
+    },
+    "/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent" : {
+      "swaps" : 28,
+      "accepted" : 5
+    },
+    "/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:TaxExemptionReason" : {
+      "swaps" : 2,
+      "accepted" : 2
+    },
+    "/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:TaxExemptionReasonCode" : {
+      "swaps" : 4,
+      "accepted" : 4
+    },
+    "/cac:InvoiceLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode" : {
+      "swaps" : 252,
+      "accepted" : 252
+    },
+    "/cac:InvoiceLine/cac:Item/cac:SellersItemIdentification/cbc:ID" : {
+      "swaps" : 6,
+      "accepted" : 6
+    },
+    "/cac:InvoiceLine/cac:Item/cac:StandardItemIdentification/cbc:ID" : {
+      "swaps" : 21,
+      "accepted" : 21
+    },
+    "/cac:InvoiceLine/cac:Item/cbc:Description" : {
+      "swaps" : 180,
+      "accepted" : 180
+    },
+    "/cac:InvoiceLine/cac:Item/cbc:Name" : {
+      "swaps" : 180,
+      "accepted" : 180
+    },
+    "/cac:InvoiceLine/cac:ItemPriceExtension/cac:TaxTotal/cbc:TaxAmount" : {
+      "swaps" : 384,
+      "accepted" : 263
+    },
+    "/cac:InvoiceLine/cac:ItemPriceExtension/cbc:Amount" : {
+      "swaps" : 720,
+      "accepted" : 720
+    },
+    "/cac:InvoiceLine/cac:OrderLineReference/cac:OrderReference/cbc:ID" : {
+      "swaps" : 6,
+      "accepted" : 6
+    },
+    "/cac:InvoiceLine/cac:OrderLineReference/cbc:LineID" : {
+      "swaps" : 6,
+      "accepted" : 6
+    },
+    "/cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:Amount" : {
+      "swaps" : 396,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:Amount/@currencyID" : {
+      "swaps" : 36,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount" : {
+      "swaps" : 612,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount/@currencyID" : {
+      "swaps" : 36,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cac:Price/cbc:BaseQuantity" : {
+      "swaps" : 108,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cac:Price/cbc:BaseQuantity/@unitCode" : {
+      "swaps" : 108,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cac:Price/cbc:PriceAmount" : {
+      "swaps" : 612,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cac:Price/cbc:PriceAmount/@currencyID" : {
+      "swaps" : 36,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cac:TaxTotal/cbc:TaxAmount" : {
+      "swaps" : 3,
+      "accepted" : 3
+    },
+    "/cac:InvoiceLine/cac:TaxTotal/cbc:TaxAmount/@currencyID" : {
+      "swaps" : 3,
+      "accepted" : 3
+    },
+    "/cac:InvoiceLine/cbc:AccountingCost" : {
+      "swaps" : 4,
+      "accepted" : 4
+    },
+    "/cac:InvoiceLine/cbc:ID" : {
+      "swaps" : 144,
+      "accepted" : 144
+    },
+    "/cac:InvoiceLine/cbc:InvoicedQuantity" : {
+      "swaps" : 576,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cbc:InvoicedQuantity/@unitCode" : {
+      "swaps" : 108,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cbc:LineExtensionAmount" : {
+      "swaps" : 648,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cbc:LineExtensionAmount/@currencyID" : {
+      "swaps" : 36,
+      "accepted" : 0
+    },
+    "/cac:InvoiceLine/cbc:Note" : {
+      "swaps" : 40,
+      "accepted" : 40
+    },
+    "/cac:InvoicePeriod/cbc:DescriptionCode" : {
+      "swaps" : 2,
+      "accepted" : 2
+    },
+    "/cac:InvoicePeriod/cbc:EndDate" : {
+      "swaps" : 10,
+      "accepted" : 4
+    },
+    "/cac:InvoicePeriod/cbc:StartDate" : {
+      "swaps" : 5,
+      "accepted" : 4
+    },
+    "/cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount" : {
+      "swaps" : 84,
+      "accepted" : 0
+    },
+    "/cac:LegalMonetaryTotal/cbc:ChargeTotalAmount" : {
+      "swaps" : 36,
+      "accepted" : 0
+    },
+    "/cac:LegalMonetaryTotal/cbc:LineExtensionAmount" : {
+      "swaps" : 308,
+      "accepted" : 0
+    },
+    "/cac:LegalMonetaryTotal/cbc:LineExtensionAmount/@currencyID" : {
+      "swaps" : 28,
+      "accepted" : 0
+    },
+    "/cac:LegalMonetaryTotal/cbc:PayableAmount" : {
+      "swaps" : 392,
+      "accepted" : 0
+    },
+    "/cac:LegalMonetaryTotal/cbc:PayableAmount/@currencyID" : {
+      "swaps" : 28,
+      "accepted" : 0
+    },
+    "/cac:LegalMonetaryTotal/cbc:PayableRoundingAmount" : {
+      "swaps" : 24,
+      "accepted" : 0
+    },
+    "/cac:LegalMonetaryTotal/cbc:PrepaidAmount" : {
+      "swaps" : 2,
+      "accepted" : 0
+    },
+    "/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount" : {
+      "swaps" : 364,
+      "accepted" : 0
+    },
+    "/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount/@currencyID" : {
+      "swaps" : 28,
+      "accepted" : 0
+    },
+    "/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount" : {
+      "swaps" : 392,
+      "accepted" : 0
+    },
+    "/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount/@currencyID" : {
+      "swaps" : 28,
+      "accepted" : 0
+    },
+    "/cac:OrderReference/cbc:ID" : {
+      "swaps" : 12,
+      "accepted" : 12
+    },
+    "/cac:OrderReference/cbc:SalesOrderID" : {
+      "swaps" : 12,
+      "accepted" : 12
+    },
+    "/cac:OriginatorDocumentReference/cbc:ID" : {
+      "swaps" : 3,
+      "accepted" : 3
+    },
+    "/cac:PayeeParty/cac:PartyIdentification/cbc:ID/@schemeID" : {
+      "swaps" : 2,
+      "accepted" : 2
+    },
+    "/cac:PayeeParty/cac:PartyLegalEntity/cbc:CompanyID" : {
+      "swaps" : 10,
+      "accepted" : 10
+    },
+    "/cac:PayeeParty/cac:PartyName/cbc:Name" : {
+      "swaps" : 10,
+      "accepted" : 10
+    },
+    "/cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cbc:ID" : {
+      "swaps" : 18,
+      "accepted" : 18
+    },
+    "/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID" : {
+      "swaps" : 18,
+      "accepted" : 18
+    },
+    "/cac:PaymentMeans/cbc:PaymentMeansCode" : {
+      "swaps" : 84,
+      "accepted" : 74
+    },
+    "/cac:PaymentMeans/cbc:PaymentMeansCode/@name" : {
+      "swaps" : 84,
+      "accepted" : 84
+    },
+    "/cac:PaymentTerms/cbc:Note" : {
+      "swaps" : 234,
+      "accepted" : 234
+    },
+    "/cac:ProjectReference/cbc:ID" : {
+      "swaps" : 3,
+      "accepted" : 3
+    },
+    "/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID" : {
+      "swaps" : 170,
+      "accepted" : 0
+    },
+    "/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent" : {
+      "swaps" : 26,
+      "accepted" : 5
+    },
+    "/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount" : {
+      "swaps" : 306,
+      "accepted" : 0
+    },
+    "/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/@currencyID" : {
+      "swaps" : 34,
+      "accepted" : 0
+    },
+    "/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount" : {
+      "swaps" : 612,
+      "accepted" : 0
+    },
+    "/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount/@currencyID" : {
+      "swaps" : 34,
+      "accepted" : 0
+    },
+    "/cac:TaxTotal/cbc:TaxAmount" : {
+      "swaps" : 270,
+      "accepted" : 18
+    },
+    "/cac:TaxTotal/cbc:TaxAmount/@currencyID" : {
+      "swaps" : 30,
+      "accepted" : 0
+    },
+    "/cbc:AccountingCost" : {
+      "swaps" : 3,
+      "accepted" : 3
+    },
+    "/cbc:BuyerReference" : {
+      "swaps" : 3,
+      "accepted" : 3
+    },
+    "/cbc:DocumentCurrencyCode" : {
+      "swaps" : 28,
+      "accepted" : 0
+    },
+    "/cbc:DueDate" : {
+      "swaps" : 189,
+      "accepted" : 189
+    },
+    "/cbc:ID" : {
+      "swaps" : 703,
+      "accepted" : 703
+    },
+    "/cbc:InvoiceTypeCode" : {
+      "swaps" : 28,
+      "accepted" : 0
+    },
+    "/cbc:IssueDate" : {
+      "swaps" : 112,
+      "accepted" : 58
+    },
+    "/cbc:IssueTime" : {
+      "swaps" : 45,
+      "accepted" : 45
+    },
+    "/cbc:Note" : {
+      "swaps" : 107,
+      "accepted" : 107
+    },
+    "/cbc:ProfileExecutionID" : {
+      "swaps" : 255,
+      "accepted" : 64
+    },
+    "/cbc:TaxPointDate" : {
+      "swaps" : 57,
+      "accepted" : 48
+    },
+    "/cbc:UUID" : {
+      "swaps" : 678,
+      "accepted" : 678
+    }
+  },
+  "class_definitions" : {
+    "identity" : "Who a party is: tax number, legal registration number, network address, other party identifiers, bank account.",
+    "amount" : "Money, percentages, quantities and prices.",
+    "code" : "Values from a fixed list: country, currency, tax category, unit, scheme and type codes, true/false flags.",
+    "date" : "Dates and times.",
+    "reference" : "Document numbers and references: invoice number, order, contract, line number.",
+    "party_text" : "Names, addresses and contact details of a party.",
+    "free_text" : "Notes, descriptions and reasons. No rule set could check these against anything."
+  }
+}
