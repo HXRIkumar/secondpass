@@ -18,7 +18,11 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
+import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,6 +34,9 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class Validator {
     private static final String SVRL = "http://purl.oclc.org/dsdl/svrl";
+    /** SchXslt2, fetched by scripts/fetch-rules.sh. Turns Schematron source into XSLT. */
+    private static final String SCHEMATRON_COMPILER = "vendor/lib/schxslt2/schxslt2-1.11.4/transpile.xsl";
+    private static final String COMPILED_DIR = "vendor/compiled";
 
     private final Path home;
     private final Processor processor = new Processor(false);
@@ -65,6 +72,31 @@ public final class Validator {
 
     public Processor processor() {
         return processor;
+    }
+
+    private final Map<String, String> fingerprints = new ConcurrentHashMap<>();
+
+    /**
+     * A hash of the rule files of one pack version. Recorded with every verdict, it names exactly
+     * which published rules judged a document, even after newer versions have replaced them.
+     */
+    public String fingerprint(String packId, String version) {
+        return fingerprints.computeIfAbsent(packId + "@" + version, k -> {
+            RulePack pack = pack(packId, version);
+            var sheets = new java.util.TreeSet<String>();
+            pack.docTypes().values().forEach(sheets::addAll);
+            byte[][] parts = new byte[sheets.size() * 2][];
+            int i = 0;
+            try {
+                for (String sheet : sheets) {
+                    parts[i++] = sheet.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                    parts[i++] = Files.readAllBytes(root(pack).resolve(sheet));
+                }
+            } catch (IOException e) {
+                throw new IllegalStateException("Rule file missing for " + k + ". Run scripts/fetch-rules.sh first.", e);
+            }
+            return sha256(parts);
+        });
     }
 
     private final Map<String, UblSchema> schemas = new ConcurrentHashMap<>();
@@ -129,6 +161,7 @@ public final class Validator {
             try {
                 Xslt30Transformer t = executable(root(pack).resolve(sheet)).load30();
                 t.setErrorReporter(error -> { });
+                t.setGlobalContextItem(doc); // schema-level variables read the document, as with saxon -s:
                 XdmDestination out = new XdmDestination();
                 t.applyTemplates(doc, out);
                 for (XdmNode n : out.getXdmNode().select(Steps.descendant().where(x -> x.getNodeKind() == XdmNodeKind.ELEMENT)).asList()) {
@@ -156,13 +189,49 @@ public final class Validator {
                 throw new IllegalStateException("Rule file missing: " + p + ". Run scripts/fetch-rules.sh first.");
             }
             try {
+                Path xslt = p.toString().endsWith(".sch") ? fromSchematron(p) : p;
                 var compiler = processor.newXsltCompiler();
                 compiler.setErrorReporter(error -> { });
-                return compiler.compile(new StreamSource(p.toFile()));
-            } catch (SaxonApiException e) {
+                return compiler.compile(new StreamSource(xslt.toFile()));
+            } catch (SaxonApiException | IOException e) {
                 throw new IllegalStateException("Cannot compile " + p, e);
             }
         });
+    }
+
+    /**
+     * Some publishers ship their rules only as Schematron source. That source is turned into XSLT
+     * once, unchanged, and the result is kept under vendor/compiled. The file name carries a hash of
+     * the source and of the compiler, so an edited rule file is never run from a stale copy.
+     */
+    private Path fromSchematron(Path sch) throws IOException, SaxonApiException {
+        Path transpiler = home.resolve(SCHEMATRON_COMPILER);
+        if (!Files.exists(transpiler)) {
+            throw new IllegalStateException("Schematron compiler missing: " + transpiler + ". Run scripts/fetch-rules.sh first.");
+        }
+        String hash = sha256(Files.readAllBytes(sch), Files.readAllBytes(transpiler)).substring(0, 16);
+        Path out = home.resolve(COMPILED_DIR).resolve(sch.getFileName().toString().replaceFirst("\\.sch$", "") + "-" + hash + ".xslt");
+        if (Files.exists(out)) return out;
+        Files.createDirectories(out.getParent());
+        Path tmp = Files.createTempFile(out.getParent(), ".compiling-", ".xslt");
+        try {
+            Xslt30Transformer t = processor.newXsltCompiler().compile(new StreamSource(transpiler.toFile())).load30();
+            t.transform(new StreamSource(sch.toFile()), processor.newSerializer(tmp.toFile()));
+            Files.move(tmp, out, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+        } finally {
+            Files.deleteIfExists(tmp);
+        }
+        return out;
+    }
+
+    private static String sha256(byte[]... parts) {
+        try {
+            MessageDigest d = MessageDigest.getInstance("SHA-256");
+            for (byte[] p : parts) d.update(p);
+            return HexFormat.of().formatHex(d.digest());
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     private static String rootName(XdmNode doc) {

@@ -1,0 +1,622 @@
+{
+  "pack" : "peppol-bis3",
+  "version" : "3.0.22",
+  "test_files" : 251,
+  "tests_run" : 711,
+  "tests_skipped_no_rules_for_root" : {
+    "CrossIndustryInvoice" : 360,
+    "Order" : 4,
+    "StandardBusinessDocument" : 23
+  },
+  "assertions" : {
+    "success" : {
+      "expected" : 379,
+      "as_expected" : 377,
+      "not_as_expected" : 2
+    },
+    "error" : {
+      "expected" : 335,
+      "as_expected" : 254,
+      "not_as_expected" : 81
+    },
+    "warning" : {
+      "expected" : 48,
+      "as_expected" : 33,
+      "not_as_expected" : 15
+    }
+  },
+  "tests_expecting_a_failure" : {
+    "tests" : 374,
+    "every_expected_rule_fired" : 279,
+    "not_as_expected" : 95
+  },
+  "problems" : [ {
+    "file" : "unit-UBL-DE/UBL-IN_DE-R-T02.xml",
+    "test" : 4,
+    "rule" : "DE-R-T02",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-DE/UBL-IN_DE-R-T02.xml",
+    "test" : 5,
+    "rule" : "DE-R-T02",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R040.xml",
+    "test" : 4,
+    "rule" : "PEPPOL-COMMON-R040",
+    "expected" : "error",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R043.xml",
+    "test" : 6,
+    "rule" : "PEPPOL-COMMON-R043",
+    "expected" : "error",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 7,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 8,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 9,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 10,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 11,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 12,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 13,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 14,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 15,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 16,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 17,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 18,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 19,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 20,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 21,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 22,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 23,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R054.xml",
+    "test" : 24,
+    "rule" : "PEPPOL-COMMON-R054",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 7,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 8,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 9,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 10,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 11,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 12,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 13,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 14,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 15,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 16,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 17,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 18,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 19,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 20,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 21,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 22,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 23,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R055.xml",
+    "test" : 24,
+    "rule" : "PEPPOL-COMMON-R055",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 7,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 8,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 9,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 10,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 11,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 12,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 13,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 14,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 15,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 16,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 17,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 18,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 19,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 20,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 21,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 22,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 23,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 24,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-1.xml",
+    "test" : 25,
+    "rule" : "PEPPOL-COMMON-R056-1",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R056-2.xml",
+    "test" : 2,
+    "rule" : "PEPPOL-COMMON-R056-2",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 7,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 8,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 9,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 10,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 11,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 12,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 13,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 14,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 15,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 16,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 17,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 18,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 19,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 20,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 21,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 22,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 23,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R057.xml",
+    "test" : 24,
+    "rule" : "PEPPOL-COMMON-R057",
+    "expected" : "error",
+    "got" : "0 fatal, 1 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R058.xml",
+    "test" : 5,
+    "rule" : "PEPPOL-COMMON-R058",
+    "expected" : "warning",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R058.xml",
+    "test" : 6,
+    "rule" : "PEPPOL-COMMON-R058",
+    "expected" : "warning",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R058.xml",
+    "test" : 7,
+    "rule" : "PEPPOL-COMMON-R058",
+    "expected" : "warning",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R059.xml",
+    "test" : 5,
+    "rule" : "PEPPOL-COMMON-R059",
+    "expected" : "warning",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R059.xml",
+    "test" : 6,
+    "rule" : "PEPPOL-COMMON-R059",
+    "expected" : "warning",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R059.xml",
+    "test" : 7,
+    "rule" : "PEPPOL-COMMON-R059",
+    "expected" : "warning",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R062.xml",
+    "test" : 2,
+    "rule" : "PEPPOL-COMMON-R062",
+    "expected" : "warning",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-COMMON-R062.xml",
+    "test" : 3,
+    "rule" : "PEPPOL-COMMON-R062",
+    "expected" : "warning",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-EN16931-INFERRED-CARDINALITY.xml",
+    "test" : 2,
+    "rule" : "PEPPOL-EN16931-R257",
+    "expected" : "error",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-EN16931-INFERRED-CARDINALITY.xml",
+    "test" : 3,
+    "rule" : "PEPPOL-EN16931-R257",
+    "expected" : "error",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-PEPPOL/PEPPOL-EN16931-INFERRED-CARDINALITY.xml",
+    "test" : 3,
+    "rule" : "PEPPOL-EN16931-R258",
+    "expected" : "error",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-SE/UBL-CN_SE-R-006.xml",
+    "test" : 3,
+    "rule" : "SE-R-006",
+    "expected" : "success",
+    "got" : "1 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-SE/UBL-IN_SE-R-006.xml",
+    "test" : 3,
+    "rule" : "SE-R-006",
+    "expected" : "success",
+    "got" : "1 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-SK/UBL-IN_SK-DMF.xml",
+    "test" : 2,
+    "rule" : "SK-R-002",
+    "expected" : "warning",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-SK/UBL-IN_SK-DMF.xml",
+    "test" : 3,
+    "rule" : "SK-R-003",
+    "expected" : "warning",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-SK/UBL-IN_SK-DMF.xml",
+    "test" : 4,
+    "rule" : "SK-R-004",
+    "expected" : "warning",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-SK/UBL-IN_SK-DMF.xml",
+    "test" : 5,
+    "rule" : "SK-R-005",
+    "expected" : "warning",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-SK/UBL-IN_SK-DMF.xml",
+    "test" : 6,
+    "rule" : "SK-R-006",
+    "expected" : "warning",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-SK/UBL-IN_SK-DMF.xml",
+    "test" : 7,
+    "rule" : "SK-R-007",
+    "expected" : "warning",
+    "got" : "0 fatal, 0 warning"
+  }, {
+    "file" : "unit-UBL-SK/UBL-IN_SK-R-001.xml",
+    "test" : 2,
+    "rule" : "SK-R-001",
+    "expected" : "warning",
+    "got" : "0 fatal, 0 warning"
+  } ]
+}

@@ -1,0 +1,3668 @@
+{
+  "pack" : "peppol-bis3",
+  "before" : "3.0.22",
+  "after" : "3.1.0",
+  "rule_counts" : {
+    "CreditNote 3.0.22" : 1144,
+    "CreditNote 3.1.0" : 1276,
+    "Invoice 3.0.22" : 1144,
+    "Invoice 3.1.0" : 1276
+  },
+  "rule_counts_by_source" : {
+    "3.0.22 peppol-bis3/3.0.22/src/peppol-bis-invoice-3-3.0.22/rules/sch/CEN-EN16931-UBL.sch" : 979,
+    "3.0.22 peppol-bis3/3.0.22/src/peppol-bis-invoice-3-3.0.22/rules/sch/PEPPOL-EN16931-UBL.sch" : 165,
+    "3.1.0 peppol-bis3/3.1.0/src/peppol-bis-invoice-3-3.1.0/rules/sch/CEN-EN16931-UBL.sch" : 982,
+    "3.1.0 peppol-bis3/3.1.0/src/peppol-bis-invoice-3-3.1.0/rules/sch/PEPPOL-EN16931-UBL.sch" : 294
+  },
+  "release_notes_checked" : true,
+  "examples" : 15,
+  "seconds" : 158.7,
+  "pairs_per_example" : 600,
+  "seed" : 20261224,
+  "arms" : {
+    "blind" : {
+      "any_rule_differs" : 3993,
+      "fail_to_pass" : 0,
+      "not_well_shaped_skipped" : 2855,
+      "pass_to_fail" : 1069,
+      "well_shaped_variants" : 10369
+    },
+    "example" : {
+      "any_rule_differs" : 5,
+      "fail_to_pass" : 0,
+      "not_well_shaped_skipped" : 0,
+      "pass_to_fail" : 5,
+      "well_shaped_variants" : 15
+    },
+    "guided" : {
+      "any_rule_differs" : 10382,
+      "fail_to_pass" : 0,
+      "not_well_shaped_skipped" : 2027,
+      "pass_to_fail" : 5339,
+      "well_shaped_variants" : 29146
+    },
+    "guided_pair" : {
+      "any_rule_differs" : 2415,
+      "fail_to_pass" : 0,
+      "not_well_shaped_skipped" : 3823,
+      "pass_to_fail" : 355,
+      "well_shaped_variants" : 4390
+    },
+    "pair" : {
+      "any_rule_differs" : 2666,
+      "fail_to_pass" : 0,
+      "not_well_shaped_skipped" : 1824,
+      "pass_to_fail" : 505,
+      "well_shaped_variants" : 7166
+    }
+  },
+  "summary" : {
+    "ADDED" : {
+      "rules" : 153,
+      "not_in_release_notes_by_id" : [ "BR-IG-01", "BR-IG-02", "BR-IG-03", "BR-IG-04", "BR-IG-05", "BR-IG-06", "BR-IG-07", "BR-IG-08", "BR-IG-09", "BR-IG-10", "BR-IP-01", "BR-IP-02", "BR-IP-03", "BR-IP-04", "BR-IP-05", "BR-IP-06", "BR-IP-07", "BR-IP-08", "BR-IP-09", "BR-IP-10", "PEPPOL-EN16931-R141", "PEPPOL-EN16931-R142", "PEPPOL-EN16931-R143", "PEPPOL-EN16931-R144", "PEPPOL-EN16931-R145", "PEPPOL-EN16931-R146", "PEPPOL-EN16931-R148", "PEPPOL-EN16931-R149", "PEPPOL-EN16931-R150", "PEPPOL-EN16931-R151", "PEPPOL-EN16931-R152", "PEPPOL-EN16931-R153", "PEPPOL-EN16931-R154", "PEPPOL-EN16931-R155", "PEPPOL-EN16931-R156", "PEPPOL-EN16931-R158", "PEPPOL-EN16931-R159", "PEPPOL-EN16931-R160", "PEPPOL-EN16931-R161", "PEPPOL-EN16931-R162", "PEPPOL-EN16931-R164", "PEPPOL-EN16931-R165", "PEPPOL-EN16931-R166", "PEPPOL-EN16931-R167", "PEPPOL-EN16931-R168", "PEPPOL-EN16931-R169", "PEPPOL-EN16931-R170", "PEPPOL-EN16931-R172", "PEPPOL-EN16931-R173", "PEPPOL-EN16931-R174", "PEPPOL-EN16931-R175", "PEPPOL-EN16931-R176", "PEPPOL-EN16931-R177", "PEPPOL-EN16931-R178", "PEPPOL-EN16931-R179", "PEPPOL-EN16931-R181", "PEPPOL-EN16931-R182", "PEPPOL-EN16931-R183", "PEPPOL-EN16931-R184", "PEPPOL-EN16931-R185", "PEPPOL-EN16931-R186", "PEPPOL-EN16931-R187", "PEPPOL-EN16931-R188", "PEPPOL-EN16931-R189", "PEPPOL-EN16931-R190", "PEPPOL-EN16931-R191", "PEPPOL-EN16931-R192", "PEPPOL-EN16931-R193", "PEPPOL-EN16931-R194", "PEPPOL-EN16931-R195", "PEPPOL-EN16931-R196", "PEPPOL-EN16931-R197", "PEPPOL-EN16931-R199", "PEPPOL-EN16931-R200", "PEPPOL-EN16931-R202", "PEPPOL-EN16931-R203", "PEPPOL-EN16931-R204", "PEPPOL-EN16931-R205", "PEPPOL-EN16931-R206", "PEPPOL-EN16931-R207", "PEPPOL-EN16931-R208", "PEPPOL-EN16931-R210", "PEPPOL-EN16931-R211", "PEPPOL-EN16931-R212", "PEPPOL-EN16931-R213", "PEPPOL-EN16931-R214", "PEPPOL-EN16931-R215", "PEPPOL-EN16931-R217", "PEPPOL-EN16931-R218", "PEPPOL-EN16931-R219", "PEPPOL-EN16931-R220", "PEPPOL-EN16931-R221", "PEPPOL-EN16931-R222", "PEPPOL-EN16931-R223", "PEPPOL-EN16931-R224", "PEPPOL-EN16931-R225", "PEPPOL-EN16931-R227", "PEPPOL-EN16931-R228", "PEPPOL-EN16931-R229", "PEPPOL-EN16931-R230", "PEPPOL-EN16931-R231", "PEPPOL-EN16931-R233", "PEPPOL-EN16931-R234", "PEPPOL-EN16931-R235", "PEPPOL-EN16931-R237", "PEPPOL-EN16931-R238", "PEPPOL-EN16931-R239", "PEPPOL-EN16931-R240", "PEPPOL-EN16931-R241", "PEPPOL-EN16931-R242", "PEPPOL-EN16931-R244", "PEPPOL-EN16931-R245", "PEPPOL-EN16931-R246", "PEPPOL-EN16931-R247", "PEPPOL-EN16931-R248", "PEPPOL-EN16931-R249", "PEPPOL-EN16931-R250", "PEPPOL-EN16931-R252", "PEPPOL-EN16931-R253", "PEPPOL-EN16931-R254", "PEPPOL-EN16931-R255", "PEPPOL-EN16931-R256", "PEPPOL-EN16931-R257", "PEPPOL-EN16931-R258", "PEPPOL-EN16931-R259", "PEPPOL-EN16931-R260", "PEPPOL-EN16931-R261", "PEPPOL-EN16931-R262", "PEPPOL-EN16931-R263", "PEPPOL-EN16931-R264", "PEPPOL-EN16931-R265", "PEPPOL-EN16931-R267", "PEPPOL-EN16931-R268", "PEPPOL-EN16931-R270", "PEPPOL-EN16931-R271", "PEPPOL-EN16931-R272", "PEPPOL-EN16931-R273", "PEPPOL-EN16931-R274", "PEPPOL-EN16931-R275", "UBL-SR-57", "UBL-SR-58" ],
+      "behaviour_difference_found" : 111,
+      "found_only_with_guidance" : [ "BR-IG-02", "BR-IG-09", "BR-IG-10", "BR-IP-02", "BR-IP-05", "BR-IP-09", "UBL-SR-57" ]
+    },
+    "REMOVED" : {
+      "rules" : 21,
+      "not_in_release_notes_by_id" : [ "BR-AF-01", "BR-AF-02", "BR-AF-03", "BR-AF-04", "BR-AF-05", "BR-AF-06", "BR-AF-07", "BR-AF-08", "BR-AF-09", "BR-AF-10", "BR-AG-01", "BR-AG-02", "BR-AG-03", "BR-AG-04", "BR-AG-05", "BR-AG-06", "BR-AG-07", "BR-AG-08", "BR-AG-09", "BR-AG-10" ],
+      "behaviour_difference_found" : 13,
+      "found_only_with_guidance" : [ "BR-AF-02", "BR-AF-09", "BR-AF-10", "BR-AG-02", "BR-AG-05", "BR-AG-09" ]
+    },
+    "LOGIC" : {
+      "rules" : 42,
+      "not_in_release_notes_by_id" : [ "BR-CL-03", "BR-CL-04", "BR-CL-05", "BR-CL-08", "BR-CL-10", "BR-CL-11", "BR-CL-21", "BR-CL-22", "BR-CL-25", "BR-CL-26", "GR-R-001-2", "GR-R-001-3", "GR-R-001-4", "GR-R-001-6", "GR-R-001-7", "GR-R-002", "GR-R-004-1", "GR-R-004-2", "GR-R-005", "GR-R-006", "GR-R-010", "GR-S-008-1", "IT-R-001", "IT-R-002", "IT-R-003", "IT-R-004", "NO-R-001", "NO-R-002", "PEPPOL-EN16931-P0100", "UBL-SR-44" ],
+      "behaviour_difference_found" : 4,
+      "found_only_with_guidance" : [ ]
+    },
+    "SEVERITY" : {
+      "rules" : 5,
+      "not_in_release_notes_by_id" : [ ],
+      "behaviour_difference_found" : 5,
+      "found_only_with_guidance" : [ ]
+    },
+    "MESSAGE" : {
+      "rules" : 21,
+      "not_in_release_notes_by_id" : [ "DE-R-019", "DE-R-020", "DE-R-026", "DE-R-027", "DE-R-028", "IS-R-001", "SE-R-003", "SE-R-012", "UBL-CR-674" ],
+      "behaviour_difference_found" : 0,
+      "found_only_with_guidance" : [ ]
+    },
+    "NONE" : {
+      "rules" : 0,
+      "not_in_release_notes_by_id" : [ ],
+      "behaviour_difference_found" : 0,
+      "found_only_with_guidance" : [ ]
+    }
+  },
+  "rules" : [ {
+    "id" : "BR-AF-01",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 95,
+    "found_by" : [ "guided", "guided_pair", "pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:AllowanceCharge[1]/cac:TaxCategory[1]/cbc:ID[1] = \"L\"" ],
+      "fatalBefore" : [ "BR-AF-01", "BR-S-08" ],
+      "fatalAfter" : [ "BR-IG-01", "BR-S-08" ]
+    }
+  }, {
+    "id" : "BR-AF-02",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 1,
+    "found_by" : [ "guided" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "3.0.22/vat-category-O.xml",
+      "edits" : [ "set /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:ID[1] = \"L\"" ],
+      "fatalBefore" : [ "BR-AF-01", "BR-AF-02", "BR-AF-05", "BR-O-08", "BR-O-12" ],
+      "fatalAfter" : [ "BR-IG-01", "BR-IG-02", "BR-IG-05", "BR-O-08", "BR-O-12" ]
+    }
+  }, {
+    "id" : "BR-AF-03",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-AF-04",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-AF-05",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 2,
+    "found_by" : [ "guided", "pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "3.0.22/vat-category-O.xml",
+      "edits" : [ "set /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:ID[1] = \"L\"" ],
+      "fatalBefore" : [ "BR-AF-01", "BR-AF-02", "BR-AF-05", "BR-O-08", "BR-O-12" ],
+      "fatalAfter" : [ "BR-IG-01", "BR-IG-02", "BR-IG-05", "BR-O-08", "BR-O-12" ]
+    }
+  }, {
+    "id" : "BR-AF-06",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-AF-07",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-AF-08",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 25,
+    "found_by" : [ "guided", "guided_pair", "pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cac:TaxCategory[1]/cbc:ID[1] = \"L\"" ],
+      "fatalBefore" : [ "BR-AF-01", "BR-AF-08", "BR-S-01" ],
+      "fatalAfter" : [ "BR-IG-01", "BR-IG-08", "BR-S-01" ]
+    }
+  }, {
+    "id" : "BR-AF-09",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 1,
+    "found_by" : [ "guided" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "3.0.22/vat-category-O.xml",
+      "edits" : [ "set /Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cac:TaxCategory[1]/cbc:ID[1] = \"L\"" ],
+      "fatalBefore" : [ "BR-48", "BR-AF-01", "BR-AF-09", "BR-AF-10", "BR-O-01" ],
+      "fatalAfter" : [ "BR-48", "BR-IG-01", "BR-IG-09", "BR-IG-10", "BR-O-01" ]
+    }
+  }, {
+    "id" : "BR-AF-10",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 4,
+    "found_by" : [ "guided", "guided_pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cbc:ID[1] = \"L\"" ],
+      "fatalBefore" : [ "BR-AF-01", "BR-AF-08", "BR-AF-10", "BR-E-01" ],
+      "fatalAfter" : [ "BR-E-01", "BR-IG-01", "BR-IG-08", "BR-IG-10" ]
+    }
+  }, {
+    "id" : "BR-AG-01",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 108,
+    "found_by" : [ "guided", "guided_pair", "pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:AllowanceCharge[1]/cac:TaxCategory[1]/cbc:ID[1] = \"M\"" ],
+      "fatalBefore" : [ "BR-AG-01", "BR-S-08" ],
+      "fatalAfter" : [ "BR-IP-01", "BR-S-08" ]
+    }
+  }, {
+    "id" : "BR-AG-02",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 2,
+    "found_by" : [ "guided", "guided_pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "3.0.22/vat-category-O.xml",
+      "edits" : [ "set /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:ID[1] = \"M\"" ],
+      "fatalBefore" : [ "BR-AG-01", "BR-AG-02", "BR-AG-05", "BR-O-08", "BR-O-12" ],
+      "fatalAfter" : [ "BR-IP-01", "BR-IP-02", "BR-IP-05", "BR-O-08", "BR-O-12" ]
+    }
+  }, {
+    "id" : "BR-AG-03",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-AG-04",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-AG-05",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 2,
+    "found_by" : [ "guided", "guided_pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "3.0.22/vat-category-O.xml",
+      "edits" : [ "set /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:ID[1] = \"M\"" ],
+      "fatalBefore" : [ "BR-AG-01", "BR-AG-02", "BR-AG-05", "BR-O-08", "BR-O-12" ],
+      "fatalAfter" : [ "BR-IP-01", "BR-IP-02", "BR-IP-05", "BR-O-08", "BR-O-12" ]
+    }
+  }, {
+    "id" : "BR-AG-06",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-AG-07",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-AG-08",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 28,
+    "found_by" : [ "guided", "guided_pair", "pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cac:TaxCategory[1]/cbc:ID[1] = \"M\"" ],
+      "fatalBefore" : [ "BR-AG-01", "BR-AG-08", "BR-S-01" ],
+      "fatalAfter" : [ "BR-IP-01", "BR-IP-08", "BR-S-01" ]
+    }
+  }, {
+    "id" : "BR-AG-09",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 4,
+    "found_by" : [ "guided", "guided_pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "3.0.22/vat-category-O.xml",
+      "edits" : [ "set /Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cac:TaxCategory[1]/cbc:ID[1] = \"M\"" ],
+      "fatalBefore" : [ "BR-48", "BR-AG-01", "BR-AG-09", "BR-AG-10", "BR-O-01" ],
+      "fatalAfter" : [ "BR-48", "BR-IP-01", "BR-IP-09", "BR-IP-10", "BR-O-01" ]
+    }
+  }, {
+    "id" : "BR-AG-10",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 8,
+    "found_by" : [ "guided", "guided_pair", "pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cbc:ID[1] = \"M\"" ],
+      "fatalBefore" : [ "BR-AG-01", "BR-AG-08", "BR-AG-10", "BR-E-01" ],
+      "fatalAfter" : [ "BR-E-01", "BR-IP-01", "BR-IP-08", "BR-IP-10" ]
+    }
+  }, {
+    "id" : "BR-CL-03",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-CL-04",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-CL-05",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-CL-08",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-CL-10",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-CL-11",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-CL-21",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-CL-22",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-CL-25",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-CL-26",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-CO-09",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "stricter",
+    "variants_stricter" : 341,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1] = \"EL\"" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "BR-CO-09" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "BR-IG-01",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 95,
+    "variants_looser" : 0,
+    "found_by" : [ "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:AllowanceCharge[1]/cac:TaxCategory[1]/cbc:ID[1] = \"L\"" ],
+      "fatalBefore" : [ "BR-AF-01", "BR-S-08" ],
+      "fatalAfter" : [ "BR-IG-01", "BR-S-08" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "BR-IG-02",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 1,
+    "variants_looser" : 0,
+    "found_by" : [ "guided" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/vat-category-O.xml",
+      "edits" : [ "set /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:ID[1] = \"L\"" ],
+      "fatalBefore" : [ "BR-AF-01", "BR-AF-02", "BR-AF-05", "BR-O-08", "BR-O-12" ],
+      "fatalAfter" : [ "BR-IG-01", "BR-IG-02", "BR-IG-05", "BR-O-08", "BR-O-12" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "BR-IG-03",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-IG-04",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-IG-05",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 2,
+    "variants_looser" : 0,
+    "found_by" : [ "guided", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/vat-category-O.xml",
+      "edits" : [ "set /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:ID[1] = \"L\"" ],
+      "fatalBefore" : [ "BR-AF-01", "BR-AF-02", "BR-AF-05", "BR-O-08", "BR-O-12" ],
+      "fatalAfter" : [ "BR-IG-01", "BR-IG-02", "BR-IG-05", "BR-O-08", "BR-O-12" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "BR-IG-06",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-IG-07",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-IG-08",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 25,
+    "variants_looser" : 0,
+    "found_by" : [ "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cac:TaxCategory[1]/cbc:ID[1] = \"L\"" ],
+      "fatalBefore" : [ "BR-AF-01", "BR-AF-08", "BR-S-01" ],
+      "fatalAfter" : [ "BR-IG-01", "BR-IG-08", "BR-S-01" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "BR-IG-09",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 1,
+    "variants_looser" : 0,
+    "found_by" : [ "guided" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/vat-category-O.xml",
+      "edits" : [ "set /Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cac:TaxCategory[1]/cbc:ID[1] = \"L\"" ],
+      "fatalBefore" : [ "BR-48", "BR-AF-01", "BR-AF-09", "BR-AF-10", "BR-O-01" ],
+      "fatalAfter" : [ "BR-48", "BR-IG-01", "BR-IG-09", "BR-IG-10", "BR-O-01" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "BR-IG-10",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 4,
+    "variants_looser" : 0,
+    "found_by" : [ "guided", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cbc:ID[1] = \"L\"" ],
+      "fatalBefore" : [ "BR-AF-01", "BR-AF-08", "BR-AF-10", "BR-E-01" ],
+      "fatalAfter" : [ "BR-E-01", "BR-IG-01", "BR-IG-08", "BR-IG-10" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "BR-IP-01",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 108,
+    "variants_looser" : 0,
+    "found_by" : [ "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:AllowanceCharge[1]/cac:TaxCategory[1]/cbc:ID[1] = \"M\"" ],
+      "fatalBefore" : [ "BR-AG-01", "BR-S-08" ],
+      "fatalAfter" : [ "BR-IP-01", "BR-S-08" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "BR-IP-02",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 2,
+    "variants_looser" : 0,
+    "found_by" : [ "guided", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/vat-category-O.xml",
+      "edits" : [ "set /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:ID[1] = \"M\"" ],
+      "fatalBefore" : [ "BR-AG-01", "BR-AG-02", "BR-AG-05", "BR-O-08", "BR-O-12" ],
+      "fatalAfter" : [ "BR-IP-01", "BR-IP-02", "BR-IP-05", "BR-O-08", "BR-O-12" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "BR-IP-03",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-IP-04",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-IP-05",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 2,
+    "variants_looser" : 0,
+    "found_by" : [ "guided", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/vat-category-O.xml",
+      "edits" : [ "set /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:ID[1] = \"M\"" ],
+      "fatalBefore" : [ "BR-AG-01", "BR-AG-02", "BR-AG-05", "BR-O-08", "BR-O-12" ],
+      "fatalAfter" : [ "BR-IP-01", "BR-IP-02", "BR-IP-05", "BR-O-08", "BR-O-12" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "BR-IP-06",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-IP-07",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "BR-IP-08",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 28,
+    "variants_looser" : 0,
+    "found_by" : [ "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cac:TaxCategory[1]/cbc:ID[1] = \"M\"" ],
+      "fatalBefore" : [ "BR-AG-01", "BR-AG-08", "BR-S-01" ],
+      "fatalAfter" : [ "BR-IP-01", "BR-IP-08", "BR-S-01" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "BR-IP-09",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 4,
+    "variants_looser" : 0,
+    "found_by" : [ "guided", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/vat-category-O.xml",
+      "edits" : [ "set /Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cac:TaxCategory[1]/cbc:ID[1] = \"M\"" ],
+      "fatalBefore" : [ "BR-48", "BR-AG-01", "BR-AG-09", "BR-AG-10", "BR-O-01" ],
+      "fatalAfter" : [ "BR-48", "BR-IP-01", "BR-IP-09", "BR-IP-10", "BR-O-01" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "BR-IP-10",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 8,
+    "variants_looser" : 0,
+    "found_by" : [ "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cbc:ID[1] = \"M\"" ],
+      "fatalBefore" : [ "BR-AG-01", "BR-AG-08", "BR-AG-10", "BR-E-01" ],
+      "fatalAfter" : [ "BR-E-01", "BR-IP-01", "BR-IP-08", "BR-IP-10" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "DE-R-017",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "DE-R-019",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "DE-R-020",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "DE-R-026",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "DE-R-027",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "DE-R-028",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "DE-R-T02",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "DK-R-003",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "GR-R-001-1",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "GR-R-001-2",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "GR-R-001-3",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "GR-R-001-4",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "GR-R-001-5",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : true,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 43,
+    "found_by" : [ "guided", "guided_pair", "pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1] = \"GR\"" ],
+      "fatalBefore" : [ "GR-R-001-1", "GR-R-001-2", "GR-R-001-3", "GR-R-001-4", "GR-R-001-5", "GR-R-001-6", "GR-R-001-7", "GR-R-003", "GR-R-009" ],
+      "fatalAfter" : [ "GR-R-001-1", "GR-R-001-2", "GR-R-001-3", "GR-R-001-4", "GR-R-001-6", "GR-R-001-7", "GR-R-003", "GR-R-009" ]
+    }
+  }, {
+    "id" : "GR-R-001-6",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "GR-R-001-7",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "GR-R-002",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "GR-R-003",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "GR-R-004-1",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "GR-R-004-2",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "GR-R-005",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "GR-R-006",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "GR-R-008-2",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "GR-R-008-3",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "GR-R-010",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "GR-S-008-1",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "GR-S-011",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "IS-R-001",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "IT-R-001",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "IT-R-002",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "IT-R-003",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "IT-R-004",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "NO-R-001",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "NO-R-002",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-COMMON-R040",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "stricter",
+    "variants_stricter" : 17147,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "example", "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/base-creditnote-correction.xml",
+      "edits" : [ ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "PEPPOL-COMMON-R040" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-COMMON-R043",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-COMMON-R044",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-COMMON-R045",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-COMMON-R046",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-COMMON-R047",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-COMMON-R054",
+    "source_change" : "SEVERITY",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "stricter",
+    "variants_stricter" : 72,
+    "variants_looser" : 0,
+    "found_by" : [ "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyIdentification[1]/cbc:ID[1]/@schemeID = \"0106\"" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "PEPPOL-COMMON-R054" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-COMMON-R055",
+    "source_change" : "SEVERITY",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "stricter",
+    "variants_stricter" : 69,
+    "variants_looser" : 0,
+    "found_by" : [ "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyIdentification[1]/cbc:ID[1]/@schemeID = \"0190\"" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "PEPPOL-COMMON-R055" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-COMMON-R056-1",
+    "source_change" : "SEVERITY",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "stricter",
+    "variants_stricter" : 82,
+    "variants_looser" : 0,
+    "found_by" : [ "guided", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cbc:EndpointID[1]/@schemeID = \"9944\"" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "PEPPOL-COMMON-R056-1" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-COMMON-R056-2",
+    "source_change" : "SEVERITY",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "stricter",
+    "variants_stricter" : 31,
+    "variants_looser" : 0,
+    "found_by" : [ "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1] = \"NL\"" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "PEPPOL-COMMON-R056-2" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-COMMON-R057",
+    "source_change" : "SEVERITY",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "stricter",
+    "variants_stricter" : 79,
+    "variants_looser" : 0,
+    "found_by" : [ "guided", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyIdentification[1]/cbc:ID[1]/@schemeID = \"0217\"" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "PEPPOL-COMMON-R057" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-COMMON-R058",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-COMMON-R059",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-COMMON-R062",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-CL001",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-CL006",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-P0100",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 17,
+    "found_by" : [ "guided", "pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "set /Invoice/cbc:InvoiceTypeCode[1] = \"389\"" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-P0100", "PEPPOL-EN16931-P0112" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-P0112" ]
+    }
+  }, {
+    "id" : "PEPPOL-EN16931-P0112",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R141",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 19,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingCustomerParty[1]/cac:Party[1]" ],
+      "fatalBefore" : [ "BR-07", "BR-10", "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "BR-07", "BR-10", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R141" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R142",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 6,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]" ],
+      "fatalBefore" : [ "BR-07" ],
+      "fatalAfter" : [ "BR-07", "PEPPOL-EN16931-R142" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R143",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 5,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:RegistrationName[1]" ],
+      "fatalBefore" : [ "BR-07" ],
+      "fatalAfter" : [ "BR-07", "PEPPOL-EN16931-R143" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R144",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 5,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R008", "UBL-SR-53" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R144", "UBL-SR-53" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R145",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 5,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]" ],
+      "fatalBefore" : [ "UBL-SR-53" ],
+      "fatalAfter" : [ "BR-CO-09", "PEPPOL-COMMON-R040", "PEPPOL-EN16931-R145", "UBL-SR-53" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R146",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 11,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]" ],
+      "fatalBefore" : [ "BR-10" ],
+      "fatalAfter" : [ "BR-10", "PEPPOL-EN16931-R146" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R148",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 7,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cac:Country[1]" ],
+      "fatalBefore" : [ "BR-11" ],
+      "fatalAfter" : [ "BR-11", "PEPPOL-EN16931-R148" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R149",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 5,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cac:Country[1]/cbc:IdentificationCode[1]" ],
+      "fatalBefore" : [ "BR-11", "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "BR-11", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R149" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R150",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 4,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingCustomerParty[1]/cac:Party[1]/cbc:EndpointID[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R010" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R010", "PEPPOL-EN16931-R150" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R151",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 15,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingSupplierParty[1]/cac:Party[1]" ],
+      "fatalBefore" : [ "BR-06", "BR-08", "BR-CO-26", "BR-S-02", "BR-S-04", "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "BR-06", "BR-08", "BR-CO-26", "BR-S-02", "BR-S-04", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R151" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R152",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 9,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]" ],
+      "fatalBefore" : [ "BR-06" ],
+      "fatalAfter" : [ "BR-06", "PEPPOL-EN16931-R152" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R153",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 4,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:RegistrationName[1]" ],
+      "fatalBefore" : [ "BR-06" ],
+      "fatalAfter" : [ "BR-06", "PEPPOL-EN16931-R153" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R154",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 3,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R008", "UBL-SR-53" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R154", "UBL-SR-53" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R155",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 10,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]" ],
+      "fatalBefore" : [ "BR-S-02", "BR-S-04", "UBL-SR-53" ],
+      "fatalAfter" : [ "BR-CO-09", "BR-S-02", "BR-S-04", "PEPPOL-COMMON-R040", "PEPPOL-EN16931-R155", "UBL-SR-53" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R156",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 6,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PostalAddress[1]" ],
+      "fatalBefore" : [ "BR-08" ],
+      "fatalAfter" : [ "BR-08", "PEPPOL-EN16931-R156" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R158",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 13,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PostalAddress[1]/cac:Country[1]" ],
+      "fatalBefore" : [ "BR-09" ],
+      "fatalAfter" : [ "BR-09", "PEPPOL-EN16931-R158" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R159",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 5,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PostalAddress[1]/cac:Country[1]/cbc:IdentificationCode[1]" ],
+      "fatalBefore" : [ "BR-09", "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "BR-09", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R159" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R160",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 4,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AccountingSupplierParty[1]/cac:Party[1]/cbc:EndpointID[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R020" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R020", "PEPPOL-EN16931-R160" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R161",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R162",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 8,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "repeat /CreditNote/cac:AllowanceCharge[1]/cac:TaxCategory[1]" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R162" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R164",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 4,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AllowanceCharge[1]/cac:TaxCategory[1]/cac:TaxScheme[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "BR-37", "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "BR-37", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R164" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R165",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 8,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:AllowanceCharge[1]/cac:TaxCategory[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "BR-37", "BR-S-08" ],
+      "fatalAfter" : [ "BR-37", "BR-S-08", "PEPPOL-EN16931-R165" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R166",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 3,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]" ],
+      "fatalBefore" : [ "BR-55", "PEPPOL-EN16931-R008", "UBL-SR-07" ],
+      "fatalAfter" : [ "BR-55", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R166", "UBL-SR-07" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R167",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R168",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 15,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:CreditNoteLine[1]/cac:Item[1]" ],
+      "fatalBefore" : [ "BR-25", "BR-CO-04", "BR-S-08", "UBL-SR-48" ],
+      "fatalAfter" : [ "BR-25", "BR-CO-04", "BR-S-08", "PEPPOL-EN16931-R168", "UBL-SR-48" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R169",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R170",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 16,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:CreditNoteLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]" ],
+      "fatalBefore" : [ "BR-CO-04", "BR-S-08", "UBL-SR-48" ],
+      "fatalAfter" : [ "BR-CO-04", "BR-S-08", "PEPPOL-EN16931-R170", "UBL-SR-48" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R172",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 12,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:CreditNoteLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cac:TaxScheme[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "BR-CO-04", "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "BR-CO-04", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R172" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R173",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 15,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:CreditNoteLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "BR-CO-04", "BR-S-08" ],
+      "fatalAfter" : [ "BR-CO-04", "BR-S-08", "PEPPOL-EN16931-R173" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R174",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 7,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:CreditNoteLine[1]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R174" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R175",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 10,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:CreditNoteLine[1]/cac:Item[1]/cac:OriginCountry[1]/cbc:IdentificationCode[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R175" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R176",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 5,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:CreditNoteLine[1]/cac:Item[1]/cbc:Name[1]" ],
+      "fatalBefore" : [ "BR-25" ],
+      "fatalAfter" : [ "BR-25", "PEPPOL-EN16931-R176" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R177",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 6,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:CreditNoteLine[1]/cac:Price[1]" ],
+      "fatalBefore" : [ "BR-26", "BR-27", "PEPPOL-EN16931-R120" ],
+      "fatalAfter" : [ "BR-26", "BR-27", "PEPPOL-EN16931-R120", "PEPPOL-EN16931-R177" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R178",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 6,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:CreditNoteLine[1]/cbc:CreditedQuantity[1]" ],
+      "fatalBefore" : [ "BR-22", "BR-23", "PEPPOL-EN16931-R120" ],
+      "fatalAfter" : [ "BR-22", "BR-23", "PEPPOL-EN16931-R120", "PEPPOL-EN16931-R178" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R179",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 8,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:CreditNoteLine[1]/cbc:LineExtensionAmount[1]" ],
+      "fatalBefore" : [ "BR-24", "BR-CO-10", "BR-S-08", "PEPPOL-EN16931-R120" ],
+      "fatalAfter" : [ "BR-24", "BR-CO-10", "BR-S-08", "PEPPOL-EN16931-R120", "PEPPOL-EN16931-R179" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R181",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 12,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:Delivery[1]/cac:DeliveryLocation[1]/cac:Address[1]/cac:Country[1]" ],
+      "fatalBefore" : [ "BR-57" ],
+      "fatalAfter" : [ "BR-57", "PEPPOL-EN16931-R181" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R182",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 8,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:Delivery[1]/cac:DeliveryLocation[1]/cac:Address[1]/cac:Country[1]/cbc:IdentificationCode[1]" ],
+      "fatalBefore" : [ "BR-57", "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "BR-57", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R182" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R183",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 25,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "repeat /CreditNote/cac:Delivery[1]/cac:DeliveryParty[1]/cac:PartyName[1]" ],
+      "fatalBefore" : [ "UBL-SR-25" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R183", "UBL-SR-25" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R184",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 2,
+    "variants_looser" : 0,
+    "found_by" : [ "blind" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:LegalMonetaryTotal[1]/cbc:LineExtensionAmount[1]" ],
+      "fatalBefore" : [ "BR-12", "BR-CO-10", "BR-CO-13" ],
+      "fatalAfter" : [ "BR-12", "BR-CO-10", "BR-CO-13", "PEPPOL-EN16931-R184" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R185",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 4,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:LegalMonetaryTotal[1]/cbc:TaxExclusiveAmount[1]" ],
+      "fatalBefore" : [ "BR-13", "BR-CO-13", "BR-CO-15" ],
+      "fatalAfter" : [ "BR-13", "BR-CO-13", "BR-CO-15", "PEPPOL-EN16931-R185" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R186",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 4,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]" ],
+      "fatalBefore" : [ "BR-14", "BR-CO-15", "BR-CO-16" ],
+      "fatalAfter" : [ "BR-14", "BR-CO-15", "BR-CO-16", "PEPPOL-EN16931-R186" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R187",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R188",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R189",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 8,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cac:FinancialInstitutionBranch[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "PEPPOL-COMMON-R040", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R189", "UBL-SR-58" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R190",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 5,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "BR-50", "BR-61" ],
+      "fatalAfter" : [ "BR-50", "BR-61", "PEPPOL-COMMON-R040", "PEPPOL-EN16931-R190", "UBL-SR-59" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R191",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R192",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 11,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:PaymentTerms[1]/cbc:Note[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R192" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R193",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R194",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R195",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R196",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R197",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R199",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R200",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R202",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 7,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cac:TaxCategory[1]/cac:TaxScheme[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "BR-47", "BR-48", "BR-CO-17", "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "BR-47", "BR-48", "BR-CO-17", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R202" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R203",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 5,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cac:TaxCategory[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "BR-47", "BR-S-01" ],
+      "fatalAfter" : [ "BR-47", "BR-S-01", "PEPPOL-EN16931-R203" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R204",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 4,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxableAmount[1]" ],
+      "fatalBefore" : [ "BR-45", "BR-CO-17", "BR-S-08", "BR-S-09" ],
+      "fatalAfter" : [ "BR-45", "BR-CO-17", "BR-S-08", "BR-S-09", "PEPPOL-EN16931-R204" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R205",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 4,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cbc:CreditNoteTypeCode[1]" ],
+      "fatalBefore" : [ "BR-04" ],
+      "fatalAfter" : [ "BR-04", "PEPPOL-EN16931-R205" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R206",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 4,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cbc:CustomizationID[1]" ],
+      "fatalBefore" : [ "BR-01", "PEPPOL-EN16931-R004" ],
+      "fatalAfter" : [ "BR-01", "PEPPOL-EN16931-R004", "PEPPOL-EN16931-R206" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R207",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 6,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cbc:DocumentCurrencyCode[1]" ],
+      "fatalBefore" : [ "BR-05", "PEPPOL-EN16931-R051" ],
+      "fatalAfter" : [ "BR-05", "PEPPOL-EN16931-R051", "PEPPOL-EN16931-R207" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R208",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 9,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-creditnote-correction.xml",
+      "edits" : [ "remove /CreditNote/cbc:ProfileID[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R001", "PEPPOL-EN16931-R007" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R001", "PEPPOL-EN16931-R007", "PEPPOL-EN16931-R208" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R210",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 107,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]" ],
+      "fatalBefore" : [ "BR-07", "BR-10", "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "BR-07", "BR-10", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R210" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R211",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 31,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]" ],
+      "fatalBefore" : [ "BR-07" ],
+      "fatalAfter" : [ "BR-07", "PEPPOL-EN16931-R211" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R212",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 22,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:RegistrationName[1]" ],
+      "fatalBefore" : [ "BR-07" ],
+      "fatalAfter" : [ "BR-07", "PEPPOL-EN16931-R212" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R213",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 37,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R008", "UBL-SR-53" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R213", "UBL-SR-53" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R214",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 37,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]" ],
+      "fatalBefore" : [ "UBL-SR-53" ],
+      "fatalAfter" : [ "BR-CO-09", "PEPPOL-EN16931-R214", "UBL-SR-53" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R215",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 75,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]" ],
+      "fatalBefore" : [ "BR-10" ],
+      "fatalAfter" : [ "BR-10", "PEPPOL-EN16931-R215" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R217",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 55,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cac:Country[1]" ],
+      "fatalBefore" : [ "BR-11" ],
+      "fatalAfter" : [ "BR-11", "PEPPOL-EN16931-R217" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R218",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 52,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cac:Country[1]/cbc:IdentificationCode[1]" ],
+      "fatalBefore" : [ "BR-11", "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "BR-11", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R218" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R219",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 26,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cbc:EndpointID[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R010" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R010", "PEPPOL-EN16931-R219" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R220",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 95,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingSupplierParty[1]/cac:Party[1]" ],
+      "fatalBefore" : [ "BR-06", "BR-08", "BR-CO-26", "BR-E-02", "BR-S-02", "BR-S-03", "BR-S-04", "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "BR-06", "BR-08", "BR-CO-26", "BR-E-02", "BR-S-02", "BR-S-03", "BR-S-04", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R220" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R221",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 40,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]" ],
+      "fatalBefore" : [ "BR-06" ],
+      "fatalAfter" : [ "BR-06", "PEPPOL-EN16931-R221" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R222",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 26,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:RegistrationName[1]" ],
+      "fatalBefore" : [ "BR-06" ],
+      "fatalAfter" : [ "BR-06", "PEPPOL-EN16931-R222" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R223",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 50,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R008", "UBL-SR-53" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R223", "UBL-SR-53" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R224",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 46,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]" ],
+      "fatalBefore" : [ "BR-E-02", "BR-S-02", "BR-S-03", "BR-S-04", "UBL-SR-53" ],
+      "fatalAfter" : [ "BR-CO-09", "BR-E-02", "BR-S-02", "BR-S-03", "BR-S-04", "PEPPOL-EN16931-R224", "UBL-SR-53" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R225",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 67,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PostalAddress[1]" ],
+      "fatalBefore" : [ "BR-08" ],
+      "fatalAfter" : [ "BR-08", "PEPPOL-EN16931-R225" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R227",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 52,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PostalAddress[1]/cac:Country[1]" ],
+      "fatalBefore" : [ "BR-09" ],
+      "fatalAfter" : [ "BR-09", "PEPPOL-EN16931-R227" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R228",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 39,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PostalAddress[1]/cac:Country[1]/cbc:IdentificationCode[1]" ],
+      "fatalBefore" : [ "BR-09", "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "BR-09", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R228" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R229",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 29,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingSupplierParty[1]/cac:Party[1]/cbc:EndpointID[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R020" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R020", "PEPPOL-EN16931-R229" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R230",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 2,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AdditionalDocumentReference[2]/cac:Attachment[1]/cac:ExternalReference[1]/cbc:URI[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R230" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R231",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 52,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "repeat /Invoice/cac:AllowanceCharge[1]/cac:TaxCategory[1]" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R231" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R233",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 37,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AllowanceCharge[1]/cac:TaxCategory[1]/cac:TaxScheme[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "BR-37", "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "BR-37", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R233" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R234",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 40,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:AllowanceCharge[1]/cac:TaxCategory[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "BR-37", "BR-S-08" ],
+      "fatalAfter" : [ "BR-37", "BR-S-08", "PEPPOL-EN16931-R234" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R235",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 4,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.1.0/base-negative-inv-correction.xml",
+      "edits" : [ "remove /Invoice/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]" ],
+      "fatalBefore" : [ "BR-55", "PEPPOL-EN16931-R008", "UBL-SR-07" ],
+      "fatalAfter" : [ "BR-55", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R235", "UBL-SR-07" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R237",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 38,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:Delivery[1]/cac:DeliveryLocation[1]/cac:Address[1]/cac:Country[1]" ],
+      "fatalBefore" : [ "BR-57" ],
+      "fatalAfter" : [ "BR-57", "PEPPOL-EN16931-R237" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R238",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 37,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:Delivery[1]/cac:DeliveryLocation[1]/cac:Address[1]/cac:Country[1]/cbc:IdentificationCode[1]" ],
+      "fatalBefore" : [ "BR-57", "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "BR-57", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R238" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R239",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 102,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "repeat /Invoice/cac:Delivery[1]/cac:DeliveryParty[1]/cac:PartyName[1]" ],
+      "fatalBefore" : [ "UBL-SR-25" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R239", "UBL-SR-25" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R240",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R241",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 4,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:AdditionalItemProperty[1]/cbc:Value[1]" ],
+      "fatalBefore" : [ "BR-54" ],
+      "fatalAfter" : [ "BR-54", "PEPPOL-EN16931-R241" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R242",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 120,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]" ],
+      "fatalBefore" : [ "BR-CO-04", "BR-S-08", "UBL-SR-48" ],
+      "fatalAfter" : [ "BR-CO-04", "BR-S-08", "PEPPOL-EN16931-R242", "UBL-SR-48" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R244",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 113,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cac:TaxScheme[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "BR-CO-04", "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "BR-CO-04", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R244" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R245",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 100,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "BR-CO-04", "BR-S-08" ],
+      "fatalAfter" : [ "BR-CO-04", "BR-S-08", "PEPPOL-EN16931-R245" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R246",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 31,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R246" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R247",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 47,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:OriginCountry[1]/cbc:IdentificationCode[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R247" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R248",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 43,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cbc:Name[1]" ],
+      "fatalBefore" : [ "BR-25" ],
+      "fatalAfter" : [ "BR-25", "PEPPOL-EN16931-R248" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R249",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 54,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:InvoiceLine[1]/cac:Price[1]" ],
+      "fatalBefore" : [ "BR-26", "BR-27", "PEPPOL-EN16931-R120" ],
+      "fatalAfter" : [ "BR-26", "BR-27", "PEPPOL-EN16931-R120", "PEPPOL-EN16931-R249" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R250",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 37,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:InvoiceLine[1]/cbc:InvoicedQuantity[1]" ],
+      "fatalBefore" : [ "BR-22", "BR-23", "PEPPOL-EN16931-R120" ],
+      "fatalAfter" : [ "BR-22", "BR-23", "PEPPOL-EN16931-R120", "PEPPOL-EN16931-R250" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R252",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 20,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:LegalMonetaryTotal[1]/cbc:LineExtensionAmount[1]" ],
+      "fatalBefore" : [ "BR-12", "BR-CO-10", "BR-CO-13" ],
+      "fatalAfter" : [ "BR-12", "BR-CO-10", "BR-CO-13", "PEPPOL-EN16931-R252" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R253",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 25,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxExclusiveAmount[1]" ],
+      "fatalBefore" : [ "BR-13", "BR-CO-13", "BR-CO-15" ],
+      "fatalAfter" : [ "BR-13", "BR-CO-13", "BR-CO-15", "PEPPOL-EN16931-R253" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R254",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 25,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]" ],
+      "fatalBefore" : [ "BR-14", "BR-CO-15", "BR-CO-16" ],
+      "fatalAfter" : [ "BR-14", "BR-CO-15", "BR-CO-16", "PEPPOL-EN16931-R254" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R255",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R256",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R257",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 64,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cac:FinancialInstitutionBranch[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R257", "UBL-SR-58" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R258",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 56,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "BR-50", "BR-61" ],
+      "fatalAfter" : [ "BR-50", "BR-61", "PEPPOL-EN16931-R258", "UBL-SR-59" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R259",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R260",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 59,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:PaymentTerms[1]/cbc:Note[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R260" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R261",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R262",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R263",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R264",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R265",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R267",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R268",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "PEPPOL-EN16931-R270",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 56,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cac:TaxCategory[1]/cac:TaxScheme[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "BR-47", "BR-48", "BR-CO-17", "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "BR-47", "BR-48", "BR-CO-17", "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R270" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R271",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 54,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cac:TaxCategory[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "BR-47", "BR-S-01" ],
+      "fatalAfter" : [ "BR-47", "BR-S-01", "PEPPOL-EN16931-R271" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R272",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 31,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxableAmount[1]" ],
+      "fatalBefore" : [ "BR-45", "BR-CO-17", "BR-S-08", "BR-S-09" ],
+      "fatalAfter" : [ "BR-45", "BR-CO-17", "BR-S-08", "BR-S-09", "PEPPOL-EN16931-R272" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R273",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 28,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cbc:CustomizationID[1]" ],
+      "fatalBefore" : [ "BR-01", "PEPPOL-EN16931-R004" ],
+      "fatalAfter" : [ "BR-01", "PEPPOL-EN16931-R004", "PEPPOL-EN16931-R273" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R274",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 34,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cbc:DocumentCurrencyCode[1]" ],
+      "fatalBefore" : [ "BR-05", "PEPPOL-EN16931-R051", "PEPPOL-EN16931-R055" ],
+      "fatalAfter" : [ "BR-05", "PEPPOL-EN16931-R051", "PEPPOL-EN16931-R055", "PEPPOL-EN16931-R274" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R275",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 26,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cbc:InvoiceTypeCode[1]" ],
+      "fatalBefore" : [ "BR-04" ],
+      "fatalAfter" : [ "BR-04", "PEPPOL-EN16931-R275" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "PEPPOL-EN16931-R276",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "stricter",
+    "variants_stricter" : 27,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cbc:ProfileID[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R001", "PEPPOL-EN16931-R007" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R001", "PEPPOL-EN16931-R007", "PEPPOL-EN16931-R276" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "SE-R-003",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "SE-R-006",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "SE-R-007",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "SE-R-008",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "SE-R-009",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "SE-R-010",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "SE-R-012",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "SK-R-001",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "SK-R-002",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "SK-R-003",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "SK-R-004",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "SK-R-005",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "SK-R-006",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "SK-R-007",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "PEPPOL-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "warning",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "UBL-CR-674",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "warning",
+    "flag_after" : "warning",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "UBL-SR-25",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "stricter",
+    "variants_stricter" : 65,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:Delivery[1]/cac:DeliveryParty[1]/cac:PartyName[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R239", "UBL-SR-25" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "UBL-SR-44",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "UBL-SR-57",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 3,
+    "variants_looser" : 0,
+    "found_by" : [ "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/base-example.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:RegistrationName[1]", "repeat /Invoice/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]" ],
+      "fatalBefore" : [ "BR-06", "UBL-SR-11" ],
+      "fatalAfter" : [ "BR-06", "PEPPOL-COMMON-R040", "PEPPOL-EN16931-R221", "PEPPOL-EN16931-R222", "UBL-SR-11", "UBL-SR-57" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "UBL-SR-58",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 72,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cac:FinancialInstitutionBranch[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "PEPPOL-EN16931-R008" ],
+      "fatalAfter" : [ "PEPPOL-EN16931-R008", "PEPPOL-EN16931-R257", "UBL-SR-58" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "UBL-SR-59",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "sources" : [ "CEN-EN16931-UBL.sch" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "stricter",
+    "variants_stricter" : 61,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "3.0.22/Allowance-example.xml",
+      "edits" : [ "remove /Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "BR-50", "BR-61" ],
+      "fatalAfter" : [ "BR-50", "BR-61", "PEPPOL-EN16931-R258", "UBL-SR-59" ]
+    },
+    "witness_looser" : null
+  } ],
+  "example_verdicts" : {
+    "3.0.22/Allowance-example.xml" : {
+      "fatal_3.1.0" : [ ],
+      "fatal_3.0.22" : [ ]
+    },
+    "3.0.22/Vat-category-S.xml" : {
+      "fatal_3.1.0" : [ ],
+      "fatal_3.0.22" : [ ]
+    },
+    "3.0.22/base-creditnote-correction.xml" : {
+      "fatal_3.1.0" : [ "PEPPOL-COMMON-R040" ],
+      "fatal_3.0.22" : [ ]
+    },
+    "3.0.22/base-example.xml" : {
+      "fatal_3.1.0" : [ "PEPPOL-COMMON-R040" ],
+      "fatal_3.0.22" : [ ]
+    },
+    "3.0.22/base-example_profile02.xml" : {
+      "fatal_3.1.0" : [ "PEPPOL-COMMON-R040" ],
+      "fatal_3.0.22" : [ ]
+    },
+    "3.0.22/base-negative-inv-correction.xml" : {
+      "fatal_3.1.0" : [ "PEPPOL-COMMON-R040" ],
+      "fatal_3.0.22" : [ ]
+    },
+    "3.0.22/sales-order-example.xml" : {
+      "fatal_3.1.0" : [ "PEPPOL-COMMON-R040" ],
+      "fatal_3.0.22" : [ ]
+    },
+    "3.0.22/vat-category-E.xml" : {
+      "fatal_3.1.0" : [ ],
+      "fatal_3.0.22" : [ ]
+    },
+    "3.0.22/vat-category-O.xml" : {
+      "fatal_3.1.0" : [ ],
+      "fatal_3.0.22" : [ ]
+    },
+    "3.0.22/vat-category-Z.xml" : {
+      "fatal_3.1.0" : [ ],
+      "fatal_3.0.22" : [ ]
+    },
+    "3.1.0/base-creditnote-correction.xml" : {
+      "fatal_3.1.0" : [ ],
+      "fatal_3.0.22" : [ ]
+    },
+    "3.1.0/base-example.xml" : {
+      "fatal_3.1.0" : [ ],
+      "fatal_3.0.22" : [ ]
+    },
+    "3.1.0/base-example_profile02.xml" : {
+      "fatal_3.1.0" : [ ],
+      "fatal_3.0.22" : [ ]
+    },
+    "3.1.0/base-negative-inv-correction.xml" : {
+      "fatal_3.1.0" : [ ],
+      "fatal_3.0.22" : [ ]
+    },
+    "3.1.0/sales-order-example.xml" : {
+      "fatal_3.1.0" : [ ],
+      "fatal_3.0.22" : [ ]
+    }
+  }
+}

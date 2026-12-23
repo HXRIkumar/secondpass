@@ -21,6 +21,13 @@ public final class Main {
                       leaves <file.xml>                      list every value with its address
                       radar <pack> <old> <new> <out.json> [pairs] compare two rule versions: source, behaviour, release notes
                       exp-swap <pack> <version> <out.json>   evidence A: does the validator notice a wrong value?
+                      case --case <dir> --tenant <dir> --out <dir> [--answers <file>] [--arm <name>]
+                                                             correct one rejected invoice (arm from --arm or SECONDPASS_ARM, default full)
+                      unit-tests <pack> <version> <dir> <out.json> run the publisher's unit tests under a folder
+                      batch --batch <dir> --tenant <dir> --out <dir>
+                                                             find the one cause behind a batch of rejections, prove the fix by replay
+                      serve --data <dir> [--port 8080] [--arm <name>] [--tenants <dir> --cases <dir>] [--per-company 40]
+                                                             run the case desk and its screens on this machine
                     """);
             System.exit(2);
         }
@@ -52,8 +59,61 @@ public final class Main {
                 System.out.println(JSON.writeValueAsString(result.get("arms")));
                 System.out.println(JSON.writeValueAsString(result.get("summary")));
             }
+            case "case" -> {
+                var opt = options(args);
+                String armName = opt.getOrDefault("arm", System.getenv().getOrDefault("SECONDPASS_ARM", "full"));
+                var arm = dev.secondpass.agent.Arm.of(armName);
+                var llm = arm.model() ? dev.secondpass.llm.Llm.fromEnv(Validator.defaultHome()) : null;
+                String memory = opt.getOrDefault("memory", System.getenv("SECONDPASS_MEMORY"));
+                var answer = new dev.secondpass.agent.CaseRunner(validator, llm, arm, memory == null || memory.isBlank() ? null : Path.of(memory)).run(Path.of(opt.get("case")), Path.of(opt.get("tenant")),
+                        Path.of(opt.get("out")), opt.containsKey("answers") ? Path.of(opt.get("answers")) : null);
+                System.err.println(answer.path("case_id").asText() + " arm=" + armName + " passes=" + answer.path("passes").asBoolean()
+                        + " questions=" + answer.path("questions").size() + " calls=" + answer.path("usage").path("model_calls").asInt());
+            }
+            case "batch" -> dev.secondpass.sourcefix.BatchMain.main(java.util.Arrays.copyOfRange(args, 1, args.length));
             case "exp-swap" -> SwapExperiment.run(validator, args[1], args[2], Path.of(args[3]));
+            case "unit-tests" -> {
+                var result = dev.secondpass.rules.UnitTests.run(validator, args[1], args[2], Path.of(args[3]));
+                JSON.writeValue(Path.of(args[4]).toFile(), result);
+                result.remove("problems");
+                System.out.println(JSON.writeValueAsString(result));
+            }
+            case "serve" -> {
+                var opt = options(args);
+                var home = Validator.defaultHome();
+                String armName = opt.getOrDefault("arm", System.getenv().getOrDefault("SECONDPASS_ARM", "full"));
+                var arm = dev.secondpass.agent.Arm.of(armName);
+                var llm = arm.model() ? dev.secondpass.llm.Llm.fromEnv(home) : null;
+                var settings = dev.secondpass.web.App.Settings.defaults(Path.of(opt.getOrDefault("data", "var/desk")).toAbsolutePath(), arm);
+                var app = new dev.secondpass.web.App(validator, llm, settings);
+                app.restore();
+                if (opt.containsKey("cases")) {
+                    int n = app.seed(Path.of(opt.get("tenants")), Path.of(opt.get("cases")), Integer.parseInt(opt.getOrDefault("per-company", "40")));
+                    System.err.println("Loaded " + n + " rejected invoices for " + app.desk().tenants().size() + " companies.");
+                }
+                app.resume();
+                dev.secondpass.web.Http http;
+                try {
+                    http = new dev.secondpass.web.Http(app, Integer.parseInt(opt.getOrDefault("port", "8080")));
+                } catch (java.net.BindException e) {
+                    System.err.println("Port " + opt.getOrDefault("port", "8080") + " is taken. Choose another with --port.");
+                    System.exit(1);
+                    return;
+                }
+                System.err.println("SecondPass is running at http://127.0.0.1:" + http.port() + "  (arm " + armName
+                        + (llm == null ? ", no model" : ", model " + llm.model() + (llm.available() ? "" : " not reachable")) + ")");
+                Thread.currentThread().join();
+            }
             default -> throw new IllegalArgumentException("Unknown command " + args[0]);
         }
+    }
+
+    private static java.util.Map<String, String> options(String[] args) {
+        var out = new java.util.LinkedHashMap<String, String>();
+        for (int i = 1; i + 1 < args.length; i += 2) {
+            if (!args[i].startsWith("--")) throw new IllegalArgumentException("Expected an option, got " + args[i]);
+            out.put(args[i].substring(2), args[i + 1]);
+        }
+        return out;
     }
 }
