@@ -1,0 +1,1462 @@
+{
+  "experiment" : "load-10k",
+  "started_at" : "2026-12-23T21:55:48.903060Z",
+  "machine" : {
+    "cpus" : 10,
+    "os" : "Mac OS X 26.5.1 aarch64",
+    "java" : "25.0.1",
+    "max_heap_mb" : 4096
+  },
+  "invoices" : {
+    "count" : 10000,
+    "tenants" : 5,
+    "templates" : 31,
+    "build_seconds" : 1.9,
+    "per_break" : {
+      "impossible-issue-date" : 1674,
+      "missing-currency" : 1643,
+      "missing-issue-date" : 1674,
+      "unknown-currency" : 1674,
+      "unknown-type-code" : 1512,
+      "wrong-customization-id" : 1823
+    }
+  },
+  "validation" : {
+    "one_thread" : {
+      "threads" : 1,
+      "invoices" : 1000,
+      "rejected_by_rules" : 1000,
+      "errors" : 0,
+      "seconds" : 2.0,
+      "per_second" : 507.0,
+      "latency_ms" : {
+        "count" : 1000,
+        "p50" : 1.7,
+        "p95" : 3.9,
+        "p99" : 5.6,
+        "max" : 12.6
+      }
+    },
+    "10_threads" : {
+      "threads" : 10,
+      "invoices" : 10000,
+      "rejected_by_rules" : 10000,
+      "errors" : 0,
+      "seconds" : 9.3,
+      "per_second" : 1074.3,
+      "latency_ms" : {
+        "count" : 10000,
+        "p50" : 4.4,
+        "p95" : 32.9,
+        "p99" : 71.7,
+        "max" : 292.5
+      }
+    },
+    "top_fatal_rules" : {
+      "SP-XSD" : 3348,
+      "ibr-126" : 3317,
+      "ibr-co-15" : 3317,
+      "ibr-sr-65" : 3317,
+      "ibr-159-ae" : 3209,
+      "ibr-175-ae" : 3209,
+      "aligned-ibrp-001-ae" : 1823,
+      "ibr-003" : 1674,
+      "ibr-073" : 1674,
+      "ibr-141-ae" : 1674
+    }
+  },
+  "appends" : {
+    "body_bytes" : 1280,
+    "synchronous" : "FULL",
+    "journal_mode" : "WAL",
+    "one_writer_one_event_per_commit" : {
+      "events" : 2000,
+      "seconds" : 1.2,
+      "events_per_second" : 1614.7,
+      "latency_ms" : {
+        "count" : 2000,
+        "p50" : 0.2,
+        "p95" : 1.5,
+        "p99" : 6.0,
+        "max" : 93.7
+      },
+      "chain_ok" : true
+    },
+    "one_writer_one_event_per_commit_fullfsync" : {
+      "events" : 1000,
+      "seconds" : 5.4,
+      "events_per_second" : 186.8,
+      "latency_ms" : {
+        "count" : 1000,
+        "p50" : 4.3,
+        "p95" : 10.1,
+        "p99" : 27.0,
+        "max" : 68.1
+      },
+      "chain_ok" : true,
+      "note" : "PRAGMA fullfsync=ON: on macOS this asks the drive itself to flush (F_FULLFSYNC)"
+    },
+    "one_writer_100_events_per_commit" : {
+      "events" : 10000,
+      "seconds" : 2.0,
+      "events_per_second" : 5088.1,
+      "commit_latency_ms" : {
+        "count" : 100,
+        "p50" : 9.7,
+        "p95" : 57.8,
+        "p99" : 147.9,
+        "max" : 360.7
+      }
+    },
+    "4_writers_one_tenant" : {
+      "writers" : 4,
+      "tenants" : 1,
+      "events" : 2000,
+      "errors" : 0,
+      "seconds" : 0.7,
+      "events_per_second" : 2958.0,
+      "latency_ms" : {
+        "count" : 2000,
+        "p50" : 0.1,
+        "p95" : 0.4,
+        "p99" : 3.3,
+        "max" : 604.1
+      },
+      "chains_ok_and_complete" : true
+    },
+    "8_writers_one_tenant" : {
+      "writers" : 8,
+      "tenants" : 1,
+      "events" : 2000,
+      "errors" : 0,
+      "seconds" : 0.4,
+      "events_per_second" : 4936.9,
+      "latency_ms" : {
+        "count" : 2000,
+        "p50" : 0.1,
+        "p95" : 0.2,
+        "p99" : 0.4,
+        "max" : 365.0
+      },
+      "chains_ok_and_complete" : true
+    },
+    "5_writers_5_tenants" : {
+      "writers" : 5,
+      "tenants" : 5,
+      "events" : 5000,
+      "errors" : 0,
+      "seconds" : 0.3,
+      "events_per_second" : 18880.9,
+      "latency_ms" : {
+        "count" : 5000,
+        "p50" : 0.2,
+        "p95" : 0.4,
+        "p99" : 1.2,
+        "max" : 12.1
+      },
+      "chains_ok_and_complete" : true
+    }
+  },
+  "outbox" : {
+    "approve" : {
+      "approvals" : 10000,
+      "seconds" : 2.0,
+      "per_second" : 5109.9,
+      "note" : "one thread; each approval is one transaction holding the approval event and the outbox row"
+    },
+    "drain_ap_without_rules" : {
+      "rows" : 10000,
+      "tenants" : 5,
+      "sender_threads_per_tenant" : 4,
+      "dead" : 0,
+      "seconds" : 3.1,
+      "rows_per_second" : 3252.8,
+      "queue_depth" : [ {
+        "t_s" : 0.0,
+        "outbox_live" : 10000
+      }, {
+        "t_s" : 0.5,
+        "outbox_live" : 8949
+      }, {
+        "t_s" : 1.0,
+        "outbox_live" : 7274
+      }, {
+        "t_s" : 1.6,
+        "outbox_live" : 5476
+      }, {
+        "t_s" : 2.1,
+        "outbox_live" : 3484
+      }, {
+        "t_s" : 2.6,
+        "outbox_live" : 1654
+      }, {
+        "t_s" : 3.1,
+        "outbox_live" : 0
+      } ]
+    },
+    "drain_ap_with_rules" : {
+      "rows" : 1000,
+      "tenants" : 1,
+      "sender_threads_per_tenant" : 8,
+      "dead" : 0,
+      "seconds" : 1.0,
+      "rows_per_second" : 991.1,
+      "queue_depth" : [ {
+        "t_s" : 0.0,
+        "outbox_live" : 1000
+      }, {
+        "t_s" : 0.5,
+        "outbox_live" : 519
+      }, {
+        "t_s" : 1.0,
+        "outbox_live" : 0
+      } ]
+    }
+  },
+  "pipeline" : [ {
+    "model_calls_at_once" : 2,
+    "intake_threads" : 8,
+    "verify_threads" : 2,
+    "sender_threads_per_tenant" : 4,
+    "model_stub" : {
+      "latency_ms" : "400-1200 uniform",
+      "rpm_limit" : 600,
+      "cost_per_call_usd" : 0.0043,
+      "spend_cap_usd" : 5.00,
+      "error_share" : 0.02
+    },
+    "invoices" : 10000,
+    "timed_out" : true,
+    "seconds" : 90.4,
+    "outcome" : {
+      "sent" : 215,
+      "send_dead" : 0,
+      "parked_spend_cap" : 0,
+      "parked_model_failed" : 0,
+      "repair_failed_rules" : 0,
+      "arrived_not_rejected" : 0,
+      "approved" : 215,
+      "unsettled_at_end" : 9785,
+      "pipeline_errors" : 0,
+      "error_samples" : [ ]
+    },
+    "model" : {
+      "calls" : 220,
+      "calls_per_minute" : 146,
+      "throttled_answers" : 0,
+      "throttle_waits" : 0,
+      "failed_calls" : 3,
+      "refused_at_cap" : 0,
+      "spent_usd" : 0.9245
+    },
+    "latency_ms" : {
+      "intake_open_validate_log" : {
+        "count" : 10000,
+        "p50" : 3.4,
+        "p95" : 9.1,
+        "p99" : 12.8,
+        "max" : 31.2
+      },
+      "model_until_answer_incl_waits" : {
+        "count" : 215,
+        "p50" : 845.7,
+        "p95" : 1163.1,
+        "p99" : 1198.1,
+        "max" : 2359.3
+      },
+      "verify_and_approve" : {
+        "count" : 215,
+        "p50" : 6.4,
+        "p95" : 11.7,
+        "p99" : 21.4,
+        "max" : 42.7
+      },
+      "end_to_end_arrival_to_receipt" : {
+        "count" : 215,
+        "p50" : 46621.0,
+        "p95" : 85529.0,
+        "p99" : 88388.1,
+        "max" : 89804.8
+      },
+      "first_receipt_after_s" : 1.0
+    },
+    "max_queue_depth" : {
+      "intake" : 8210,
+      "model" : 9987,
+      "verify" : 1,
+      "outbox" : 1
+    },
+    "utilisation" : {
+      "intake_threads_busy_share" : 0.056,
+      "model_rpm_used_share" : 0.243,
+      "spend_cap_used_share" : 0.185
+    },
+    "receipts_per_second" : 2.4,
+    "events_in_logs" : 21075,
+    "chains_ok" : true,
+    "timeline" : [ {
+      "t_s" : 1,
+      "intake_queue" : 8210,
+      "model_queue" : 1789,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 1,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.0043
+    }, {
+      "t_s" : 3,
+      "intake_queue" : 4436,
+      "model_queue" : 5558,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 6,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.0258
+    }, {
+      "t_s" : 4,
+      "intake_queue" : 2207,
+      "model_queue" : 7785,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 8,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.0344
+    }, {
+      "t_s" : 6,
+      "intake_queue" : 0,
+      "model_queue" : 9987,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 13,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.0559
+    }, {
+      "t_s" : 7,
+      "intake_queue" : 0,
+      "model_queue" : 9986,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 14,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.0602
+    }, {
+      "t_s" : 9,
+      "intake_queue" : 0,
+      "model_queue" : 9983,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 17,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.0731
+    }, {
+      "t_s" : 10,
+      "intake_queue" : 0,
+      "model_queue" : 9980,
+      "verify_queue" : 1,
+      "outbox_live" : 0,
+      "sent" : 19,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.0860
+    }, {
+      "t_s" : 12,
+      "intake_queue" : 0,
+      "model_queue" : 9976,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 24,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.1032
+    }, {
+      "t_s" : 13,
+      "intake_queue" : 0,
+      "model_queue" : 9974,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 26,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.1118
+    }, {
+      "t_s" : 15,
+      "intake_queue" : 0,
+      "model_queue" : 9968,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 32,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.1376
+    }, {
+      "t_s" : 16,
+      "intake_queue" : 0,
+      "model_queue" : 9966,
+      "verify_queue" : 0,
+      "outbox_live" : 1,
+      "sent" : 33,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.1462
+    }, {
+      "t_s" : 18,
+      "intake_queue" : 0,
+      "model_queue" : 9963,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 37,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.1591
+    }, {
+      "t_s" : 19,
+      "intake_queue" : 0,
+      "model_queue" : 9961,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 39,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.1677
+    }, {
+      "t_s" : 21,
+      "intake_queue" : 0,
+      "model_queue" : 9956,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 44,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.1892
+    }, {
+      "t_s" : 22,
+      "intake_queue" : 0,
+      "model_queue" : 9953,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 47,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.2021
+    }, {
+      "t_s" : 24,
+      "intake_queue" : 0,
+      "model_queue" : 9949,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 51,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.2193
+    }, {
+      "t_s" : 25,
+      "intake_queue" : 0,
+      "model_queue" : 9946,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 54,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.2322
+    }, {
+      "t_s" : 27,
+      "intake_queue" : 0,
+      "model_queue" : 9943,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 57,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.2451
+    }, {
+      "t_s" : 28,
+      "intake_queue" : 0,
+      "model_queue" : 9940,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 60,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.2580
+    }, {
+      "t_s" : 30,
+      "intake_queue" : 0,
+      "model_queue" : 9936,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 64,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.2752
+    }, {
+      "t_s" : 31,
+      "intake_queue" : 0,
+      "model_queue" : 9933,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 67,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.2881
+    }, {
+      "t_s" : 33,
+      "intake_queue" : 0,
+      "model_queue" : 9928,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 72,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.3096
+    }, {
+      "t_s" : 34,
+      "intake_queue" : 0,
+      "model_queue" : 9926,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 74,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.3182
+    }, {
+      "t_s" : 36,
+      "intake_queue" : 0,
+      "model_queue" : 9921,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 79,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.3397
+    }, {
+      "t_s" : 37,
+      "intake_queue" : 0,
+      "model_queue" : 9918,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 82,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.3526
+    }, {
+      "t_s" : 39,
+      "intake_queue" : 0,
+      "model_queue" : 9913,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 87,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.3741
+    }, {
+      "t_s" : 40,
+      "intake_queue" : 0,
+      "model_queue" : 9910,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 90,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.3870
+    }, {
+      "t_s" : 42,
+      "intake_queue" : 0,
+      "model_queue" : 9905,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 95,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.4085
+    }, {
+      "t_s" : 43,
+      "intake_queue" : 0,
+      "model_queue" : 9903,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 97,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.4171
+    }, {
+      "t_s" : 45,
+      "intake_queue" : 0,
+      "model_queue" : 9897,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 103,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.4429
+    }, {
+      "t_s" : 46,
+      "intake_queue" : 0,
+      "model_queue" : 9894,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 106,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.4558
+    }, {
+      "t_s" : 48,
+      "intake_queue" : 0,
+      "model_queue" : 9887,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 113,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.4859
+    }, {
+      "t_s" : 49,
+      "intake_queue" : 0,
+      "model_queue" : 9885,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 115,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.4945
+    }, {
+      "t_s" : 51,
+      "intake_queue" : 0,
+      "model_queue" : 9879,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 121,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.5203
+    }, {
+      "t_s" : 52,
+      "intake_queue" : 0,
+      "model_queue" : 9877,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 123,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.5289
+    }, {
+      "t_s" : 54,
+      "intake_queue" : 0,
+      "model_queue" : 9871,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 129,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.5547
+    }, {
+      "t_s" : 55,
+      "intake_queue" : 0,
+      "model_queue" : 9869,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 131,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.5633
+    }, {
+      "t_s" : 57,
+      "intake_queue" : 0,
+      "model_queue" : 9864,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 136,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.5848
+    }, {
+      "t_s" : 58,
+      "intake_queue" : 0,
+      "model_queue" : 9861,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 139,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.5977
+    }, {
+      "t_s" : 60,
+      "intake_queue" : 0,
+      "model_queue" : 9855,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 145,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.6235
+    }, {
+      "t_s" : 61,
+      "intake_queue" : 0,
+      "model_queue" : 9853,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 147,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.6321
+    }, {
+      "t_s" : 63,
+      "intake_queue" : 0,
+      "model_queue" : 9849,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 151,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.6493
+    }, {
+      "t_s" : 64,
+      "intake_queue" : 0,
+      "model_queue" : 9846,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 154,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.6622
+    }, {
+      "t_s" : 66,
+      "intake_queue" : 0,
+      "model_queue" : 9841,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 159,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.6837
+    }, {
+      "t_s" : 67,
+      "intake_queue" : 0,
+      "model_queue" : 9840,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 160,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.6880
+    }, {
+      "t_s" : 69,
+      "intake_queue" : 0,
+      "model_queue" : 9836,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 164,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.7052
+    }, {
+      "t_s" : 70,
+      "intake_queue" : 0,
+      "model_queue" : 9834,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 166,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.7138
+    }, {
+      "t_s" : 72,
+      "intake_queue" : 0,
+      "model_queue" : 9829,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 171,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.7353
+    }, {
+      "t_s" : 73,
+      "intake_queue" : 0,
+      "model_queue" : 9826,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 174,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.7482
+    }, {
+      "t_s" : 75,
+      "intake_queue" : 0,
+      "model_queue" : 9822,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 178,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.7654
+    }, {
+      "t_s" : 76,
+      "intake_queue" : 0,
+      "model_queue" : 9819,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 181,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.7783
+    }, {
+      "t_s" : 78,
+      "intake_queue" : 0,
+      "model_queue" : 9814,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 186,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.7998
+    }, {
+      "t_s" : 79,
+      "intake_queue" : 0,
+      "model_queue" : 9811,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 189,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.8127
+    }, {
+      "t_s" : 81,
+      "intake_queue" : 0,
+      "model_queue" : 9806,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 194,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.8342
+    }, {
+      "t_s" : 82,
+      "intake_queue" : 0,
+      "model_queue" : 9804,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 196,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.8428
+    }, {
+      "t_s" : 84,
+      "intake_queue" : 0,
+      "model_queue" : 9799,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 201,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.8643
+    }, {
+      "t_s" : 85,
+      "intake_queue" : 0,
+      "model_queue" : 9797,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 203,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.8729
+    }, {
+      "t_s" : 87,
+      "intake_queue" : 0,
+      "model_queue" : 9790,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 210,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.9030
+    }, {
+      "t_s" : 88,
+      "intake_queue" : 0,
+      "model_queue" : 9788,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 212,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.9116
+    }, {
+      "t_s" : 90,
+      "intake_queue" : 0,
+      "model_queue" : 9785,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 215,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.9245
+    } ]
+  }, {
+    "model_calls_at_once" : 16,
+    "intake_threads" : 8,
+    "verify_threads" : 2,
+    "sender_threads_per_tenant" : 4,
+    "model_stub" : {
+      "latency_ms" : "400-1200 uniform",
+      "rpm_limit" : 600,
+      "cost_per_call_usd" : 0.0043,
+      "spend_cap_usd" : 5.00,
+      "error_share" : 0.02
+    },
+    "invoices" : 10000,
+    "timed_out" : false,
+    "seconds" : 91.4,
+    "outcome" : {
+      "sent" : 1162,
+      "send_dead" : 0,
+      "parked_spend_cap" : 8838,
+      "parked_model_failed" : 0,
+      "repair_failed_rules" : 0,
+      "arrived_not_rejected" : 0,
+      "approved" : 1162,
+      "unsettled_at_end" : 0,
+      "pipeline_errors" : 0,
+      "error_samples" : [ ]
+    },
+    "model" : {
+      "calls" : 1181,
+      "calls_per_minute" : 775,
+      "throttled_answers" : 723,
+      "throttle_waits" : 723,
+      "failed_calls" : 19,
+      "refused_at_cap" : 8838,
+      "spent_usd" : 4.9966
+    },
+    "latency_ms" : {
+      "intake_open_validate_log" : {
+        "count" : 10000,
+        "p50" : 2.6,
+        "p95" : 8.0,
+        "p99" : 26.4,
+        "max" : 160.2
+      },
+      "model_until_answer_incl_waits" : {
+        "count" : 1162,
+        "p50" : 814.1,
+        "p95" : 1193.0,
+        "p99" : 30414.5,
+        "max" : 31877.3
+      },
+      "verify_and_approve" : {
+        "count" : 1162,
+        "p50" : 4.1,
+        "p95" : 9.0,
+        "p99" : 17.0,
+        "max" : 137.9
+      },
+      "end_to_end_arrival_to_receipt" : {
+        "count" : 1162,
+        "p50" : 29575.7,
+        "p95" : 87172.0,
+        "p99" : 89676.1,
+        "max" : 90543.4
+      },
+      "first_receipt_after_s" : 1.0
+    },
+    "max_queue_depth" : {
+      "intake" : 7688,
+      "model" : 9917,
+      "verify" : 1,
+      "outbox" : 3
+    },
+    "utilisation" : {
+      "intake_threads_busy_share" : 0.052,
+      "model_rpm_used_share" : 1.292,
+      "spend_cap_used_share" : 0.999
+    },
+    "receipts_per_second" : 12.7,
+    "events_in_logs" : 34648,
+    "chains_ok" : true,
+    "timeline" : [ {
+      "t_s" : 1,
+      "intake_queue" : 7688,
+      "model_queue" : 2303,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 9,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.0387
+    }, {
+      "t_s" : 3,
+      "intake_queue" : 3352,
+      "model_queue" : 6602,
+      "verify_queue" : 0,
+      "outbox_live" : 1,
+      "sent" : 45,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.1978
+    }, {
+      "t_s" : 4,
+      "intake_queue" : 1224,
+      "model_queue" : 8713,
+      "verify_queue" : 0,
+      "outbox_live" : 1,
+      "sent" : 62,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.2709
+    }, {
+      "t_s" : 6,
+      "intake_queue" : 0,
+      "model_queue" : 9894,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 106,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.4558
+    }, {
+      "t_s" : 7,
+      "intake_queue" : 0,
+      "model_queue" : 9873,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 127,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.5461
+    }, {
+      "t_s" : 9,
+      "intake_queue" : 0,
+      "model_queue" : 9836,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 164,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.7052
+    }, {
+      "t_s" : 10,
+      "intake_queue" : 0,
+      "model_queue" : 9813,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 187,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.8041
+    }, {
+      "t_s" : 12,
+      "intake_queue" : 0,
+      "model_queue" : 9778,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 222,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 0.9546
+    }, {
+      "t_s" : 13,
+      "intake_queue" : 0,
+      "model_queue" : 9760,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 240,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 1.0320
+    }, {
+      "t_s" : 15,
+      "intake_queue" : 0,
+      "model_queue" : 9717,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 283,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 1.2169
+    }, {
+      "t_s" : 16,
+      "intake_queue" : 0,
+      "model_queue" : 9698,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 302,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 1.2986
+    }, {
+      "t_s" : 18,
+      "intake_queue" : 0,
+      "model_queue" : 9658,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 342,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 1.4706
+    }, {
+      "t_s" : 19,
+      "intake_queue" : 0,
+      "model_queue" : 9635,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 365,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 1.5695
+    }, {
+      "t_s" : 21,
+      "intake_queue" : 0,
+      "model_queue" : 9595,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 405,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 1.7415
+    }, {
+      "t_s" : 22,
+      "intake_queue" : 0,
+      "model_queue" : 9573,
+      "verify_queue" : 1,
+      "outbox_live" : 0,
+      "sent" : 426,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 1.8361
+    }, {
+      "t_s" : 24,
+      "intake_queue" : 0,
+      "model_queue" : 9532,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 468,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.0124
+    }, {
+      "t_s" : 25,
+      "intake_queue" : 0,
+      "model_queue" : 9510,
+      "verify_queue" : 1,
+      "outbox_live" : 2,
+      "sent" : 487,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.1070
+    }, {
+      "t_s" : 27,
+      "intake_queue" : 0,
+      "model_queue" : 9471,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 529,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.2747
+    }, {
+      "t_s" : 28,
+      "intake_queue" : 0,
+      "model_queue" : 9450,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 550,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.3650
+    }, {
+      "t_s" : 30,
+      "intake_queue" : 0,
+      "model_queue" : 9415,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 585,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5155
+    }, {
+      "t_s" : 32,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 33,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 35,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 36,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 38,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 39,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 41,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 42,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 44,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 45,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 47,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 48,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 50,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 51,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 53,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 54,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 56,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 57,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 59,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 60,
+      "intake_queue" : 0,
+      "model_queue" : 9406,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 594,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.5542
+    }, {
+      "t_s" : 62,
+      "intake_queue" : 0,
+      "model_queue" : 9372,
+      "verify_queue" : 0,
+      "outbox_live" : 3,
+      "sent" : 625,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.7004
+    }, {
+      "t_s" : 64,
+      "intake_queue" : 0,
+      "model_queue" : 9335,
+      "verify_queue" : 1,
+      "outbox_live" : 1,
+      "sent" : 663,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.8595
+    }, {
+      "t_s" : 65,
+      "intake_queue" : 0,
+      "model_queue" : 9318,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 682,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 2.9326
+    }, {
+      "t_s" : 67,
+      "intake_queue" : 0,
+      "model_queue" : 9279,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 721,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 3.1003
+    }, {
+      "t_s" : 68,
+      "intake_queue" : 0,
+      "model_queue" : 9262,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 738,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 3.1734
+    }, {
+      "t_s" : 70,
+      "intake_queue" : 0,
+      "model_queue" : 9223,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 777,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 3.3411
+    }, {
+      "t_s" : 71,
+      "intake_queue" : 0,
+      "model_queue" : 9204,
+      "verify_queue" : 0,
+      "outbox_live" : 1,
+      "sent" : 795,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 3.4228
+    }, {
+      "t_s" : 73,
+      "intake_queue" : 0,
+      "model_queue" : 9164,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 836,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 3.5948
+    }, {
+      "t_s" : 74,
+      "intake_queue" : 0,
+      "model_queue" : 9146,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 854,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 3.6722
+    }, {
+      "t_s" : 76,
+      "intake_queue" : 0,
+      "model_queue" : 9107,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 893,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 3.8399
+    }, {
+      "t_s" : 77,
+      "intake_queue" : 0,
+      "model_queue" : 9084,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 916,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 3.9388
+    }, {
+      "t_s" : 79,
+      "intake_queue" : 0,
+      "model_queue" : 9045,
+      "verify_queue" : 1,
+      "outbox_live" : 0,
+      "sent" : 954,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 4.1065
+    }, {
+      "t_s" : 80,
+      "intake_queue" : 0,
+      "model_queue" : 9026,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 974,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 4.1882
+    }, {
+      "t_s" : 82,
+      "intake_queue" : 0,
+      "model_queue" : 8989,
+      "verify_queue" : 1,
+      "outbox_live" : 2,
+      "sent" : 1008,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 4.3473
+    }, {
+      "t_s" : 83,
+      "intake_queue" : 0,
+      "model_queue" : 8968,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 1032,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 4.4376
+    }, {
+      "t_s" : 85,
+      "intake_queue" : 0,
+      "model_queue" : 8929,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 1071,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 4.6053
+    }, {
+      "t_s" : 86,
+      "intake_queue" : 0,
+      "model_queue" : 8912,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 1088,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 4.6784
+    }, {
+      "t_s" : 88,
+      "intake_queue" : 0,
+      "model_queue" : 8874,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 1126,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 4.8418
+    }, {
+      "t_s" : 89,
+      "intake_queue" : 0,
+      "model_queue" : 8855,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 1145,
+      "parked_spend_cap" : 0,
+      "spent_usd" : 4.9235
+    }, {
+      "t_s" : 91,
+      "intake_queue" : 0,
+      "model_queue" : 0,
+      "verify_queue" : 0,
+      "outbox_live" : 0,
+      "sent" : 1162,
+      "parked_spend_cap" : 8838,
+      "spent_usd" : 4.9966
+    } ]
+  } ],
+  "finished_at" : "2026-12-23T21:59:30.207531Z"
+}
