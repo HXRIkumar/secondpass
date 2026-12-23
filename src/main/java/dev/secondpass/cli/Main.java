@@ -21,6 +21,8 @@ public final class Main {
                       leaves <file.xml>                      list every value with its address
                       radar <pack> <old> <new> <out.json> [pairs] compare two rule versions: source, behaviour, release notes
                       exp-swap <pack> <version> <out.json>   evidence A: does the validator notice a wrong value?
+                      case --case <dir> --tenant <dir> --out <dir> [--answers <file>] [--arm <name>]
+                                                             correct one rejected invoice (arm from --arm or SECONDPASS_ARM, default full)
                     """);
             System.exit(2);
         }
@@ -52,8 +54,27 @@ public final class Main {
                 System.out.println(JSON.writeValueAsString(result.get("arms")));
                 System.out.println(JSON.writeValueAsString(result.get("summary")));
             }
+            case "case" -> {
+                var opt = options(args);
+                String armName = opt.getOrDefault("arm", System.getenv().getOrDefault("SECONDPASS_ARM", "full"));
+                var arm = dev.secondpass.agent.Arm.of(armName);
+                var llm = arm.model() ? dev.secondpass.llm.Llm.fromEnv(Validator.defaultHome()) : null;
+                var answer = new dev.secondpass.agent.CaseRunner(validator, llm, arm).run(Path.of(opt.get("case")), Path.of(opt.get("tenant")),
+                        Path.of(opt.get("out")), opt.containsKey("answers") ? Path.of(opt.get("answers")) : null);
+                System.err.println(answer.path("case_id").asText() + " arm=" + armName + " passes=" + answer.path("passes").asBoolean()
+                        + " questions=" + answer.path("questions").size() + " calls=" + answer.path("usage").path("model_calls").asInt());
+            }
             case "exp-swap" -> SwapExperiment.run(validator, args[1], args[2], Path.of(args[3]));
             default -> throw new IllegalArgumentException("Unknown command " + args[0]);
         }
+    }
+
+    private static java.util.Map<String, String> options(String[] args) {
+        var out = new java.util.LinkedHashMap<String, String>();
+        for (int i = 1; i + 1 < args.length; i += 2) {
+            if (!args[i].startsWith("--")) throw new IllegalArgumentException("Expected an option, got " + args[i]);
+            out.put(args[i].substring(2), args[i + 1]);
+        }
+        return out;
     }
 }
