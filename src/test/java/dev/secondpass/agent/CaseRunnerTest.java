@@ -77,6 +77,30 @@ class CaseRunnerTest {
     }
 
     @Test
+    void repairsATaxTotalFromTheOtherAmountsWithoutAModel() throws IOException {
+        String total = "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]";
+        String xml = Fixture.invoice().replace("<cbc:TaxAmount currencyID=\"AED\">532.16</cbc:TaxAmount>", "<cbc:TaxAmount currencyID=\"AED\">533.16</cbc:TaxAmount>");
+        assumeTrue(!xml.equals(Fixture.invoice()), "example layout changed");
+        JsonNode a = run("kernel", Fixture.BUYER_TRN, xml, null);
+        assertTrue(a.path("passes").asBoolean());
+        assertEquals("532.16", InvoiceDoc.parse(a.path("final_invoice").asText().getBytes(StandardCharsets.UTF_8)).get(total));
+        assertEquals("compute", a.path("changes").get(0).path("strength").asText());
+        assertEquals(0, a.path("usage").path("model_calls").asInt());
+    }
+
+    @Test
+    void repairsAPayableAmountFromTheOtherAmountsWithoutAModel() throws IOException {
+        String payable = "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]";
+        InvoiceDoc doc = InvoiceDoc.parse(Fixture.invoice().getBytes(StandardCharsets.UTF_8));
+        String right = doc.get(payable);
+        doc.set(payable, new java.math.BigDecimal(right).add(java.math.BigDecimal.TEN).toPlainString());
+        JsonNode a = run("kernel", Fixture.BUYER_TRN, new String(doc.toXml(), StandardCharsets.UTF_8), null);
+        assertTrue(a.path("passes").asBoolean());
+        assertEquals(right, InvoiceDoc.parse(a.path("final_invoice").asText().getBytes(StandardCharsets.UTF_8)).get(payable));
+        assertEquals(1, a.path("changes").size(), "only the wrong amount may change");
+    }
+
+    @Test
     void leavesTheInvoiceAloneWhenToldToDoNothing() throws IOException {
         JsonNode a = run("nothing", Fixture.BUYER_TRN, Fixture.brokenTrn(), null);
         assertFalse(a.path("passes").asBoolean());
