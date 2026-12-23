@@ -139,6 +139,50 @@ class CheckerTest {
         assertTrue(right.report().passes());
     }
 
+    private static final String LINE = "/Invoice/cac:InvoiceLine[1]/";
+    private static final String LINE_AMOUNT = LINE + "cbc:LineExtensionAmount[1]";
+    private static final String LINE_PERCENT = LINE + "cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:Percent[1]";
+    private static final String LINE_TAX = LINE + "cac:ItemPriceExtension[1]/cac:TaxTotal[1]/cbc:TaxAmount[1]";
+    private static final String LINE_GROSS = LINE + "cac:ItemPriceExtension[1]/cbc:Amount[1]";
+
+    private static Checker.Verdict at(Checker.Result r, String path) {
+        return r.verdicts().stream().filter(v -> v.op().path().equals(path)).findFirst().orElseThrow();
+    }
+
+    @Test
+    void keepsAValueTheOriginalComputedFromAMovedInput() throws IOException {
+        // the line amount is wrong (base quantity 10), and the line's own tax next to it was computed from it
+        String xml = Fixture.invoice().replace("<cbc:BaseQuantity unitCode=\"H87\">1</cbc:BaseQuantity>", "<cbc:BaseQuantity unitCode=\"H87\">10</cbc:BaseQuantity>");
+        Op amount = Op.set(LINE_AMOUNT, "1666.00", Proof.compute("round(" + LINE + "cbc:InvoicedQuantity[1] * " + LINE + "cac:Price[1]/cbc:PriceAmount[1] / "
+                + LINE + "cac:Price[1]/cbc:BaseQuantity[1] + " + LINE + "cac:AllowanceCharge[2]/cbc:Amount[1] - " + LINE + "cac:AllowanceCharge[1]/cbc:Amount[1], 2)"));
+        Op right = Op.set(LINE_TAX, "83.30", Proof.compute("round(" + LINE_AMOUNT + " * " + LINE_PERCENT + " / 100, 2)"));
+        Op notBefore = Op.set(LINE_TAX, "166.60", Proof.compute("round(" + LINE_AMOUNT + " * " + LINE_PERCENT + " * 2 / 100, 2)"));
+        InvoiceDoc doc = InvoiceDoc.parse(xml.getBytes(StandardCharsets.UTF_8));
+        assumeTrue("true".equals(doc.get(LINE + "cac:AllowanceCharge[2]/cbc:ChargeIndicator[1]")) && "524.3".equals(doc.get(LINE_TAX)), "example layout changed");
+
+        var kept = check(Fixture.BUYER_TRN, xml, amount, right);
+        assertTrue(at(kept, LINE_AMOUNT).accepted(), String.valueOf(at(kept, LINE_AMOUNT).reason()));
+        assertTrue(at(kept, LINE_TAX).accepted(), String.valueOf(at(kept, LINE_TAX).reason()));
+        assertEquals("compute_kept", at(kept, LINE_TAX).strength());
+
+        var invented = check(Fixture.BUYER_TRN, xml, amount, notBefore);
+        assertFalse(at(invented, LINE_TAX).accepted(), "the original did not hold that formula");
+        assertTrue(at(invented, LINE_TAX).reason().contains("did not compute"), at(invented, LINE_TAX).reason());
+        assertEquals("524.3", invented.doc().get(LINE_TAX));
+    }
+
+    @Test
+    void refusesKeptValuesThatOnlyHoldEachOtherUp() throws IOException {
+        // each formula held in the original, and each value moves only because the other one moved
+        var r = check(Fixture.BUYER_TRN, Fixture.invoice(),
+                Op.set(LINE_TAX, "600.00", Proof.compute("round(" + LINE_GROSS + " - " + LINE_AMOUNT + ", 2)")),
+                Op.set(LINE_GROSS, "11086.00", Proof.compute("round(" + LINE_AMOUNT + " + " + LINE_TAX + ", 2)")));
+        assertFalse(at(r, LINE_TAX).accepted());
+        assertFalse(at(r, LINE_GROSS).accepted());
+        assertEquals("524.3", r.doc().get(LINE_TAX));
+        assertEquals("11010.3", r.doc().get(LINE_GROSS));
+    }
+
     @Test
     void refusesAChangeNoRuleAsksFor() throws IOException {
         String name = "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:RegistrationName[1]";
