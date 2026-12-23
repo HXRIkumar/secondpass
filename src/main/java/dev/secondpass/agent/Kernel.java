@@ -33,11 +33,16 @@ public final class Kernel {
 
     private final Checker checker;
     private final Evidence ev;
-    private final boolean allDrift;
+    private final boolean search, allDrift;
 
-    public Kernel(Checker checker, Evidence ev, boolean allDrift) {
+    /**
+     * @param search   false turns the search off: the given changes are checked and nothing is looked for
+     * @param allDrift true also repairs mapped values that differ from the records where no rule complains
+     */
+    public Kernel(Checker checker, Evidence ev, boolean search, boolean allDrift) {
         this.checker = checker;
         this.ev = ev;
+        this.search = search;
         this.allDrift = allDrift;
     }
 
@@ -45,6 +50,10 @@ public final class Kernel {
         String docType = original.docType();
         List<Op> ops = new ArrayList<>(given);
         Map<String, String> causes = new LinkedHashMap<>();
+        if (!search) {
+            Checker.Result only = checker.check(original, ops);
+            return new Result(only, kept(only), open(only, docType), causes);
+        }
         Report first = checker.validate(original);
         Set<String> implicated = implicated(first, docType);
 
