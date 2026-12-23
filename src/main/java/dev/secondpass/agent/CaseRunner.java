@@ -21,8 +21,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /** Runs one rejected invoice through one arm and writes the answer and the step-by-step trace. */
 public final class CaseRunner {
@@ -33,11 +35,18 @@ public final class CaseRunner {
     private final Llm llm;
     private final Arm arm;
     private final String effort;
+    private final Path memoryRoot;
 
     public CaseRunner(Validator validator, Llm llm, Arm arm) {
+        this(validator, llm, arm, null);
+    }
+
+    /** @param memoryRoot folder holding one memory folder per company; null runs without memory */
+    public CaseRunner(Validator validator, Llm llm, Arm arm, Path memoryRoot) {
         this.validator = validator;
         this.llm = llm;
         this.arm = arm;
+        this.memoryRoot = arm.memory() ? memoryRoot : null;
         String e = System.getenv("SECONDPASS_EFFORT");
         this.effort = e == null || e.isBlank() ? "low" : e;
     }
@@ -46,17 +55,26 @@ public final class CaseRunner {
     public record Outcome(InvoiceDoc doc, Report report, List<Checker.Verdict> verdicts, List<String[]> questions,
                           String causeKind, String causeRef, Trace trace) {}
 
+    /** What a case brings besides the invoice: the company's memory, its id, and who answered which question when. */
+    public record Session(Memory memory, String caseId, Map<String, String[]> who) {
+        static final Session NONE = new Session(null, null, Map.of());
+    }
+
     public ObjectNode run(Path caseDir, Path tenantDir, Path outDir, Path answersFile) throws IOException {
         JsonNode meta = JSON.readTree(caseDir.resolve("case.json").toFile());
         String pack = meta.path("pack").asText(), version = meta.path("version").asText();
         byte[] xml = Files.readAllBytes(caseDir.resolve("invoice.xml"));
         Map<String, String> answers = new LinkedHashMap<>();
+        Map<String, String[]> who = new LinkedHashMap<>();
         if (answersFile != null && Files.exists(answersFile)) {
             for (JsonNode a : JSON.readTree(answersFile.toFile())) {
-                if (a.hasNonNull("answer")) answers.put(a.path("path").asText(), a.path("answer").asText());
+                if (!a.hasNonNull("answer")) continue;
+                answers.put(a.path("path").asText(), a.path("answer").asText());
+                who.put(a.path("path").asText(), new String[]{text(a, "answered_by"), text(a, "answered_at")});
             }
         }
-        Outcome o = solve(pack, version, xml, new Tenant(tenantDir), answers);
+        Memory memory = memoryRoot == null ? null : new Memory(memoryRoot.resolve(tenantDir.toAbsolutePath().normalize().getFileName().toString()));
+        Outcome o = solve(pack, version, xml, new Tenant(tenantDir), answers, new Session(memory, meta.path("case_id").asText(), who));
 
         ObjectNode answer = JSON.createObjectNode();
         answer.put("case_id", meta.path("case_id").asText());
@@ -83,6 +101,10 @@ public final class CaseRunner {
     }
 
     public Outcome solve(String pack, String version, byte[] xml, Tenant tenant, Map<String, String> answers) {
+        return solve(pack, version, xml, tenant, answers, Session.NONE);
+    }
+
+    public Outcome solve(String pack, String version, byte[] xml, Tenant tenant, Map<String, String> answers, Session session) {
         Trace trace = new Trace();
         InvoiceDoc original;
         try {
@@ -100,13 +122,28 @@ public final class CaseRunner {
                 .put("records", String.join(", ", ev.records().keySet()))
                 .put("documents", String.join(", ", ev.documents().keySet()))
                 .put("notes", String.join(" ", ev.notes()));
-        return arm.proofs() ? proof(pack, version, original, ev, answers, trace) : plain(pack, version, original, ev, answers, trace);
+        return arm.proofs() ? proof(pack, version, original, ev, answers, trace, session) : plain(pack, version, original, ev, answers, trace);
     }
 
     // ---------------------------------------------------------------- with proofs
 
-    private Outcome proof(String pack, String version, InvoiceDoc original, Evidence ev, Map<String, String> answers, Trace trace) {
+    private Outcome proof(String pack, String version, InvoiceDoc original, Evidence ev, Map<String, String> given0, Trace trace, Session session) {
         boolean online = arm.model() && llm != null && llm.available();
+        Memory memory = arm.memory() ? session.memory() : null;
+        Map<String, String> answers = new LinkedHashMap<>();
+        given0.forEach((p, v) -> answers.put(Evidence.canonical(p, original.docType()), v));
+        Map<String, Memory.Answer> recalled = new LinkedHashMap<>();
+        if (memory != null) {
+            memory.recall(ev, original).forEach((path, a) -> {
+                if (answers.putIfAbsent(path, a.value()) == null) recalled.put(path, a);
+            });
+            if (!recalled.isEmpty()) {
+                var rs = trace.step("recall", "A person already answered this for the same record in an earlier case, so it is not asked again.");
+                var list = rs.putArray("answers");
+                recalled.forEach((path, a) -> list.addObject().put("path", path).put("record", a.ref()).put("field", a.field())
+                        .put("answered_by", a.by()).put("answered_at", a.at()).put("first_case", a.caseId()));
+            }
+        }
         Checker.Reader reader = arm.reader() && online ? new SecondReader(llm, ev, trace, effort) : null;
         Checker checker = new Checker(validator, pack, version, ev, answers, reader);
         List<Op> given = new ArrayList<>();
@@ -127,6 +164,24 @@ public final class CaseRunner {
         List<Op> ops = k.ops();
         Checker.Result r = k.checked();
         List<Kernel.Open> open = k.open();
+        Set<Op> fromRecipe = new LinkedHashSet<>();
+        if (memory != null && !r.report().passes()) {
+            List<Memory.Replayed> replayed = memory.replay(ev, r.doc(), r.report(), ops);
+            if (!replayed.isEmpty()) {
+                List<Op> combined = new ArrayList<>(ops);
+                for (Memory.Replayed x : replayed) {
+                    combined.add(x.op());
+                    fromRecipe.add(x.op());
+                }
+                r = checker.check(original, combined);
+                for (Checker.Verdict v : r.verdicts()) all.put(v.op(), v);
+                var ms = trace.step("replay", "Looked where earlier cases of this company found the value in the same kind of document; the checker verified what was found.");
+                ms.put("failures_left", Checker.fatal(r.report()).size());
+                describe(ms.putArray("verdicts"), r.verdicts().stream().filter(v -> fromRecipe.contains(v.op())).toList());
+                ops = new ArrayList<>(r.accepted().stream().map(Checker.Verdict::op).toList());
+                open = new Kernel(checker, ev, false, false).run(original, ops).open();
+            }
+        }
         JsonNode last = null;
         String feedback = "";
         if (arm.model() && !online && !r.report().passes()) {
@@ -211,10 +266,48 @@ public final class CaseRunner {
             kind = last.path("cause").path("kind").asText();
             ref = text(last.path("cause"), "ref");
         }
+        if (kind.equals("unknown")) {
+            // Nothing above named a cause: say what memory already knows about why this field was wrong.
+            for (Op o : ops) {
+                if (recalled.containsKey(o.path())) {
+                    kind = "source_record";
+                    ref = recalled.get(o.path()).ref() + ":" + recalled.get(o.path()).field();
+                    break;
+                }
+                if (fromRecipe.contains(o)) {
+                    kind = "document_only";
+                    ref = o.proof().source();
+                    break;
+                }
+            }
+        }
         var fin = trace.step("finish", r.report().passes() ? "Every official rule now passes, and every change carries a proof the checker accepted."
                 : "Some failures remain. Nothing unproven was written; " + questions.size() + " question(s) go to a person.");
         fin.put("passes", r.report().passes()).put("questions", questions.size()).put("validations", checker.validations());
-        return new Outcome(r.doc(), r.report(), new ArrayList<>(all.values()), questions, kind, ref, trace);
+
+        List<Checker.Verdict> verdicts = new ArrayList<>();
+        int learnedAnswers = 0, learnedRecipes = 0;
+        for (Checker.Verdict v : all.values()) {
+            Op op = v.op();
+            String proofKind = op.proof() == null ? "" : op.proof().kind();
+            boolean current = r.verdicts().contains(v);
+            if (v.accepted() && proofKind.equals("human") && recalled.containsKey(op.path())) {
+                v = new Checker.Verdict(op, true, "human:remembered", null);
+            } else if (v.accepted() && fromRecipe.contains(op)) {
+                v = new Checker.Verdict(op, true, v.strength() + ":replayed", null);
+            } else if (memory != null && current && v.accepted() && proofKind.equals("human")) {
+                String[] w = session.who().entrySet().stream().filter(e -> Evidence.canonical(e.getKey(), original.docType()).equals(op.path()))
+                        .map(Map.Entry::getValue).findFirst().orElse(new String[2]);
+                if (memory.remember(ev, original.docType(), op.path(), op.value(), w[0], w[1], session.caseId())) learnedAnswers++;
+            } else if (memory != null && current && v.accepted() && proofKind.equals("document")) {
+                if (memory.learn(op, ev.documents().get(op.proof().source()), session.caseId())) learnedRecipes++;
+            }
+            verdicts.add(v);
+        }
+        if (learnedAnswers + learnedRecipes > 0) {
+            trace.step("learn", "Kept what this case taught for the company's later cases.").put("answers", learnedAnswers).put("recipes", learnedRecipes);
+        }
+        return new Outcome(r.doc(), r.report(), verdicts, questions, kind, ref, trace);
     }
 
     // ---------------------------------------------------------------- plain agent

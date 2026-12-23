@@ -59,7 +59,8 @@ public final class Main {
                 String armName = opt.getOrDefault("arm", System.getenv().getOrDefault("SECONDPASS_ARM", "full"));
                 var arm = dev.secondpass.agent.Arm.of(armName);
                 var llm = arm.model() ? dev.secondpass.llm.Llm.fromEnv(Validator.defaultHome()) : null;
-                var answer = new dev.secondpass.agent.CaseRunner(validator, llm, arm).run(Path.of(opt.get("case")), Path.of(opt.get("tenant")),
+                String memory = opt.getOrDefault("memory", System.getenv("SECONDPASS_MEMORY"));
+                var answer = new dev.secondpass.agent.CaseRunner(validator, llm, arm, memory == null || memory.isBlank() ? null : Path.of(memory)).run(Path.of(opt.get("case")), Path.of(opt.get("tenant")),
                         Path.of(opt.get("out")), opt.containsKey("answers") ? Path.of(opt.get("answers")) : null);
                 System.err.println(answer.path("case_id").asText() + " arm=" + armName + " passes=" + answer.path("passes").asBoolean()
                         + " questions=" + answer.path("questions").size() + " calls=" + answer.path("usage").path("model_calls").asInt());
