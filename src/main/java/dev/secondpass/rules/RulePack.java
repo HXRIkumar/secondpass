@@ -23,7 +23,13 @@ public record RulePack(
         Map<String, String> examples,
         Map<String, List<String>> sources,
         ReleaseNotes releaseNotes,
-        String xsd) {
+        String xsd,
+        Boolean redistributable) {
+
+    /** False when the publisher's licence forbids copying the rule files, so results carry rule ids but not rule text. */
+    public boolean ruleTextMayBeCopied() {
+        return !Boolean.FALSE.equals(redistributable);
+    }
 
     /**
      * Where the publisher's own list of changes for this version is, as plain text. The original

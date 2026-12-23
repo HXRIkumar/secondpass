@@ -151,9 +151,11 @@ public final class Radar {
                 RuleDiff.Change c = cs.get(0);
                 row.put("flag_before", c.oldFlag());
                 row.put("flag_after", c.newFlag());
-                row.put("message", c.newText() != null ? c.newText() : c.oldText());
-                row.put("logic_before", c.oldLogic());
-                row.put("logic_after", c.newLogic());
+                if (oldPack.ruleTextMayBeCopied() && newPack.ruleTextMayBeCopied()) {
+                    row.put("message", c.newText() != null ? c.newText() : c.oldText());
+                    row.put("logic_before", c.oldLogic());
+                    row.put("logic_after", c.newLogic());
+                }
             }
             row.put("in_release_notes", notes == null ? null : mentioned(notes, id));
             row.put("behaviour", b == null ? "no difference found" : b.stricter > 0 && b.looser > 0 ? "both" : b.stricter > 0 ? "stricter" : "looser");

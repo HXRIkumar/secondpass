@@ -112,7 +112,8 @@
       "sectionStart": "Version 3.0.22-hotfix",
       "sectionEnd": "Version 3.0.21"
     },
-    "xsd": "vendor/ubl-2.1/unpacked/xsd"
+    "xsd": "vendor/ubl-2.1/unpacked/xsd",
+    "redistributable": false
   },
   {
     "id": "peppol-bis3",
@@ -153,6 +154,7 @@
       "sectionStart": "Version 3.1.0",
       "sectionEnd": "Version 3.0.22-hotfix"
     },
-    "xsd": "vendor/ubl-2.1/unpacked/xsd"
+    "xsd": "vendor/ubl-2.1/unpacked/xsd",
+    "redistributable": false
   }
 ]
