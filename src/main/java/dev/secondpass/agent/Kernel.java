@@ -107,6 +107,11 @@ public final class Kernel {
             }
             if (!moved) break;
         }
+        // The rules stop complaining as soon as the one value they test is right. The rest of the same small group
+        // (the street and city beside a corrected emirate) comes from the same record and is no less wrong.
+        for (int pass = 0; pass < 2 && s.passes() && !s.ops.isEmpty(); pass++) {
+            if (!s.propose(drift(s, docType))) break;
+        }
         List<Open> open = open(s.r, docType);
         List<String> asked = open.stream().filter(o -> !o.fields().isEmpty()).map(o -> o.fields().get(0)).toList();
         return new Result(s.r, s.ops, open, causes(ev, docType, s.r, mapping, asked));
