@@ -149,10 +149,39 @@ public final class Evidence {
     /** Every invoice value the field map defines for this invoice, computed from the linked records. */
     public List<Mapped> mapped(String docType) {
         if (mapped != null) return mapped;
+        List<Mapped> fromRecords = new ArrayList<>();
+        for (Connector.MapEntry e : connector.fieldMap()) if (!perElementConstant(e)) fromRecords.addAll(mapped(e, docType));
         List<Mapped> out = new ArrayList<>();
-        for (Connector.MapEntry e : connector.fieldMap()) out.addAll(mapped(e, docType));
+        for (Connector.MapEntry e : connector.fieldMap()) {
+            if (!perElementConstant(e)) {
+                out.addAll(mapped(e, docType));
+                continue;
+            }
+            // A constant on a repeated element (every line's code list, say) is written once for each
+            // element that the record-backed entries of the same repeated element produce.
+            if (docType != null && !e.path().startsWith("/" + docType + "/")) continue;
+            int star = e.path().indexOf("[*]");
+            if (e.path().indexOf("[*]", star + 3) >= 0) continue;
+            String stem = canonical(e.path().substring(0, star), docType);
+            stem = stem.substring(0, stem.length() - "[1]".length()) + "[";
+            java.util.TreeSet<Integer> indexes = new java.util.TreeSet<>();
+            for (Mapped m : fromRecords) {
+                if (!m.path().startsWith(stem)) continue;
+                int close = m.path().indexOf(']', stem.length());
+                if (close > stem.length() && m.path().substring(stem.length(), close).chars().allMatch(Character::isDigit)) {
+                    indexes.add(Integer.parseInt(m.path().substring(stem.length(), close)));
+                }
+            }
+            for (int i : indexes) {
+                out.add(new Mapped(canonical(e.path().replace("[*]", "[" + i + "]"), docType), e, null, null, null, Transforms.arg(e.via()), null));
+            }
+        }
         mapped = out;
         return out;
+    }
+
+    private static boolean perElementConstant(Connector.MapEntry e) {
+        return e.via() != null && Transforms.name(e.via()).equals("const") && e.path().contains("[*]");
     }
 
     /** The invoice values one field-map entry (which need not be in the tenant's map) gives for this invoice. */
@@ -162,6 +191,7 @@ public final class Evidence {
         if (docType != null && !e.path().startsWith("/" + docType + "/")) return out;
         String via = e.via() == null ? "identity" : e.via();
         if (Transforms.name(via).equals("const")) {
+            if (e.path().contains("[*]")) return out;
             out.add(new Mapped(canonical(e.path(), docType), e, null, null, null, Transforms.arg(via), null));
             return out;
         }
