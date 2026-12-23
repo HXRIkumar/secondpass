@@ -1,0 +1,429 @@
+{
+  "experiment" : "chaos-kill9",
+  "started_at" : "2026-12-23T22:10:32.907433Z",
+  "invoices" : 300,
+  "worker_processes" : 4,
+  "threads_per_worker" : 2,
+  "seed" : 42,
+  "templates" : 31,
+  "setup" : {
+    "lease_ms" : 3000,
+    "request_timeout_ms" : 2000,
+    "ap_slow_ms" : 300,
+    "ap_slow_share" : 0.3,
+    "drop_after_store_share_when_on" : 0.3,
+    "rule_pack" : "pint-ae 1.0.5",
+    "kill_signal" : "SIGKILL via kill -9 <pid>"
+  },
+  "keys_on" : {
+    "idempotency_keys" : true,
+    "timeline" : [ {
+      "t_s" : 0,
+      "live" : 300,
+      "sent" : 0
+    }, {
+      "t_s" : 1,
+      "live" : 300,
+      "sent" : 0
+    }, {
+      "t_s" : 6,
+      "live" : 298,
+      "sent" : 2
+    }, {
+      "t_s" : 12,
+      "live" : 287,
+      "sent" : 13
+    }, {
+      "t_s" : 13,
+      "live" : 277,
+      "sent" : 23
+    }, {
+      "t_s" : 17,
+      "live" : 259,
+      "sent" : 41
+    }, {
+      "t_s" : 18,
+      "live" : 209,
+      "sent" : 91
+    }, {
+      "t_s" : 19,
+      "live" : 165,
+      "sent" : 135
+    }, {
+      "t_s" : 20,
+      "live" : 146,
+      "sent" : 154
+    }, {
+      "t_s" : 21,
+      "live" : 131,
+      "sent" : 169
+    }, {
+      "t_s" : 22,
+      "live" : 128,
+      "sent" : 172
+    }, {
+      "t_s" : 23,
+      "live" : 128,
+      "sent" : 172
+    }, {
+      "t_s" : 26,
+      "live" : 125,
+      "sent" : 175
+    }, {
+      "t_s" : 27,
+      "live" : 122,
+      "sent" : 178
+    }, {
+      "t_s" : 28,
+      "live" : 69,
+      "sent" : 231
+    }, {
+      "t_s" : 29,
+      "live" : 46,
+      "sent" : 254
+    }, {
+      "t_s" : 30,
+      "live" : 24,
+      "sent" : 276
+    }, {
+      "t_s" : 34,
+      "live" : 12,
+      "sent" : 288
+    }, {
+      "t_s" : 35,
+      "live" : 8,
+      "sent" : 292
+    }, {
+      "t_s" : 36,
+      "live" : 5,
+      "sent" : 295
+    }, {
+      "t_s" : 37,
+      "live" : 3,
+      "sent" : 297
+    }, {
+      "t_s" : 38,
+      "live" : 3,
+      "sent" : 297
+    }, {
+      "t_s" : 39,
+      "live" : 2,
+      "sent" : 298
+    }, {
+      "t_s" : 40,
+      "live" : 1,
+      "sent" : 299
+    }, {
+      "t_s" : 41,
+      "live" : 1,
+      "sent" : 299
+    }, {
+      "t_s" : 42,
+      "live" : 1,
+      "sent" : 299
+    }, {
+      "t_s" : 43,
+      "live" : 1,
+      "sent" : 299
+    }, {
+      "t_s" : 46,
+      "live" : 1,
+      "sent" : 299
+    }, {
+      "t_s" : 47,
+      "live" : 1,
+      "sent" : 299
+    }, {
+      "t_s" : 51,
+      "live" : 1,
+      "sent" : 299
+    } ],
+    "timeline_corrections" : [ {
+      "t_s" : 0,
+      "live" : 25,
+      "sent" : 275
+    }, {
+      "t_s" : 1,
+      "live" : 2,
+      "sent" : 298
+    }, {
+      "t_s" : 2,
+      "live" : 2,
+      "sent" : 298
+    }, {
+      "t_s" : 3,
+      "live" : 2,
+      "sent" : 298
+    } ],
+    "timed_out" : false,
+    "drain_seconds" : 51.8,
+    "corrections_drain_seconds" : 3.4,
+    "chaos" : {
+      "worker_kills" : 63,
+      "rows_in_flight_at_worker_kills" : 31,
+      "ap_kills" : 7,
+      "rows_in_flight_at_ap_kills" : 39,
+      "drop_after_store_toggles" : 33,
+      "throttle_or_outage_bursts" : 10,
+      "workers_that_exited_unexpectedly" : 0,
+      "note" : "totals over both rounds: the first drain and the corrections after buyer rejections"
+    },
+    "ap_stats" : {
+      "failed_before_store" : 0,
+      "unavailable_503" : 0,
+      "slow" : 6,
+      "invalid" : 0,
+      "throttled_429" : 0,
+      "requests" : 30,
+      "stored" : 326,
+      "dropped_after_store" : 50,
+      "duplicates_suppressed" : 82,
+      "deliveries" : 326
+    },
+    "buyer_feed" : {
+      "events_read" : 326,
+      "events_recorded_on_cases" : 326,
+      "events_without_a_matching_row" : 0,
+      "receipts_with_more_than_one_outcome" : 0,
+      "rejections_in_first_round" : 26,
+      "rejected_content_reapprovals_tried" : 26,
+      "rejected_content_reapprovals_refused" : 26,
+      "corrected_versions_queued" : 26
+    },
+    "counts" : {
+      "invoices_seeded" : 300,
+      "outbox_rows" : 326,
+      "outbox_states" : {
+        "pending" : 0,
+        "sending" : 0,
+        "sent" : 298,
+        "dead" : 0,
+        "rejected" : 28
+      },
+      "deliveries_at_ap" : 326,
+      "invoices_delivered" : 300,
+      "invoices_never_delivered" : 0,
+      "max_deliveries_per_version" : 1,
+      "versions_delivered_more_than_once" : 0,
+      "double_deliveries" : 0,
+      "deliveries_per_version_histogram" : {
+        "1" : 326
+      },
+      "invoices_with_a_second_version_not_after_a_rejection" : 0,
+      "invoices_with_two_live_rows" : 0,
+      "deliveries_of_content_nobody_approved" : 0,
+      "rows_lost" : 0,
+      "cases_with_wrong_sent_event_count" : 0,
+      "cases_with_wrong_approval_event_count" : 0,
+      "cases_with_wrong_rejection_event_count" : 0,
+      "receipt_mismatches" : 0,
+      "second_versions_tried" : 35,
+      "second_versions_refused" : 35,
+      "second_versions_queued" : 0,
+      "send_attempts_total" : 2135,
+      "send_attempts_max_per_row" : 28,
+      "duplicates_suppressed_by_ap" : 82,
+      "dropped_after_store" : 50
+    },
+    "chain" : {
+      "ok" : true,
+      "events_checked" : 978
+    },
+    "passed" : true,
+    "failures" : [ ]
+  },
+  "keys_off" : {
+    "idempotency_keys" : false,
+    "timeline" : [ {
+      "t_s" : 0,
+      "live" : 300,
+      "sent" : 0
+    }, {
+      "t_s" : 1,
+      "live" : 300,
+      "sent" : 0
+    }, {
+      "t_s" : 4,
+      "live" : 294,
+      "sent" : 6
+    }, {
+      "t_s" : 11,
+      "live" : 275,
+      "sent" : 25
+    }, {
+      "t_s" : 12,
+      "live" : 241,
+      "sent" : 59
+    }, {
+      "t_s" : 14,
+      "live" : 234,
+      "sent" : 66
+    }, {
+      "t_s" : 15,
+      "live" : 193,
+      "sent" : 107
+    }, {
+      "t_s" : 16,
+      "live" : 157,
+      "sent" : 143
+    }, {
+      "t_s" : 17,
+      "live" : 141,
+      "sent" : 159
+    }, {
+      "t_s" : 18,
+      "live" : 132,
+      "sent" : 168
+    }, {
+      "t_s" : 19,
+      "live" : 128,
+      "sent" : 172
+    }, {
+      "t_s" : 20,
+      "live" : 128,
+      "sent" : 172
+    }, {
+      "t_s" : 25,
+      "live" : 128,
+      "sent" : 172
+    }, {
+      "t_s" : 26,
+      "live" : 99,
+      "sent" : 201
+    }, {
+      "t_s" : 27,
+      "live" : 66,
+      "sent" : 234
+    }, {
+      "t_s" : 28,
+      "live" : 33,
+      "sent" : 267
+    }, {
+      "t_s" : 31,
+      "live" : 14,
+      "sent" : 286
+    }, {
+      "t_s" : 32,
+      "live" : 11,
+      "sent" : 289
+    }, {
+      "t_s" : 33,
+      "live" : 1,
+      "sent" : 299
+    }, {
+      "t_s" : 34,
+      "live" : 1,
+      "sent" : 299
+    }, {
+      "t_s" : 35,
+      "live" : 1,
+      "sent" : 299
+    } ],
+    "timeline_corrections" : [ {
+      "t_s" : 0,
+      "live" : 15,
+      "sent" : 285
+    }, {
+      "t_s" : 1,
+      "live" : 2,
+      "sent" : 298
+    }, {
+      "t_s" : 2,
+      "live" : 2,
+      "sent" : 298
+    }, {
+      "t_s" : 3,
+      "live" : 2,
+      "sent" : 298
+    }, {
+      "t_s" : 6,
+      "live" : 2,
+      "sent" : 298
+    }, {
+      "t_s" : 7,
+      "live" : 2,
+      "sent" : 298
+    }, {
+      "t_s" : 11,
+      "live" : 2,
+      "sent" : 298
+    } ],
+    "timed_out" : false,
+    "drain_seconds" : 35.3,
+    "corrections_drain_seconds" : 12.0,
+    "chaos" : {
+      "worker_kills" : 54,
+      "rows_in_flight_at_worker_kills" : 30,
+      "ap_kills" : 7,
+      "rows_in_flight_at_ap_kills" : 37,
+      "drop_after_store_toggles" : 29,
+      "throttle_or_outage_bursts" : 10,
+      "workers_that_exited_unexpectedly" : 0,
+      "note" : "totals over both rounds: the first drain and the corrections after buyer rejections"
+    },
+    "ap_stats" : {
+      "failed_before_store" : 0,
+      "unavailable_503" : 0,
+      "slow" : 0,
+      "invalid" : 0,
+      "throttled_429" : 0,
+      "requests" : 2,
+      "stored" : 411,
+      "dropped_after_store" : 60,
+      "deliveries" : 411
+    },
+    "buyer_feed" : {
+      "events_read" : 411,
+      "events_recorded_on_cases" : 318,
+      "events_without_a_matching_row" : 93,
+      "receipts_with_more_than_one_outcome" : 0,
+      "rejections_in_first_round" : 18,
+      "rejected_content_reapprovals_tried" : 18,
+      "rejected_content_reapprovals_refused" : 18,
+      "corrected_versions_queued" : 18
+    },
+    "counts" : {
+      "invoices_seeded" : 300,
+      "outbox_rows" : 318,
+      "outbox_states" : {
+        "pending" : 0,
+        "sending" : 0,
+        "sent" : 298,
+        "dead" : 0,
+        "rejected" : 20
+      },
+      "deliveries_at_ap" : 411,
+      "invoices_delivered" : 300,
+      "invoices_never_delivered" : 0,
+      "max_deliveries_per_version" : 4,
+      "versions_delivered_more_than_once" : 71,
+      "double_deliveries" : 93,
+      "deliveries_per_version_histogram" : {
+        "1" : 247,
+        "2" : 52,
+        "3" : 16,
+        "4" : 3
+      },
+      "invoices_with_a_second_version_not_after_a_rejection" : 0,
+      "invoices_with_two_live_rows" : 0,
+      "deliveries_of_content_nobody_approved" : 0,
+      "rows_lost" : 0,
+      "cases_with_wrong_sent_event_count" : 0,
+      "cases_with_wrong_approval_event_count" : 0,
+      "cases_with_wrong_rejection_event_count" : 0,
+      "receipt_mismatches" : 0,
+      "second_versions_tried" : 34,
+      "second_versions_refused" : 34,
+      "second_versions_queued" : 0,
+      "send_attempts_total" : 1985,
+      "send_attempts_max_per_row" : 17,
+      "duplicates_suppressed_by_ap" : 0,
+      "dropped_after_store" : 60
+    },
+    "chain" : {
+      "ok" : true,
+      "events_checked" : 954
+    }
+  },
+  "finished_at" : "2026-12-23T22:12:31.025475Z"
+}
