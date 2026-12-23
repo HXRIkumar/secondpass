@@ -62,9 +62,14 @@ public final class Checker {
         return validator.validate(pack, version, doc);
     }
 
+    /** Format errors all sit at the root, so their text is what tells one from another. */
+    private static String key(Finding f) {
+        return f.ruleId() + "@" + f.location() + (f.ruleId().equals("SP-XSD") ? "#" + f.text() : "");
+    }
+
     public static Set<String> fatal(Report r) {
         Set<String> out = new LinkedHashSet<>();
-        for (Finding f : r.findings()) if (f.fatal()) out.add(f.ruleId() + "@" + f.location());
+        for (Finding f : r.findings()) if (f.fatal()) out.add(key(f));
         return out;
     }
 
@@ -125,9 +130,14 @@ public final class Checker {
         InvoiceDoc doc = original.copy();
         List<Op> ordered = new ArrayList<>(ops);
         ordered.sort(Comparator.comparingInt((Op o) -> List.of("set", "add", "remove").indexOf(o.op()))
+                .thenComparing(o -> o.op().equals("add") && o.path().contains("/@"))
                 .thenComparing(o -> o.op().equals("remove") ? o.path() : "", Comparator.reverseOrder()));
         for (Op op : ordered) {
             try {
+                if (op.op().equals("add") && op.path().contains("/@") && !doc.exists(InvoiceDoc.elementOf(op.path()))) {
+                    // Writing it would create the element empty: a label on a value nobody has given.
+                    return new Built(null, op, "The value this attribute describes is not in the invoice.");
+                }
                 switch (op.op()) {
                     case "set" -> doc.set(op.path(), op.value().strip());
                     case "add" -> doc.add(op.path(), op.value().strip(), validator.schema(validator.pack(pack, version)));
@@ -200,6 +210,16 @@ public final class Checker {
         if (m == null) return new OffMap.Found(null, null, null, "The mapping does not feed this field.");
         Set<String> before = fatal(validate(base));
         return OffMap.unique(ev, m, v -> improves(base, Op.set(path, v, null), v, before));
+    }
+
+    /** A value that means nothing. Rules that accept it say nothing about what belongs in its place. */
+    public static final String DECOY = "X";
+
+    /** The failures that appear when a meaningless value is written where there was none. */
+    public List<Finding> probe(InvoiceDoc base, String path, Set<String> before) {
+        InvoiceDoc trial = trial(base, path, DECOY);
+        if (trial == null) return List.of();
+        return validate(trial).findings().stream().filter(f -> f.fatal() && !before.contains(key(f))).toList();
     }
 
     /** True when writing the value removes at least one failure and adds none. */
@@ -315,8 +335,14 @@ public final class Checker {
         InvoiceDoc base = without(original, live, op);
         Report beforeReport = validate(base);
         List<Finding> fired = beforeReport.findings().stream().filter(f -> f.fatal() && f.ruleId().equals(id)).toList();
-        if (fired.isEmpty()) return no("Rule " + id + " does not fail on this invoice.");
         Set<String> before = fatal(beforeReport);
+        if (fired.isEmpty()) {
+            // The rule is silent while the value is absent. It still decides the value when writing a
+            // meaningless one there makes exactly this rule fail.
+            if (base.exists(op.path())) return no("Rule " + id + " does not fail on this invoice.");
+            fired = probe(base, op.path(), before).stream().filter(f -> f.ruleId().equals(id)).toList();
+            if (fired.isEmpty()) return no("Rule " + id + " does not fail on this invoice, with or without a value here.");
+        }
         Set<String> candidates = new LinkedHashSet<>();
         for (Finding f : fired) candidates.addAll(literals(f.test()));
         List<String> working = new ArrayList<>();

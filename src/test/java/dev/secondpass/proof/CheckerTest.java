@@ -157,4 +157,37 @@ class CheckerTest {
         var r = check("", Fixture.brokenTrn(), Op.remove(TRN_PATH, Proof.unbacked()));
         refused(r, "trades");
     }
+
+    private static final String BUYER_SCHEME = "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]";
+
+    private static String withoutBuyerTaxScheme() {
+        InvoiceDoc doc = InvoiceDoc.parse(Fixture.invoice().getBytes(StandardCharsets.UTF_8));
+        doc.remove(BUYER_SCHEME);
+        return new String(doc.toXml(), StandardCharsets.UTF_8);
+    }
+
+    @Test
+    void anAttributeIsNotAddedToAValueThatIsAbsent() throws IOException {
+        String scheme = "/Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:StandardItemIdentification[1]/cbc:ID[1]/@schemeID";
+        var r = check(Fixture.BUYER_TRN, Fixture.invoice(), Map.of(scheme, "0160"), null, List.of(), Op.add(scheme, "0160", Proof.human()));
+        assertFalse(r.verdicts().get(0).accepted());
+        assertTrue(r.verdicts().get(0).reason().contains("not in the invoice"), r.verdicts().get(0).reason());
+        assertFalse(r.doc().exists(InvoiceDoc.elementOf(scheme)), "no empty element may be left behind");
+    }
+
+    @Test
+    void aRuleDecidesAValueTheFormatRequires() throws IOException {
+        // absent, the rule is silent and only the format complains; present with a meaningless value, the rule fails
+        var r = check(Fixture.BUYER_TRN, withoutBuyerTaxScheme(), Op.add(BUYER_SCHEME + "/cbc:ID[1]", "VAT", Proof.rule("ibr-133-ae")));
+        assertTrue(r.verdicts().get(0).accepted(), r.verdicts().get(0).reason());
+        assertEquals("rule", r.verdicts().get(0).strength());
+        assertTrue(r.report().passes());
+    }
+
+    @Test
+    void theSameProofDoesNotCarryAnotherValue() throws IOException {
+        var r = check(Fixture.BUYER_TRN, withoutBuyerTaxScheme(), Op.add(BUYER_SCHEME + "/cbc:ID[1]", "GST", Proof.rule("ibr-133-ae")));
+        assertFalse(r.verdicts().get(0).accepted());
+        assertFalse(r.report().passes());
+    }
 }
