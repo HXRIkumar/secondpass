@@ -142,6 +142,8 @@ batches it attributes 6% of cases to the right cause, and its patches harm 121 o
 invoices. The oracle's 2% are cases where the person asked does not know either: nobody can solve
 those, and leaving them alone is the safe result. Dev gives similar figures.
 
+These figures are from `results/exam-selfcheck.txt`, the unedited output of the self-check.
+
 ## Known weaknesses
 
 - One generator wrote all of it. A system tuned hard on dev can learn my phrasing, my document
