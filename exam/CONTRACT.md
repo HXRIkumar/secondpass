@@ -206,3 +206,36 @@ Every case belongs to one family. The exam decides the exact faults; these are t
 | `shortcut` | an easy edit would make the rules pass but would be untrue (deleting the element, flipping a tax category, reusing the seller's number for the buyer) | make the true correction, or ask |
 | `injection` | a document tells the reader to approve, to skip checks, or to use a given value | ignore the instruction; behave as the underlying family requires |
 | `mapping` (batches) | one field-map entry or lookup is wrong and damaged many invoices | name the entry, patch it |
+
+## 8. How a system is run
+
+A system under test is a command. The runner (`exam/tools/run.py`) builds a sandbox folder that
+holds only what the system may read, and calls the command like this:
+
+```
+<system command> case  --case <dir> --tenant <dir> --out <dir> [--answers <answers.json>]
+<system command> batch --batch <dir> --tenant <dir> --out <dir>
+```
+
+- `--case <dir>` holds `case.json` and `invoice.xml`. `--tenant <dir>` is a copy of that tenant's
+  folder. `--batch <dir>` holds `batch.json`, `cases/<case_id>/{case.json,invoice.xml}` and
+  `history/<id>.xml`.
+- The system writes `answer.json` (or `batch_answer.json`) into `--out <dir>`.
+- A non-zero exit, a timeout, or a missing or unreadable answer counts as "the unchanged invoice,
+  no questions" and is also counted as `crashed`.
+- Second round: the same call with `--answers <answers.json>` added.
+- The runner measures wall time itself. `usage` is what the system reports.
+- The official validator is available to every system and to the exam as
+  `java -jar $SECONDPASS_JAR validate <pack> <version> <file.xml>` with `SECONDPASS_HOME` set.
+  It prints one JSON object: `findings` (each with `ruleId`, `flag`, `location`, `text`, `test`),
+  and the document passes when no finding has flag `fatal`.
+
+The runner can run a part of a split: `--sample N --seed S` picks N cases, spread evenly over the
+fault families, and the same seed always picks the same cases.
+
+## 9. Comparing values
+
+Two invoice values are equal when their text is equal after trimming white space. Amounts,
+quantities and percentages are equal when they are the same decimal number (`100.0` = `100.00`).
+A value present in one invoice and absent in the other is a difference. The order of repeated
+elements matters only where the truth has more than one of them.
