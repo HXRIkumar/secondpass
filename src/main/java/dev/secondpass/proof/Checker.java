@@ -194,7 +194,8 @@ public final class Checker {
         }
         if (!m.ref().equals(p.source())) return no("The mapping feeds this field from " + m.ref() + ", not from " + p.source() + ".");
         if (m.error() == null && m.value() != null && Values.same(m.value(), op.value())) {
-            return yes("record");
+            String doubt = contested(m);
+            return doubt == null ? yes("record") : no(doubt);
         }
 
         InvoiceDoc base = without(original, live, op);
@@ -205,6 +206,37 @@ public final class Checker {
             return no("The only other value of " + m.ref() + " that passes is " + found.value() + " (" + found.field() + ").");
         }
         return yes("record_offmap:" + found.field() + ":" + found.via());
+    }
+
+    /**
+     * A record is the tenant's own belief, and an official paper outranks it. When a more trusted document about
+     * the same party names the record's value and, beside it, another value of the same shape, the record may be
+     * the one that is out of date. The record alone no longer proves the value; someone has to read the paper.
+     */
+    private String contested(Evidence.Mapped m) {
+        Evidence.Rec rec = ev.records().get(m.ref());
+        Connector c = ev.connector();
+        if (rec == null || m.value() == null || m.value().strip().length() < 5) return null;
+        String value = m.value().strip(), shape = shape(value);
+        for (Tenant.Doc d : ev.documents().values()) {
+            String authority = c.documentAuthority(d.type());
+            if (authority == null || c.rank(authority) >= c.rank(rec.authority())) continue;
+            boolean about = d.about().entrySet().stream().anyMatch(a -> a.getValue().equals(rec.key())
+                    && (a.getKey().equals(rec.type()) || a.getKey().equals(c.recordTypes().get(rec.type()).key())));
+            if (!about) continue;
+            List<String> tokens = java.util.Arrays.stream(d.text().split("\\s+")).map(t -> t.replaceAll("^[\\p{Punct}]+|[\\p{Punct}]+$", "")).toList();
+            if (!tokens.contains(value)) continue;
+            String other = tokens.stream().filter(t -> !t.equals(value) && shape(t).equals(shape)).findFirst().orElse(null);
+            if (other != null) {
+                return "Document " + d.id() + " (" + d.type().replace('_', ' ') + ", more trusted than the record) names " + value
+                        + " and also " + other + ", so the record may be out of date and does not settle this on its own.";
+            }
+        }
+        return null;
+    }
+
+    private static String shape(String s) {
+        return s.replaceAll("[0-9]", "9").replaceAll("[A-Za-z]", "A");
     }
 
     /** The one other reading of the tenant's own record that passes at this address, if there is exactly one. */

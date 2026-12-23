@@ -236,4 +236,17 @@ class CheckerTest {
         assertFalse(Checker.aboutOnly("cbc:EndpointID/@schemeID = '0235' and cac:PartyTaxScheme/cbc:CompanyID",
                 "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cbc:EndpointID[1]/@schemeID"));
     }
+
+    @Test
+    void aRecordAnOfficialPaperSaysWasReplacedDoesNotSettleTheValue() throws IOException {
+        String renewed = """
+                {"doc_id":"d-9","type":"tax_certificate","date":"2025-03-01","about":{"customer":"C-1"},"from":"portal download",
+                 "text":"VAT REGISTRATION CERTIFICATE\\nTax Registration Number (TRN): 100999888700003\\nReplaces TRN 134567890123003."}""";
+        Op op = Op.set(TRN_PATH, Fixture.BUYER_TRN, Proof.record("customer:C-1", "trn", "trim"));
+        refused(check(Fixture.BUYER_TRN, Fixture.brokenTrn(), Map.of(), null, List.of(renewed), op), "may be out of date");
+
+        var plain = check(Fixture.BUYER_TRN, Fixture.brokenTrn(), Map.of(), null, List.of(Fixture.CERTIFICATE), op);
+        assertTrue(plain.verdicts().get(0).accepted(), "a paper that only confirms the record casts no doubt on it");
+        assertEquals("record", plain.verdicts().get(0).strength());
+    }
 }
