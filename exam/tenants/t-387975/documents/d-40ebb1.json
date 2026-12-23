@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-40ebb1",
+ "type": "credit_request",
+ "date": "2026-03-25",
+ "about": {
+  "shipment_bill": "FX791296",
+  "account": "AC493474"
+ },
+ "from": "accounts@orcari65.example",
+ "text": "CREDIT REQUEST\nFrom: Orcari Foods FZE\nWe request a credit against your invoice FX129031 dated 22 January 2026 for charges billed twice.\n"
+}

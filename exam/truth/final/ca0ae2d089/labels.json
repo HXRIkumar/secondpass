@@ -1,0 +1,58 @@
+{
+ "case_id": "ca0ae2d089",
+ "family": "structured",
+ "subtype": "s_tl_missing",
+ "secondary": "s_address_missing",
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "source_record",
+  "ref": "account:AC370703:company.licence.no"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "account:AC370703:company.licence.no"
+  },
+  {
+   "kind": "source_record",
+   "ref": "account:AC370703:location.city"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "CN-9000139"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Saltmarsh Business Registry"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CityName[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Abu Dhabi"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Buyer licence missing on the invoice although the record has it.",
+  "Buyer city was empty at export; the record has it now."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-144-ae",
+  "ibr-149-ae"
+ ],
+ "oracle": []
+}

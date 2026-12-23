@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-674e20",
+ "type": "purchase_order",
+ "date": "2026-06-22",
+ "about": {
+  "shipment_bill": "FX398059",
+  "account": "AC910026"
+ },
+ "from": "accounts@ebbvik97.example",
+ "text": "PURCHASE ORDER\nBuyer: Ebbvik Marine Supplies L.L.C.\nBuyer licence: DL-2312934\nDeliver to: Al Wasl Road, Unit 68, Jebel Ali\nTerms: as per framework agreement\n"
+}

@@ -1,0 +1,34 @@
+{
+ "case_id": "23d701e6df",
+ "family": "structured",
+ "subtype": "s_address_missing",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-76469:address.street"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-76469:address.street"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:StreetName[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Falaj Road, Unit 21"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Buyer street was empty at export; the record has it now."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-144-ae"
+ ],
+ "oracle": []
+}

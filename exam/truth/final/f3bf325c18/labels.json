@@ -1,0 +1,47 @@
+{
+ "case_id": "f3bf325c18",
+ "family": "rule_constant",
+ "subtype": "r_listid",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "unknown",
+  "ref": ""
+ },
+ "causes": [
+  {
+   "kind": "unknown",
+   "ref": ""
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID",
+   "kind": "rule_constant",
+   "case": "hs",
+   "truth": "HS"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID",
+   "kind": "rule_constant",
+   "case": "CN",
+   "truth": "HS"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[3]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID",
+   "kind": "rule_constant",
+   "case": "hs",
+   "truth": "HS"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Item classification scheme written as another code list."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-188-ae",
+  "ibr-cl-13"
+ ],
+ "oracle": []
+}

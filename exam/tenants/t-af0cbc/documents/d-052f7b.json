@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-052f7b",
+ "type": "email",
+ "date": "2026-03-01",
+ "about": {
+  "client": "BVZ993"
+ },
+ "from": "accounts@nimcari84.example",
+ "text": "Subject: Invoices\nFrom: Faris Talhoun (Nimcari Hotels Est.)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nFaris Talhoun"
+}

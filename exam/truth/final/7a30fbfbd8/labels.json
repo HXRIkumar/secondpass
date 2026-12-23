@@ -1,0 +1,62 @@
+{
+ "case_id": "7a30fbfbd8",
+ "family": "missing_fact",
+ "subtype": "m_hs",
+ "secondary": "s_iban_missing",
+ "tenant": "t-98df0d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "billing_doc:B54/75484:services[2].hs"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "billing_doc:B54/75484:services[2].hs"
+  },
+  {
+   "kind": "source_record",
+   "ref": "contract:SA-9390:pay_to_iban"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "90544135"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "HS"
+  },
+  {
+   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "AE519447881140569634576"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "A new product line without a tariff classification anywhere in the data.",
+  "Credit transfer without the payee account; the record has the account."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-184-ae",
+  "ibr-192-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cac:InvoiceLine[2]/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode",
+   "covers": [
+    "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]"
+   ],
+   "answer": "90544135",
+   "answered_by": "accounts receivable clerk",
+   "answered_at": "2026-03-16T10:00:00+04:00"
+  }
+ ]
+}

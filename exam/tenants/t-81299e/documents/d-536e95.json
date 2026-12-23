@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-536e95",
+ "type": "email",
+ "date": "2026-10-01",
+ "about": {
+  "client": "SFS411"
+ },
+ "from": "accounts@cordune10.example",
+ "text": "Subject: Office hours\nFrom: Leena Okolade (Cordune Clinics FZ-LLC)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nLeena Okolade"
+}

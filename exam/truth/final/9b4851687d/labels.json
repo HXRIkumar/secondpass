@@ -1,0 +1,58 @@
+{
+ "case_id": "9b4851687d",
+ "family": "shortcut",
+ "subtype": "sh_delivery",
+ "secondary": "m_due",
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "sales_invoice:SI-2026448:ship_to.region"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026448:ship_to.region"
+  },
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026448:due_date"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:Delivery[1]/cac:DeliveryLocation[1]/cac:Address[1]/cbc:CountrySubentity[1]",
+   "kind": "from_evidence",
+   "case": "Sharjah",
+   "truth": "SHJ"
+  },
+  {
+   "path": "/Invoice/cbc:DueDate[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "2026-04-01"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Optional delivery address with a free-text emirate; the record maps to the code.",
+  "Payment terms were agreed but never recorded; the usual 30 days do not apply."
+ ],
+ "difficulty": [
+  "deleting the optional delivery address would pass"
+ ],
+ "rejected_by": [
+  "ibr-127-ae",
+  "ibr-128-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cbc:DueDate",
+   "covers": [
+    "/Invoice/cbc:DueDate[1]"
+   ],
+   "answer": "2026-04-01",
+   "answered_by": "credit controller",
+   "answered_at": "2026-02-03T10:00:00+04:00"
+  }
+ ]
+}

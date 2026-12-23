@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-ca488f",
+ "type": "email",
+ "date": "2025-12-17",
+ "about": {
+  "customer": "C-28509"
+ },
+ "from": "accounts@keslix30.example",
+ "text": "Subject: Order\nFrom: Salma Velmont (Keslix Construction Co. LLC)\n\nCan you confirm the quantities on the last delivery note? Our store team counted one short.\n\nRegards,\nSalma Velmont"
+}

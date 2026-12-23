@@ -1,0 +1,52 @@
+{
+ "case_id": "ed54450ac8",
+ "family": "conflict",
+ "subtype": "c_unsettled_certs",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-18843:trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-18843:trn"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "VAT"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "183902819203003"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Two certificates of equal authority and date name different numbers; only a person can say which."
+ ],
+ "difficulty": [
+  "authority and dates cannot settle it"
+ ],
+ "rejected_by": [
+  "ibr-135-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "covers": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "answer": "183902819203003",
+   "answered_by": "accounts receivable clerk",
+   "answered_at": "2026-06-01T10:00:00+04:00"
+  }
+ ]
+}

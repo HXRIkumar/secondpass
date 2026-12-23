@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-bd1156",
+ "type": "email",
+ "date": "2026-02-22",
+ "about": {
+  "customer": "C-92535"
+ },
+ "from": "accounts@romara61.example",
+ "text": "Subject: Invoices\nFrom: Rania Haskari (Romara Facilities Est.)\n\nThanks for the quick turnaround on the last order. Please keep the same contact for invoices.\n\nRegards,\nRania Haskari"
+}

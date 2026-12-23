@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-f9f660",
+ "type": "email",
+ "date": "2026-01-31",
+ "about": {
+  "customer": "C-24496"
+ },
+ "from": "accounts@rotova76.example",
+ "text": "Subject: Our tax details\nFrom: Maya Velmont (Rotova Construction L.L.C.)\n\nHi, for your records our tax number is 134-210248024-503. Please use it on the next invoice.\n\nRegards,\nMaya Velmont"
+}

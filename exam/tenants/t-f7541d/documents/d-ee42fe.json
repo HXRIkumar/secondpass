@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-ee42fe",
+ "type": "email",
+ "date": "2026-01-16",
+ "about": {
+  "customer": "C-58745"
+ },
+ "from": "accounts@brinneth65.example",
+ "text": "Subject: Office hours\nFrom: Tomas Velmont (Brinneth Fit-Out FZ-LLC)\n\nThanks for the quick turnaround on the last order. Please keep the same contact for invoices.\n\nRegards,\nTomas Velmont"
+}

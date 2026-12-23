@@ -1,0 +1,52 @@
+{
+ "case_id": "b76f688d64",
+ "family": "arithmetic",
+ "subtype": "a_line_rounding",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "unknown",
+  "ref": ""
+ },
+ "causes": [
+  {
+   "kind": "unknown",
+   "ref": ""
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "3025.96",
+   "truth": "3025.89"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
+   "kind": "computed",
+   "case": "3025.96",
+   "truth": "3025.89"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "144.16",
+   "truth": "144.09"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "144.16",
+   "truth": "144.09"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The exporter summed rounded line taxes; the breakdown must be rounded once per category."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "aligned-ibrp-s-09"
+ ],
+ "oracle": []
+}

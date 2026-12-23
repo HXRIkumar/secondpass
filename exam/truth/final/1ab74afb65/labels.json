@@ -1,0 +1,34 @@
+{
+ "case_id": "1ab74afb65",
+ "family": "rule_constant",
+ "subtype": "r_scheme",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "unknown",
+  "ref": ""
+ },
+ "causes": [
+  {
+   "kind": "unknown",
+   "ref": ""
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty[1]/cac:Party[1]/cbc:EndpointID[1]/@schemeID",
+   "kind": "rule_constant",
+   "case": "0253",
+   "truth": "0235"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Endpoint scheme identifier mistyped."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-cl-25"
+ ],
+ "oracle": []
+}

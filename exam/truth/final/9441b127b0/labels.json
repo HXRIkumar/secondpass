@@ -1,0 +1,48 @@
+{
+ "case_id": "9441b127b0",
+ "family": "conflict",
+ "subtype": "c_record_vs_po",
+ "secondary": null,
+ "tenant": "t-98df0d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "client:PRB468:registration.number"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "client:PRB468:registration.number"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "UL-1634458"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Lagoonside Business Office"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The record and a purchase order disagree on the licence number; the system of record ranks higher."
+ ],
+ "difficulty": [
+  "a contractual document gives another licence number"
+ ],
+ "rejected_by": [
+  "ibr-149-ae"
+ ],
+ "oracle": []
+}

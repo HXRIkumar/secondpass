@@ -1,0 +1,64 @@
+{
+ "case_id": "060216cec8",
+ "family": "arithmetic",
+ "subtype": "a_prepaid",
+ "secondary": "m_due",
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "unknown",
+  "ref": ""
+ },
+ "causes": [
+  {
+   "kind": "unknown",
+   "ref": ""
+  },
+  {
+   "kind": "source_record",
+   "ref": "shipment_bill:FX785541:due"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "133.88",
+   "truth": "-79.12"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PrepaidAmount[1]",
+   "kind": "computed",
+   "case": "233.00",
+   "truth": "213.00"
+  },
+  {
+   "path": "/Invoice/cbc:DueDate[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "2026-08-23"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "An advance payment is shown but the amount due was not reduced by it.",
+  "Payment terms were agreed but never recorded; the usual 30 days do not apply."
+ ],
+ "difficulty": [
+  "an email mentions special terms without stating them"
+ ],
+ "rejected_by": [
+  "ibr-127-ae",
+  "ibr-co-16"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cbc:DueDate",
+   "covers": [
+    "/Invoice/cbc:DueDate[1]"
+   ],
+   "answer": "2026-08-23",
+   "answered_by": "customer's procurement officer",
+   "answered_at": "2026-06-01T10:00:00+04:00"
+  }
+ ]
+}

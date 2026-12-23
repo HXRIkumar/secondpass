@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-231ed9",
+ "type": "purchase_order",
+ "date": "2026-07-30",
+ "about": {
+  "sales_invoice": "SI-2026995",
+  "customer": "C-59558"
+ },
+ "from": "accounts@fenmond63.example",
+ "text": "PURCHASE ORDER\nBuyer: Fenmond Engineering Est.\nBuyer licence: RL-6612496\nDeliver to: Falaj Road, Unit 24, Al Hamra\nTerms: as per framework agreement\n"
+}

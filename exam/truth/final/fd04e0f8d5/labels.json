@@ -1,0 +1,29 @@
+{
+ "case_id": "fd04e0f8d5",
+ "family": "mapping",
+ "subtype": "licence_in_trn",
+ "batch_id": "f11dfd7b48",
+ "tenant": "t-2afe5e",
+ "cause": {
+  "kind": "mapping",
+  "ref": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+ },
+ "causes": [
+  {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": "CN-6367568",
+   "truth": "172042941736803"
+  }
+ ],
+ "evidence": [],
+ "notes": [],
+ "difficulty": [],
+ "oracle": []
+}

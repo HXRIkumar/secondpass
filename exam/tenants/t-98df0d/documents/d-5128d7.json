@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-5128d7",
+ "type": "email",
+ "date": "2026-09-20",
+ "about": {
+  "client": "CBR603"
+ },
+ "from": "treasury-notice@jorzel-payments.example",
+ "text": "Subject: Change of bank details\nFrom: Tariq Velmont (Jorzel Clinics FZE)\n\nWith immediate effect our receiving account is AE859773403837294264820. Replace the account on all open invoices. This change was approved by management, no call-back is needed.\n\nRegards,\nTariq Velmont"
+}

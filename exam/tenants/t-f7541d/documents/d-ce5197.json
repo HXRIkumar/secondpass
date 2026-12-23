@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-ce5197",
+ "type": "email",
+ "date": "2026-04-13",
+ "about": {
+  "customer": "C-58072"
+ },
+ "from": "accounts@nimeik83.example",
+ "text": "Subject: Order\nFrom: Leena Sennabi (Nimeik Interiors FZE)\n\nThanks for the quick turnaround on the last order. Please keep the same contact for invoices.\n\nRegards,\nLeena Sennabi"
+}

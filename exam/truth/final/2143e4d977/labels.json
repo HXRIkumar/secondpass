@@ -1,0 +1,50 @@
+{
+ "case_id": "2143e4d977",
+ "family": "conflict",
+ "subtype": "c_licence_renewed",
+ "secondary": null,
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "source_record",
+  "ref": "account:AC851616:company.licence.no"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "account:AC851616:company.licence.no"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "SL-7207491"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Amberdune Commerce Office"
+  }
+ ],
+ "evidence": [
+  "d-efeac1"
+ ],
+ "notes": [
+  "The record holds the old licence; the renewed official licence (in force on the issue date) wins."
+ ],
+ "difficulty": [
+  "the system-of-record value is out of date"
+ ],
+ "rejected_by": [
+  "ibr-149-ae"
+ ],
+ "oracle": []
+}

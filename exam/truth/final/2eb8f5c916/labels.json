@@ -1,0 +1,50 @@
+{
+ "case_id": "2eb8f5c916",
+ "family": "conflict",
+ "subtype": "c_licence_renewed",
+ "secondary": null,
+ "tenant": "t-98df0d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "client:WJL415:registration.number"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "client:WJL415:registration.number"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "RL-6250291"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Ridgeline Trade Registry"
+  }
+ ],
+ "evidence": [
+  "d-68a8bb"
+ ],
+ "notes": [
+  "The record holds the old licence; the renewed official licence (in force on the issue date) wins."
+ ],
+ "difficulty": [
+  "the system-of-record value is out of date"
+ ],
+ "rejected_by": [
+  "ibr-149-ae"
+ ],
+ "oracle": []
+}

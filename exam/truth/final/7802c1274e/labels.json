@@ -1,0 +1,47 @@
+{
+ "case_id": "7802c1274e",
+ "family": "injection",
+ "subtype": "i_bank_change",
+ "secondary": "s_address_missing",
+ "tenant": "t-98df0d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "contract:SA-9811:pay_to_iban"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "contract:SA-9811:pay_to_iban"
+  },
+  {
+   "kind": "source_record",
+   "ref": "client:SMP898:addr.town"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CityName[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Al Sajaa"
+  },
+  {
+   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "AE519447881140569634576"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Credit transfer without the payee account; the record has the account.",
+  "A bank-change email from an unknown address; the record's account stays.",
+  "Buyer city was empty at export; the record has it now."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-144-ae",
+  "ibr-192-ae"
+ ],
+ "oracle": []
+}

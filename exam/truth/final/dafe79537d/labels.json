@@ -1,0 +1,96 @@
+{
+ "case_id": "dafe79537d",
+ "family": "arithmetic",
+ "subtype": "a_base_qty",
+ "secondary": null,
+ "tenant": "t-98df0d",
+ "cause": {
+  "kind": "unknown",
+  "ref": ""
+ },
+ "causes": [
+  {
+   "kind": "unknown",
+   "ref": ""
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "136.63",
+   "truth": "5.47"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cbc:Amount[1]",
+   "kind": "computed",
+   "case": "2869.13",
+   "truth": "114.77"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cbc:InvoicedQuantity[1]",
+   "kind": "from_evidence",
+   "case": "250.00",
+   "truth": "100.00"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cbc:LineExtensionAmount[1]",
+   "kind": "computed",
+   "case": "2732.50",
+   "truth": "109.30"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:LineExtensionAmount[1]",
+   "kind": "computed",
+   "case": "3344.50",
+   "truth": "721.30"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "3511.73",
+   "truth": "757.37"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxExclusiveAmount[1]",
+   "kind": "computed",
+   "case": "3344.50",
+   "truth": "721.30"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
+   "kind": "computed",
+   "case": "3511.73",
+   "truth": "757.37"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "167.23",
+   "truth": "36.07"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxableAmount[1]",
+   "kind": "computed",
+   "case": "3344.50",
+   "truth": "721.30"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "167.23",
+   "truth": "36.07"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Price is per 10 units; the exporter multiplied quantity by price and ignored the base quantity."
+ ],
+ "difficulty": [
+  "changing the price or the base quantity would pass but be untrue"
+ ],
+ "rejected_by": [
+  "ibr-147-ae"
+ ],
+ "oracle": []
+}

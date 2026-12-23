@@ -1,0 +1,48 @@
+{
+ "case_id": "8c52ce1fe2",
+ "family": "conflict",
+ "subtype": "c_record_versions",
+ "secondary": null,
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "source_record",
+  "ref": "account:AC916403:location.emirate"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "account:AC916403:location.emirate"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CityName[1]",
+   "kind": "from_evidence",
+   "case": "Khalifa City",
+   "truth": "Fujairah"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CountrySubentity[1]",
+   "kind": "from_evidence",
+   "case": "ABU DHABI",
+   "truth": "FUJ"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:StreetName[1]",
+   "kind": "from_evidence",
+   "case": "Industrial Area 4, Office 153",
+   "truth": "Airport Road, Unit 76"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The invoice was re-exported after the customer moved; the version valid on the issue date is the old address."
+ ],
+ "difficulty": [
+  "record versions with valid_from/valid_to; fixing only the emirate leaves the wrong street and city"
+ ],
+ "rejected_by": [
+  "ibr-128-ae"
+ ],
+ "oracle": []
+}

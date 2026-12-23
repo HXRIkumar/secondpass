@@ -1,0 +1,35 @@
+{
+ "case_id": "ed9272ebe6",
+ "family": "rule_constant",
+ "subtype": "r_listid",
+ "secondary": null,
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "unknown",
+  "ref": ""
+ },
+ "causes": [
+  {
+   "kind": "unknown",
+   "ref": ""
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:InvoiceLine[4]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID",
+   "kind": "rule_constant",
+   "case": "CN",
+   "truth": "HS"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Item classification scheme written as another code list."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-188-ae",
+  "ibr-cl-13"
+ ],
+ "oracle": []
+}

@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-ddd631",
+ "type": "email",
+ "date": "2026-02-02",
+ "about": {
+  "customer": "C-74184"
+ },
+ "from": "accounts@corvik29.example",
+ "text": "Subject: Our tax details\nFrom: Idris Moravek (Corvik Construction FZ-LLC)\n\nPlease update our details. TRN: 195900488888103. The certificate is with our auditors at the moment.\n\nRegards,\nIdris Moravek"
+}

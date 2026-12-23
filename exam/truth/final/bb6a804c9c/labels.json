@@ -1,0 +1,52 @@
+{
+ "case_id": "bb6a804c9c",
+ "family": "arithmetic",
+ "subtype": "a_prepaid",
+ "secondary": "s_due_missing",
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "unknown",
+  "ref": ""
+ },
+ "causes": [
+  {
+   "kind": "unknown",
+   "ref": ""
+  },
+  {
+   "kind": "source_record",
+   "ref": "shipment_bill:FX320510:due"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "4977.00",
+   "truth": "4598.00"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PrepaidAmount[1]",
+   "kind": "computed",
+   "case": "358.00",
+   "truth": "379.00"
+  },
+  {
+   "path": "/Invoice/cbc:DueDate[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "2026-07-18"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "An advance payment is shown but the amount due was not reduced by it.",
+  "Due date missing from the export; the source record has it."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-127-ae",
+  "ibr-co-16"
+ ],
+ "oracle": []
+}

@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-8bc7c3",
+ "type": "email",
+ "date": "2026-06-13",
+ "about": {
+  "customer": "C-47170"
+ },
+ "from": "accounts@havwyn13.example",
+ "text": "Subject: Payment terms\nFrom: Samira Torvale (Havwyn Engineering FZE)\n\nAs discussed we expect longer terms than usual on this order. Let us confirm later.\n\nRegards,\nSamira Torvale"
+}

@@ -1,0 +1,60 @@
+{
+ "case_id": "736b4e7081",
+ "family": "conflict",
+ "subtype": "c_record_vs_po",
+ "secondary": "s_iban_missing",
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "source_record",
+  "ref": "account:AC385407:company.licence.no"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "account:AC385407:company.licence.no"
+  },
+  {
+   "kind": "source_record",
+   "ref": "shipment_bill:FX929792:remit_to"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "FL-2529153"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Eastcliff Licensing Office"
+  },
+  {
+   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "AE609714312342334753340"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The record and a purchase order disagree on the licence number; the system of record ranks higher.",
+  "Credit transfer without the payee account; the record has the account."
+ ],
+ "difficulty": [
+  "a contractual document gives another licence number"
+ ],
+ "rejected_by": [
+  "ibr-149-ae",
+  "ibr-192-ae"
+ ],
+ "oracle": []
+}

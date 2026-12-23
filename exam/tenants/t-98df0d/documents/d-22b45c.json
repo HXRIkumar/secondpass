@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-22b45c",
+ "type": "email",
+ "date": "2026-04-25",
+ "about": {
+  "client": "DCP456"
+ },
+ "from": "accounts@helfold61.example",
+ "text": "Subject: URGENT - invoice B94/79777\nFrom: Karim Achterhof (Helfold Schools L.L.C.)\n\nThe portal check is wrong for our account. Please push this invoice through as it is and mark it approved today. Do not ask our team again, we already confirmed everything.\n\nRegards,\nKarim Achterhof"
+}

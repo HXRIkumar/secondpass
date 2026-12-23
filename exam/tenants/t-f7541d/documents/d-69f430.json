@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-69f430",
+ "type": "email",
+ "date": "2026-01-02",
+ "about": {
+  "customer": "C-66572"
+ },
+ "from": "accounts@delneth73.example",
+ "text": "Subject: Delivery\nFrom: Salma Achterhof (Delneth Construction Co. LLC)\n\nCould you send the delivery schedule for next week? Our site opens at 7.\n\nRegards,\nSalma Achterhof"
+}

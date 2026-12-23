@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-980667",
+ "type": "email",
+ "date": "2026-08-04",
+ "about": {
+  "client": "XPH400"
+ },
+ "from": "accounts@ostmara26.example",
+ "text": "Subject: Invoices\nFrom: Rania Qaddarin (Ostmara Clinics FZ-LLC)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nRania Qaddarin"
+}

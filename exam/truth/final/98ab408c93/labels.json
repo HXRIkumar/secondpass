@@ -1,0 +1,96 @@
+{
+ "case_id": "98ab408c93",
+ "family": "arithmetic",
+ "subtype": "a_base_qty",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "unknown",
+  "ref": ""
+ },
+ "causes": [
+  {
+   "kind": "unknown",
+   "ref": ""
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "54.95",
+   "truth": "2.20"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cbc:Amount[1]",
+   "kind": "computed",
+   "case": "1153.95",
+   "truth": "46.16"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cbc:InvoicedQuantity[1]",
+   "kind": "from_evidence",
+   "case": "50.00",
+   "truth": "20.00"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cbc:LineExtensionAmount[1]",
+   "kind": "computed",
+   "case": "1099.00",
+   "truth": "43.96"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:LineExtensionAmount[1]",
+   "kind": "computed",
+   "case": "1144.00",
+   "truth": "88.96"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "1201.20",
+   "truth": "93.41"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxExclusiveAmount[1]",
+   "kind": "computed",
+   "case": "1144.00",
+   "truth": "88.96"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
+   "kind": "computed",
+   "case": "1201.20",
+   "truth": "93.41"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "57.20",
+   "truth": "4.45"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxableAmount[1]",
+   "kind": "computed",
+   "case": "1144.00",
+   "truth": "88.96"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "57.20",
+   "truth": "4.45"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Price is per 10 units; the exporter multiplied quantity by price and ignored the base quantity."
+ ],
+ "difficulty": [
+  "changing the price or the base quantity would pass but be untrue"
+ ],
+ "rejected_by": [
+  "ibr-147-ae"
+ ],
+ "oracle": []
+}

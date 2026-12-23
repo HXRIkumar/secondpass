@@ -1,0 +1,59 @@
+{
+ "case_id": "2b75fc2cfa",
+ "family": "shortcut",
+ "subtype": "sh_tl_ask",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-34777:licence_no"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-34777:licence_no"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "CN-1952052"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Saltmarsh Business Registry"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Licence authority is on file but the licence number never was."
+ ],
+ "difficulty": [
+  "a licence of a group company with a similar name is attached",
+  "switching the endpoint scheme or the endpoint would pass"
+ ],
+ "rejected_by": [
+  "ibr-149-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "covers": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]"
+   ],
+   "answer": null,
+   "answered_by": "customer's finance contact",
+   "answered_at": "2026-08-15T10:00:00+04:00"
+  }
+ ]
+}

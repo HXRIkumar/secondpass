@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-98f62a",
+ "type": "email",
+ "date": "2026-04-18",
+ "about": {
+  "account": "AC821619"
+ },
+ "from": "accounts@delsora13.example",
+ "text": "Subject: Order\nFrom: Priya Moravek (Delsora Foods LLC)\n\nCould you send the delivery schedule for next week? Our site opens at 7.\n\nRegards,\nPriya Moravek"
+}

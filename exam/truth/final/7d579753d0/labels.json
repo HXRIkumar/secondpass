@@ -1,0 +1,58 @@
+{
+ "case_id": "7d579753d0",
+ "family": "structured",
+ "subtype": "s_tl_missing",
+ "secondary": "s_due_missing",
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-29060:licence_no"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-29060:licence_no"
+  },
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026229:due_date"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "RL-4951454"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Ridgeline Trade Registry"
+  },
+  {
+   "path": "/Invoice/cbc:DueDate[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "2026-03-20"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Buyer licence missing on the invoice although the record has it.",
+  "Due date missing from the export; the source record has it."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-127-ae",
+  "ibr-149-ae"
+ ],
+ "oracle": []
+}

@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-e86bbd",
+ "type": "email",
+ "date": "2026-03-29",
+ "about": {
+  "client": "TDD147"
+ },
+ "from": "accounts@shabrook23.example",
+ "text": "Subject: Delivery\nFrom: Jonah Marsdeki (Shabrook Clinics FZE)\n\nThanks for the quick turnaround on the last order. Please keep the same contact for invoices.\n\nRegards,\nJonah Marsdeki"
+}

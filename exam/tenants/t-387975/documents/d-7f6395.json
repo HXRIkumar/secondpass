@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-7f6395",
+ "type": "credit_request",
+ "date": "2026-04-26",
+ "about": {
+  "shipment_bill": "FX512064",
+  "account": "AC862647"
+ },
+ "from": "accounts@yasvik37.example",
+ "text": "CREDIT REQUEST\nFrom: Yasvik Textiles L.L.C.\nWe request a credit against your invoice FX984808 dated 27 April 2026 for charges billed twice.\n"
+}

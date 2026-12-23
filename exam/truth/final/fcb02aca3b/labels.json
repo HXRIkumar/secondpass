@@ -1,0 +1,46 @@
+{
+ "case_id": "fcb02aca3b",
+ "family": "structured",
+ "subtype": "s_due_missing",
+ "secondary": "s_address_missing",
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "sales_invoice:SI-2026890:due_date"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026890:due_date"
+  },
+  {
+   "kind": "source_record",
+   "ref": "customer:C-85885:address.street"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:StreetName[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Al Nahda Street, Unit 11"
+  },
+  {
+   "path": "/Invoice/cbc:DueDate[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "2026-07-29"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Due date missing from the export; the source record has it.",
+  "Buyer street was empty at export; the record has it now."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-127-ae",
+  "ibr-144-ae"
+ ],
+ "oracle": []
+}

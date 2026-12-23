@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-e61b53",
+ "type": "customs_declaration",
+ "date": "2026-01-15",
+ "about": {
+  "sales_invoice": "SI-2026342",
+  "customer": "C-65523"
+ },
+ "from": "clearing agent",
+ "text": "CUSTOMS DECLARATION (copy)\nConsignee: Ebbmere Developments FZ-LLC\nInvoice: SI-2026342\nGoods:\n  PVC conduit 25 mm: HS 0721.24.85\n"
+}

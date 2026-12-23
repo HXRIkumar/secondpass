@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-0d9780",
+ "type": "customs_declaration",
+ "date": "2026-04-27",
+ "about": {
+  "billing_doc": "B10/92570",
+  "client": "VMZ880"
+ },
+ "from": "clearing agent",
+ "text": "CUSTOMS DECLARATION (copy)\nConsignee: Voneth Hospitality FZE\nInvoice: B10/92570\nGoods:\n  Bottled water cartons: HS 4757.68.82\n"
+}

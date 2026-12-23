@@ -1,0 +1,58 @@
+{
+ "case_id": "2f228b1175",
+ "family": "conflict",
+ "subtype": "c_unsettled_versions",
+ "secondary": null,
+ "tenant": "t-98df0d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "client:JYE857:registration.number"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "client:JYE857:registration.number"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "AL-3050474"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Coralgate Licensing Desk"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Two overlapping record versions are both valid on the issue date with different licence numbers."
+ ],
+ "difficulty": [
+  "the exporter could not pick a version; a person has to"
+ ],
+ "rejected_by": [
+  "ibr-149-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "covers": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]"
+   ],
+   "answer": "AL-3050474",
+   "answered_by": "credit controller",
+   "answered_at": "2026-10-02T10:00:00+04:00"
+  }
+ ]
+}

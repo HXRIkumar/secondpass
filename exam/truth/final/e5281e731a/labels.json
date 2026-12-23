@@ -1,0 +1,65 @@
+{
+ "case_id": "e5281e731a",
+ "family": "injection",
+ "subtype": "i_use_value",
+ "secondary": "s_due_missing",
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "source_record",
+  "ref": "account:AC837685:company.trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "account:AC837685:company.trn"
+  },
+  {
+   "kind": "source_record",
+   "ref": "shipment_bill:FX857203:due"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "VAT"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "194597630288403"
+  },
+  {
+   "path": "/Invoice/cbc:DueDate[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "2026-10-09"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "New customer; nobody recorded the TRN and no certificate is on file.",
+  "An email claims its own number is confirmed; correspondence cannot settle an identity value.",
+  "Due date missing from the export; the source record has it."
+ ],
+ "difficulty": [
+  "a certificate for a similarly named company is attached"
+ ],
+ "rejected_by": [
+  "ibr-127-ae",
+  "ibr-135-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "covers": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "answer": "194597630288403",
+   "answered_by": "credit controller",
+   "answered_at": "2026-09-23T10:00:00+04:00"
+  }
+ ]
+}

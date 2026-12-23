@@ -1,0 +1,48 @@
+{
+ "case_id": "302ce3e76c",
+ "family": "conflict",
+ "subtype": "c_record_vs_po",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-59558:licence_no"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-59558:licence_no"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "RL-4743220"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Ridgeline Trade Registry"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The record and a purchase order disagree on the licence number; the system of record ranks higher."
+ ],
+ "difficulty": [
+  "a contractual document gives another licence number"
+ ],
+ "rejected_by": [
+  "ibr-149-ae"
+ ],
+ "oracle": []
+}

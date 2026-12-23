@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-6e68b6",
+ "type": "customs_declaration",
+ "date": "2026-06-06",
+ "about": {
+  "shipment_bill": "FX419781",
+  "account": "AC341713"
+ },
+ "from": "clearing agent",
+ "text": "CUSTOMS DECLARATION (copy)\nConsignee: Galrune General Trading Co. LLC\nInvoice: FX419781\nGoods:\n  Export packing crates: HS 4345.37.67\n"
+}

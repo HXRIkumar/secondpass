@@ -1,0 +1,34 @@
+{
+ "case_id": "576b7f16a9",
+ "family": "structured",
+ "subtype": "s_address_missing",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-31790:address.city"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-31790:address.city"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CityName[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Ras Al Khaimah"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Buyer city was empty at export; the record has it now."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-144-ae"
+ ],
+ "oracle": []
+}

@@ -1,0 +1,54 @@
+{
+ "case_id": "0fabbe862f",
+ "family": "document",
+ "subtype": "d_cn_ref_request",
+ "secondary": "s_iban_missing",
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "source_record",
+  "ref": "shipment_bill:FX512064:credit.orig_ref"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "shipment_bill:FX512064:credit.orig_ref"
+  },
+  {
+   "kind": "source_record",
+   "ref": "shipment_bill:FX512064:remit_to"
+  }
+ ],
+ "values": [
+  {
+   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "FX984808"
+  },
+  {
+   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "2026-04-27"
+  },
+  {
+   "path": "/CreditNote/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "AE609714312342334753340"
+  }
+ ],
+ "evidence": [
+  "d-7f6395"
+ ],
+ "notes": [
+  "The credit record lacks the original invoice; the customer's credit request names it.",
+  "Credit transfer without the payee account; the record has the account."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-055-ae",
+  "ibr-192-ae"
+ ],
+ "oracle": []
+}

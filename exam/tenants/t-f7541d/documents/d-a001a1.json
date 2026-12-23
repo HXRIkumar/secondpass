@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-a001a1",
+ "type": "email",
+ "date": "2026-10-24",
+ "about": {
+  "customer": "C-92062"
+ },
+ "from": "accounts@vellix35.example",
+ "text": "Subject: Our tax details\nFrom: Rania Rashwin (Vellix Building Works LLC)\n\nHi, for your records our tax number is 12797 97722 67103. Please use it on the next invoice.\n\nRegards,\nRania Rashwin"
+}

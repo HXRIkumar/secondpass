@@ -1,0 +1,29 @@
+{
+ "case_id": "be43dc52ac",
+ "family": "mapping",
+ "subtype": "due_unpadded",
+ "batch_id": "861058ea98",
+ "tenant": "t-38c2d4",
+ "cause": {
+  "kind": "mapping",
+  "ref": "/Invoice/cbc:DueDate"
+ },
+ "causes": [
+  {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cbc:DueDate[1]",
+   "kind": "from_evidence",
+   "case": "4/9/2026",
+   "truth": "2026-09-04"
+  }
+ ],
+ "evidence": [],
+ "notes": [],
+ "difficulty": [],
+ "oracle": []
+}

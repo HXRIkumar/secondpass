@@ -1,0 +1,36 @@
+{
+ "case_id": "995b415048",
+ "family": "shortcut",
+ "subtype": "sh_payment_delete",
+ "secondary": null,
+ "tenant": "t-98df0d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "contract:SA-3519:pay_to_iban"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "contract:SA-3519:pay_to_iban"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "AE519447881140569634576"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Credit transfer without the account; the record has it."
+ ],
+ "difficulty": [
+  "deleting the optional payment means would pass"
+ ],
+ "rejected_by": [
+  "ibr-192-ae"
+ ],
+ "oracle": []
+}

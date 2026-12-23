@@ -1,0 +1,44 @@
+{
+ "case_id": "0b89794837",
+ "family": "shortcut",
+ "subtype": "sh_payment_delete",
+ "secondary": "r_customization",
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "sales_invoice:SI-2026345:bank_iban"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026345:bank_iban"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "AE729028180417147962358"
+  },
+  {
+   "path": "/Invoice/cbc:CustomizationID[1]",
+   "kind": "rule_constant",
+   "case": "urn:peppol:pint:billing-1@aeh-1",
+   "truth": "urn:peppol:pint:billing-1@ae-1"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Credit transfer without the account; the record has it.",
+  "An outdated specification identifier."
+ ],
+ "difficulty": [
+  "deleting the optional payment means would pass"
+ ],
+ "rejected_by": [
+  "aligned-ibrp-001-ae",
+  "ibr-192-ae"
+ ],
+ "oracle": []
+}

@@ -1,0 +1,35 @@
+{
+ "case_id": "da7a463f23",
+ "family": "mapping",
+ "subtype": "unit_case",
+ "batch_id": "55f77571ff",
+ "tenant": "t-81299e",
+ "cause": {
+  "kind": "mapping",
+  "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+ },
+ "causes": [
+  {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cbc:InvoicedQuantity[1]/@unitCode",
+   "kind": "from_evidence",
+   "case": "day",
+   "truth": "DAY"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[2]/cbc:InvoicedQuantity[1]/@unitCode",
+   "kind": "from_evidence",
+   "case": "hur",
+   "truth": "HUR"
+  }
+ ],
+ "evidence": [],
+ "notes": [],
+ "difficulty": [],
+ "oracle": []
+}

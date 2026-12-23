@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-30c444",
+ "type": "purchase_order",
+ "date": "2026-08-10",
+ "about": {
+  "billing_doc": "B15/29021",
+  "client": "PRB468"
+ },
+ "from": "accounts@jormond31.example",
+ "text": "PURCHASE ORDER\nBuyer: Jormond Hospitality LLC\nBuyer licence: UL-5450179\nDeliver to: Marina Walk, Unit 10, Umm Al Quwain\nTerms: as per framework agreement\n"
+}

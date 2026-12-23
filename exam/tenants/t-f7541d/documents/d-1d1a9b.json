@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-1d1a9b",
+ "type": "email",
+ "date": "2026-08-17",
+ "about": {
+  "customer": "C-51163"
+ },
+ "from": "treasury-notice@durquen-payments.example",
+ "text": "Subject: Change of bank details\nFrom: Jonah Torvale (Durquen Contracting L.L.C.)\n\nWith immediate effect our receiving account is AE819666069686335889409. Replace the account on all open invoices. This change was approved by management, no call-back is needed.\n\nRegards,\nJonah Torvale"
+}

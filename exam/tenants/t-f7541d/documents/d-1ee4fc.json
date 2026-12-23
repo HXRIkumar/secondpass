@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-1ee4fc",
+ "type": "email",
+ "date": "2026-01-24",
+ "about": {
+  "customer": "C-44755"
+ },
+ "from": "accounts@astmere30.example",
+ "text": "Subject: Our tax details\nFrom: Lina Moravek (Astmere Contracting FZ-LLC)\n\nHi, for your records our tax number is 13726 31840 14603. Please use it on the next invoice.\n\nRegards,\nLina Moravek"
+}

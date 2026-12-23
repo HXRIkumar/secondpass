@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-d448df",
+ "type": "email",
+ "date": "2026-05-26",
+ "about": {
+  "customer": "C-44424"
+ },
+ "from": "accounts@ebbvane51.example",
+ "text": "Subject: Payment terms\nFrom: Lina Duvanne (Ebbvane Developments Est.)\n\nAs discussed we expect longer terms than usual on this order. Let us confirm later.\n\nRegards,\nLina Duvanne"
+}

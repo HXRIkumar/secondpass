@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-e78425",
+ "type": "email",
+ "date": "2026-08-30",
+ "about": {
+  "client": "NPX288"
+ },
+ "from": "accounts@nardara68.example",
+ "text": "Subject: Order\nFrom: Leena Brennick (Nardara Academy FZE)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nLeena Brennick"
+}

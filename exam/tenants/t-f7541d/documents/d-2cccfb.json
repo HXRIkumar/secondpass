@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-2cccfb",
+ "type": "email",
+ "date": "2026-08-07",
+ "about": {
+  "customer": "C-69057"
+ },
+ "from": "accounts@beltisso74.example",
+ "text": "Subject: Invoices\nFrom: Salma Ostrava (Beltisso Group Fit-Out Est.)\n\nCan you confirm the quantities on the last delivery note? Our store team counted one short.\n\nRegards,\nSalma Ostrava"
+}

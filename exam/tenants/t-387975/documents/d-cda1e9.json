@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-cda1e9",
+ "type": "purchase_order",
+ "date": "2026-05-04",
+ "about": {
+  "shipment_bill": "FX929792",
+  "account": "AC385407"
+ },
+ "from": "accounts@brinmere97.example",
+ "text": "PURCHASE ORDER\nBuyer: Brinmere General Trading Co. LLC\nBuyer licence: FL-6883832\nDeliver to: Airport Road, Unit 68, Fujairah\nTerms: as per framework agreement\n"
+}

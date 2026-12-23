@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-b80852",
+ "type": "credit_request",
+ "date": "2026-01-06",
+ "about": {
+  "shipment_bill": "FX447308",
+  "account": "AC797201"
+ },
+ "from": "accounts@locari57.example",
+ "text": "CREDIT REQUEST\nFrom: Locari General Trading LLC\nWe request a credit against your invoice FX865811 dated 7 December 2025 for charges billed twice.\n"
+}

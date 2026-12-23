@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-df1198",
+ "type": "email",
+ "date": "2026-06-18",
+ "about": {
+  "customer": "C-50470"
+ },
+ "from": "accounts@brinzel10.example",
+ "text": "Subject: Invoices\nFrom: Jonah Sennabi (Brinzel Construction LLC)\n\nCan you confirm the quantities on the last delivery note? Our store team counted one short.\n\nRegards,\nJonah Sennabi"
+}
