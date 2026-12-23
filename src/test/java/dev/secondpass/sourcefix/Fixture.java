@@ -582,9 +582,15 @@ final class Fixture {
                 }
                 planted.add(new Planted(issue, dateCases, entry(good, ISSUE), null, false));
                 planted.add(new Planted(new Cause("mapping", COUNTRY), omanCases, null, null, true));
+                // Two kinds of edit after export: a changed payable amount and a changed type code. Each is one unknown group.
+                Set<String> amount = new LinkedHashSet<>(), typeCode = new LinkedHashSet<>();
+                int k = 0;
                 for (String id : editedIds) {
-                    if (cases.contains(id)) planted.add(new Planted(new Cause("unknown", null), Set.of(id), null, null, true));
+                    if (cases.contains(id)) (k % 2 == 0 ? amount : typeCode).add(id);
+                    k++;
                 }
+                planted.add(new Planted(new Cause("unknown", null), amount, null, null, true));
+                planted.add(new Planted(new Cause("unknown", null), typeCode, null, null, true));
             }
         }
         return new Scenario(fault, dir.resolve("tenant"), batch, current, previous, planted, wrongHistory, history);
