@@ -190,4 +190,50 @@ class CheckerTest {
         assertFalse(r.verdicts().get(0).accepted());
         assertFalse(r.report().passes());
     }
+
+    @Test
+    void ofTwoAllowedValuesTheOneTheInvoiceAlreadyHalfSaysWins() {
+        List<String> allowed = List.of("urn:example:billing-1@xx-1", "urn:example:selfbilling-1@xx-1");
+        assertEquals("urn:example:billing-1@xx-1", Checker.nearest("urn:example:billing-1", allowed));
+        assertEquals("urn:example:billing-1@xx-1", Checker.nearest("urn:other:network:billing:01", allowed));
+        assertEquals("380", Checker.nearest("381", List.of("380", "480")));
+    }
+
+    @Test
+    void noAllowedValueIsChosenWhenNoneStandsOut() {
+        assertEquals(null, Checker.nearest("X", List.of("S", "Z", "E")), "equally far");
+        assertEquals(null, Checker.nearest("999", List.of("380", "480")), "more than a slip away");
+        assertEquals(null, Checker.nearest("", List.of("380", "480")), "nothing written");
+        assertEquals(null, Checker.nearest("hello", List.of("urn:a:billing", "urn:a:selfbilling:x")), "no shared word");
+    }
+
+    @Test
+    void oneKeystrokeUsesOnlyWhatWasTyped() {
+        assertEquals(java.util.Set.of("00000000", "0000000000"), Checker.oneKeystroke("000000000"));
+        assertTrue(Checker.oneKeystroke("12").containsAll(List.of("1", "2", "11", "22", "112", "122", "212", "121")));
+        assertFalse(Checker.oneKeystroke("12").contains("13"), "a character nobody typed is never introduced");
+        assertTrue(Checker.oneKeystroke("12345678901234567").isEmpty(), "long values are not searched");
+    }
+
+    @Test
+    void aChangeThatOnlyMovesTheInvoiceOutOfARulesReachIsNotAFix() throws IOException {
+        String scheme = "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cbc:EndpointID[1]/@schemeID";
+        String xml = Fixture.buyerWithoutTaxNumber();
+        InvoiceDoc lie = InvoiceDoc.parse(xml.getBytes(StandardCharsets.UTF_8));
+        lie.set(scheme, "0230");
+        assertTrue(Fixture.validator().validate(Fixture.PACK, Fixture.VERSION, lie).passes(), "the official check alone accepts the one-digit change");
+
+        var r = check("", xml, Op.set(scheme, "0230", Proof.rule("ibr-135-ae")));
+        assertFalse(r.verdicts().get(0).accepted());
+        assertTrue(r.verdicts().get(0).reason().contains("goes quiet"), r.verdicts().get(0).reason());
+        assertEquals("0235", r.doc().get(scheme));
+        assertFalse(r.report().passes());
+    }
+
+    @Test
+    void aRuleIsAboutOneValueOnlyWhenItNamesNothingElse() {
+        assertTrue(Checker.aboutOnly("matches(cbc:ProfileExecutionID, '^[01]{8}$')", "/Invoice/cbc:ProfileExecutionID[1]"));
+        assertFalse(Checker.aboutOnly("cbc:EndpointID/@schemeID = '0235' and cac:PartyTaxScheme/cbc:CompanyID",
+                "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cbc:EndpointID[1]/@schemeID"));
+    }
 }

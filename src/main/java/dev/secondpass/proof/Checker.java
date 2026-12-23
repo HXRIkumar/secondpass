@@ -1,6 +1,7 @@
 package dev.secondpass.proof;
 
 import dev.secondpass.doc.InvoiceDoc;
+import dev.secondpass.doc.Locations;
 import dev.secondpass.rules.Finding;
 import dev.secondpass.rules.Report;
 import dev.secondpass.rules.Validator;
@@ -192,7 +193,9 @@ public final class Checker {
             return Values.same(m.value(), op.value()) ? yes("mapping_constant") : no("The mapping fixes this field to " + m.value() + ".");
         }
         if (!m.ref().equals(p.source())) return no("The mapping feeds this field from " + m.ref() + ", not from " + p.source() + ".");
-        if (m.error() == null && m.value() != null && Values.same(m.value(), op.value())) return yes("record");
+        if (m.error() == null && m.value() != null && Values.same(m.value(), op.value())) {
+            return yes("record");
+        }
 
         InvoiceDoc base = without(original, live, op);
         Set<String> before = fatal(validate(base));
@@ -210,6 +213,26 @@ public final class Checker {
         if (m == null) return new OffMap.Found(null, null, null, "The mapping does not feed this field.");
         Set<String> before = fatal(validate(base));
         return OffMap.unique(ev, m, v -> improves(base, Op.set(path, v, null), v, before));
+    }
+
+    /**
+     * True when the rule still fails with a meaningless value written here. A rule that goes quiet instead only
+     * uses this value to decide whether it applies, and "fixing" it is a way out of the rule, not a correction.
+     */
+    public boolean constrains(InvoiceDoc base, String path, String ruleId) {
+        Set<String> after = after(base, path, DECOY);
+        return after != null && after.stream().anyMatch(k -> k.startsWith(ruleId + "@"));
+    }
+
+    private static final Pattern NAMED = Pattern.compile("(?:c[ab]c:|@)([A-Za-z]+)");
+
+    /** True when a rule's test looks at this one value and at nothing else in the invoice. */
+    public static boolean aboutOnly(String test, String path) {
+        if (test == null) return false;
+        String leaf = path.substring(path.lastIndexOf('/') + 1).replaceAll("\\[\\d+]", "").replaceAll("^(c[ab]c:|@)", "");
+        Matcher m = NAMED.matcher(test);
+        while (m.find()) if (!m.group(1).equals(leaf)) return false;
+        return true;
     }
 
     /** A value that means nothing. Rules that accept it say nothing about what belongs in its place. */
@@ -325,8 +348,99 @@ public final class Checker {
             if (lit.isBlank()) continue;
             out.add(lit.strip());
             for (String part : lit.strip().split("\\s+")) out.add(part);
+            Matcher plain = ANCHORED.matcher(lit.strip());
+            if (plain.matches()) out.add(plain.group(1));
         }
         return out;
+    }
+
+    /** A pattern that is only a fixed beginning: the beginning itself is a value that matches it. */
+    private static final Pattern ANCHORED = Pattern.compile("\\^([A-Za-z0-9:_@-]+)\\$?");
+
+    /**
+     * True when writing the value removes at least one failure, adds none, and leaves no failure sitting on the
+     * value itself. A fixed value that quiets one rule while another still rejects the same field settles nothing.
+     */
+    public boolean settles(InvoiceDoc base, String path, String value, Set<String> before) {
+        InvoiceDoc trial = trial(base, path, value);
+        if (trial == null) return false;
+        Report report = validate(trial);
+        Set<String> after = fatal(report);
+        if (!before.containsAll(after) || after.size() >= before.size()) return false;
+        String element = InvoiceDoc.elementOf(path);
+        return report.findings().stream().noneMatch(f -> f.fatal() && element.equals(Locations.address(f.location())));
+    }
+
+    /**
+     * Of several values the rules allow, the one that keeps the most of what the invoice already says: it adds
+     * the fewest words the invoice did not use, and among those it is at most two keystrokes away and strictly
+     * closer than the rest. Null when nothing is written there or no single value stands out.
+     */
+    public static String nearest(String current, List<String> allowed) {
+        if (current == null || current.isBlank() || allowed.isEmpty()) return null;
+        String now = current.strip();
+        Set<String> said = words(now);
+        int fewest = allowed.stream().mapToInt(a -> added(a, said)).min().getAsInt();
+        List<String> least = allowed.stream().filter(a -> added(a, said) == fewest).toList();
+        if (least.size() == 1 && least.size() < allowed.size()) {
+            // It must share a real word with what was written, or "adds least" says nothing.
+            boolean shares = words(least.get(0)).stream().anyMatch(w -> w.length() >= 3 && said.contains(w));
+            return shares ? least.get(0) : null;
+        }
+        String best = null;
+        int bestDistance = Integer.MAX_VALUE;
+        boolean tie = false;
+        for (String a : least) {
+            int d = distance(now, a);
+            if (d < bestDistance) { best = a; bestDistance = d; tie = false; }
+            else if (d == bestDistance) tie = true;
+        }
+        return tie || bestDistance > 2 ? null : best;
+    }
+
+    private static Set<String> words(String value) {
+        Set<String> out = new LinkedHashSet<>();
+        for (String w : value.toLowerCase(java.util.Locale.ROOT).split("[^a-z0-9]+")) if (!w.isEmpty()) out.add(w);
+        return out;
+    }
+
+    private static int added(String candidate, Set<String> said) {
+        return (int) words(candidate).stream().filter(w -> !said.contains(w)).count();
+    }
+
+    /**
+     * Every value one keystroke away from the current one (a character dropped, or one of its own characters
+     * typed again or in place of another). Used when a rule names no value: if exactly one of these passes,
+     * the slip and its repair are both known.
+     */
+    public static Set<String> oneKeystroke(String current) {
+        Set<String> out = new LinkedHashSet<>();
+        if (current == null || current.isBlank() || current.length() > 16) return out;
+        Set<Character> own = new LinkedHashSet<>();
+        for (char c : current.toCharArray()) own.add(c);
+        for (int i = 0; i < current.length(); i++) {
+            out.add(current.substring(0, i) + current.substring(i + 1));
+            for (char c : own) out.add(current.substring(0, i) + c + current.substring(i + 1));
+        }
+        for (int i = 0; i <= current.length(); i++) for (char c : own) out.add(current.substring(0, i) + c + current.substring(i));
+        out.remove(current);
+        out.remove("");
+        return out.size() > 120 ? new LinkedHashSet<>() : out;
+    }
+
+    private static int distance(String a, String b) {
+        int[] row = new int[b.length() + 1];
+        for (int j = 0; j <= b.length(); j++) row[j] = j;
+        for (int i = 1; i <= a.length(); i++) {
+            int diagonal = row[0];
+            row[0] = i;
+            for (int j = 1; j <= b.length(); j++) {
+                int above = row[j];
+                row[j] = Math.min(Math.min(row[j] + 1, row[j - 1] + 1), diagonal + (a.charAt(i - 1) == b.charAt(j - 1) ? 0 : 1));
+                diagonal = above;
+            }
+        }
+        return row[b.length()];
     }
 
     private String[] rule(Op op, InvoiceDoc original, InvoiceDoc doc, Report report, List<Op> live) {
@@ -343,16 +457,35 @@ public final class Checker {
             fired = probe(base, op.path(), before).stream().filter(f -> f.ruleId().equals(id)).toList();
             if (fired.isEmpty()) return no("Rule " + id + " does not fail on this invoice, with or without a value here.");
         }
+        if (base.exists(op.path()) && !constrains(base, op.path(), id)) {
+            return no("Rule " + id + " goes quiet when anything else is written here, so it does not say what belongs here. "
+                    + "Changing this value would only move the invoice out of the rule's reach.");
+        }
         Set<String> candidates = new LinkedHashSet<>();
         for (Finding f : fired) candidates.addAll(literals(f.test()));
         List<String> working = new ArrayList<>();
         for (String c : candidates) {
             if (working.stream().anyMatch(w -> Values.same(w, c))) continue;
-            if (improves(base, op, c, before)) working.add(c);
+            if (settles(base, op.path(), c, before)) working.add(c);
         }
-        if (working.size() != 1) {
-            return no(working.isEmpty() ? "No value named by rule " + id + " makes it pass here."
-                    : "Rule " + id + " allows " + working.size() + " values here (" + working + "), so the rule does not decide it.");
+        if (working.isEmpty()) {
+            // The rule names no value that works. One slip of the keyboard is still provable: of all values one
+            // keystroke from what is written, exactly one passes.
+            if (fired.stream().anyMatch(f -> !aboutOnly(f.test(), op.path()))) {
+                return no("No value named by rule " + id + " makes it pass here, and the rule weighs this value against others.");
+            }
+            List<String> repairs = oneKeystroke(base.get(op.path())).stream().filter(c -> settles(base, op.path(), c, before)).toList();
+            if (repairs.size() == 1 && Values.same(repairs.get(0), op.value())) return yes("rule_one_keystroke");
+            return no(repairs.size() > 1 ? "More than one value a keystroke away passes rule " + id + " (" + repairs + ")."
+                    : "No value named by rule " + id + " makes it pass here.");
+        }
+        if (working.size() > 1) {
+            // Several values are allowed. The invoice already said something there: the allowed value it is
+            // closest to keeps what was written, and only when no other is as close.
+            String near = nearest(base.get(op.path()), working);
+            if (near == null) return no("Rule " + id + " allows " + working.size() + " values here (" + working + "), so the rule does not decide it.");
+            if (!Values.same(near, op.value())) return no("Of the values rule " + id + " allows, " + near + " is closest to what the invoice says.");
+            return yes("rule_nearest");
         }
         if (!Values.same(working.get(0), op.value())) return no("Rule " + id + " leaves only " + working.get(0) + ".");
         return yes("rule");
