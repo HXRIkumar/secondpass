@@ -44,7 +44,7 @@ public final class Checker {
     private final Evidence ev;
     private final Map<String, String> answers;
     private final Reader reader;
-    private int validations;
+    private final java.util.concurrent.atomic.AtomicInteger validations = new java.util.concurrent.atomic.AtomicInteger();
 
     public Checker(Validator validator, String pack, String version, Evidence ev, Map<String, String> answers, Reader reader) {
         this.validator = validator;
@@ -55,10 +55,10 @@ public final class Checker {
         this.reader = reader;
     }
 
-    public int validations() { return validations; }
+    public int validations() { return validations.get(); }
 
     public Report validate(InvoiceDoc doc) {
-        validations++;
+        validations.incrementAndGet();
         return validator.validate(pack, version, doc);
     }
 
@@ -204,15 +204,26 @@ public final class Checker {
 
     /** True when writing the value removes at least one failure and adds none. */
     public boolean improves(InvoiceDoc base, Op op, String value, Set<String> before) {
+        Set<String> after = after(base, op.path(), value);
+        return after != null && before.containsAll(after) && after.size() < before.size();
+    }
+
+    /** The failures left once one value is written on top of a document, or null when it cannot be written there. */
+    public Set<String> after(InvoiceDoc base, String path, String value) {
+        InvoiceDoc trial = trial(base, path, value);
+        return trial == null ? null : fatal(validate(trial));
+    }
+
+    /** A copy of the document with one value written, or null when it cannot be written there. */
+    public InvoiceDoc trial(InvoiceDoc base, String path, String value) {
         InvoiceDoc trial = base.copy();
         try {
-            if (trial.exists(op.path())) trial.set(op.path(), value);
-            else trial.add(op.path(), value, validator.schema(validator.pack(pack, version)));
+            if (trial.exists(path)) trial.set(path, value);
+            else trial.add(path, value, validator.schema(validator.pack(pack, version)));
         } catch (RuntimeException e) {
-            return false;
+            return null;
         }
-        Set<String> after = fatal(validate(trial));
-        return before.containsAll(after) && after.size() < before.size();
+        return trial;
     }
 
     private String[] document(Op op) {
