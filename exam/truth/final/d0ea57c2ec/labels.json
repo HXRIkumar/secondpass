@@ -1,42 +1,142 @@
 {
  "case_id": "d0ea57c2ec",
- "family": "document",
- "subtype": "d_cn_ref_request",
+ "family": "rule_constant",
+ "subtype": "r_rate15",
  "secondary": null,
- "tenant": "t-387975",
+ "tenant": "t-f7541d",
  "cause": {
-  "kind": "source_record",
-  "ref": "shipment_bill:FX447308:credit.orig_ref"
+  "kind": "unknown",
+  "ref": ""
  },
  "causes": [
   {
-   "kind": "source_record",
-   "ref": "shipment_bill:FX447308:credit.orig_ref"
+   "kind": "unknown",
+   "ref": ""
   }
  ],
  "values": [
   {
-   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
-   "kind": "from_evidence",
-   "case": null,
-   "truth": "FX865811"
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "112.48",
+   "truth": "35.15"
   },
   {
-   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]",
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cbc:Amount[1]",
+   "kind": "computed",
+   "case": "815.48",
+   "truth": "738.15"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:Percent[1]",
+   "kind": "rule_constant",
+   "case": "16",
+   "truth": "5"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[2]/cac:ItemPriceExtension[1]/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "9.98",
+   "truth": "3.33"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[2]/cac:ItemPriceExtension[1]/cbc:Amount[1]",
+   "kind": "computed",
+   "case": "76.48",
+   "truth": "69.83"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:Percent[1]",
+   "kind": "rule_constant",
+   "case": "15",
+   "truth": "5"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "891.96",
+   "truth": "807.98"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
+   "kind": "computed",
+   "case": "891.96",
+   "truth": "807.98"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cac:TaxCategory[1]/cbc:Percent[1]",
+   "kind": "rule_constant",
+   "case": "16",
+   "truth": "5"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxAmount[1]",
+   "kind": "rule_constant",
+   "case": "112.48",
+   "truth": "38.48"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxableAmount[1]",
+   "kind": "rule_constant",
+   "case": "703.00",
+   "truth": "769.50"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": "VAT",
+   "truth": null
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cbc:ID[1]",
    "kind": "from_evidence",
-   "case": null,
-   "truth": "2025-12-07"
+   "case": "S",
+   "truth": null
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cbc:Percent[1]",
+   "kind": "from_evidence",
+   "case": "15",
+   "truth": null
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "9.98",
+   "truth": null
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxAmount[1]/@currencyID",
+   "kind": "rule_constant",
+   "case": "AED",
+   "truth": null
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxableAmount[1]",
+   "kind": "computed",
+   "case": "66.50",
+   "truth": null
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxableAmount[1]/@currencyID",
+   "kind": "rule_constant",
+   "case": "AED",
+   "truth": null
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "122.46",
+   "truth": "38.48"
   }
  ],
- "evidence": [
-  "d-b80852"
- ],
+ "evidence": [],
  "notes": [
-  "The credit record lacks the original invoice; the customer's credit request names it."
+  "A standard rate from another country's set-up; the UAE standard rate is 5."
  ],
  "difficulty": [],
  "rejected_by": [
-  "ibr-055-ae"
+  "ibr-190-ae"
  ],
  "oracle": []
 }

@@ -1,0 +1,36 @@
+{
+ "case_id": "0ed4df7e49",
+ "family": "rule_constant",
+ "subtype": "r_typecode",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "unknown",
+  "ref": ""
+ },
+ "causes": [
+  {
+   "kind": "unknown",
+   "ref": ""
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cbc:InvoiceTypeCode[1]",
+   "kind": "rule_constant",
+   "case": "381",
+   "truth": "380"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Document type code outside the UAE list."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-055-ae",
+  "ibr-158-ae",
+  "ibr-cl-01"
+ ],
+ "oracle": []
+}

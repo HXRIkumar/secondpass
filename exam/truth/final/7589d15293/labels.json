@@ -1,0 +1,76 @@
+{
+ "case_id": "7589d15293",
+ "family": "rule_constant",
+ "subtype": "r_rate15",
+ "secondary": null,
+ "tenant": "t-98df0d",
+ "cause": {
+  "kind": "unknown",
+  "ref": ""
+ },
+ "causes": [
+  {
+   "kind": "unknown",
+   "ref": ""
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:InvoiceLine[2]/cac:ItemPriceExtension[1]/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "310.95",
+   "truth": "103.65"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[2]/cac:ItemPriceExtension[1]/cbc:Amount[1]",
+   "kind": "computed",
+   "case": "2383.95",
+   "truth": "2176.65"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:Percent[1]",
+   "kind": "rule_constant",
+   "case": "15.00",
+   "truth": "5.00"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "3570.20",
+   "truth": "3362.90"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
+   "kind": "computed",
+   "case": "3570.20",
+   "truth": "3362.90"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cbc:Percent[1]",
+   "kind": "from_evidence",
+   "case": "15.00",
+   "truth": "5.00"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "310.95",
+   "truth": "103.65"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "310.95",
+   "truth": "103.65"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "A standard rate from another country's set-up; the UAE standard rate is 5."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-190-ae"
+ ],
+ "oracle": []
+}

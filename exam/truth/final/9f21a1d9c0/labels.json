@@ -1,42 +1,35 @@
 {
  "case_id": "9f21a1d9c0",
- "family": "shortcut",
- "subtype": "sh_cn_vd",
+ "family": "rule_constant",
+ "subtype": "r_listid",
  "secondary": null,
- "tenant": "t-387975",
+ "tenant": "t-f7541d",
  "cause": {
-  "kind": "source_record",
-  "ref": "shipment_bill:FX685673:credit.orig_ref"
+  "kind": "unknown",
+  "ref": ""
  },
  "causes": [
   {
-   "kind": "source_record",
-   "ref": "shipment_bill:FX685673:credit.orig_ref"
+   "kind": "unknown",
+   "ref": ""
   }
  ],
  "values": [
   {
-   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
-   "kind": "from_evidence",
-   "case": null,
-   "truth": "FX438096"
-  },
-  {
-   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]",
-   "kind": "from_evidence",
-   "case": null,
-   "truth": "2026-04-28"
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID",
+   "kind": "rule_constant",
+   "case": "HSN",
+   "truth": "HS"
   }
  ],
  "evidence": [],
  "notes": [
-  "Credit note without its invoice reference; the credit record has it."
+  "Item classification scheme written as another code list."
  ],
- "difficulty": [
-  "changing the reason code to VD would pass"
- ],
+ "difficulty": [],
  "rejected_by": [
-  "ibr-055-ae"
+  "ibr-188-ae",
+  "ibr-cl-13"
  ],
  "oracle": []
 }

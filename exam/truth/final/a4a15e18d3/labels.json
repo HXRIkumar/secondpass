@@ -1,51 +1,62 @@
 {
  "case_id": "a4a15e18d3",
  "family": "missing_fact",
- "subtype": "m_cn_ref",
- "secondary": null,
- "tenant": "t-387975",
+ "subtype": "m_trn",
+ "secondary": "s_iban_missing",
+ "tenant": "t-f7541d",
  "cause": {
   "kind": "source_record",
-  "ref": "shipment_bill:FX958432:credit.orig_ref"
+  "ref": "customer:C-27880:trn"
  },
  "causes": [
   {
    "kind": "source_record",
-   "ref": "shipment_bill:FX958432:credit.orig_ref"
+   "ref": "customer:C-27880:trn"
+  },
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026612:bank_iban"
   }
  ],
  "values": [
   {
-   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
-   "kind": "ask_human",
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
    "case": null,
-   "truth": "FX352122"
+   "truth": "VAT"
   },
   {
-   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]",
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
    "kind": "ask_human",
    "case": null,
-   "truth": "2026-09-19"
+   "truth": "177414215283603"
+  },
+  {
+   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "AE729028180417147962358"
   }
  ],
  "evidence": [],
  "notes": [
-  "The credit was raised without the invoice it corrects; the customer has several candidates."
+  "New customer; nobody recorded the TRN and no certificate is on file.",
+  "Credit transfer without the payee account; the record has the account."
  ],
  "difficulty": [],
  "rejected_by": [
-  "ibr-055-ae"
+  "ibr-135-ae",
+  "ibr-192-ae"
  ],
  "oracle": [
   {
-   "path": "/CreditNote/cac:BillingReference",
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
    "covers": [
-    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
-    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]"
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
    ],
    "answer": null,
    "answered_by": "sales coordinator",
-   "answered_at": "2026-10-10T10:00:00+04:00"
+   "answered_at": "2026-06-22T10:00:00+04:00"
   }
  ]
 }

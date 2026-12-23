@@ -1,0 +1,22 @@
+{
+ "case_id": "3d6be64dc0",
+ "family": "mapping",
+ "subtype": "trn_untrimmed",
+ "batch_id": "240cd75473",
+ "tenant": "t-b8cb73",
+ "cause": {
+  "kind": "mapping",
+  "ref": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+ },
+ "causes": [
+  {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+  }
+ ],
+ "values": [],
+ "evidence": [],
+ "notes": [],
+ "difficulty": [],
+ "oracle": []
+}

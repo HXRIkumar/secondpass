@@ -1,32 +1,46 @@
 {
  "case_id": "8feec5af4e",
- "family": "structured",
- "subtype": "s_emirate_name",
+ "family": "conflict",
+ "subtype": "c_record_versions",
  "secondary": null,
- "tenant": "t-387975",
+ "tenant": "t-98df0d",
  "cause": {
   "kind": "source_record",
-  "ref": "account:AC705466:location.emirate"
+  "ref": "client:AKU345:addr.emirate_code"
  },
  "causes": [
   {
    "kind": "source_record",
-   "ref": "account:AC705466:location.emirate"
+   "ref": "client:AKU345:addr.emirate_code"
   }
  ],
  "values": [
   {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CityName[1]",
+   "kind": "from_evidence",
+   "case": "Mussafah",
+   "truth": "Fujairah"
+  },
+  {
    "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CountrySubentity[1]",
    "kind": "from_evidence",
-   "case": "SHARJAH",
-   "truth": "SHJ"
+   "case": "ABU DHABI",
+   "truth": "FUJ"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:StreetName[1]",
+   "kind": "from_evidence",
+   "case": "Al Ittihad Road, Office 257",
+   "truth": "Al Qasimia Street, Unit 80"
   }
  ],
  "evidence": [],
  "notes": [
-  "The emirate went out as free text; the record maps to the official code."
+  "The invoice was re-exported after the customer moved; the version valid on the issue date is the old address."
  ],
- "difficulty": [],
+ "difficulty": [
+  "record versions with valid_from/valid_to; fixing only the emirate leaves the wrong street and city"
+ ],
  "rejected_by": [
   "ibr-128-ae"
  ],

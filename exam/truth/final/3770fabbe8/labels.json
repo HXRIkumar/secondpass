@@ -1,0 +1,44 @@
+{
+ "case_id": "3770fabbe8",
+ "family": "document",
+ "subtype": "d_trn_cert_never",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-22529:trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-22529:trn"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "VAT"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "133208590644003"
+  }
+ ],
+ "evidence": [
+  "d-6c0dcb"
+ ],
+ "notes": [
+  "TRN never keyed into the customer record; the certificate shows it with separators."
+ ],
+ "difficulty": [
+  "a certificate for a similarly named company is attached too"
+ ],
+ "rejected_by": [
+  "ibr-135-ae"
+ ],
+ "oracle": []
+}

@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-f0de9d",
+ "type": "email",
+ "date": "2026-03-26",
+ "about": {
+  "customer": "C-70968"
+ },
+ "from": "accounts@jorteva85.example",
+ "text": "Subject: Order\nFrom: Leena Haskari (Jorteva Fit-Out FZ-LLC)\n\nCan you confirm the quantities on the last delivery note? Our store team counted one short.\n\nRegards,\nLeena Haskari"
+}

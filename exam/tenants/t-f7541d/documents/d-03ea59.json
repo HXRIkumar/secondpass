@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-03ea59",
+ "type": "email",
+ "date": "2026-03-31",
+ "about": {
+  "customer": "C-72669"
+ },
+ "from": "accounts@heldara39.example",
+ "text": "Subject: Our tax details\nFrom: Elif Velmont (Heldara Engineering LLC)\n\nHi, for your records our tax number is 174 0527 6841 2903. Please use it on the next invoice.\n\nRegards,\nElif Velmont"
+}

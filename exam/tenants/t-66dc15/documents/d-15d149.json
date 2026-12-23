@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-15d149",
+ "type": "email",
+ "date": "2026-03-30",
+ "about": {
+  "customer": "C-17814"
+ },
+ "from": "accounts@osttisso82.example",
+ "text": "Subject: Invoices\nFrom: Elif Lindqvar (Osttisso Building Works Co. LLC)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nElif Lindqvar"
+}

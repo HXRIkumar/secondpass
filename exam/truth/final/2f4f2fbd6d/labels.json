@@ -1,0 +1,29 @@
+{
+ "case_id": "2f4f2fbd6d",
+ "family": "mapping",
+ "subtype": "emirate_case",
+ "batch_id": "42a8d46509",
+ "tenant": "t-90de85",
+ "cause": {
+  "kind": "mapping",
+  "ref": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity"
+ },
+ "causes": [
+  {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CountrySubentity[1]",
+   "kind": "from_evidence",
+   "case": "uaq",
+   "truth": "UAQ"
+  }
+ ],
+ "evidence": [],
+ "notes": [],
+ "difficulty": [],
+ "oracle": []
+}

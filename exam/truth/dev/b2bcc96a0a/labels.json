@@ -1,0 +1,34 @@
+{
+ "case_id": "b2bcc96a0a",
+ "family": "structured",
+ "subtype": "s_iban_missing",
+ "secondary": null,
+ "tenant": "t-8f319f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "contract:SA-7545:pay_to_iban"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "contract:SA-7545:pay_to_iban"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "AE379623250717988539354"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Credit transfer without the payee account; the record has the account."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-192-ae"
+ ],
+ "oracle": []
+}

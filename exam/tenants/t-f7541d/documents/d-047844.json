@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-047844",
+ "type": "email",
+ "date": "2026-07-13",
+ "about": {
+  "customer": "C-62553"
+ },
+ "from": "accounts@astvane56.example",
+ "text": "Subject: Our tax details\nFrom: Dev Velmont (Astvane Construction Co. LLC)\n\nFollowing up on the call - I think our TRN is 177485089956603, but our finance team will send the certificate.\n\nRegards,\nDev Velmont"
+}

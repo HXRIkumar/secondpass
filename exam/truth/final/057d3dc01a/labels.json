@@ -1,17 +1,21 @@
 {
  "case_id": "057d3dc01a",
- "family": "document",
- "subtype": "d_trn_cert_never",
- "secondary": null,
- "tenant": "t-f7541d",
+ "family": "conflict",
+ "subtype": "c_two_certs",
+ "secondary": "s_address_missing",
+ "tenant": "t-98df0d",
  "cause": {
   "kind": "source_record",
-  "ref": "customer:C-22529:trn"
+  "ref": "client:HVG686:tax.trn"
  },
  "causes": [
   {
    "kind": "source_record",
-   "ref": "customer:C-22529:trn"
+   "ref": "client:HVG686:tax.trn"
+  },
+  {
+   "kind": "source_record",
+   "ref": "client:HVG686:addr.town"
   }
  ],
  "values": [
@@ -25,20 +29,28 @@
    "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
    "kind": "from_evidence",
    "case": null,
-   "truth": "133208590644003"
+   "truth": "176850433419003"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CityName[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Ajman"
   }
  ],
  "evidence": [
-  "d-6c0dcb"
+  "d-919b60"
  ],
  "notes": [
-  "TRN never keyed into the customer record; the certificate shows it with separators."
+  "Two official certificates; the one in force on the issue date counts.",
+  "Buyer city was empty at export; the record has it now."
  ],
  "difficulty": [
-  "a certificate for a similarly named company is attached too"
+  "the newest document is not yet in force on the issue date"
  ],
  "rejected_by": [
-  "ibr-135-ae"
+  "ibr-135-ae",
+  "ibr-144-ae"
  ],
  "oracle": []
 }

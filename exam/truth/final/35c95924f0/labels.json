@@ -1,0 +1,48 @@
+{
+ "case_id": "35c95924f0",
+ "family": "document",
+ "subtype": "d_tl_licence",
+ "secondary": null,
+ "tenant": "t-98df0d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "client:TKS253:registration.number"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "client:TKS253:registration.number"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "RL-4310328"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Ridgeline Trade Registry"
+  }
+ ],
+ "evidence": [
+  "d-35d996"
+ ],
+ "notes": [
+  "Licence number and issuing authority were never keyed in; the licence copy has both."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-149-ae"
+ ],
+ "oracle": []
+}

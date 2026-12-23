@@ -1,0 +1,29 @@
+{
+ "case_id": "2d41a828b8",
+ "family": "document",
+ "subtype": "record",
+ "batch_id": "7b8f28cbaf",
+ "tenant": "t-66dc15",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-81607:trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-81607:trn"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": "107366255151033",
+   "truth": "107366215515103"
+  }
+ ],
+ "evidence": [],
+ "notes": [],
+ "difficulty": [],
+ "oracle": []
+}

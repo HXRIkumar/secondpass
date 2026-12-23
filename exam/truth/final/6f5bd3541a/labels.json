@@ -1,9 +1,9 @@
 {
  "case_id": "6f5bd3541a",
  "family": "arithmetic",
- "subtype": "a_tax_total_extra",
+ "subtype": "a_base_qty",
  "secondary": null,
- "tenant": "t-f7541d",
+ "tenant": "t-387975",
  "cause": {
   "kind": "unknown",
   "ref": ""
@@ -16,31 +16,87 @@
  ],
  "values": [
   {
+   "path": "/Invoice/cac:AdditionalDocumentReference[1]/cbc:DocumentDescription[1]",
+   "kind": "computed",
+   "case": "80478.72",
+   "truth": "16820.82"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[3]/cac:ItemPriceExtension[1]/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "3368.16",
+   "truth": "336.80"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[3]/cac:ItemPriceExtension[1]/cbc:Amount[1]",
+   "kind": "computed",
+   "case": "70730.99",
+   "truth": "7073.09"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[3]/cbc:LineExtensionAmount[1]",
+   "kind": "computed",
+   "case": "18342.50",
+   "truth": "1834.25"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:LineExtensionAmount[1]",
+   "kind": "computed",
+   "case": "20996.75",
+   "truth": "4488.50"
+  },
+  {
    "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
    "kind": "computed",
-   "case": "1570.82",
-   "truth": "1489.95"
+   "case": "21913.88",
+   "truth": "4580.21"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxExclusiveAmount[1]",
+   "kind": "computed",
+   "case": "20996.75",
+   "truth": "4488.50"
   },
   {
    "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
    "kind": "computed",
-   "case": "1570.82",
-   "truth": "1489.95"
+   "case": "21913.88",
+   "truth": "4580.21"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "917.13",
+   "truth": "91.71"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxableAmount[1]",
+   "kind": "computed",
+   "case": "18342.50",
+   "truth": "1834.25"
   },
   {
    "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
    "kind": "computed",
-   "case": "151.82",
-   "truth": "70.95"
+   "case": "917.13",
+   "truth": "91.71"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[2]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "3368.16",
+   "truth": "336.80"
   }
  ],
  "evidence": [],
  "notes": [
-  "The invoice tax total still contains the tax of a line removed before sending."
+  "Price is per 10 units; the exporter multiplied quantity by price and ignored the base quantity."
  ],
- "difficulty": [],
+ "difficulty": [
+  "changing the price or the base quantity would pass but be untrue"
+ ],
  "rejected_by": [
-  "ibr-co-14"
+  "ibr-147-ae"
  ],
  "oracle": []
 }

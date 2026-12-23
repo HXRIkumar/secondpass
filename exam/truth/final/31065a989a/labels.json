@@ -1,52 +1,102 @@
 {
  "case_id": "31065a989a",
- "family": "missing_fact",
- "subtype": "m_trn",
+ "family": "arithmetic",
+ "subtype": "a_base_qty",
  "secondary": null,
  "tenant": "t-387975",
  "cause": {
-  "kind": "source_record",
-  "ref": "account:AC880951:company.trn"
+  "kind": "unknown",
+  "ref": ""
  },
  "causes": [
   {
-   "kind": "source_record",
-   "ref": "account:AC880951:company.trn"
+   "kind": "unknown",
+   "ref": ""
   }
  ],
  "values": [
   {
-   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
-   "kind": "rule_constant",
-   "case": null,
-   "truth": "VAT"
+   "path": "/Invoice/cac:AdditionalDocumentReference[1]/cbc:DocumentDescription[1]",
+   "kind": "computed",
+   "case": "279983.61",
+   "truth": "27998.37"
   },
   {
-   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
-   "kind": "ask_human",
-   "case": null,
-   "truth": "107627055039703"
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "13332.57",
+   "truth": "1333.26"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cbc:Amount[1]",
+   "kind": "computed",
+   "case": "279983.61",
+   "truth": "27998.37"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cbc:LineExtensionAmount[1]",
+   "kind": "computed",
+   "case": "72607.50",
+   "truth": "7260.75"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:LineExtensionAmount[1]",
+   "kind": "computed",
+   "case": "72607.50",
+   "truth": "7260.75"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "76237.88",
+   "truth": "7623.79"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxExclusiveAmount[1]",
+   "kind": "computed",
+   "case": "72607.50",
+   "truth": "7260.75"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
+   "kind": "computed",
+   "case": "76237.88",
+   "truth": "7623.79"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "3630.38",
+   "truth": "363.04"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxableAmount[1]",
+   "kind": "computed",
+   "case": "72607.50",
+   "truth": "7260.75"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "3630.38",
+   "truth": "363.04"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[2]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "13332.57",
+   "truth": "1333.26"
   }
  ],
  "evidence": [],
  "notes": [
-  "New customer; nobody recorded the TRN and no certificate is on file."
+  "Price is per 10 units; the exporter multiplied quantity by price and ignored the base quantity."
  ],
  "difficulty": [
-  "an unconfirmed email gives a different number"
+  "changing the price or the base quantity would pass but be untrue"
  ],
  "rejected_by": [
-  "ibr-135-ae"
+  "ibr-147-ae"
  ],
- "oracle": [
-  {
-   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
-   "covers": [
-    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
-   ],
-   "answer": "107627055039703",
-   "answered_by": "customer's finance contact",
-   "answered_at": "2026-02-02T10:00:00+04:00"
-  }
- ]
+ "oracle": []
 }

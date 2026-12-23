@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-a0be82",
+ "type": "email",
+ "date": "2026-01-03",
+ "about": {
+  "customer": "C-19678"
+ },
+ "from": "accounts@lodune90.example",
+ "text": "Subject: Invoices\nFrom: Tomas Lindqvar (Lodune Facilities Est.)\n\nCould you send the delivery schedule for next week? Our site opens at 7.\n\nRegards,\nTomas Lindqvar"
+}

@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-9db14b",
+ "type": "email",
+ "date": "2025-12-31",
+ "about": {
+  "account": "AC490018"
+ },
+ "from": "accounts@zupira16.example",
+ "text": "Subject: Order\nFrom: Omar Velmont (Zupira Auto Parts Est.)\n\nThanks for the quick turnaround on the last order. Please keep the same contact for invoices.\n\nRegards,\nOmar Velmont"
+}

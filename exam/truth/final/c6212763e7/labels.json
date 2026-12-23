@@ -1,0 +1,91 @@
+{
+ "case_id": "c6212763e7",
+ "family": "structured",
+ "subtype": "s_fx_missing",
+ "secondary": null,
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "source_record",
+  "ref": "shipment_bill:FX928320:fx.rate"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "shipment_bill:FX928320:fx.rate"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AdditionalDocumentReference[1]/cbc:DocumentDescription[1]",
+   "kind": "computed",
+   "case": null,
+   "truth": "7933.00"
+  },
+  {
+   "path": "/Invoice/cac:AdditionalDocumentReference[1]/cbc:DocumentTypeCode[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "aedtotal-incl-vat"
+  },
+  {
+   "path": "/Invoice/cac:AdditionalDocumentReference[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "AED"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "102.86",
+   "truth": "377.75"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cbc:Amount[1]",
+   "kind": "computed",
+   "case": "2160.11",
+   "truth": "7933.00"
+  },
+  {
+   "path": "/Invoice/cac:TaxExchangeRate[1]/cbc:CalculationRate[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "3.6725"
+  },
+  {
+   "path": "/Invoice/cac:TaxExchangeRate[1]/cbc:SourceCurrencyCode[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "USD"
+  },
+  {
+   "path": "/Invoice/cac:TaxExchangeRate[1]/cbc:TargetCurrencyCode[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "AED"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[2]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": null,
+   "truth": "377.75"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[2]/cbc:TaxAmount[1]/@currencyID",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "AED"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Foreign-currency invoice without the exchange rate and AED totals; the bill record has the rate."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-084",
+  "ibr-153-ae",
+  "ibr-159-ae",
+  "ibr-175-ae"
+ ],
+ "oracle": []
+}

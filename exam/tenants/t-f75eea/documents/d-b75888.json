@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-b75888",
+ "type": "email",
+ "date": "2026-07-22",
+ "about": {
+  "customer": "C-78094"
+ },
+ "from": "accounts@mrravo44.example",
+ "text": "Subject: Delivery\nFrom: Tomas Ostrava (Mrravo Interiors Est.)\n\nCould you send the delivery schedule for next week? Our site opens at 7.\n\nRegards,\nTomas Ostrava"
+}

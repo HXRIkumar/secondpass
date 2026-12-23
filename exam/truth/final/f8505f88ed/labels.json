@@ -1,63 +1,36 @@
 {
  "case_id": "f8505f88ed",
- "family": "arithmetic",
- "subtype": "a_line_rounding",
- "secondary": "s_address_missing",
- "tenant": "t-f7541d",
+ "family": "document",
+ "subtype": "d_emirate_licence",
+ "secondary": null,
+ "tenant": "t-387975",
  "cause": {
-  "kind": "unknown",
-  "ref": ""
+  "kind": "source_record",
+  "ref": "account:AC230599:location.emirate"
  },
  "causes": [
   {
-   "kind": "unknown",
-   "ref": ""
-  },
-  {
    "kind": "source_record",
-   "ref": "customer:C-38974:address.city"
+   "ref": "account:AC230599:location.emirate"
   }
  ],
  "values": [
   {
-   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CityName[1]",
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CountrySubentity[1]",
    "kind": "from_evidence",
    "case": null,
-   "truth": "Sharjah"
-  },
-  {
-   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
-   "kind": "computed",
-   "case": "2550.61",
-   "truth": "2550.56"
-  },
-  {
-   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
-   "kind": "computed",
-   "case": "2550.61",
-   "truth": "2550.56"
-  },
-  {
-   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxAmount[1]",
-   "kind": "computed",
-   "case": "121.51",
-   "truth": "121.46"
-  },
-  {
-   "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
-   "kind": "computed",
-   "case": "121.51",
-   "truth": "121.46"
+   "truth": "DXB"
   }
  ],
- "evidence": [],
+ "evidence": [
+  "d-3fd72d"
+ ],
  "notes": [
-  "The exporter summed rounded line taxes; the breakdown must be rounded once per category.",
-  "Buyer city was empty at export; the record has it now."
+  "Emirate empty in the record; the licence address names the emirate."
  ],
  "difficulty": [],
  "rejected_by": [
-  "aligned-ibrp-s-09",
+  "ibr-128-ae",
   "ibr-144-ae"
  ],
  "oracle": []

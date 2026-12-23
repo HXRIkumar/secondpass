@@ -1,0 +1,83 @@
+{
+ "case_id": "a39132db81",
+ "family": "arithmetic",
+ "subtype": "a_aed_missing",
+ "secondary": "m_due",
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "unknown",
+  "ref": ""
+ },
+ "causes": [
+  {
+   "kind": "unknown",
+   "ref": ""
+  },
+  {
+   "kind": "source_record",
+   "ref": "shipment_bill:FX578999:due"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AdditionalDocumentReference[1]/cbc:DocumentDescription[1]",
+   "kind": "computed",
+   "case": null,
+   "truth": "31799.26"
+  },
+  {
+   "path": "/Invoice/cac:AdditionalDocumentReference[1]/cbc:DocumentTypeCode[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "aedtotal-incl-vat"
+  },
+  {
+   "path": "/Invoice/cac:AdditionalDocumentReference[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "AED"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[2]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": null,
+   "truth": "0.00"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[2]/cbc:TaxAmount[1]/@currencyID",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "AED"
+  },
+  {
+   "path": "/Invoice/cbc:DueDate[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "2026-10-07"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The AED tax total and AED invoice total were not written for a foreign-currency invoice.",
+  "Payment terms were agreed but never recorded; the usual 30 days do not apply."
+ ],
+ "difficulty": [
+  "an email mentions special terms without stating them"
+ ],
+ "rejected_by": [
+  "ibr-084",
+  "ibr-127-ae",
+  "ibr-175-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cbc:DueDate",
+   "covers": [
+    "/Invoice/cbc:DueDate[1]"
+   ],
+   "answer": "2026-10-07",
+   "answered_by": "credit controller",
+   "answered_at": "2026-07-19T10:00:00+04:00"
+  }
+ ]
+}

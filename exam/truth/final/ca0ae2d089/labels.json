@@ -1,29 +1,25 @@
 {
  "case_id": "ca0ae2d089",
- "family": "structured",
- "subtype": "s_tl_missing",
- "secondary": "s_address_missing",
+ "family": "conflict",
+ "subtype": "c_unsettled_versions",
+ "secondary": null,
  "tenant": "t-387975",
  "cause": {
   "kind": "source_record",
-  "ref": "account:AC370703:company.licence.no"
+  "ref": "account:AC474672:company.licence.no"
  },
  "causes": [
   {
    "kind": "source_record",
-   "ref": "account:AC370703:company.licence.no"
-  },
-  {
-   "kind": "source_record",
-   "ref": "account:AC370703:location.city"
+   "ref": "account:AC474672:company.licence.no"
   }
  ],
  "values": [
   {
    "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
-   "kind": "from_evidence",
+   "kind": "ask_human",
    "case": null,
-   "truth": "CN-9000139"
+   "truth": "DL-1007366"
   },
   {
    "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
@@ -35,24 +31,28 @@
    "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
    "kind": "from_evidence",
    "case": null,
-   "truth": "Saltmarsh Business Registry"
-  },
-  {
-   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CityName[1]",
-   "kind": "from_evidence",
-   "case": null,
-   "truth": "Abu Dhabi"
+   "truth": "Northshore Licensing Authority"
   }
  ],
  "evidence": [],
  "notes": [
-  "Buyer licence missing on the invoice although the record has it.",
-  "Buyer city was empty at export; the record has it now."
+  "Two overlapping record versions are both valid on the issue date with different licence numbers."
  ],
- "difficulty": [],
+ "difficulty": [
+  "the exporter could not pick a version; a person has to"
+ ],
  "rejected_by": [
-  "ibr-144-ae",
   "ibr-149-ae"
  ],
- "oracle": []
+ "oracle": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "covers": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]"
+   ],
+   "answer": "DL-1007366",
+   "answered_by": "customer's finance contact",
+   "answered_at": "2026-03-21T10:00:00+04:00"
+  }
+ ]
 }

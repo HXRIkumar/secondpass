@@ -1,0 +1,48 @@
+{
+ "case_id": "1bff4bc436",
+ "family": "document",
+ "subtype": "d_tl_licence",
+ "secondary": null,
+ "tenant": "t-81f73f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "account:AC373223:company.licence.no"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "account:AC373223:company.licence.no"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "FL-7459129"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Eastcliff Licensing Office"
+  }
+ ],
+ "evidence": [
+  "d-007408"
+ ],
+ "notes": [
+  "Licence number and issuing authority were never keyed in; the licence copy has both."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-149-ae"
+ ],
+ "oracle": []
+}

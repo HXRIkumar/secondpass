@@ -1,0 +1,56 @@
+{
+ "case_id": "04f8f2220e",
+ "family": "missing_fact",
+ "subtype": "m_tl",
+ "secondary": null,
+ "tenant": "t-81f73f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "account:AC661093:company.licence.no"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "account:AC661093:company.licence.no"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "FL-3335599"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Eastcliff Licensing Office"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Licence authority is on file but the licence number never was."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-149-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "covers": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]"
+   ],
+   "answer": "FL-3335599",
+   "answered_by": "customer's procurement officer",
+   "answered_at": "2026-06-20T10:00:00+04:00"
+  }
+ ]
+}

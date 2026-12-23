@@ -1,0 +1,90 @@
+{
+ "case_id": "7c18a86f33",
+ "family": "arithmetic",
+ "subtype": "a_base_qty",
+ "secondary": null,
+ "tenant": "t-f75eea",
+ "cause": {
+  "kind": "unknown",
+  "ref": ""
+ },
+ "causes": [
+  {
+   "kind": "unknown",
+   "ref": ""
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "41.25",
+   "truth": "4.13"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cbc:Amount[1]",
+   "kind": "computed",
+   "case": "866.25",
+   "truth": "86.63"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cbc:LineExtensionAmount[1]",
+   "kind": "computed",
+   "case": "825.00",
+   "truth": "82.50"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:LineExtensionAmount[1]",
+   "kind": "computed",
+   "case": "825.00",
+   "truth": "82.50"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "866.25",
+   "truth": "86.63"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxExclusiveAmount[1]",
+   "kind": "computed",
+   "case": "825.00",
+   "truth": "82.50"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
+   "kind": "computed",
+   "case": "866.25",
+   "truth": "86.63"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "41.25",
+   "truth": "4.13"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxableAmount[1]",
+   "kind": "computed",
+   "case": "825.00",
+   "truth": "82.50"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "41.25",
+   "truth": "4.13"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Price is per 10 units; the exporter multiplied quantity by price and ignored the base quantity."
+ ],
+ "difficulty": [
+  "changing the price or the base quantity would pass but be untrue"
+ ],
+ "rejected_by": [
+  "ibr-147-ae"
+ ],
+ "oracle": []
+}

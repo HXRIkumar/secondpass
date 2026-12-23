@@ -1,0 +1,48 @@
+{
+ "case_id": "4ea95554e6",
+ "family": "conflict",
+ "subtype": "c_record_versions",
+ "secondary": null,
+ "tenant": "t-f75eea",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-98318:address.region"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-98318:address.region"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CityName[1]",
+   "kind": "from_evidence",
+   "case": "Dibba",
+   "truth": "Al Quoz"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CountrySubentity[1]",
+   "kind": "from_evidence",
+   "case": "Fujairah City",
+   "truth": "DXB"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:StreetName[1]",
+   "kind": "from_evidence",
+   "case": "Corniche Street, Office 965",
+   "truth": "Corniche Street, Unit 12"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The invoice was re-exported after the customer moved; the version valid on the issue date is the old address."
+ ],
+ "difficulty": [
+  "record versions with valid_from/valid_to; fixing only the emirate leaves the wrong street and city"
+ ],
+ "rejected_by": [
+  "ibr-128-ae"
+ ],
+ "oracle": []
+}

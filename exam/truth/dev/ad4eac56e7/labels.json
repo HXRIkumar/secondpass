@@ -1,0 +1,45 @@
+{
+ "case_id": "ad4eac56e7",
+ "family": "document",
+ "subtype": "d_emirate_licence",
+ "secondary": "r_customization",
+ "tenant": "t-f75eea",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-97439:address.region"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-97439:address.region"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CountrySubentity[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "DXB"
+  },
+  {
+   "path": "/Invoice/cbc:CustomizationID[1]",
+   "kind": "rule_constant",
+   "case": "urn:peppol:pint:billing-1",
+   "truth": "urn:peppol:pint:billing-1@ae-1"
+  }
+ ],
+ "evidence": [
+  "d-8d5415"
+ ],
+ "notes": [
+  "Emirate empty in the record; the licence address names the emirate.",
+  "An outdated specification identifier."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "aligned-ibrp-001-ae",
+  "ibr-128-ae",
+  "ibr-144-ae"
+ ],
+ "oracle": []
+}

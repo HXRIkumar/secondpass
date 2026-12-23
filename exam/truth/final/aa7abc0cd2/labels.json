@@ -1,0 +1,90 @@
+{
+ "case_id": "aa7abc0cd2",
+ "family": "missing_fact",
+ "subtype": "m_tl",
+ "secondary": "a_tax_total_extra",
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "source_record",
+  "ref": "account:AC246143:company.licence.no"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "account:AC246143:company.licence.no"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "SL-6095827"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Amberdune Commerce Office"
+  },
+  {
+   "path": "/Invoice/cac:AdditionalDocumentReference[1]/cbc:DocumentDescription[1]",
+   "kind": "computed",
+   "case": "1862.03",
+   "truth": "1603.60"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "507.02",
+   "truth": "436.65"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
+   "kind": "computed",
+   "case": "507.02",
+   "truth": "436.65"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "91.16",
+   "truth": "20.79"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[2]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "334.79",
+   "truth": "76.35"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Licence authority is on file but the licence number never was.",
+  "The invoice tax total still contains the tax of a line removed before sending."
+ ],
+ "difficulty": [
+  "a licence of a group company with a similar name is attached"
+ ],
+ "rejected_by": [
+  "ibr-149-ae",
+  "ibr-co-14"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "covers": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]"
+   ],
+   "answer": "SL-6095827",
+   "answered_by": "credit controller",
+   "answered_at": "2026-03-11T10:00:00+04:00"
+  }
+ ]
+}

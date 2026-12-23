@@ -1,0 +1,500 @@
+{
+ "batch_id": "f422da1c22",
+ "tenant": "t-b2d8be",
+ "faults": [
+  {
+   "name": "due_unpadded",
+   "path": "/Invoice/cbc:DueDate"
+  },
+  {
+   "name": "unit_case",
+   "path": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  }
+ ],
+ "causes": {
+  "a41337b177": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "377e1c16d3": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "9e3d3098a4": {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  },
+  "9d67cfea16": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "a103371030": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "2d94316e1d": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "0044cfb850": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "117e0f8f3d": {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  },
+  "5b8352cb4b": {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  },
+  "3cb99f58d3": {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  },
+  "7126a5a1f6": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "3d2876e05c": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "aebe63174f": {
+   "kind": "source_record",
+   "ref": "client:SMR588:tax.trn"
+  },
+  "4296b53563": {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  },
+  "57f2549fb5": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "638421a65a": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "fbb4e40ef9": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "b3afdd51b5": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "5de03d604e": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "a69c5b0906": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "e91f427d5a": {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  },
+  "d9ee155976": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "ca8123f26f": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "d045017a31": {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  },
+  "191eaaa2aa": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "5a369d582c": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "2798328b36": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "80d8981ccb": {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  },
+  "8cc69cd751": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "50726a5043": {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  },
+  "b875a4e187": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "a41bdb163b": {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  },
+  "9ba3e9df7f": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "3fdb240ff0": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "be5765c01d": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "620586a07b": {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  },
+  "ad4ce2a0ae": {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  },
+  "d9597d02ee": {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  },
+  "dbc5e00dc0": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "f0d91f7a58": {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  },
+  "a0ae1ba6e6": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "fdce848b40": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "ec1f8f0018": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "c2b1ad255a": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "79b99e45b4": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "31227f6622": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "407597e02b": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "ca1681835a": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "3cdb68ab18": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "b1d64a7f9e": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "65246f3646": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "58553844c8": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "713ba3a943": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "e118186874": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "2b2119e1d7": {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  },
+  "98678ab1f7": {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  },
+  "1ef5497179": {
+   "kind": "mapping",
+   "ref": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode"
+  },
+  "aa852290c6": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  },
+  "921a7de67b": {
+   "kind": "mapping",
+   "ref": "/Invoice/cbc:DueDate"
+  }
+ },
+ "fix": {
+  "field_map_patch": [
+   {
+    "path": "/Invoice/cbc:DueDate",
+    "from": "billing_doc.pay_by",
+    "via": "date:d/M/yyyy"
+   },
+   {
+    "path": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode",
+    "from": "billing_doc.services[*].unit",
+    "via": "upper"
+   }
+  ],
+  "record_patches": [
+   {
+    "record": "client:SMR588",
+    "field": "tax.trn",
+    "value": "176216727843103"
+   }
+  ]
+ },
+ "field_map": [
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID",
+   "from": "",
+   "via": "const:1526177653"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID/@schemeID",
+   "from": "",
+   "via": "const:0235"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyName/cbc:Name",
+   "from": "",
+   "via": "const:Ebbmere Residences"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:StreetName",
+   "from": "",
+   "via": "const:Al Khan Street"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CityName",
+   "from": "",
+   "via": "const:Sharjah"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity",
+   "from": "",
+   "via": "const:SHJ"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+   "from": "",
+   "via": "const:AE"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "from": "",
+   "via": "const:174994392848203"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+   "from": "",
+   "via": "const:Ebbmere Residences FZ-LLC"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "from": "",
+   "via": "const:SL-5799764"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID/@schemeAgencyID",
+   "from": "",
+   "via": "const:TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID/@schemeAgencyName",
+   "from": "",
+   "via": "const:Amberdune Commerce Office"
+  },
+  {
+   "path": "/Invoice/cbc:ID",
+   "from": "billing_doc.bill_id",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cbc:IssueDate",
+   "from": "billing_doc.bill_date",
+   "via": "date:dd/MM/yyyy"
+  },
+  {
+   "path": "/Invoice/cbc:DueDate",
+   "from": "billing_doc.pay_by",
+   "via": "date:d/M/yyyy"
+  },
+  {
+   "path": "/Invoice/cbc:DocumentCurrencyCode",
+   "from": "billing_doc.ccy",
+   "via": "identity"
+  },
+  {
+   "path": "/Invoice/cac:OrderReference/cbc:ID",
+   "from": "contract.client_po",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:ContractDocumentReference/cbc:ID",
+   "from": "contract.contract_ref",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID",
+   "from": "contract.pay_to_iban",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID",
+   "from": "client.endpoint",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName",
+   "from": "client.addr.line1",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName",
+   "from": "client.addr.town",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity",
+   "from": "client.addr.emirate_code",
+   "via": "upper"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+   "from": "client.country_iso",
+   "via": "upper"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "from": "client.tax.trn",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+   "from": "client.legal_name",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "from": "client.registration.number",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID/@schemeAgencyID",
+   "from": "",
+   "via": "const:TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID/@schemeAgencyName",
+   "from": "client.registration.authority",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cbc:ID",
+   "from": "billing_doc.services[*].seq",
+   "via": "identity"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity",
+   "from": "billing_doc.services[*].quantity",
+   "via": "decimal:2"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode",
+   "from": "billing_doc.services[*].unit",
+   "via": "upper"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Item/cbc:Description",
+   "from": "billing_doc.services[*].detail",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Item/cbc:Name",
+   "from": "billing_doc.services[*].service",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Item/cac:CommodityClassification/cbc:NatureCode",
+   "from": "billing_doc.services[*].supply_nature",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Item/cac:CommodityClassification/cbc:CommodityCode",
+   "from": "billing_doc.services[*].item_type",
+   "via": "upper"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode",
+   "from": "billing_doc.services[*].hs",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listID",
+   "from": "",
+   "via": "const:HS"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Item/cac:ClassifiedTaxCategory/cbc:ID",
+   "from": "billing_doc.services[*].vat",
+   "via": "lookup:vat_category"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent",
+   "from": "billing_doc.services[*].vat",
+   "via": "lookup:vat_percent"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Item/cac:ClassifiedTaxCategory/cbc:TaxExemptionReasonCode",
+   "from": "billing_doc.services[*].exemption_code",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Price/cbc:PriceAmount",
+   "from": "billing_doc.services[*].rate",
+   "via": "decimal:2"
+  }
+ ],
+ "history": [
+  "h6f729a64b",
+  "h40e0d1b81",
+  "h15699b9ec",
+  "h07fe31469",
+  "h39bbaed13",
+  "hc63c3673a",
+  "h25a226682",
+  "h65f7b6a89",
+  "hdeb744dd4",
+  "h4338ecfff",
+  "h00db627ba",
+  "h38660ecb4",
+  "h1f8666aa6"
+ ]
+}

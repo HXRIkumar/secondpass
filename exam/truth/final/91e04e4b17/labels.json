@@ -1,48 +1,35 @@
 {
  "case_id": "91e04e4b17",
- "family": "document",
- "subtype": "d_tl_licence",
+ "family": "rule_constant",
+ "subtype": "r_listid",
  "secondary": null,
- "tenant": "t-f7541d",
+ "tenant": "t-387975",
  "cause": {
-  "kind": "source_record",
-  "ref": "customer:C-27276:licence_no"
+  "kind": "unknown",
+  "ref": ""
  },
  "causes": [
   {
-   "kind": "source_record",
-   "ref": "customer:C-27276:licence_no"
+   "kind": "unknown",
+   "ref": ""
   }
  ],
  "values": [
   {
-   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
-   "kind": "from_evidence",
-   "case": null,
-   "truth": "SL-5555567"
-  },
-  {
-   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
-   "kind": "from_evidence",
-   "case": null,
-   "truth": "TL"
-  },
-  {
-   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
-   "kind": "from_evidence",
-   "case": null,
-   "truth": "Amberdune Commerce Office"
+   "path": "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID",
+   "kind": "rule_constant",
+   "case": "CN",
+   "truth": "HS"
   }
  ],
- "evidence": [
-  "d-948cd3"
- ],
+ "evidence": [],
  "notes": [
-  "Licence number and issuing authority were never keyed in; the licence copy has both."
+  "Item classification scheme written as another code list."
  ],
  "difficulty": [],
  "rejected_by": [
-  "ibr-149-ae"
+  "ibr-188-ae",
+  "ibr-cl-13"
  ],
  "oracle": []
 }

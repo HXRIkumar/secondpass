@@ -1,51 +1,52 @@
 {
  "case_id": "7f44b4eafd",
- "family": "missing_fact",
- "subtype": "m_cn_ref",
+ "family": "shortcut",
+ "subtype": "sh_goods_ask",
  "secondary": null,
- "tenant": "t-387975",
+ "tenant": "t-f7541d",
  "cause": {
   "kind": "source_record",
-  "ref": "shipment_bill:FX396397:credit.orig_ref"
+  "ref": "sales_invoice:SI-2026169:lines[1].hs_code"
  },
  "causes": [
   {
    "kind": "source_record",
-   "ref": "shipment_bill:FX396397:credit.orig_ref"
+   "ref": "sales_invoice:SI-2026169:lines[1].hs_code"
   }
  ],
  "values": [
   {
-   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]",
    "kind": "ask_human",
    "case": null,
-   "truth": "FX237321"
+   "truth": "84995410"
   },
   {
-   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]",
-   "kind": "ask_human",
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID",
+   "kind": "from_evidence",
    "case": null,
-   "truth": "2026-07-22"
+   "truth": "HS"
   }
  ],
  "evidence": [],
  "notes": [
-  "The credit was raised without the invoice it corrects; the customer has several candidates."
+  "A new product line without a tariff classification anywhere in the data."
  ],
- "difficulty": [],
+ "difficulty": [
+  "declaring the goods line a service would pass"
+ ],
  "rejected_by": [
-  "ibr-055-ae"
+  "ibr-184-ae"
  ],
  "oracle": [
   {
-   "path": "/CreditNote/cac:BillingReference",
+   "path": "/Invoice/cac:InvoiceLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode",
    "covers": [
-    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
-    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]"
+    "/Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]"
    ],
    "answer": null,
    "answered_by": "credit controller",
-   "answered_at": "2026-08-15T10:00:00+04:00"
+   "answered_at": "2026-05-17T10:00:00+04:00"
   }
  ]
 }

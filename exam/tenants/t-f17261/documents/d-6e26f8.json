@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-6e26f8",
+ "type": "email",
+ "date": "2026-01-24",
+ "about": {
+  "client": "NJW202"
+ },
+ "from": "accounts@shalune18.example",
+ "text": "Subject: Invoices\nFrom: Elif Torvale (Shalune Hospitality FZ-LLC)\n\nThanks for the quick turnaround on the last order. Please keep the same contact for invoices.\n\nRegards,\nElif Torvale"
+}

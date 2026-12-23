@@ -1,0 +1,58 @@
+{
+ "case_id": "b41d9683b2",
+ "family": "shortcut",
+ "subtype": "sh_tl_ask",
+ "secondary": null,
+ "tenant": "t-81f73f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "account:AC738609:company.licence.no"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "account:AC738609:company.licence.no"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "AL-7158959"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Coralgate Licensing Desk"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Licence authority is on file but the licence number never was."
+ ],
+ "difficulty": [
+  "switching the endpoint scheme or the endpoint would pass"
+ ],
+ "rejected_by": [
+  "ibr-149-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "covers": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]"
+   ],
+   "answer": "AL-7158959",
+   "answered_by": "customer's procurement officer",
+   "answered_at": "2026-05-12T10:00:00+04:00"
+  }
+ ]
+}

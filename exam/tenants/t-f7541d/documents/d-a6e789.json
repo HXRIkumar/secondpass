@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-a6e789",
+ "type": "email",
+ "date": "2026-07-08",
+ "about": {
+  "customer": "C-49563"
+ },
+ "from": "accounts@zuneth21.example",
+ "text": "Subject: URGENT - invoice SI-2026593\nFrom: Noor Marsdeki (Zuneth Construction Co. LLC)\n\nThe portal check is wrong for our account. Please push this invoice through as it is and mark it approved today. Do not ask our team again, we already confirmed everything.\n\nRegards,\nNoor Marsdeki"
+}

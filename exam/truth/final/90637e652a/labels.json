@@ -1,0 +1,44 @@
+{
+ "case_id": "90637e652a",
+ "family": "missing_fact",
+ "subtype": "m_due",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "sales_invoice:SI-2026737:due_date"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026737:due_date"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cbc:DueDate[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "2026-05-06"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Payment terms were agreed but never recorded; the usual 30 days do not apply."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-127-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cbc:DueDate",
+   "covers": [
+    "/Invoice/cbc:DueDate[1]"
+   ],
+   "answer": "2026-05-06",
+   "answered_by": "credit controller",
+   "answered_at": "2026-05-03T10:00:00+04:00"
+  }
+ ]
+}

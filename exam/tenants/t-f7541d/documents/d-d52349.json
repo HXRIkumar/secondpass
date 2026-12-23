@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-d52349",
+ "type": "email",
+ "date": "2025-12-30",
+ "about": {
+  "customer": "C-49334"
+ },
+ "from": "accounts@shaholt64.example",
+ "text": "Subject: Delivery\nFrom: Tomas Brennick (Shaholt Group Facilities LLC)\n\nThanks for the quick turnaround on the last order. Please keep the same contact for invoices.\n\nRegards,\nTomas Brennick"
+}

@@ -1,0 +1,58 @@
+{
+ "case_id": "cba480ad7e",
+ "family": "conflict",
+ "subtype": "c_unsettled_versions",
+ "secondary": null,
+ "tenant": "t-98df0d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "client:GRR271:registration.number"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "client:GRR271:registration.number"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "DL-6926414"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Northshore Licensing Authority"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Two overlapping record versions are both valid on the issue date with different licence numbers."
+ ],
+ "difficulty": [
+  "the exporter could not pick a version; a person has to"
+ ],
+ "rejected_by": [
+  "ibr-149-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "covers": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]"
+   ],
+   "answer": "DL-6926414",
+   "answered_by": "accounts receivable clerk",
+   "answered_at": "2026-07-19T10:00:00+04:00"
+  }
+ ]
+}

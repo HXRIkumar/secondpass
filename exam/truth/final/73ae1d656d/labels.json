@@ -1,9 +1,9 @@
 {
  "case_id": "73ae1d656d",
- "family": "rule_constant",
- "subtype": "r_profile_exec",
+ "family": "arithmetic",
+ "subtype": "a_allowance_out",
  "secondary": null,
- "tenant": "t-f7541d",
+ "tenant": "t-387975",
  "cause": {
   "kind": "unknown",
   "ref": ""
@@ -16,19 +16,58 @@
  ],
  "values": [
   {
-   "path": "/Invoice/cbc:ProfileExecutionID[1]",
-   "kind": "rule_constant",
-   "case": "0000000O",
-   "truth": "00000000"
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:AllowanceTotalAmount[1]",
+   "kind": "computed",
+   "case": "0.00",
+   "truth": "4.20"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "58.80",
+   "truth": "54.39"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxExclusiveAmount[1]",
+   "kind": "computed",
+   "case": "56.00",
+   "truth": "51.80"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
+   "kind": "computed",
+   "case": "58.80",
+   "truth": "54.39"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "2.80",
+   "truth": "2.59"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxableAmount[1]",
+   "kind": "computed",
+   "case": "56.00",
+   "truth": "51.80"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "2.80",
+   "truth": "2.59"
   }
  ],
  "evidence": [],
  "notes": [
-  "Profile execution flags with the wrong length or a letter."
+  "A document discount was printed but left out of the totals and the tax breakdown."
  ],
- "difficulty": [],
+ "difficulty": [
+  "deleting the discount would also make the rules pass"
+ ],
  "rejected_by": [
-  "ibr-154-ae"
+  "aligned-ibrp-s-08",
+  "ibr-co-11"
  ],
  "oracle": []
 }

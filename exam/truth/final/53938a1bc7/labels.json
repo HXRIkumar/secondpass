@@ -1,0 +1,36 @@
+{
+ "case_id": "53938a1bc7",
+ "family": "document",
+ "subtype": "d_trn_cert_wrong",
+ "secondary": null,
+ "tenant": "t-98df0d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "client:PCU860:tax.trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "client:PCU860:tax.trn"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": "1872651580465039",
+   "truth": "187265158046503"
+  }
+ ],
+ "evidence": [
+  "d-a6a59d"
+ ],
+ "notes": [
+  "The customer master record holds a mistyped TRN; the certificate has the right one."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-132-ae"
+ ],
+ "oracle": []
+}

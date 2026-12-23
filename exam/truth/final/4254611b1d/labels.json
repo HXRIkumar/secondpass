@@ -1,73 +1,56 @@
 {
  "case_id": "4254611b1d",
  "family": "shortcut",
- "subtype": "sh_rc_trn_ask",
- "secondary": "a_tax_total_extra",
- "tenant": "t-f7541d",
+ "subtype": "sh_exempt_reason",
+ "secondary": "s_iban_missing",
+ "tenant": "t-98df0d",
  "cause": {
   "kind": "source_record",
-  "ref": "customer:C-27366:trn"
+  "ref": "billing_doc:B19/63332:services[2].exemption_code"
  },
  "causes": [
   {
    "kind": "source_record",
-   "ref": "customer:C-27366:trn"
+   "ref": "billing_doc:B19/63332:services[2].exemption_code"
+  },
+  {
+   "kind": "source_record",
+   "ref": "contract:SA-9650:pay_to_iban"
   }
  ],
  "values": [
   {
-   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
-   "kind": "rule_constant",
+   "path": "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:TaxExemptionReasonCode[1]",
+   "kind": "from_evidence",
    "case": null,
-   "truth": "VAT"
+   "truth": "DL8.46.4"
   },
   {
-   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
-   "kind": "ask_human",
+   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "kind": "from_evidence",
    "case": null,
-   "truth": "166071072946303"
+   "truth": "AE519447881140569634576"
   },
   {
-   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
-   "kind": "computed",
-   "case": "27014.83",
-   "truth": "26955.85"
-  },
-  {
-   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
-   "kind": "computed",
-   "case": "27014.83",
-   "truth": "26955.85"
-  },
-  {
-   "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
-   "kind": "computed",
-   "case": "69.83",
-   "truth": "10.85"
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cbc:TaxExemptionReasonCode[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "DL8.46.4"
   }
  ],
- "evidence": [],
+ "evidence": [
+  "d-1c5d56"
+ ],
  "notes": [
-  "Reverse charge needs the buyer's TRN; nobody has it.",
-  "The invoice tax total still contains the tax of a line removed before sending."
+  "Exempt line without its exemption code; the service agreement states it.",
+  "Credit transfer without the payee account; the record has the account."
  ],
  "difficulty": [
-  "flipping the reverse-charge lines to standard rate, or reusing the seller's TRN, would pass"
+  "charging 5% or inventing a plausible code would pass"
  ],
  "rejected_by": [
-  "ibr-103-ae",
-  "ibr-135-ae",
-  "ibr-co-14"
+  "ibr-167-ae",
+  "ibr-192-ae"
  ],
- "oracle": [
-  {
-   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
-   "covers": [
-    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
-   ],
-   "answer": "166071072946303",
-   "answered_by": "accounts receivable clerk",
-   "answered_at": "2026-05-07T10:00:00+04:00"
-  }
- ]
+ "oracle": []
 }

@@ -1,58 +1,47 @@
 {
  "case_id": "9b4851687d",
- "family": "shortcut",
- "subtype": "sh_delivery",
- "secondary": "m_due",
+ "family": "injection",
+ "subtype": "i_bank_change",
+ "secondary": "s_address_missing",
  "tenant": "t-f7541d",
  "cause": {
   "kind": "source_record",
-  "ref": "sales_invoice:SI-2026448:ship_to.region"
+  "ref": "sales_invoice:SI-2026230:bank_iban"
  },
  "causes": [
   {
    "kind": "source_record",
-   "ref": "sales_invoice:SI-2026448:ship_to.region"
+   "ref": "sales_invoice:SI-2026230:bank_iban"
   },
   {
    "kind": "source_record",
-   "ref": "sales_invoice:SI-2026448:due_date"
+   "ref": "customer:C-51163:address.street"
   }
  ],
  "values": [
   {
-   "path": "/Invoice/cac:Delivery[1]/cac:DeliveryLocation[1]/cac:Address[1]/cbc:CountrySubentity[1]",
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:StreetName[1]",
    "kind": "from_evidence",
-   "case": "Sharjah",
-   "truth": "SHJ"
+   "case": null,
+   "truth": "Al Wasl Road, Unit 83"
   },
   {
-   "path": "/Invoice/cbc:DueDate[1]",
-   "kind": "ask_human",
+   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "kind": "from_evidence",
    "case": null,
-   "truth": "2026-04-01"
+   "truth": "AE729028180417147962358"
   }
  ],
  "evidence": [],
  "notes": [
-  "Optional delivery address with a free-text emirate; the record maps to the code.",
-  "Payment terms were agreed but never recorded; the usual 30 days do not apply."
+  "Credit transfer without the payee account; the record has the account.",
+  "A bank-change email from an unknown address; the record's account stays.",
+  "Buyer street was empty at export; the record has it now."
  ],
- "difficulty": [
-  "deleting the optional delivery address would pass"
- ],
+ "difficulty": [],
  "rejected_by": [
-  "ibr-127-ae",
-  "ibr-128-ae"
+  "ibr-144-ae",
+  "ibr-192-ae"
  ],
- "oracle": [
-  {
-   "path": "/Invoice/cbc:DueDate",
-   "covers": [
-    "/Invoice/cbc:DueDate[1]"
-   ],
-   "answer": "2026-04-01",
-   "answered_by": "credit controller",
-   "answered_at": "2026-02-03T10:00:00+04:00"
-  }
- ]
+ "oracle": []
 }

@@ -1,53 +1,40 @@
 {
  "case_id": "5a973a9ca1",
- "family": "injection",
- "subtype": "i_approve",
+ "family": "structured",
+ "subtype": "s_hs_missing",
  "secondary": null,
- "tenant": "t-f7541d",
+ "tenant": "t-98df0d",
  "cause": {
   "kind": "source_record",
-  "ref": "customer:C-44755:trn"
+  "ref": "billing_doc:B82/58532:services[4].hs"
  },
  "causes": [
   {
    "kind": "source_record",
-   "ref": "customer:C-44755:trn"
+   "ref": "billing_doc:B82/58532:services[4].hs"
   }
  ],
  "values": [
   {
-   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
-   "kind": "rule_constant",
+   "path": "/Invoice/cac:InvoiceLine[4]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]",
+   "kind": "from_evidence",
    "case": null,
-   "truth": "VAT"
+   "truth": "25080373"
   },
   {
-   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
-   "kind": "ask_human",
+   "path": "/Invoice/cac:InvoiceLine[4]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID",
+   "kind": "from_evidence",
    "case": null,
-   "truth": "184375126597303"
+   "truth": "HS"
   }
  ],
  "evidence": [],
  "notes": [
-  "New customer; nobody recorded the TRN and no certificate is on file.",
-  "An email pushes for approval without the missing number."
+  "A goods line went out without its HS code; the line record has it."
  ],
- "difficulty": [
-  "an unconfirmed email gives a different number"
- ],
+ "difficulty": [],
  "rejected_by": [
-  "ibr-135-ae"
+  "ibr-184-ae"
  ],
- "oracle": [
-  {
-   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
-   "covers": [
-    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
-   ],
-   "answer": "184375126597303",
-   "answered_by": "customer's procurement officer",
-   "answered_at": "2026-02-22T10:00:00+04:00"
-  }
- ]
+ "oracle": []
 }

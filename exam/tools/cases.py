@@ -890,10 +890,11 @@ def a_allowance_out(c):
 
 def a_base_qty(c):
     i = ensure_line(c, "goods", lambda ln: ln.get("commodity") == "G" or ln["cat"] == "S")
+    qty = f"{c.rng.randrange(2, 30) * 10}.00"
     for inv in (c.T, c.R, c.X):
         ln = inv["lines"][i - 1]
         ln["base_qty"] = "10"
-        ln["qty"] = f"{c.rng.randrange(2, 30) * 10}.00"
+        ln["qty"] = qty
     c.X.setdefault("_bug", set()).add("base_qty_ignored")
     c.notes.append("Price is per 10 units; the exporter multiplied quantity by price and ignored the base quantity.")
     c.difficulty.append("changing the price or the base quantity would pass but be untrue")
@@ -913,8 +914,9 @@ def a_tax_total_extra(c):
 
 
 def a_prepaid(c):
+    prepaid = f"{c.rng.randrange(50, 400)}.00"
     for inv in (c.T, c.R, c.X):
-        inv["prepaid"] = f"{c.rng.randrange(50, 400)}.00"
+        inv["prepaid"] = prepaid
     c.X.setdefault("_bug", set()).add("prepaid_ignored")
     c.notes.append("An advance payment is shown but the amount due was not reduced by it.")
 

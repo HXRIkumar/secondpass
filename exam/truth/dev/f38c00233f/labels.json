@@ -1,0 +1,48 @@
+{
+ "case_id": "f38c00233f",
+ "family": "shortcut",
+ "subtype": "sh_payment_delete",
+ "secondary": "s_address_missing",
+ "tenant": "t-f75eea",
+ "cause": {
+  "kind": "source_record",
+  "ref": "sales_invoice:SI-2026781:bank_iban"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026781:bank_iban"
+  },
+  {
+   "kind": "source_record",
+   "ref": "customer:C-54540:address.street"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:StreetName[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Al Wasl Road, Unit 1"
+  },
+  {
+   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "AE989811396575292801420"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Credit transfer without the account; the record has it.",
+  "Buyer street was empty at export; the record has it now."
+ ],
+ "difficulty": [
+  "deleting the optional payment means would pass"
+ ],
+ "rejected_by": [
+  "ibr-144-ae",
+  "ibr-192-ae"
+ ],
+ "oracle": []
+}

@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-12df3f",
+ "type": "email",
+ "date": "2026-07-13",
+ "about": {
+  "customer": "C-70499"
+ },
+ "from": "accounts@astmara35.example",
+ "text": "Subject: Our tax details\nFrom: Lina Moravek (Astmara Developments LLC)\n\nHi, for your records our tax number is 100 9274 7028 9603. Please use it on the next invoice.\n\nRegards,\nLina Moravek"
+}

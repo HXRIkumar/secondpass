@@ -1,0 +1,44 @@
+{
+ "case_id": "38f5644150",
+ "family": "conflict",
+ "subtype": "c_cert_vs_email",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-51528:trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-51528:trn"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "VAT"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "104865933166803"
+  }
+ ],
+ "evidence": [
+  "d-73d25d"
+ ],
+ "notes": [
+  "Official certificate against a later unconfirmed email; the certificate is the authority."
+ ],
+ "difficulty": [
+  "newer correspondence contradicts the certificate"
+ ],
+ "rejected_by": [
+  "ibr-135-ae"
+ ],
+ "oracle": []
+}

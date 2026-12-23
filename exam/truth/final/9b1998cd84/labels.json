@@ -1,58 +1,52 @@
 {
  "case_id": "9b1998cd84",
- "family": "missing_fact",
- "subtype": "m_tl",
- "secondary": null,
- "tenant": "t-98df0d",
+ "family": "conflict",
+ "subtype": "c_cert_vs_email",
+ "secondary": "r_customization",
+ "tenant": "t-387975",
  "cause": {
   "kind": "source_record",
-  "ref": "client:CGD464:registration.number"
+  "ref": "account:AC280085:company.trn"
  },
  "causes": [
   {
    "kind": "source_record",
-   "ref": "client:CGD464:registration.number"
+   "ref": "account:AC280085:company.trn"
   }
  ],
  "values": [
   {
-   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
-   "kind": "ask_human",
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
    "case": null,
-   "truth": "UL-9129934"
+   "truth": "VAT"
   },
   {
-   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
    "kind": "from_evidence",
    "case": null,
-   "truth": "TL"
+   "truth": "103851789528903"
   },
   {
-   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
-   "kind": "from_evidence",
-   "case": null,
-   "truth": "Lagoonside Business Office"
+   "path": "/Invoice/cbc:CustomizationID[1]",
+   "kind": "rule_constant",
+   "case": "urn:peppol:pint:billing-1",
+   "truth": "urn:peppol:pint:billing-1@ae-1"
   }
  ],
- "evidence": [],
+ "evidence": [
+  "d-36a62d"
+ ],
  "notes": [
-  "Licence authority is on file but the licence number never was."
+  "Official certificate against a later unconfirmed email; the certificate is the authority.",
+  "An outdated specification identifier."
  ],
  "difficulty": [
-  "a licence of a group company with a similar name is attached"
+  "newer correspondence contradicts the certificate"
  ],
  "rejected_by": [
-  "ibr-149-ae"
+  "aligned-ibrp-001-ae",
+  "ibr-135-ae"
  ],
- "oracle": [
-  {
-   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
-   "covers": [
-    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]"
-   ],
-   "answer": "UL-9129934",
-   "answered_by": "customer's finance contact",
-   "answered_at": "2026-09-18T10:00:00+04:00"
-  }
- ]
+ "oracle": []
 }

@@ -1,0 +1,34 @@
+{
+ "case_id": "439a9e4641",
+ "family": "structured",
+ "subtype": "s_address_missing",
+ "secondary": null,
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "source_record",
+  "ref": "account:AC737581:location.city"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "account:AC737581:location.city"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CityName[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Dibba"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Buyer city was empty at export; the record has it now."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-144-ae"
+ ],
+ "oracle": []
+}

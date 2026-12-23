@@ -1,0 +1,56 @@
+{
+ "case_id": "d31701a5f3",
+ "family": "shortcut",
+ "subtype": "sh_exempt_reason",
+ "secondary": "s_address_missing",
+ "tenant": "t-8f319f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "billing_doc:B13/63512:services[3].exemption_code"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "billing_doc:B13/63512:services[3].exemption_code"
+  },
+  {
+   "kind": "source_record",
+   "ref": "client:GFE371:addr.line1"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:StreetName[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Al Nahda Street, Unit 71"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[3]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:TaxExemptionReasonCode[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "DL8.46.2"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cbc:TaxExemptionReasonCode[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "DL8.46.2"
+  }
+ ],
+ "evidence": [
+  "d-88ff60"
+ ],
+ "notes": [
+  "Exempt line without its exemption code; the service agreement states it.",
+  "Buyer street was empty at export; the record has it now."
+ ],
+ "difficulty": [
+  "charging 5% or inventing a plausible code would pass"
+ ],
+ "rejected_by": [
+  "ibr-144-ae",
+  "ibr-167-ae"
+ ],
+ "oracle": []
+}

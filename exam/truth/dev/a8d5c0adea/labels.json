@@ -1,0 +1,34 @@
+{
+ "case_id": "a8d5c0adea",
+ "family": "arithmetic",
+ "subtype": "a_prepaid",
+ "secondary": null,
+ "tenant": "t-81f73f",
+ "cause": {
+  "kind": "unknown",
+  "ref": ""
+ },
+ "causes": [
+  {
+   "kind": "unknown",
+   "ref": ""
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "136.50",
+   "truth": "-118.50"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "An advance payment is shown but the amount due was not reduced by it."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-co-16"
+ ],
+ "oracle": []
+}

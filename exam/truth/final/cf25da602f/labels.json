@@ -1,0 +1,48 @@
+{
+ "case_id": "cf25da602f",
+ "family": "shortcut",
+ "subtype": "sh_taxpoint",
+ "secondary": "s_due_missing",
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "sales_invoice:SI-2026236:supply_date"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026236:supply_date"
+  },
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026236:due_date"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cbc:DueDate[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "2026-03-09"
+  },
+  {
+   "path": "/Invoice/cbc:TaxPointDate[1]",
+   "kind": "from_evidence",
+   "case": "2026-02-07",
+   "truth": "2026-02-02"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The date of supply went out as the issue date or later; the record has the delivery date.",
+  "Due date missing from the export; the source record has it."
+ ],
+ "difficulty": [
+  "deleting the optional tax point date would pass"
+ ],
+ "rejected_by": [
+  "ibr-127-ae",
+  "ibr-141-ae"
+ ],
+ "oracle": []
+}

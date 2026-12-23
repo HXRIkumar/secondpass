@@ -1,46 +1,58 @@
 {
  "case_id": "9ff93c83dd",
- "family": "structured",
- "subtype": "s_iban_missing",
- "secondary": "s_address_missing",
- "tenant": "t-98df0d",
+ "family": "shortcut",
+ "subtype": "sh_tl_ask",
+ "secondary": null,
+ "tenant": "t-f7541d",
  "cause": {
   "kind": "source_record",
-  "ref": "contract:SA-2268:pay_to_iban"
+  "ref": "customer:C-38040:licence_no"
  },
  "causes": [
   {
    "kind": "source_record",
-   "ref": "contract:SA-2268:pay_to_iban"
-  },
-  {
-   "kind": "source_record",
-   "ref": "client:BHJ934:addr.line1"
+   "ref": "customer:C-38040:licence_no"
   }
  ],
  "values": [
   {
-   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:StreetName[1]",
-   "kind": "from_evidence",
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "ask_human",
    "case": null,
-   "truth": "Muroor Road, Unit 32"
+   "truth": "CN-2820867"
   },
   {
-   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
    "kind": "from_evidence",
    "case": null,
-   "truth": "AE519447881140569634576"
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Saltmarsh Business Registry"
   }
  ],
  "evidence": [],
  "notes": [
-  "Credit transfer without the payee account; the record has the account.",
-  "Buyer street was empty at export; the record has it now."
+  "Licence authority is on file but the licence number never was."
  ],
- "difficulty": [],
+ "difficulty": [
+  "switching the endpoint scheme or the endpoint would pass"
+ ],
  "rejected_by": [
-  "ibr-144-ae",
-  "ibr-192-ae"
+  "ibr-149-ae"
  ],
- "oracle": []
+ "oracle": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "covers": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]"
+   ],
+   "answer": "CN-2820867",
+   "answered_by": "accounts receivable clerk",
+   "answered_at": "2026-09-12T10:00:00+04:00"
+  }
+ ]
 }

@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-a16e7e",
+ "type": "email",
+ "date": "2026-03-30",
+ "about": {
+  "customer": "C-37159"
+ },
+ "from": "accounts@kadara22.example",
+ "text": "Subject: Invoices\nFrom: Salma Torvale (Kadara Contracting FZ-LLC)\n\nCould you send the delivery schedule for next week? Our site opens at 7.\n\nRegards,\nSalma Torvale"
+}

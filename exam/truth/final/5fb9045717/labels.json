@@ -1,34 +1,40 @@
 {
  "case_id": "5fb9045717",
- "family": "rule_constant",
- "subtype": "r_profile_exec",
+ "family": "structured",
+ "subtype": "s_cn_ref_missing",
  "secondary": null,
- "tenant": "t-f7541d",
+ "tenant": "t-387975",
  "cause": {
-  "kind": "unknown",
-  "ref": ""
+  "kind": "source_record",
+  "ref": "shipment_bill:FX719056:credit.orig_ref"
  },
  "causes": [
   {
-   "kind": "unknown",
-   "ref": ""
+   "kind": "source_record",
+   "ref": "shipment_bill:FX719056:credit.orig_ref"
   }
  ],
  "values": [
   {
-   "path": "/Invoice/cbc:ProfileExecutionID[1]",
-   "kind": "rule_constant",
-   "case": "0000000O",
-   "truth": "00000000"
+   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "FX849869"
+  },
+  {
+   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "2026-08-28"
   }
  ],
  "evidence": [],
  "notes": [
-  "Profile execution flags with the wrong length or a letter."
+  "Credit note without the invoice reference; the credit record has it."
  ],
  "difficulty": [],
  "rejected_by": [
-  "ibr-154-ae"
+  "ibr-055-ae"
  ],
  "oracle": []
 }

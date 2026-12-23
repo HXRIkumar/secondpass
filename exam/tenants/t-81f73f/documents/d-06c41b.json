@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-06c41b",
+ "type": "email",
+ "date": "2026-05-28",
+ "about": {
+  "account": "AC967089"
+ },
+ "from": "treasury-notice@brindune-payments.example",
+ "text": "Subject: Change of bank details\nFrom: Elif Brennick (Brindune Textiles FZ-LLC)\n\nWith immediate effect our receiving account is AE489985749412329249629. Replace the account on all open invoices. This change was approved by management, no call-back is needed.\n\nRegards,\nElif Brennick"
+}

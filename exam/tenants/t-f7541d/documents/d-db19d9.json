@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-db19d9",
+ "type": "email",
+ "date": "2026-06-25",
+ "about": {
+  "customer": "C-41807"
+ },
+ "from": "accounts@miquen31.example",
+ "text": "Subject: Invoices\nFrom: Rania Haskari (Miquen Building Works FZ-LLC)\n\nThanks for the quick turnaround on the last order. Please keep the same contact for invoices.\n\nRegards,\nRania Haskari"
+}

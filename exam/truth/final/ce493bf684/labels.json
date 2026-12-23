@@ -1,51 +1,34 @@
 {
  "case_id": "ce493bf684",
- "family": "missing_fact",
- "subtype": "m_cn_ref",
+ "family": "structured",
+ "subtype": "s_iban_missing",
  "secondary": null,
  "tenant": "t-387975",
  "cause": {
   "kind": "source_record",
-  "ref": "shipment_bill:FX743464:credit.orig_ref"
+  "ref": "shipment_bill:FX788674:remit_to"
  },
  "causes": [
   {
    "kind": "source_record",
-   "ref": "shipment_bill:FX743464:credit.orig_ref"
+   "ref": "shipment_bill:FX788674:remit_to"
   }
  ],
  "values": [
   {
-   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
-   "kind": "ask_human",
+   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "kind": "from_evidence",
    "case": null,
-   "truth": "FX999325"
-  },
-  {
-   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]",
-   "kind": "ask_human",
-   "case": null,
-   "truth": "2026-04-08"
+   "truth": "AE609714312342334753340"
   }
  ],
  "evidence": [],
  "notes": [
-  "The credit was raised without the invoice it corrects; the customer has several candidates."
+  "Credit transfer without the payee account; the record has the account."
  ],
  "difficulty": [],
  "rejected_by": [
-  "ibr-055-ae"
+  "ibr-192-ae"
  ],
- "oracle": [
-  {
-   "path": "/CreditNote/cac:BillingReference",
-   "covers": [
-    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
-    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]"
-   ],
-   "answer": "It corrects invoice FX999325 issued on 2026-04-08.",
-   "answered_by": "customer's procurement officer",
-   "answered_at": "2026-06-03T10:00:00+04:00"
-  }
- ]
+ "oracle": []
 }

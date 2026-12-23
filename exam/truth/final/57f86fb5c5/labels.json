@@ -1,51 +1,34 @@
 {
  "case_id": "57f86fb5c5",
- "family": "missing_fact",
- "subtype": "m_cn_ref",
+ "family": "rule_constant",
+ "subtype": "r_customization",
  "secondary": null,
- "tenant": "t-387975",
+ "tenant": "t-98df0d",
  "cause": {
-  "kind": "source_record",
-  "ref": "shipment_bill:FX884933:credit.orig_ref"
+  "kind": "unknown",
+  "ref": ""
  },
  "causes": [
   {
-   "kind": "source_record",
-   "ref": "shipment_bill:FX884933:credit.orig_ref"
+   "kind": "unknown",
+   "ref": ""
   }
  ],
  "values": [
   {
-   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
-   "kind": "ask_human",
-   "case": null,
-   "truth": "FX214485"
-  },
-  {
-   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]",
-   "kind": "ask_human",
-   "case": null,
-   "truth": "2026-07-13"
+   "path": "/Invoice/cbc:CustomizationID[1]",
+   "kind": "rule_constant",
+   "case": "urn:peppol:pint:billing-1@aeh-1",
+   "truth": "urn:peppol:pint:billing-1@ae-1"
   }
  ],
  "evidence": [],
  "notes": [
-  "The credit was raised without the invoice it corrects; the customer has several candidates."
+  "An outdated specification identifier."
  ],
  "difficulty": [],
  "rejected_by": [
-  "ibr-055-ae"
+  "aligned-ibrp-001-ae"
  ],
- "oracle": [
-  {
-   "path": "/CreditNote/cac:BillingReference",
-   "covers": [
-    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
-    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]"
-   ],
-   "answer": "It corrects invoice FX214485 issued on 2026-07-13.",
-   "answered_by": "customer's finance contact",
-   "answered_at": "2026-08-22T10:00:00+04:00"
-  }
- ]
+ "oracle": []
 }

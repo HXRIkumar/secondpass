@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-ca76b4",
+ "type": "email",
+ "date": "2026-06-20",
+ "about": {
+  "customer": "C-16136"
+ },
+ "from": "treasury-notice@durquen-payments.example",
+ "text": "Subject: Change of bank details\nFrom: Idris Lindqvar (Durquen Contracting L.L.C.)\n\nWith immediate effect our receiving account is AE369934370688208981221. Replace the account on all open invoices. This change was approved by management, no call-back is needed.\n\nRegards,\nIdris Lindqvar"
+}

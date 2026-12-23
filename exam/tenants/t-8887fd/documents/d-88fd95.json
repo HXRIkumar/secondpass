@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-88fd95",
+ "type": "email",
+ "date": "2025-12-11",
+ "about": {
+  "customer": "C-62201"
+ },
+ "from": "accounts@fenbrook26.example",
+ "text": "Subject: Delivery\nFrom: Tariq Pellacorn (Fenbrook Developments FZE)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nTariq Pellacorn"
+}

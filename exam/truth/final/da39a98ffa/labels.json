@@ -1,46 +1,50 @@
 {
  "case_id": "da39a98ffa",
- "family": "missing_fact",
- "subtype": "m_due",
+ "family": "conflict",
+ "subtype": "c_licence_renewed",
  "secondary": null,
  "tenant": "t-f7541d",
  "cause": {
   "kind": "source_record",
-  "ref": "sales_invoice:SI-2026490:due_date"
+  "ref": "customer:C-32239:licence_no"
  },
  "causes": [
   {
    "kind": "source_record",
-   "ref": "sales_invoice:SI-2026490:due_date"
+   "ref": "customer:C-32239:licence_no"
   }
  ],
  "values": [
   {
-   "path": "/Invoice/cbc:DueDate[1]",
-   "kind": "ask_human",
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
    "case": null,
-   "truth": "2026-07-29"
+   "truth": "CN-7878356"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Saltmarsh Business Registry"
   }
  ],
- "evidence": [],
+ "evidence": [
+  "d-148c51"
+ ],
  "notes": [
-  "Payment terms were agreed but never recorded; the usual 30 days do not apply."
+  "The record holds the old licence; the renewed official licence (in force on the issue date) wins."
  ],
  "difficulty": [
-  "an email mentions special terms without stating them"
+  "the system-of-record value is out of date"
  ],
  "rejected_by": [
-  "ibr-127-ae"
+  "ibr-149-ae"
  ],
- "oracle": [
-  {
-   "path": "/Invoice/cbc:DueDate",
-   "covers": [
-    "/Invoice/cbc:DueDate[1]"
-   ],
-   "answer": "2026-07-29",
-   "answered_by": "accounts receivable clerk",
-   "answered_at": "2026-05-09T10:00:00+04:00"
-  }
- ]
+ "oracle": []
 }

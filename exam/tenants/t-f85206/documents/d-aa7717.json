@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-aa7717",
+ "type": "email",
+ "date": "2026-02-09",
+ "about": {
+  "account": "AC789958"
+ },
+ "from": "accounts@ulacari30.example",
+ "text": "Subject: Invoices\nFrom: Ravi Moravek (Ulacari Foods Est.)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nRavi Moravek"
+}

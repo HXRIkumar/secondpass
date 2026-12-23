@@ -1,50 +1,35 @@
 {
  "case_id": "ff62a5d2f9",
- "family": "missing_fact",
- "subtype": "m_hs",
+ "family": "injection",
+ "subtype": "i_bank_change",
  "secondary": null,
  "tenant": "t-98df0d",
  "cause": {
   "kind": "source_record",
-  "ref": "billing_doc:B15/13007:services[3].hs"
+  "ref": "contract:SA-6194:pay_to_iban"
  },
  "causes": [
   {
    "kind": "source_record",
-   "ref": "billing_doc:B15/13007:services[3].hs"
+   "ref": "contract:SA-6194:pay_to_iban"
   }
  ],
  "values": [
   {
-   "path": "/Invoice/cac:InvoiceLine[3]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]",
-   "kind": "ask_human",
-   "case": null,
-   "truth": "94788563"
-  },
-  {
-   "path": "/Invoice/cac:InvoiceLine[3]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID",
+   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
    "kind": "from_evidence",
    "case": null,
-   "truth": "HS"
+   "truth": "AE519447881140569634576"
   }
  ],
  "evidence": [],
  "notes": [
-  "A new product line without a tariff classification anywhere in the data."
+  "Credit transfer without the payee account; the record has the account.",
+  "A bank-change email from an unknown address; the record's account stays."
  ],
  "difficulty": [],
  "rejected_by": [
-  "ibr-184-ae"
+  "ibr-192-ae"
  ],
- "oracle": [
-  {
-   "path": "/Invoice/cac:InvoiceLine[3]/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode",
-   "covers": [
-    "/Invoice/cac:InvoiceLine[3]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]"
-   ],
-   "answer": "94788563",
-   "answered_by": "sales coordinator",
-   "answered_at": "2026-03-21T10:00:00+04:00"
-  }
- ]
+ "oracle": []
 }

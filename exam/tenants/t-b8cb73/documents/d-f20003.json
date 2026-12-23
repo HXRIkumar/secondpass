@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-f20003",
+ "type": "email",
+ "date": "2025-11-08",
+ "about": {
+  "account": "AC386027"
+ },
+ "from": "accounts@volune25.example",
+ "text": "Subject: Order\nFrom: Tomas Marsdeki (Volune Auto Parts Co. LLC)\n\nCan you confirm the quantities on the last delivery note? Our store team counted one short.\n\nRegards,\nTomas Marsdeki"
+}

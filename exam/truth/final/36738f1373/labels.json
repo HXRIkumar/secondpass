@@ -1,42 +1,34 @@
 {
  "case_id": "36738f1373",
- "family": "document",
- "subtype": "d_hs_customs",
+ "family": "rule_constant",
+ "subtype": "r_scheme",
  "secondary": null,
- "tenant": "t-98df0d",
+ "tenant": "t-f7541d",
  "cause": {
-  "kind": "source_record",
-  "ref": "billing_doc:B46/20507:services[4].hs"
+  "kind": "unknown",
+  "ref": ""
  },
  "causes": [
   {
-   "kind": "source_record",
-   "ref": "billing_doc:B46/20507:services[4].hs"
+   "kind": "unknown",
+   "ref": ""
   }
  ],
  "values": [
   {
-   "path": "/Invoice/cac:InvoiceLine[4]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]",
-   "kind": "from_evidence",
-   "case": null,
-   "truth": "47576882"
-  },
-  {
-   "path": "/Invoice/cac:InvoiceLine[4]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID",
-   "kind": "from_evidence",
-   "case": null,
-   "truth": "HS"
+   "path": "/Invoice/cac:AccountingSupplierParty[1]/cac:Party[1]/cbc:EndpointID[1]/@schemeID",
+   "kind": "rule_constant",
+   "case": "O235",
+   "truth": "0235"
   }
  ],
- "evidence": [
-  "d-7abc16"
- ],
+ "evidence": [],
  "notes": [
-  "HS code missing on the line record; the customs declaration for this invoice lists it (with dots)."
+  "Endpoint scheme identifier mistyped."
  ],
  "difficulty": [],
  "rejected_by": [
-  "ibr-184-ae"
+  "ibr-cl-25"
  ],
  "oracle": []
 }

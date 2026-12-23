@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-671ae8",
+ "type": "email",
+ "date": "2026-09-25",
+ "about": {
+  "customer": "C-75143"
+ },
+ "from": "accounts@zarwyn41.example",
+ "text": "Subject: Order\nFrom: Salma Achterhof (Zarwyn Engineering LLC)\n\nCould you send the delivery schedule for next week? Our site opens at 7.\n\nRegards,\nSalma Achterhof"
+}

@@ -1,0 +1,63 @@
+{
+ "case_id": "880441cb0d",
+ "family": "missing_fact",
+ "subtype": "m_cn_ref",
+ "secondary": "s_address_missing",
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "source_record",
+  "ref": "shipment_bill:FX228925:credit.orig_ref"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "shipment_bill:FX228925:credit.orig_ref"
+  },
+  {
+   "kind": "source_record",
+   "ref": "account:AC119337:location.street"
+  }
+ ],
+ "values": [
+  {
+   "path": "/CreditNote/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:StreetName[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Al Ittihad Road, Unit 21"
+  },
+  {
+   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "FX496654"
+  },
+  {
+   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "2026-05-16"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The credit was raised without the invoice it corrects; the customer has several candidates.",
+  "Buyer street was empty at export; the record has it now."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-055-ae",
+  "ibr-144-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/CreditNote/cac:BillingReference",
+   "covers": [
+    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
+    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]"
+   ],
+   "answer": "It corrects invoice FX496654 issued on 2026-05-16.",
+   "answered_by": "accounts receivable clerk",
+   "answered_at": "2026-08-18T10:00:00+04:00"
+  }
+ ]
+}

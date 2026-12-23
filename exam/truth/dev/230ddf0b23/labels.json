@@ -1,0 +1,50 @@
+{
+ "case_id": "230ddf0b23",
+ "family": "conflict",
+ "subtype": "c_licence_renewed",
+ "secondary": null,
+ "tenant": "t-8f319f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "client:VBT952:registration.number"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "client:VBT952:registration.number"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "UL-3401694"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Lagoonside Business Office"
+  }
+ ],
+ "evidence": [
+  "d-a5e911"
+ ],
+ "notes": [
+  "The record holds the old licence; the renewed official licence (in force on the issue date) wins."
+ ],
+ "difficulty": [
+  "the system-of-record value is out of date"
+ ],
+ "rejected_by": [
+  "ibr-149-ae"
+ ],
+ "oracle": []
+}
