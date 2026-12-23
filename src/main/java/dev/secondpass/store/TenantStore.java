@@ -75,7 +75,9 @@ public final class TenantStore implements AutoCloseable {
     }
 
     /**
-     * WAL so readers never block the writer; synchronous=FULL so a commit is on disk when it returns;
+     * WAL so readers never block the writer; synchronous=FULL with fullfsync so a commit is on the
+     * drive itself when it returns (on macOS a plain fsync stops at the drive's cache; elsewhere the
+     * extra setting does nothing). SECONDPASS_FULLFSYNC=off trades that for speed;
      * a busy timeout so writers from several processes queue instead of failing; no ATTACH, so a
      * connection to this file cannot reach any other file. The busy timeout is set before switching
      * to WAL, because the switch itself needs the lock when several handles open a new file at once.
@@ -96,8 +98,13 @@ public final class TenantStore implements AutoCloseable {
                 }
             }
             s.execute("PRAGMA synchronous=FULL");
+            s.execute("PRAGMA fullfsync=" + (fullFsync() ? "ON" : "OFF"));
         }
         return c;
+    }
+
+    public static boolean fullFsync() {
+        return !"off".equalsIgnoreCase(System.getenv("SECONDPASS_FULLFSYNC"));
     }
 
     private static void sleep(long ms) {

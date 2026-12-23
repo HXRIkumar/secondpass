@@ -207,6 +207,7 @@ public final class LoadMain {
         ObjectNode r = Canonical.MAPPER.createObjectNode();
         r.put("body_bytes", Canonical.json(body).length());
         r.put("synchronous", "FULL");
+        r.put("fullfsync", TenantStore.fullFsync() ? "ON" : "OFF");
         r.put("journal_mode", "WAL");
 
         try (TenantStore s = Stores.open(dir.resolve("single"), "t-single")) {
@@ -215,12 +216,12 @@ public final class LoadMain {
         try (TenantStore s = Stores.open(dir.resolve("fullfsync"), "t-fsync")) {
             s.query(c -> {
                 try (Statement st = c.createStatement()) {
-                    return st.execute("PRAGMA fullfsync=ON");
+                    return st.execute("PRAGMA fullfsync=OFF");
                 }
             });
             ObjectNode f = appendLoop(s, body, 1000);
-            f.put("note", "PRAGMA fullfsync=ON: on macOS this asks the drive itself to flush (F_FULLFSYNC)");
-            r.set("one_writer_one_event_per_commit_fullfsync", f);
+            f.put("note", "PRAGMA fullfsync=OFF: on macOS a commit then stops at the drive's cache; not what the store does by default");
+            r.set("one_writer_one_event_per_commit_without_fullfsync", f);
         }
         try (TenantStore s = Stores.open(dir.resolve("batched"), "t-batch")) {
             int batches = 100, per = 100;
