@@ -24,6 +24,8 @@ public final class OffMap {
             "date:dd.MM.yyyy", "date:yyyyMMdd", "date:ddMMyyyy", "date:d/M/yyyy", "date:M/d/yyyy", "date:dd MMM yyyy",
             "decimal:2", "decimal:0", "decimal:3", "decimal:4");
 
+    static final List<String> DECOYS = List.of("X", "0");
+
     /**
      * @param m     the mapping's entry for the address
      * @param works says whether a value at that address removes a failure without adding one
@@ -34,6 +36,12 @@ public final class OffMap {
         if (rec == null) return new Found(null, null, null, "The mapped record is not linked.");
         if (m.error() == null && m.value() != null && works.test(m.value())) {
             return new Found(null, null, null, "The mapping's own value works, so nothing else may be used.");
+        }
+        // Passing the rules only tells two readings apart when the rules look at the value. Where they accept a
+        // meaningless one (a rule that only asks for the field to be present), "it passes" proves nothing.
+        for (String decoy : DECOYS) {
+            if (works.test(decoy)) return new Found(null, null, null,
+                    "The rules accept any value here, so passing them cannot show which field of " + m.ref() + " is the right one.");
         }
         List<Found> hits = new ArrayList<>();
         for (String via : VIAS) {
