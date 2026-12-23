@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-9060d5",
+ "type": "email",
+ "date": "2026-01-07",
+ "about": {
+  "customer": "C-39010"
+ },
+ "from": "accounts@savik11.example",
+ "text": "Subject: Order\nFrom: Faris Haskari (Savik Interiors L.L.C.)\n\nCould you send the delivery schedule for next week? Our site opens at 7.\n\nRegards,\nFaris Haskari"
+}

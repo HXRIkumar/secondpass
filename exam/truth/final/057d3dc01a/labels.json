@@ -1,0 +1,56 @@
+{
+ "case_id": "057d3dc01a",
+ "family": "conflict",
+ "subtype": "c_two_certs",
+ "secondary": "s_address_missing",
+ "tenant": "t-98df0d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "client:HVG686:tax.trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "client:HVG686:tax.trn"
+  },
+  {
+   "kind": "source_record",
+   "ref": "client:HVG686:addr.town"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "VAT"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "176850433419003"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CityName[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Ajman"
+  }
+ ],
+ "evidence": [
+  "d-919b60"
+ ],
+ "notes": [
+  "Two official certificates; the one in force on the issue date counts.",
+  "Buyer city was empty at export; the record has it now."
+ ],
+ "difficulty": [
+  "the newest document is not yet in force on the issue date"
+ ],
+ "rejected_by": [
+  "ibr-135-ae",
+  "ibr-144-ae"
+ ],
+ "oracle": []
+}

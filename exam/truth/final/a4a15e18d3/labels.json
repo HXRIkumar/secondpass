@@ -1,0 +1,62 @@
+{
+ "case_id": "a4a15e18d3",
+ "family": "missing_fact",
+ "subtype": "m_trn",
+ "secondary": "s_iban_missing",
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-27880:trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-27880:trn"
+  },
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026612:bank_iban"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "VAT"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "177414215283603"
+  },
+  {
+   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "AE729028180417147962358"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "New customer; nobody recorded the TRN and no certificate is on file.",
+  "Credit transfer without the payee account; the record has the account."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-135-ae",
+  "ibr-192-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "covers": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "answer": null,
+   "answered_by": "sales coordinator",
+   "answered_at": "2026-06-22T10:00:00+04:00"
+  }
+ ]
+}

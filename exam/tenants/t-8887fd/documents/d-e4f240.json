@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-e4f240",
+ "type": "email",
+ "date": "2026-06-13",
+ "about": {
+  "customer": "C-95169"
+ },
+ "from": "accounts@jormara85.example",
+ "text": "Subject: Invoices\nFrom: Samira Haskari (Jormara Construction LLC)\n\nCould you send the delivery schedule for next week? Our site opens at 7.\n\nRegards,\nSamira Haskari"
+}

@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-1998ea",
+ "type": "email",
+ "date": "2026-07-06",
+ "about": {
+  "account": "AC283092"
+ },
+ "from": "accounts@velteva52.example",
+ "text": "Subject: Order\nFrom: Tariq Qaddarin (Velteva Electronics Co. LLC)\n\nCan you confirm the quantities on the last delivery note? Our store team counted one short.\n\nRegards,\nTariq Qaddarin"
+}

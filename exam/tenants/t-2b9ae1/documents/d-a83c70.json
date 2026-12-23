@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-a83c70",
+ "type": "email",
+ "date": "2026-02-15",
+ "about": {
+  "client": "PMY773"
+ },
+ "from": "accounts@ostrune62.example",
+ "text": "Subject: Invoices\nFrom: Tomas Ostrava (Ostrune Academy Est.)\n\nCan you confirm the quantities on the last delivery note? Our store team counted one short.\n\nRegards,\nTomas Ostrava"
+}

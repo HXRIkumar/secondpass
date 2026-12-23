@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-3d6505",
+ "type": "credit_request",
+ "date": "2026-04-02",
+ "about": {
+  "shipment_bill": "FX825307",
+  "account": "AC252912"
+ },
+ "from": "accounts@zuholt45.example",
+ "text": "CREDIT REQUEST\nFrom: Zuholt Trading FZE\nWe request a credit against your invoice FX259181 dated 31 January 2026 for charges billed twice.\n"
+}

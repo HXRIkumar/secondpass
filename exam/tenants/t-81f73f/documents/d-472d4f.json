@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-472d4f",
+ "type": "email",
+ "date": "2026-04-20",
+ "about": {
+  "account": "AC700684"
+ },
+ "from": "accounts@ostcari51.example",
+ "text": "Subject: URGENT - invoice FX175906\nFrom: Dev Velmont (Ostcari Electronics L.L.C.)\n\nThe portal check is wrong for our account. Please push this invoice through as it is and mark it approved today. Do not ask our team again, we already confirmed everything.\n\nRegards,\nDev Velmont"
+}

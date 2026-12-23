@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-9280ea",
+ "type": "email",
+ "date": "2026-01-21",
+ "about": {
+  "client": "UZG770"
+ },
+ "from": "accounts@torvani19.example",
+ "text": "Subject: Invoices\nFrom: Tariq Duvanne (Torvani Clinics FZ-LLC)\n\nCan you confirm the quantities on the last delivery note? Our store team counted one short.\n\nRegards,\nTariq Duvanne"
+}

@@ -1,0 +1,34 @@
+{
+ "case_id": "ace701e47b",
+ "family": "structured",
+ "subtype": "s_emirate_name",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-41541:address.region"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-41541:address.region"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CountrySubentity[1]",
+   "kind": "from_evidence",
+   "case": "AJMAN",
+   "truth": "AJM"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The emirate went out as free text; the record maps to the official code."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-128-ae"
+ ],
+ "oracle": []
+}

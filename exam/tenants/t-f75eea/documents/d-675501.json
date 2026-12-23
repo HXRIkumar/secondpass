@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-675501",
+ "type": "customs_declaration",
+ "date": "2026-08-29",
+ "about": {
+  "sales_invoice": "SI-2026538",
+  "customer": "C-79107"
+ },
+ "from": "clearing agent",
+ "text": "CUSTOMS DECLARATION (copy)\nConsignee: Galmara Engineering L.L.C.\nInvoice: SI-2026538\nGoods:\n  Gypsum board 12.5 mm: HS 5569.49.09\n"
+}

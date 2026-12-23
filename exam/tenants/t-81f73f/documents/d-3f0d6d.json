@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-3f0d6d",
+ "type": "credit_request",
+ "date": "2026-04-29",
+ "about": {
+  "shipment_bill": "FX630100",
+  "account": "AC394592"
+ },
+ "from": "accounts@ostteva67.example",
+ "text": "CREDIT REQUEST\nFrom: Ostteva Foods L.L.C.\nWe request a credit against your invoice FX485594 dated 2 April 2026 for charges billed twice.\n"
+}

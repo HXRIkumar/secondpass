@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-b29fac",
+ "type": "email",
+ "date": "2026-05-29",
+ "about": {
+  "client": "ZMY598"
+ },
+ "from": "accounts@kespira36.example",
+ "text": "Subject: Invoices\nFrom: Jonah Pellacorn (Kespira Events Est.)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nJonah Pellacorn"
+}

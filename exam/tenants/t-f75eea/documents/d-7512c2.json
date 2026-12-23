@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-7512c2",
+ "type": "email",
+ "date": "2026-04-08",
+ "about": {
+  "customer": "C-65385"
+ },
+ "from": "accounts@mifold90.example",
+ "text": "Subject: Order\nFrom: Karim Duvanne (Mifold Construction FZ-LLC)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nKarim Duvanne"
+}

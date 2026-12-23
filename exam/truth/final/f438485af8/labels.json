@@ -1,0 +1,50 @@
+{
+ "case_id": "f438485af8",
+ "family": "missing_fact",
+ "subtype": "m_hs",
+ "secondary": null,
+ "tenant": "t-98df0d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "billing_doc:B15/13007:services[3].hs"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "billing_doc:B15/13007:services[3].hs"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:InvoiceLine[3]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "94788563"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[3]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "HS"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "A new product line without a tariff classification anywhere in the data."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-184-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cac:InvoiceLine[3]/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode",
+   "covers": [
+    "/Invoice/cac:InvoiceLine[3]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]"
+   ],
+   "answer": "94788563",
+   "answered_by": "credit controller",
+   "answered_at": "2026-04-03T10:00:00+04:00"
+  }
+ ]
+}

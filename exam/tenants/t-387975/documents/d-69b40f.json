@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-69b40f",
+ "type": "credit_request",
+ "date": "2026-03-24",
+ "about": {
+  "shipment_bill": "FX737417",
+  "account": "AC697868"
+ },
+ "from": "accounts@nimlix59.example",
+ "text": "CREDIT REQUEST\nFrom: Nimlix Electronics LLC\nWe request a credit against your invoice FX704810 dated 18 March 2026 for charges billed twice.\n"
+}

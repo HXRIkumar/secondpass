@@ -1,0 +1,42 @@
+{
+ "case_id": "d46f4ea918",
+ "family": "document",
+ "subtype": "d_hs_customs",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "sales_invoice:SI-2026421:lines[1].hs_code"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026421:lines[1].hs_code"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "82369636"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "HS"
+  }
+ ],
+ "evidence": [
+  "d-3ca381"
+ ],
+ "notes": [
+  "HS code missing on the line record; the customs declaration for this invoice lists it (with dots)."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-184-ae"
+ ],
+ "oracle": []
+}

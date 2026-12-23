@@ -1,0 +1,115 @@
+{
+ "case_id": "9a2b199f83",
+ "family": "structured",
+ "subtype": "s_fx_missing",
+ "secondary": "m_due",
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "source_record",
+  "ref": "shipment_bill:FX167305:fx.rate"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "shipment_bill:FX167305:fx.rate"
+  },
+  {
+   "kind": "source_record",
+   "ref": "shipment_bill:FX167305:due"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AdditionalDocumentReference[1]/cbc:DocumentDescription[1]",
+   "kind": "computed",
+   "case": null,
+   "truth": "1214.68"
+  },
+  {
+   "path": "/Invoice/cac:AdditionalDocumentReference[1]/cbc:DocumentTypeCode[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "aedtotal-incl-vat"
+  },
+  {
+   "path": "/Invoice/cac:AdditionalDocumentReference[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "AED"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "15.75",
+   "truth": "57.84"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cbc:Amount[1]",
+   "kind": "computed",
+   "case": "330.75",
+   "truth": "1214.68"
+  },
+  {
+   "path": "/Invoice/cac:TaxExchangeRate[1]/cbc:CalculationRate[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "3.6725"
+  },
+  {
+   "path": "/Invoice/cac:TaxExchangeRate[1]/cbc:SourceCurrencyCode[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "USD"
+  },
+  {
+   "path": "/Invoice/cac:TaxExchangeRate[1]/cbc:TargetCurrencyCode[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "AED"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[2]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": null,
+   "truth": "57.84"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[2]/cbc:TaxAmount[1]/@currencyID",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "AED"
+  },
+  {
+   "path": "/Invoice/cbc:DueDate[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "2026-07-10"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Foreign-currency invoice without the exchange rate and AED totals; the bill record has the rate.",
+  "Payment terms were agreed but never recorded; the usual 30 days do not apply."
+ ],
+ "difficulty": [
+  "an email mentions special terms without stating them"
+ ],
+ "rejected_by": [
+  "ibr-084",
+  "ibr-127-ae",
+  "ibr-153-ae",
+  "ibr-159-ae",
+  "ibr-175-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cbc:DueDate",
+   "covers": [
+    "/Invoice/cbc:DueDate[1]"
+   ],
+   "answer": "2026-07-10",
+   "answered_by": "customer's finance contact",
+   "answered_at": "2026-04-15T10:00:00+04:00"
+  }
+ ]
+}

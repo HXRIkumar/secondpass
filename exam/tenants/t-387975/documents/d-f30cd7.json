@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-f30cd7",
+ "type": "email",
+ "date": "2026-01-02",
+ "about": {
+  "account": "AC880951"
+ },
+ "from": "accounts@corzel42.example",
+ "text": "Subject: Our tax details\nFrom: Hana Brennick (Corzel Textiles LLC)\n\nPlease update our details. TRN: 111676723551403. The certificate is with our auditors at the moment.\n\nRegards,\nHana Brennick"
+}

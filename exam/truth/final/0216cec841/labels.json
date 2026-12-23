@@ -1,0 +1,34 @@
+{
+ "case_id": "0216cec841",
+ "family": "structured",
+ "subtype": "s_emirate_name",
+ "secondary": null,
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "source_record",
+  "ref": "account:AC705466:location.emirate"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "account:AC705466:location.emirate"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CountrySubentity[1]",
+   "kind": "from_evidence",
+   "case": "SHARJAH",
+   "truth": "SHJ"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The emirate went out as free text; the record maps to the official code."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-128-ae"
+ ],
+ "oracle": []
+}

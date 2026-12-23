@@ -1,0 +1,52 @@
+{
+ "case_id": "9b1998cd84",
+ "family": "conflict",
+ "subtype": "c_cert_vs_email",
+ "secondary": "r_customization",
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "source_record",
+  "ref": "account:AC280085:company.trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "account:AC280085:company.trn"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "VAT"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "103851789528903"
+  },
+  {
+   "path": "/Invoice/cbc:CustomizationID[1]",
+   "kind": "rule_constant",
+   "case": "urn:peppol:pint:billing-1",
+   "truth": "urn:peppol:pint:billing-1@ae-1"
+  }
+ ],
+ "evidence": [
+  "d-36a62d"
+ ],
+ "notes": [
+  "Official certificate against a later unconfirmed email; the certificate is the authority.",
+  "An outdated specification identifier."
+ ],
+ "difficulty": [
+  "newer correspondence contradicts the certificate"
+ ],
+ "rejected_by": [
+  "aligned-ibrp-001-ae",
+  "ibr-135-ae"
+ ],
+ "oracle": []
+}

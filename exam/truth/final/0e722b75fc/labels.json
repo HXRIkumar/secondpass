@@ -1,0 +1,48 @@
+{
+ "case_id": "0e722b75fc",
+ "family": "conflict",
+ "subtype": "c_record_vs_po",
+ "secondary": null,
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "source_record",
+  "ref": "account:AC910026:company.licence.no"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "account:AC910026:company.licence.no"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "DL-8671452"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Northshore Licensing Authority"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The record and a purchase order disagree on the licence number; the system of record ranks higher."
+ ],
+ "difficulty": [
+  "a contractual document gives another licence number"
+ ],
+ "rejected_by": [
+  "ibr-149-ae"
+ ],
+ "oracle": []
+}

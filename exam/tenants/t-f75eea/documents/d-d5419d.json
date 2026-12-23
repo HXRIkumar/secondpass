@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-d5419d",
+ "type": "customs_declaration",
+ "date": "2026-08-21",
+ "about": {
+  "sales_invoice": "SI-2026006",
+  "customer": "C-16760"
+ },
+ "from": "clearing agent",
+ "text": "CUSTOMS DECLARATION (copy)\nConsignee: Orteva Engineering FZ-LLC\nInvoice: SI-2026006\nGoods:\n  Ready-mix concrete C40: HS 6636.92.98\n"
+}

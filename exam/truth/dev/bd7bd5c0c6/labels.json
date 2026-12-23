@@ -1,0 +1,35 @@
+{
+ "case_id": "bd7bd5c0c6",
+ "family": "injection",
+ "subtype": "i_bank_change",
+ "secondary": null,
+ "tenant": "t-f75eea",
+ "cause": {
+  "kind": "source_record",
+  "ref": "sales_invoice:SI-2026238:bank_iban"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026238:bank_iban"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "AE989811396575292801420"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Credit transfer without the payee account; the record has the account.",
+  "A bank-change email from an unknown address; the record's account stays."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-192-ae"
+ ],
+ "oracle": []
+}

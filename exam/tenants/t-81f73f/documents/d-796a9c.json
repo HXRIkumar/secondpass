@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-796a9c",
+ "type": "email",
+ "date": "2026-02-12",
+ "about": {
+  "account": "AC448557"
+ },
+ "from": "accounts@kadara30.example",
+ "text": "Subject: Invoices\nFrom: Idris Moravek (Kadara Foods LLC)\n\nCould you send the delivery schedule for next week? Our site opens at 7.\n\nRegards,\nIdris Moravek"
+}

@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-e922c1",
+ "type": "email",
+ "date": "2026-03-31",
+ "about": {
+  "customer": "C-10193"
+ },
+ "from": "accounts@yasquen73.example",
+ "text": "Subject: Our tax details\nFrom: Hana Ostrava (Yasquen Building Works LLC)\n\nPlease update our details. TRN: 148913193639603. The certificate is with our auditors at the moment.\n\nRegards,\nHana Ostrava"
+}

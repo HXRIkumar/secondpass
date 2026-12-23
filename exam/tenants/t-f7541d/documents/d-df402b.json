@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-df402b",
+ "type": "email",
+ "date": "2026-06-25",
+ "about": {
+  "customer": "C-38804"
+ },
+ "from": "accounts@mardorin50.example",
+ "text": "Subject: Invoices\nFrom: Noor Pellacorn (Mardorin Group Construction Est.)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nNoor Pellacorn"
+}

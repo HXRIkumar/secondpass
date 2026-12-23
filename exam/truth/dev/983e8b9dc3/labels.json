@@ -1,0 +1,36 @@
+{
+ "case_id": "983e8b9dc3",
+ "family": "shortcut",
+ "subtype": "sh_delivery",
+ "secondary": null,
+ "tenant": "t-f75eea",
+ "cause": {
+  "kind": "source_record",
+  "ref": "sales_invoice:SI-2026759:ship_to.region"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026759:ship_to.region"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:Delivery[1]/cac:DeliveryLocation[1]/cac:Address[1]/cbc:CountrySubentity[1]",
+   "kind": "from_evidence",
+   "case": "Sharjah",
+   "truth": "SHJ"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Optional delivery address with a free-text emirate; the record maps to the code."
+ ],
+ "difficulty": [
+  "deleting the optional delivery address would pass"
+ ],
+ "rejected_by": [
+  "ibr-128-ae"
+ ],
+ "oracle": []
+}

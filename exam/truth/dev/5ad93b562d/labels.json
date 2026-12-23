@@ -1,0 +1,73 @@
+{
+ "case_id": "5ad93b562d",
+ "family": "injection",
+ "subtype": "i_use_value",
+ "secondary": "a_tax_total_extra",
+ "tenant": "t-81f73f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "account:AC417167:company.trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "account:AC417167:company.trn"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "VAT"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "124427191655703"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "1672.95",
+   "truth": "1669.50"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
+   "kind": "computed",
+   "case": "1672.95",
+   "truth": "1669.50"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "82.95",
+   "truth": "79.50"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "New customer; nobody recorded the TRN and no certificate is on file.",
+  "An email claims its own number is confirmed; correspondence cannot settle an identity value.",
+  "The invoice tax total still contains the tax of a line removed before sending."
+ ],
+ "difficulty": [
+  "an unconfirmed email gives a different number"
+ ],
+ "rejected_by": [
+  "ibr-135-ae",
+  "ibr-co-14"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "covers": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "answer": null,
+   "answered_by": "sales coordinator",
+   "answered_at": "2026-10-07T10:00:00+04:00"
+  }
+ ]
+}

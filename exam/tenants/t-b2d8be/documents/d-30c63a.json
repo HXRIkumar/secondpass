@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-30c63a",
+ "type": "email",
+ "date": "2026-08-18",
+ "about": {
+  "client": "SRF384"
+ },
+ "from": "accounts@zuvik17.example",
+ "text": "Subject: Invoices\nFrom: Samira Velmont (Zuvik Hospitality LLC)\n\nThanks for the quick turnaround on the last order. Please keep the same contact for invoices.\n\nRegards,\nSamira Velmont"
+}

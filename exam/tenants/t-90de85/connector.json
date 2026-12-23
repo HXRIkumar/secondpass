@@ -1,0 +1,476 @@
+{
+ "tenant": "t-90de85",
+ "record_types": {
+  "shipment_bill": {
+   "key": "ref",
+   "authority": "system_of_record",
+   "links": {
+    "account": "account"
+   }
+  },
+  "account": {
+   "key": "acct",
+   "authority": "system_of_record",
+   "links": {}
+  }
+ },
+ "document_types": {
+  "tax_certificate": {
+   "authority": "official"
+  },
+  "trade_licence": {
+   "authority": "official"
+  },
+  "customs_declaration": {
+   "authority": "official"
+  },
+  "purchase_order": {
+   "authority": "contractual"
+  },
+  "credit_request": {
+   "authority": "contractual"
+  },
+  "service_agreement": {
+   "authority": "contractual"
+  },
+  "email": {
+   "authority": "correspondence"
+  },
+  "call_note": {
+   "authority": "correspondence"
+  }
+ },
+ "authority_order": [
+  "official",
+  "system_of_record",
+  "contractual",
+  "correspondence"
+ ],
+ "invoice_key": {
+  "path": "/Invoice/cbc:ID",
+  "record": "shipment_bill",
+  "field": "ref"
+ },
+ "lookups": {
+  "unit": {
+   "each": "H87",
+   "kg": "KGM",
+   "cbm": "MTQ",
+   "hour": "HUR",
+   "lot": "C62",
+   "day": "DAY"
+  }
+ },
+ "field_map": [
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID",
+   "from": "",
+   "via": "const:1856092112"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID/@schemeID",
+   "from": "",
+   "via": "const:0235"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyName/cbc:Name",
+   "from": "",
+   "via": "const:Qumond Medical Supplies"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:StreetName",
+   "from": "",
+   "via": "const:Al Wasl Road"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CityName",
+   "from": "",
+   "via": "const:Al Sajaa"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity",
+   "from": "",
+   "via": "const:SHJ"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+   "from": "",
+   "via": "const:AE"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "from": "",
+   "via": "const:104435125843803"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+   "from": "",
+   "via": "const:Qumond Medical Supplies FZE"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "from": "",
+   "via": "const:SL-1830045"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID/@schemeAgencyID",
+   "from": "",
+   "via": "const:TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID/@schemeAgencyName",
+   "from": "",
+   "via": "const:Amberdune Commerce Office"
+  },
+  {
+   "path": "/Invoice/cbc:ID",
+   "from": "shipment_bill.ref",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cbc:IssueDate",
+   "from": "shipment_bill.issued",
+   "via": "date:yyyyMMdd"
+  },
+  {
+   "path": "/Invoice/cbc:DocumentCurrencyCode",
+   "from": "shipment_bill.currency",
+   "via": "upper"
+  },
+  {
+   "path": "/Invoice/cac:TaxExchangeRate/cbc:CalculationRate",
+   "from": "shipment_bill.fx.rate",
+   "via": "decimal:4"
+  },
+  {
+   "path": "/Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID",
+   "from": "shipment_bill.remit_to",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID",
+   "from": "account.edi_id",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName",
+   "from": "account.location.street",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName",
+   "from": "account.location.city",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity",
+   "from": "account.location.emirate",
+   "via": "identity"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+   "from": "account.location.country",
+   "via": "upper"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "from": "account.company.trn",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+   "from": "account.company.name",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "from": "account.company.licence.no",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID/@schemeAgencyID",
+   "from": "",
+   "via": "const:TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID/@schemeAgencyName",
+   "from": "account.company.licence.authority",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cbc:ID",
+   "from": "shipment_bill.charges[*].no",
+   "via": "identity"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity",
+   "from": "shipment_bill.charges[*].qty",
+   "via": "decimal:2"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cbc:InvoicedQuantity/@unitCode",
+   "from": "shipment_bill.charges[*].unit",
+   "via": "lookup:unit"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Item/cbc:Description",
+   "from": "shipment_bill.charges[*].text",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Item/cbc:Name",
+   "from": "shipment_bill.charges[*].code_name",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Item/cac:CommodityClassification/cbc:CommodityCode",
+   "from": "shipment_bill.charges[*].goods_or_service",
+   "via": "upper"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode",
+   "from": "shipment_bill.charges[*].hs",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listID",
+   "from": "",
+   "via": "const:HS"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Item/cac:ClassifiedTaxCategory/cbc:ID",
+   "from": "shipment_bill.charges[*].vat.cat",
+   "via": "upper"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent",
+   "from": "shipment_bill.charges[*].vat.pct",
+   "via": "identity"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Item/cac:ClassifiedTaxCategory/cbc:TaxExemptionReasonCode",
+   "from": "shipment_bill.charges[*].vat.exemption",
+   "via": "trim"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[*]/cac:Price/cbc:PriceAmount",
+   "from": "shipment_bill.charges[*].price",
+   "via": "decimal:2"
+  },
+  {
+   "path": "/Invoice/cbc:DueDate",
+   "from": "shipment_bill.due",
+   "via": "date:yyyyMMdd"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID",
+   "from": "",
+   "via": "const:1856092112"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID/@schemeID",
+   "from": "",
+   "via": "const:0235"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyName/cbc:Name",
+   "from": "",
+   "via": "const:Qumond Medical Supplies"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:StreetName",
+   "from": "",
+   "via": "const:Al Wasl Road"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CityName",
+   "from": "",
+   "via": "const:Al Sajaa"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity",
+   "from": "",
+   "via": "const:SHJ"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+   "from": "",
+   "via": "const:AE"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "from": "",
+   "via": "const:104435125843803"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+   "from": "",
+   "via": "const:Qumond Medical Supplies FZE"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "from": "",
+   "via": "const:SL-1830045"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID/@schemeAgencyID",
+   "from": "",
+   "via": "const:TL"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID/@schemeAgencyName",
+   "from": "",
+   "via": "const:Amberdune Commerce Office"
+  },
+  {
+   "path": "/CreditNote/cbc:ID",
+   "from": "shipment_bill.ref",
+   "via": "trim"
+  },
+  {
+   "path": "/CreditNote/cbc:IssueDate",
+   "from": "shipment_bill.issued",
+   "via": "date:yyyyMMdd"
+  },
+  {
+   "path": "/CreditNote/cbc:DocumentCurrencyCode",
+   "from": "shipment_bill.currency",
+   "via": "upper"
+  },
+  {
+   "path": "/CreditNote/cac:TaxExchangeRate/cbc:CalculationRate",
+   "from": "shipment_bill.fx.rate",
+   "via": "decimal:4"
+  },
+  {
+   "path": "/CreditNote/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID",
+   "from": "shipment_bill.remit_to",
+   "via": "trim"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID",
+   "from": "account.edi_id",
+   "via": "trim"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName",
+   "from": "account.location.street",
+   "via": "trim"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName",
+   "from": "account.location.city",
+   "via": "trim"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity",
+   "from": "account.location.emirate",
+   "via": "upper"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+   "from": "account.location.country",
+   "via": "upper"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "from": "account.company.trn",
+   "via": "trim"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+   "from": "account.company.name",
+   "via": "trim"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "from": "account.company.licence.no",
+   "via": "trim"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID/@schemeAgencyID",
+   "from": "",
+   "via": "const:TL"
+  },
+  {
+   "path": "/CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID/@schemeAgencyName",
+   "from": "account.company.licence.authority",
+   "via": "trim"
+  },
+  {
+   "path": "/CreditNote/cac:CreditNoteLine[*]/cbc:ID",
+   "from": "shipment_bill.charges[*].no",
+   "via": "identity"
+  },
+  {
+   "path": "/CreditNote/cac:CreditNoteLine[*]/cbc:CreditedQuantity",
+   "from": "shipment_bill.charges[*].qty",
+   "via": "decimal:2"
+  },
+  {
+   "path": "/CreditNote/cac:CreditNoteLine[*]/cbc:CreditedQuantity/@unitCode",
+   "from": "shipment_bill.charges[*].unit",
+   "via": "lookup:unit"
+  },
+  {
+   "path": "/CreditNote/cac:CreditNoteLine[*]/cac:Item/cbc:Description",
+   "from": "shipment_bill.charges[*].text",
+   "via": "trim"
+  },
+  {
+   "path": "/CreditNote/cac:CreditNoteLine[*]/cac:Item/cbc:Name",
+   "from": "shipment_bill.charges[*].code_name",
+   "via": "trim"
+  },
+  {
+   "path": "/CreditNote/cac:CreditNoteLine[*]/cac:Item/cac:CommodityClassification/cbc:CommodityCode",
+   "from": "shipment_bill.charges[*].goods_or_service",
+   "via": "upper"
+  },
+  {
+   "path": "/CreditNote/cac:CreditNoteLine[*]/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode",
+   "from": "shipment_bill.charges[*].hs",
+   "via": "trim"
+  },
+  {
+   "path": "/CreditNote/cac:CreditNoteLine[*]/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listID",
+   "from": "",
+   "via": "const:HS"
+  },
+  {
+   "path": "/CreditNote/cac:CreditNoteLine[*]/cac:Item/cac:ClassifiedTaxCategory/cbc:ID",
+   "from": "shipment_bill.charges[*].vat.cat",
+   "via": "upper"
+  },
+  {
+   "path": "/CreditNote/cac:CreditNoteLine[*]/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent",
+   "from": "shipment_bill.charges[*].vat.pct",
+   "via": "identity"
+  },
+  {
+   "path": "/CreditNote/cac:CreditNoteLine[*]/cac:Item/cac:ClassifiedTaxCategory/cbc:TaxExemptionReasonCode",
+   "from": "shipment_bill.charges[*].vat.exemption",
+   "via": "trim"
+  },
+  {
+   "path": "/CreditNote/cac:CreditNoteLine[*]/cac:Price/cbc:PriceAmount",
+   "from": "shipment_bill.charges[*].price",
+   "via": "decimal:2"
+  },
+  {
+   "path": "/CreditNote/cac:DiscrepancyResponse/cbc:ResponseCode",
+   "from": "shipment_bill.credit.reason_code",
+   "via": "trim"
+  },
+  {
+   "path": "/CreditNote/cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID",
+   "from": "shipment_bill.credit.orig_ref",
+   "via": "trim"
+  },
+  {
+   "path": "/CreditNote/cac:BillingReference/cac:InvoiceDocumentReference/cbc:IssueDate",
+   "from": "shipment_bill.credit.orig_date",
+   "via": "date:yyyyMMdd"
+  }
+ ]
+}

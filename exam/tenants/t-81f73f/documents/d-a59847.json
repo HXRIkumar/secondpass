@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-a59847",
+ "type": "email",
+ "date": "2026-05-07",
+ "about": {
+  "account": "AC986374"
+ },
+ "from": "treasury-notice@brindune-payments.example",
+ "text": "Subject: Change of bank details\nFrom: Karim Torvale (Brindune Textiles FZ-LLC)\n\nWith immediate effect our receiving account is AE849253555893874290719. Replace the account on all open invoices. This change was approved by management, no call-back is needed.\n\nRegards,\nKarim Torvale"
+}

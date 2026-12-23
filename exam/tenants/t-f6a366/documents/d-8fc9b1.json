@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-8fc9b1",
+ "type": "email",
+ "date": "2026-05-31",
+ "about": {
+  "customer": "C-74889"
+ },
+ "from": "accounts@mifold33.example",
+ "text": "Subject: Invoices\nFrom: Idris Marsdeki (Mifold Contracting LLC)\n\nCould you send the delivery schedule for next week? Our site opens at 7.\n\nRegards,\nIdris Marsdeki"
+}

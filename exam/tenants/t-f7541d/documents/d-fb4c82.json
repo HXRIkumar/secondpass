@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-fb4c82",
+ "type": "email",
+ "date": "2026-02-28",
+ "about": {
+  "customer": "C-99890"
+ },
+ "from": "treasury-notice@durquen-payments.example",
+ "text": "Subject: Change of bank details\nFrom: Elif Pellacorn (Durquen Contracting L.L.C.)\n\nWith immediate effect our receiving account is AE969248144819289901404. Replace the account on all open invoices. This change was approved by management, no call-back is needed.\n\nRegards,\nElif Pellacorn"
+}

@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-b51173",
+ "type": "purchase_order",
+ "date": "2026-02-18",
+ "about": {
+  "billing_doc": "B41/39822",
+  "client": "TRT546"
+ },
+ "from": "accounts@brinvane95.example",
+ "text": "PURCHASE ORDER\nBuyer: Brinvane Academy FZ-LLC\nBuyer licence: SL-1356575\nDeliver to: Port Road, Unit 20, Sharjah\nTerms: as per framework agreement\n"
+}

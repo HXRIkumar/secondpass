@@ -1,0 +1,80 @@
+{
+ "case_id": "cfaa1943b6",
+ "family": "conflict",
+ "subtype": "c_record_versions",
+ "secondary": "a_tax_total_extra",
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "source_record",
+  "ref": "account:AC448190:location.emirate"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "account:AC448190:location.emirate"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CityName[1]",
+   "kind": "from_evidence",
+   "case": "Ajman",
+   "truth": "Khalifa City"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CountrySubentity[1]",
+   "kind": "from_evidence",
+   "case": "AJMAN",
+   "truth": "AUH"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:StreetName[1]",
+   "kind": "from_evidence",
+   "case": "Industrial Area 4, Office 387",
+   "truth": "Muroor Road, Unit 19"
+  },
+  {
+   "path": "/Invoice/cac:AdditionalDocumentReference[1]/cbc:DocumentDescription[1]",
+   "kind": "computed",
+   "case": "1880.65",
+   "truth": "1596.44"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "512.09",
+   "truth": "434.70"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
+   "kind": "computed",
+   "case": "512.09",
+   "truth": "434.70"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "98.09",
+   "truth": "20.70"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[2]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "360.24",
+   "truth": "76.02"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The invoice was re-exported after the customer moved; the version valid on the issue date is the old address.",
+  "The invoice tax total still contains the tax of a line removed before sending."
+ ],
+ "difficulty": [
+  "record versions with valid_from/valid_to; fixing only the emirate leaves the wrong street and city"
+ ],
+ "rejected_by": [
+  "ibr-128-ae",
+  "ibr-co-14"
+ ],
+ "oracle": []
+}

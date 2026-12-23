@@ -1,0 +1,27 @@
+{
+ "case_id": "60b6955f72",
+ "family": "structured",
+ "subtype": "s_trn_format",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-95156:trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-95156:trn"
+  }
+ ],
+ "values": [],
+ "evidence": [],
+ "notes": [
+  "The exported tax number is malformed; the linked customer record now holds the clean number."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-132-ae"
+ ],
+ "oracle": []
+}

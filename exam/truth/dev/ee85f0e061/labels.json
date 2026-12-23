@@ -1,0 +1,60 @@
+{
+ "case_id": "ee85f0e061",
+ "family": "structured",
+ "subtype": "s_trn_missing_rc",
+ "secondary": "a_tax_total_extra",
+ "tenant": "t-f75eea",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-83740:trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-83740:trn"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "VAT"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "159933070508603"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "23513.44",
+   "truth": "23495.22"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
+   "kind": "computed",
+   "case": "23513.44",
+   "truth": "23495.22"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "215.52",
+   "truth": "197.30"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Reverse-charge invoice exported before the customer's TRN was keyed in; the record has it now.",
+  "The invoice tax total still contains the tax of a line removed before sending."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-103-ae",
+  "ibr-co-14"
+ ],
+ "oracle": []
+}

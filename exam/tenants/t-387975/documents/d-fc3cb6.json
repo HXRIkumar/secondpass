@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-fc3cb6",
+ "type": "credit_request",
+ "date": "2026-08-28",
+ "about": {
+  "shipment_bill": "FX584947",
+  "account": "AC506808"
+ },
+ "from": "accounts@nimzel42.example",
+ "text": "CREDIT REQUEST\nFrom: Nimzel Medical Supplies FZ-LLC\nWe request a credit against your invoice FX492773 dated 19 July 2026 for charges billed twice.\n"
+}

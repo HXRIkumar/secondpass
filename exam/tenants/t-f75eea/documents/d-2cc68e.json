@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-2cc68e",
+ "type": "email",
+ "date": "2025-10-13",
+ "about": {
+  "customer": "C-86891"
+ },
+ "from": "accounts@ostbeook53.example",
+ "text": "Subject: Delivery\nFrom: Salma Qaddarin (Ostbeook Engineering Est.)\n\nCan you confirm the quantities on the last delivery note? Our store team counted one short.\n\nRegards,\nSalma Qaddarin"
+}

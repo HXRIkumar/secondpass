@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-97213d",
+ "type": "email",
+ "date": "2026-08-04",
+ "about": {
+  "customer": "C-74577"
+ },
+ "from": "accounts@kadara10.example",
+ "text": "Subject: Our tax details\nFrom: Jonah Qaddarin (Kadara Facilities Est.)\n\nPlease update our details. TRN: 153964290021203. The certificate is with our auditors at the moment.\n\nRegards,\nJonah Qaddarin"
+}

@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-d51cb0",
+ "type": "email",
+ "date": "2025-12-31",
+ "about": {
+  "customer": "C-98281"
+ },
+ "from": "accounts@zuneth62.example",
+ "text": "Subject: Our tax details\nFrom: Ravi Okolade (Zuneth Facilities L.L.C.)\n\nFollowing up on the call - I think our TRN is 154833096816703, but our finance team will send the certificate.\n\nRegards,\nRavi Okolade"
+}

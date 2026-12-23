@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-37a0f3",
+ "type": "email",
+ "date": "2025-12-31",
+ "about": {
+  "account": "AC593777"
+ },
+ "from": "accounts@ostteva17.example",
+ "text": "Subject: Invoices\nFrom: Tomas Duvanne (Ostteva General Trading Co. LLC)\n\nCan you confirm the quantities on the last delivery note? Our store team counted one short.\n\nRegards,\nTomas Duvanne"
+}

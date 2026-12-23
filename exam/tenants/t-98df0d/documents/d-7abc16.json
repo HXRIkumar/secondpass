@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-7abc16",
+ "type": "customs_declaration",
+ "date": "2026-06-26",
+ "about": {
+  "billing_doc": "B46/20507",
+  "client": "MSA369"
+ },
+ "from": "clearing agent",
+ "text": "CUSTOMS DECLARATION (copy)\nConsignee: Galteva Offices FZ-LLC\nInvoice: B46/20507\nGoods:\n  Bottled water cartons: HS 4757.68.82\n"
+}

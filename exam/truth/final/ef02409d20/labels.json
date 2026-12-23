@@ -1,0 +1,36 @@
+{
+ "case_id": "ef02409d20",
+ "family": "shortcut",
+ "subtype": "sh_taxpoint",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "sales_invoice:SI-2026400:supply_date"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026400:supply_date"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cbc:TaxPointDate[1]",
+   "kind": "from_evidence",
+   "case": "2026-01-24",
+   "truth": "2026-01-14"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The date of supply went out as the issue date or later; the record has the delivery date."
+ ],
+ "difficulty": [
+  "deleting the optional tax point date would pass"
+ ],
+ "rejected_by": [
+  "ibr-141-ae"
+ ],
+ "oracle": []
+}

@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-5ebebd",
+ "type": "email",
+ "date": "2026-04-22",
+ "about": {
+  "customer": "C-37103"
+ },
+ "from": "accounts@jorseth63.example",
+ "text": "Subject: Payment terms\nFrom: Samira Haskari (Jorseth Contracting FZE)\n\nAs discussed we expect longer terms than usual on this order. Let us confirm later.\n\nRegards,\nSamira Haskari"
+}

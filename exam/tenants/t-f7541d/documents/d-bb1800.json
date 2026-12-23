@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-bb1800",
+ "type": "email",
+ "date": "2026-02-09",
+ "about": {
+  "customer": "C-81452"
+ },
+ "from": "accounts@shaholt51.example",
+ "text": "Subject: Office hours\nFrom: Yusuf Haskari (Shaholt Facilities Co. LLC)\n\nCould you send the delivery schedule for next week? Our site opens at 7.\n\nRegards,\nYusuf Haskari"
+}

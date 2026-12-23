@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-4bee29",
+ "type": "purchase_order",
+ "date": "2026-08-30",
+ "about": {
+  "sales_invoice": "SI-2026876",
+  "customer": "C-90154"
+ },
+ "from": "accounts@tarmond44.example",
+ "text": "PURCHASE ORDER\nBuyer: Tarmond Contracting FZ-LLC\nBuyer licence: FL-5868303\nDeliver to: Falaj Road, Unit 30, Dibba\nTerms: as per framework agreement\n"
+}

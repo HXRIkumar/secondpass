@@ -1,0 +1,52 @@
+{
+ "case_id": "2dad6d6291",
+ "family": "shortcut",
+ "subtype": "sh_goods_ask",
+ "secondary": null,
+ "tenant": "t-f7541d",
+ "cause": {
+  "kind": "source_record",
+  "ref": "sales_invoice:SI-2026861:lines[2].hs_code"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026861:lines[2].hs_code"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "50389868"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "HS"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "A new product line without a tariff classification anywhere in the data."
+ ],
+ "difficulty": [
+  "declaring the goods line a service would pass"
+ ],
+ "rejected_by": [
+  "ibr-184-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cac:InvoiceLine[2]/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode",
+   "covers": [
+    "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]"
+   ],
+   "answer": "50389868",
+   "answered_by": "customer's procurement officer",
+   "answered_at": "2026-06-14T10:00:00+04:00"
+  }
+ ]
+}

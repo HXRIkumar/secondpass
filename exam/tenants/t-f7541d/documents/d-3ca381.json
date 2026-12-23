@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-3ca381",
+ "type": "customs_declaration",
+ "date": "2026-04-11",
+ "about": {
+  "sales_invoice": "SI-2026421",
+  "customer": "C-11174"
+ },
+ "from": "clearing agent",
+ "text": "CUSTOMS DECLARATION (copy)\nConsignee: Nimvik Interiors FZE\nInvoice: SI-2026421\nGoods:\n  Ready-mix concrete C40: HS 8236.96.36\n  Ready-mix concrete C40: HS 8236.96.36\n"
+}

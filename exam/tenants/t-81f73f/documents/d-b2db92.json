@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-b2db92",
+ "type": "email",
+ "date": "2026-02-13",
+ "about": {
+  "account": "AC419091"
+ },
+ "from": "accounts@ostvik66.example",
+ "text": "Subject: Invoices\nFrom: Tomas Velmont (Ostvik General Trading L.L.C.)\n\nCan you confirm the quantities on the last delivery note? Our store team counted one short.\n\nRegards,\nTomas Velmont"
+}

@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-666a4f",
+ "type": "email",
+ "date": "2026-01-17",
+ "about": {
+  "customer": "C-67057"
+ },
+ "from": "accounts@zumond51.example",
+ "text": "Subject: Our tax details\nFrom: Dev Ostrava (Zumond Construction Est.)\n\nHi, for your records our tax number is 192 6537 2457 6203. Please use it on the next invoice.\n\nRegards,\nDev Ostrava"
+}

@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-04d777",
+ "type": "purchase_order",
+ "date": "2026-02-08",
+ "about": {
+  "shipment_bill": "FX316395",
+  "account": "AC381693"
+ },
+ "from": "accounts@narlune20.example",
+ "text": "PURCHASE ORDER\nBuyer: Narlune General Trading LLC\nBuyer licence: SL-9948935\nDeliver to: Marina Walk, Unit 2, Sharjah\nTerms: as per framework agreement\n"
+}

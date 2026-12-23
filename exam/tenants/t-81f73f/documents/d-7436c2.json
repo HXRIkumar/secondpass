@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-7436c2",
+ "type": "email",
+ "date": "2026-05-03",
+ "about": {
+  "account": "AC526666"
+ },
+ "from": "accounts@karune87.example",
+ "text": "Subject: Invoices\nFrom: Hana Brennick (Karune Medical Supplies L.L.C.)\n\nCan you confirm the quantities on the last delivery note? Our store team counted one short.\n\nRegards,\nHana Brennick"
+}

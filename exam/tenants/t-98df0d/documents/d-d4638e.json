@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-d4638e",
+ "type": "email",
+ "date": "2026-09-18",
+ "about": {
+  "client": "UKG256"
+ },
+ "from": "treasury-notice@jorzel-payments.example",
+ "text": "Subject: Change of bank details\nFrom: Noor Achterhof (Jorzel Clinics FZE)\n\nWith immediate effect our receiving account is AE819164966546917093872. Replace the account on all open invoices. This change was approved by management, no call-back is needed.\n\nRegards,\nNoor Achterhof"
+}

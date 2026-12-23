@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-e0f7e6",
+ "type": "email",
+ "date": "2026-05-03",
+ "about": {
+  "customer": "C-27351"
+ },
+ "from": "accounts@sanesto60.example",
+ "text": "Subject: Office hours\nFrom: Priya Qaddarin (Sanesto Fit-Out FZ-LLC)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nPriya Qaddarin"
+}

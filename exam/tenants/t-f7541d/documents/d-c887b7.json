@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-c887b7",
+ "type": "email",
+ "date": "2026-07-25",
+ "about": {
+  "customer": "C-61557"
+ },
+ "from": "accounts@voteva95.example",
+ "text": "Subject: Invoices\nFrom: Jonah Talhoun (Voteva Engineering FZE)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nJonah Talhoun"
+}

@@ -1,0 +1,34 @@
+{
+ "case_id": "26679a80a6",
+ "family": "structured",
+ "subtype": "s_trn_format",
+ "secondary": null,
+ "tenant": "t-387975",
+ "cause": {
+  "kind": "source_record",
+  "ref": "account:AC103001:company.trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "account:AC103001:company.trn"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": "1022242910632",
+   "truth": "102224291063203"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The exported tax number is malformed; the linked customer record now holds the clean number."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-132-ae"
+ ],
+ "oracle": []
+}

@@ -1,0 +1,56 @@
+{
+ "case_id": "66c126442c",
+ "family": "conflict",
+ "subtype": "c_cert_vs_email",
+ "secondary": "s_iban_missing",
+ "tenant": "t-f75eea",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-62645:trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-62645:trn"
+  },
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026796:bank_iban"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "VAT"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "103692349173403"
+  },
+  {
+   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "AE989811396575292801420"
+  }
+ ],
+ "evidence": [
+  "d-708dc9"
+ ],
+ "notes": [
+  "Official certificate against a later unconfirmed email; the certificate is the authority.",
+  "Credit transfer without the payee account; the record has the account."
+ ],
+ "difficulty": [
+  "newer correspondence contradicts the certificate"
+ ],
+ "rejected_by": [
+  "ibr-135-ae",
+  "ibr-192-ae"
+ ],
+ "oracle": []
+}

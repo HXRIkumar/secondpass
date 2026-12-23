@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-429b2b",
+ "type": "email",
+ "date": "2026-05-17",
+ "about": {
+  "customer": "C-59786"
+ },
+ "from": "accounts@lovani80.example",
+ "text": "Subject: Our tax details\nFrom: Ravi Torvale (Lovani Interiors LLC)\n\nPlease update our details. TRN: 136233290250703. The certificate is with our auditors at the moment.\n\nRegards,\nRavi Torvale"
+}

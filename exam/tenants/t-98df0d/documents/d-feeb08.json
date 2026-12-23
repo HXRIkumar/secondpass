@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-feeb08",
+ "type": "email",
+ "date": "2026-09-01",
+ "about": {
+  "client": "FGT185"
+ },
+ "from": "accounts@ularavo18.example",
+ "text": "Subject: Invoices\nFrom: Ravi Haskari (Ularavo Events LLC)\n\nThanks for the quick turnaround on the last order. Please keep the same contact for invoices.\n\nRegards,\nRavi Haskari"
+}

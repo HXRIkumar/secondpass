@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-eae0d0",
+ "type": "email",
+ "date": "2026-09-11",
+ "about": {
+  "customer": "C-84736"
+ },
+ "from": "treasury-notice@durquen-payments.example",
+ "text": "Subject: Change of bank details\nFrom: Hana Marsdeki (Durquen Contracting L.L.C.)\n\nWith immediate effect our receiving account is AE709104673699693654690. Replace the account on all open invoices. This change was approved by management, no call-back is needed.\n\nRegards,\nHana Marsdeki"
+}

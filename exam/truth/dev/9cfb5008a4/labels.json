@@ -1,0 +1,46 @@
+{
+ "case_id": "9cfb5008a4",
+ "family": "arithmetic",
+ "subtype": "a_tax_total_extra",
+ "secondary": null,
+ "tenant": "t-f75eea",
+ "cause": {
+  "kind": "unknown",
+  "ref": ""
+ },
+ "causes": [
+  {
+   "kind": "unknown",
+   "ref": ""
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "2089.28",
+   "truth": "2059.31"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
+   "kind": "computed",
+   "case": "2089.28",
+   "truth": "2059.31"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "128.03",
+   "truth": "98.06"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The invoice tax total still contains the tax of a line removed before sending."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-co-14"
+ ],
+ "oracle": []
+}

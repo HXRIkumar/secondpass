@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-010c16",
+ "type": "email",
+ "date": "2026-10-08",
+ "about": {
+  "customer": "C-84417"
+ },
+ "from": "accounts@tarnesto19.example",
+ "text": "Subject: Our tax details\nFrom: Jonah Lindqvar (Tarnesto Engineering FZE)\n\nPlease update our details. TRN: 153876179558203. The certificate is with our auditors at the moment.\n\nRegards,\nJonah Lindqvar"
+}

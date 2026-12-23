@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-52257e",
+ "type": "email",
+ "date": "2026-01-12",
+ "about": {
+  "customer": "C-45377"
+ },
+ "from": "accounts@ilmteva21.example",
+ "text": "Subject: Delivery\nFrom: Tomas Marsdeki (Ilmteva Construction LLC)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nTomas Marsdeki"
+}

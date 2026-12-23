@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-ba494f",
+ "type": "email",
+ "date": "2025-12-17",
+ "about": {
+  "customer": "C-15347"
+ },
+ "from": "accounts@turnesto70.example",
+ "text": "Subject: Invoices\nFrom: Lina Torvale (Turnesto Engineering FZE)\n\nCould you send the delivery schedule for next week? Our site opens at 7.\n\nRegards,\nLina Torvale"
+}

@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-aff5ed",
+ "type": "email",
+ "date": "2026-09-18",
+ "about": {
+  "customer": "C-16236"
+ },
+ "from": "accounts@zumere87.example",
+ "text": "Subject: Payment terms\nFrom: Dev Velmont (Zumere Facilities FZE)\n\nAs discussed we expect longer terms than usual on this order. Let us confirm later.\n\nRegards,\nDev Velmont"
+}

@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-de7dd3",
+ "type": "purchase_order",
+ "date": "2026-07-16",
+ "about": {
+  "billing_doc": "B14/71010",
+  "client": "PWX131"
+ },
+ "from": "accounts@belseth48.example",
+ "text": "PURCHASE ORDER\nBuyer: Belseth Offices L.L.C.\nBuyer licence: FL-2115092\nDeliver to: Falaj Road, Unit 20, Dibba\nTerms: as per framework agreement\n"
+}

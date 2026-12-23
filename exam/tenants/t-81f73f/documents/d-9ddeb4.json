@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-9ddeb4",
+ "type": "customs_declaration",
+ "date": "2026-05-07",
+ "about": {
+  "shipment_bill": "FX123300",
+  "account": "AC686056"
+ },
+ "from": "clearing agent",
+ "text": "CUSTOMS DECLARATION (copy)\nConsignee: Orvani Electronics LLC\nInvoice: FX123300\nGoods:\n  Pallet shrink wrap: HS 1089.56.39\n"
+}
