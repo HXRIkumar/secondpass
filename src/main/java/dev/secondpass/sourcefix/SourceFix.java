@@ -294,9 +294,10 @@ public final class SourceFix {
                 sourceValue.putIfAbsent(key, m);
             }
         }
+        // Closest first: fixes the most, keeps the entry's own source field, then changes the least history.
         Set<String> shown = new HashSet<>();
         List<Trial> closest = s.trials.stream().filter(t -> t.fixed > 0).sorted(Comparator.comparingInt((Trial t) -> -t.fixed)
-                .thenComparingInt(Trial::harm).thenComparingInt(t -> t.c.cost())).filter(t -> shown.add(t.signature)).limit(CLOSEST).toList();
+                .thenComparing(t -> !Objects.equals(t.c.entry().from(), e.from())).thenComparingInt(Trial::harm).thenComparingInt(t -> t.c.cost())).filter(t -> shown.add(t.signature)).limit(CLOSEST).toList();
 
         if (!failing.isEmpty()) {
             List<String> ids = failing.stream().map(Rejected::id).toList();
