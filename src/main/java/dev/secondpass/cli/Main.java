@@ -24,6 +24,8 @@ public final class Main {
                       case --case <dir> --tenant <dir> --out <dir> [--answers <file>] [--arm <name>]
                                                              correct one rejected invoice (arm from --arm or SECONDPASS_ARM, default full)
                       unit-tests <pack> <version> <dir> <out.json> run the publisher's unit tests under a folder
+                      batch --batch <dir> --tenant <dir> --out <dir>
+                                                             find the one cause behind a batch of rejections, prove the fix by replay
                     """);
             System.exit(2);
         }
@@ -66,6 +68,7 @@ public final class Main {
                 System.err.println(answer.path("case_id").asText() + " arm=" + armName + " passes=" + answer.path("passes").asBoolean()
                         + " questions=" + answer.path("questions").size() + " calls=" + answer.path("usage").path("model_calls").asInt());
             }
+            case "batch" -> dev.secondpass.sourcefix.BatchMain.main(java.util.Arrays.copyOfRange(args, 1, args.length));
             case "exp-swap" -> SwapExperiment.run(validator, args[1], args[2], Path.of(args[3]));
             case "unit-tests" -> {
                 var result = dev.secondpass.rules.UnitTests.run(validator, args[1], args[2], Path.of(args[3]));
