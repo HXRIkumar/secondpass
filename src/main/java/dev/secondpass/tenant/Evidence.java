@@ -158,6 +158,8 @@ public final class Evidence {
     /** The invoice values one field-map entry (which need not be in the tenant's map) gives for this invoice. */
     public List<Mapped> mapped(Connector.MapEntry e, String docType) {
         List<Mapped> out = new ArrayList<>();
+        // An entry written for another document type (a credit note's lines, say) says nothing about this one.
+        if (docType != null && !e.path().startsWith("/" + docType + "/")) return out;
         String via = e.via() == null ? "identity" : e.via();
         if (Transforms.name(via).equals("const")) {
             out.add(new Mapped(canonical(e.path(), docType), e, null, null, null, Transforms.arg(via), null));
