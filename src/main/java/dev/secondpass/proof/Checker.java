@@ -175,11 +175,12 @@ public final class Checker {
 
     private String[] record(Op op, InvoiceDoc original, InvoiceDoc doc, Report report, List<Op> live) {
         Proof p = op.proof();
-        Evidence.Rec rec = ev.records().get(p.source());
-        if (rec == null) return no("Record " + p.source() + " does not belong to this invoice.");
         Evidence.Mapped m = mappedAt(op.path(), doc.docType());
         if (m == null) return no("The tenant's mapping does not feed this field from any record.");
-        if (m.ref() == null) return no("The mapping gives this field a fixed value.");
+        if (m.ref() != null && ev.records().get(p.source()) == null) return no("Record " + p.source() + " does not belong to this invoice.");
+        if (m.ref() == null) {
+            return Values.same(m.value(), op.value()) ? yes("mapping_constant") : no("The mapping fixes this field to " + m.value() + ".");
+        }
         if (!m.ref().equals(p.source())) return no("The mapping feeds this field from " + m.ref() + ", not from " + p.source() + ".");
         if (m.error() == null && m.value() != null && Values.same(m.value(), op.value())) return yes("record");
 
@@ -193,8 +194,16 @@ public final class Checker {
         return yes("record_offmap:" + found.field() + ":" + found.via());
     }
 
+    /** The one other reading of the tenant's own record that passes at this address, if there is exactly one. */
+    public OffMap.Found offMap(InvoiceDoc base, String path) {
+        Evidence.Mapped m = mappedAt(path, base.docType());
+        if (m == null) return new OffMap.Found(null, null, null, "The mapping does not feed this field.");
+        Set<String> before = fatal(validate(base));
+        return OffMap.unique(ev, m, v -> improves(base, Op.set(path, v, null), v, before));
+    }
+
     /** True when writing the value removes at least one failure and adds none. */
-    private boolean improves(InvoiceDoc base, Op op, String value, Set<String> before) {
+    public boolean improves(InvoiceDoc base, Op op, String value, Set<String> before) {
         InvoiceDoc trial = base.copy();
         try {
             if (trial.exists(op.path())) trial.set(op.path(), value);
