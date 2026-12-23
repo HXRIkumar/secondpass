@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-f9eff0",
+ "type": "credit_request",
+ "date": "2026-05-11",
+ "about": {
+  "shipment_bill": "FX191970",
+  "account": "AC215183"
+ },
+ "from": "accounts@havvani58.example",
+ "text": "CREDIT REQUEST\nFrom: Havvani Foods Est.\nWe request a credit against your invoice FX941566 dated 24 April 2026 for charges billed twice.\n"
+}

@@ -1,0 +1,34 @@
+{
+ "case_id": "af4e9eb269",
+ "family": "structured",
+ "subtype": "s_address_missing",
+ "secondary": null,
+ "tenant": "t-8f319f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "client:TXY305:addr.town"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "client:TXY305:addr.town"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CityName[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Ajman"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Buyer city was empty at export; the record has it now."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-144-ae"
+ ],
+ "oracle": []
+}

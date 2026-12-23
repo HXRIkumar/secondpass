@@ -1,0 +1,48 @@
+{
+ "case_id": "7630c907ec",
+ "family": "conflict",
+ "subtype": "c_record_versions",
+ "secondary": null,
+ "tenant": "t-8f319f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "client:MWD361:addr.emirate_code"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "client:MWD361:addr.emirate_code"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CityName[1]",
+   "kind": "from_evidence",
+   "case": "Al Sajaa",
+   "truth": "Ras Al Khaimah"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CountrySubentity[1]",
+   "kind": "from_evidence",
+   "case": "SHARJAH",
+   "truth": "RAK"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:StreetName[1]",
+   "kind": "from_evidence",
+   "case": "Hamdan Street, Office 482",
+   "truth": "Port Road, Unit 44"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The invoice was re-exported after the customer moved; the version valid on the issue date is the old address."
+ ],
+ "difficulty": [
+  "record versions with valid_from/valid_to; fixing only the emirate leaves the wrong street and city"
+ ],
+ "rejected_by": [
+  "ibr-128-ae"
+ ],
+ "oracle": []
+}

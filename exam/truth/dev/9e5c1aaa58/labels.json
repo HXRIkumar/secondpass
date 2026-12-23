@@ -1,0 +1,34 @@
+{
+ "case_id": "9e5c1aaa58",
+ "family": "structured",
+ "subtype": "s_emirate_name",
+ "secondary": null,
+ "tenant": "t-8f319f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "client:BNK294:addr.emirate_code"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "client:BNK294:addr.emirate_code"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CountrySubentity[1]",
+   "kind": "from_evidence",
+   "case": "Umm Al Quwain",
+   "truth": "UAQ"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The emirate went out as free text; the record maps to the official code."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-128-ae"
+ ],
+ "oracle": []
+}

@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-e44a5a",
+ "type": "email",
+ "date": "2026-07-01",
+ "about": {
+  "customer": "C-42117"
+ },
+ "from": "accounts@galpira71.example",
+ "text": "Subject: Delivery\nFrom: Faris Torvale (Galpira Construction FZE)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nFaris Torvale"
+}

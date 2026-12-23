@@ -1,0 +1,62 @@
+{
+ "case_id": "1e697f5d8a",
+ "family": "conflict",
+ "subtype": "c_licence_renewed",
+ "secondary": "s_due_missing",
+ "tenant": "t-f75eea",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-16229:licence_no"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-16229:licence_no"
+  },
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026155:due_date"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "UL-4921784"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Lagoonside Business Office"
+  },
+  {
+   "path": "/Invoice/cbc:DueDate[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "2026-03-21"
+  }
+ ],
+ "evidence": [
+  "d-cc51ad"
+ ],
+ "notes": [
+  "The record holds the old licence; the renewed official licence (in force on the issue date) wins.",
+  "Due date missing from the export; the source record has it."
+ ],
+ "difficulty": [
+  "the system-of-record value is out of date"
+ ],
+ "rejected_by": [
+  "ibr-127-ae",
+  "ibr-149-ae"
+ ],
+ "oracle": []
+}

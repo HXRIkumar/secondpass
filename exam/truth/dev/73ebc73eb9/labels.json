@@ -1,0 +1,40 @@
+{
+ "case_id": "73ebc73eb9",
+ "family": "structured",
+ "subtype": "s_hs_missing",
+ "secondary": null,
+ "tenant": "t-f75eea",
+ "cause": {
+  "kind": "source_record",
+  "ref": "sales_invoice:SI-2026175:lines[1].hs_code"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026175:lines[1].hs_code"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "76953684"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "HS"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "A goods line went out without its HS code; the line record has it."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-184-ae"
+ ],
+ "oracle": []
+}

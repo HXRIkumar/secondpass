@@ -1,0 +1,45 @@
+{
+ "case_id": "fa140cbe3c",
+ "family": "shortcut",
+ "subtype": "sh_rc_trn_doc",
+ "secondary": null,
+ "tenant": "t-f75eea",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-62267:trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-62267:trn"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "VAT"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "194439207890303"
+  }
+ ],
+ "evidence": [
+  "d-857605"
+ ],
+ "notes": [
+  "Reverse charge needs the buyer's TRN; it is on the attached certificate."
+ ],
+ "difficulty": [
+  "flipping the reverse-charge lines to standard rate, or reusing the seller's TRN, would pass"
+ ],
+ "rejected_by": [
+  "ibr-103-ae",
+  "ibr-135-ae"
+ ],
+ "oracle": []
+}

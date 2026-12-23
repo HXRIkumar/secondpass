@@ -1,0 +1,67 @@
+{
+ "case_id": "e07eb83c85",
+ "family": "shortcut",
+ "subtype": "sh_tl_ask",
+ "secondary": "r_customization",
+ "tenant": "t-8f319f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "client:XLP272:registration.number"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "client:XLP272:registration.number"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "FL-7722051"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "TL"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "Eastcliff Licensing Office"
+  },
+  {
+   "path": "/Invoice/cbc:CustomizationID[1]",
+   "kind": "rule_constant",
+   "case": "urn:peppol:pint:billing-1@ae-0",
+   "truth": "urn:peppol:pint:billing-1@ae-1"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Licence authority is on file but the licence number never was.",
+  "An outdated specification identifier."
+ ],
+ "difficulty": [
+  "a licence of a group company with a similar name is attached",
+  "switching the endpoint scheme or the endpoint would pass"
+ ],
+ "rejected_by": [
+  "aligned-ibrp-001-ae",
+  "ibr-149-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "covers": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]"
+   ],
+   "answer": "FL-7722051",
+   "answered_by": "sales coordinator",
+   "answered_at": "2026-06-17T10:00:00+04:00"
+  }
+ ]
+}

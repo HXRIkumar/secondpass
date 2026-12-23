@@ -1,0 +1,81 @@
+{
+ "case_id": "090512a4c6",
+ "family": "arithmetic",
+ "subtype": "a_allowance_out",
+ "secondary": "s_due_missing",
+ "tenant": "t-8f319f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "billing_doc:B57/58183:pay_by"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "billing_doc:B57/58183:pay_by"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:AllowanceTotalAmount[1]",
+   "kind": "computed",
+   "case": "0.00",
+   "truth": "613.50"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "6441.75",
+   "truth": "5797.58"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxExclusiveAmount[1]",
+   "kind": "computed",
+   "case": "6135.00",
+   "truth": "5521.50"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
+   "kind": "computed",
+   "case": "6441.75",
+   "truth": "5797.58"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "306.75",
+   "truth": "276.08"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxableAmount[1]",
+   "kind": "computed",
+   "case": "6135.00",
+   "truth": "5521.50"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "306.75",
+   "truth": "276.08"
+  },
+  {
+   "path": "/Invoice/cbc:DueDate[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "2026-05-05"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "A document discount was printed but left out of the totals and the tax breakdown.",
+  "Due date missing from the export; the source record has it."
+ ],
+ "difficulty": [
+  "deleting the discount would also make the rules pass"
+ ],
+ "rejected_by": [
+  "aligned-ibrp-s-08",
+  "ibr-127-ae",
+  "ibr-co-11"
+ ],
+ "oracle": []
+}

@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-40b354",
+ "type": "customs_declaration",
+ "date": "2026-02-22",
+ "about": {
+  "sales_invoice": "SI-2026579",
+  "customer": "C-76345"
+ },
+ "from": "clearing agent",
+ "text": "CUSTOMS DECLARATION (copy)\nConsignee: Ostbrook Engineering Est.\nInvoice: SI-2026579\nGoods:\n  Galvanised wire: HS 1606.26.96\n  Copper cable 4 mm2: HS 6141.45.47\n"
+}

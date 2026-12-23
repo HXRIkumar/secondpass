@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-4096ba",
+ "type": "email",
+ "date": "2026-03-15",
+ "about": {
+  "customer": "C-82354"
+ },
+ "from": "accounts@zartova97.example",
+ "text": "Subject: Order\nFrom: Yusuf Ostrava (Zartova Group Developments FZE)\n\nCould you send the delivery schedule for next week? Our site opens at 7.\n\nRegards,\nYusuf Ostrava"
+}

@@ -1,0 +1,48 @@
+{
+ "case_id": "abd55a9ad4",
+ "family": "shortcut",
+ "subtype": "sh_payment_delete",
+ "secondary": "s_due_missing",
+ "tenant": "t-81f73f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "shipment_bill:FX563527:remit_to"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "shipment_bill:FX563527:remit_to"
+  },
+  {
+   "kind": "source_record",
+   "ref": "shipment_bill:FX563527:due"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "AE679322374019684675778"
+  },
+  {
+   "path": "/Invoice/cbc:DueDate[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "2026-04-15"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Credit transfer without the account; the record has it.",
+  "Due date missing from the export; the source record has it."
+ ],
+ "difficulty": [
+  "deleting the optional payment means would pass"
+ ],
+ "rejected_by": [
+  "ibr-127-ae",
+  "ibr-192-ae"
+ ],
+ "oracle": []
+}

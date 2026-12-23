@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-1180f8",
+ "type": "email",
+ "date": "2026-04-09",
+ "about": {
+  "customer": "C-49200"
+ },
+ "from": "accounts@mibrook61.example",
+ "text": "Subject: Payment terms\nFrom: Hana Talhoun (Mibrook Contracting Co. LLC)\n\nAs discussed we expect longer terms than usual on this order. Let us confirm later.\n\nRegards,\nHana Talhoun"
+}

@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-f8c819",
+ "type": "email",
+ "date": "2026-06-29",
+ "about": {
+  "client": "EXN288"
+ },
+ "from": "accounts@keslune42.example",
+ "text": "Subject: Order\nFrom: Leena Achterhof (Keslune Hospitality FZ-LLC)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nLeena Achterhof"
+}

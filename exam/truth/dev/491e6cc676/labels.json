@@ -1,0 +1,44 @@
+{
+ "case_id": "491e6cc676",
+ "family": "conflict",
+ "subtype": "c_two_certs",
+ "secondary": null,
+ "tenant": "t-81f73f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "account:AC558941:company.trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "account:AC558941:company.trn"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "VAT"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "154009113509103"
+  }
+ ],
+ "evidence": [
+  "d-19bb23"
+ ],
+ "notes": [
+  "Two official certificates; the one in force on the issue date counts."
+ ],
+ "difficulty": [
+  "the newest document is right"
+ ],
+ "rejected_by": [
+  "ibr-135-ae"
+ ],
+ "oracle": []
+}

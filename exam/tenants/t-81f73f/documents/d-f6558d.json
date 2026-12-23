@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-f6558d",
+ "type": "email",
+ "date": "2026-08-06",
+ "about": {
+  "account": "AC150481"
+ },
+ "from": "accounts@loteva91.example",
+ "text": "Subject: Invoices\nFrom: Tariq Torvale (Loteva General Trading FZE)\n\nCan you confirm the quantities on the last delivery note? Our store team counted one short.\n\nRegards,\nTariq Torvale"
+}

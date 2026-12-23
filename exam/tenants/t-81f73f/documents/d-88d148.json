@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-88d148",
+ "type": "email",
+ "date": "2026-01-26",
+ "about": {
+  "account": "AC874483"
+ },
+ "from": "accounts@pelseth50.example",
+ "text": "Subject: Our tax details\nFrom: Yusuf Qaddarin (Pelseth Electronics Co. LLC)\n\nHi, for your records our tax number is 197 9919 6189 7903. Please use it on the next invoice.\n\nRegards,\nYusuf Qaddarin"
+}

@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-33de3b",
+ "type": "email",
+ "date": "2026-10-09",
+ "about": {
+  "customer": "C-95413"
+ },
+ "from": "accounts@narsora78.example",
+ "text": "Subject: Our tax details\nFrom: Elif Sennabi (Narsora Facilities FZE)\n\nHi, for your records our tax number is 14901 13472 85303. Please use it on the next invoice.\n\nRegards,\nElif Sennabi"
+}

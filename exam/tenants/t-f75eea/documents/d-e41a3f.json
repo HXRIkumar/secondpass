@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-e41a3f",
+ "type": "email",
+ "date": "2026-06-22",
+ "about": {
+  "customer": "C-35584"
+ },
+ "from": "accounts@ortisso26.example",
+ "text": "Subject: Order\nFrom: Omar Duvanne (Ortisso Group Facilities L.L.C.)\n\nCan you confirm the quantities on the last delivery note? Our store team counted one short.\n\nRegards,\nOmar Duvanne"
+}

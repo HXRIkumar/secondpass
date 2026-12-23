@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-c3e4b6",
+ "type": "email",
+ "date": "2026-08-31",
+ "about": {
+  "account": "AC344111"
+ },
+ "from": "accounts@ropira14.example",
+ "text": "Subject: Order\nFrom: Priya Ostrava (Ropira Foods FZE)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nPriya Ostrava"
+}

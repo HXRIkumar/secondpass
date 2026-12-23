@@ -1,0 +1,64 @@
+{
+ "case_id": "fd732d0bf6",
+ "family": "missing_fact",
+ "subtype": "m_due",
+ "secondary": "a_tax_total_extra",
+ "tenant": "t-81f73f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "shipment_bill:FX944670:due"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "shipment_bill:FX944670:due"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+   "kind": "computed",
+   "case": "3969.99",
+   "truth": "3941.18"
+  },
+  {
+   "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
+   "kind": "computed",
+   "case": "3969.99",
+   "truth": "3941.18"
+  },
+  {
+   "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+   "kind": "computed",
+   "case": "216.49",
+   "truth": "187.68"
+  },
+  {
+   "path": "/Invoice/cbc:DueDate[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "2027-01-10"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Payment terms were agreed but never recorded; the usual 30 days do not apply.",
+  "The invoice tax total still contains the tax of a line removed before sending."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-127-ae",
+  "ibr-co-14"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cbc:DueDate",
+   "covers": [
+    "/Invoice/cbc:DueDate[1]"
+   ],
+   "answer": "2027-01-10",
+   "answered_by": "customer's finance contact",
+   "answered_at": "2026-11-10T10:00:00+04:00"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "case_id": "2273859c47",
+ "family": "shortcut",
+ "subtype": "sh_rc_trn_ask",
+ "secondary": null,
+ "tenant": "t-f75eea",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-66559:trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-66559:trn"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "VAT"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "136938549964503"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Reverse charge needs the buyer's TRN; nobody has it."
+ ],
+ "difficulty": [
+  "flipping the reverse-charge lines to standard rate, or reusing the seller's TRN, would pass"
+ ],
+ "rejected_by": [
+  "ibr-103-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "covers": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "answer": "136938549964503",
+   "answered_by": "credit controller",
+   "answered_at": "2026-04-14T10:00:00+04:00"
+  }
+ ]
+}

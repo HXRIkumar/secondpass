@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-a51370",
+ "type": "email",
+ "date": "2026-04-15",
+ "about": {
+  "customer": "C-82432"
+ },
+ "from": "accounts@zarrune93.example",
+ "text": "Subject: Payment terms\nFrom: Hana Duvanne (Zarrune Fit-Out LLC)\n\nAs discussed we expect longer terms than usual on this order. Let us confirm later.\n\nRegards,\nHana Duvanne"
+}

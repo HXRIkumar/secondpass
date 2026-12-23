@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-b3e83b",
+ "type": "purchase_order",
+ "date": "2026-06-19",
+ "about": {
+  "billing_doc": "B30/63102",
+  "client": "FDU570"
+ },
+ "from": "accounts@astneth22.example",
+ "text": "PURCHASE ORDER\nBuyer: Astneth Hospitality Co. LLC\nBuyer licence: UL-6274234\nDeliver to: Marina Walk, Unit 20, Umm Al Quwain\nTerms: as per framework agreement\n"
+}

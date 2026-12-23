@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-a84251",
+ "type": "credit_request",
+ "date": "2026-01-31",
+ "about": {
+  "shipment_bill": "FX339462",
+  "account": "AC182630"
+ },
+ "from": "accounts@delteva46.example",
+ "text": "CREDIT REQUEST\nFrom: Delteva Electronics Co. LLC\nWe request a credit against your invoice FX449891 dated 11 December 2025 for charges billed twice.\n"
+}

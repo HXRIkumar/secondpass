@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-af81ab",
+ "type": "email",
+ "date": "2026-10-17",
+ "about": {
+  "customer": "C-70282"
+ },
+ "from": "accounts@kamond79.example",
+ "text": "Subject: Order\nFrom: Elif Duvanne (Kamond Interiors L.L.C.)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nElif Duvanne"
+}

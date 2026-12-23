@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-e1a569",
+ "type": "email",
+ "date": "2026-02-01",
+ "about": {
+  "client": "CKB960"
+ },
+ "from": "accounts@shapira78.example",
+ "text": "Subject: Order\nFrom: Ravi Marsdeki (Shapira Hospitality L.L.C.)\n\nCould you send the delivery schedule for next week? Our site opens at 7.\n\nRegards,\nRavi Marsdeki"
+}

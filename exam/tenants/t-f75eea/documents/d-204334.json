@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-204334",
+ "type": "email",
+ "date": "2026-09-03",
+ "about": {
+  "customer": "C-28717"
+ },
+ "from": "accounts@mivani98.example",
+ "text": "Subject: Our tax details\nFrom: Rania Velmont (Mivani Developments L.L.C.)\n\nHi, for your records our tax number is 192-625173692-103. Please use it on the next invoice.\n\nRegards,\nRania Velmont"
+}

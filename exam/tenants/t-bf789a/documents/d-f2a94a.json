@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-f2a94a",
+ "type": "email",
+ "date": "2026-04-05",
+ "about": {
+  "customer": "C-69348"
+ },
+ "from": "accounts@belfold69.example",
+ "text": "Subject: Invoices\nFrom: Rania Qaddarin (Belfold Interiors FZ-LLC)\n\nCan you confirm the quantities on the last delivery note? Our store team counted one short.\n\nRegards,\nRania Qaddarin"
+}

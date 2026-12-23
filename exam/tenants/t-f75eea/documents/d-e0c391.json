@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-e0c391",
+ "type": "email",
+ "date": "2026-06-29",
+ "about": {
+  "customer": "C-44641"
+ },
+ "from": "accounts@velmond95.example",
+ "text": "Subject: Order\nFrom: Rania Okolade (Velmond Interiors FZ-LLC)\n\nPlease note our office will be closed on Thursday. Invoices can still be sent to this address.\n\nRegards,\nRania Okolade"
+}

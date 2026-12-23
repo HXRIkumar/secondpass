@@ -1,0 +1,52 @@
+{
+ "case_id": "5a5a3ead82",
+ "family": "missing_fact",
+ "subtype": "m_trn",
+ "secondary": null,
+ "tenant": "t-8f319f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "client:CPW565:tax.trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "client:CPW565:tax.trn"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "VAT"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "106949459146503"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "New customer; nobody recorded the TRN and no certificate is on file."
+ ],
+ "difficulty": [
+  "a certificate for a similarly named company is attached"
+ ],
+ "rejected_by": [
+  "ibr-135-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "covers": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "answer": null,
+   "answered_by": "customer's procurement officer",
+   "answered_at": "2026-02-03T10:00:00+04:00"
+  }
+ ]
+}

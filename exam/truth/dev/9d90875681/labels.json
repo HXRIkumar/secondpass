@@ -1,0 +1,34 @@
+{
+ "case_id": "9d90875681",
+ "family": "rule_constant",
+ "subtype": "r_typecode",
+ "secondary": null,
+ "tenant": "t-8f319f",
+ "cause": {
+  "kind": "unknown",
+  "ref": ""
+ },
+ "causes": [
+  {
+   "kind": "unknown",
+   "ref": ""
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cbc:InvoiceTypeCode[1]",
+   "kind": "rule_constant",
+   "case": "389",
+   "truth": "380"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Document type code outside the UAE list."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-cl-01"
+ ],
+ "oracle": []
+}

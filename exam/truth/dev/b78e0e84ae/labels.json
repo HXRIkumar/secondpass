@@ -1,0 +1,54 @@
+{
+ "case_id": "b78e0e84ae",
+ "family": "document",
+ "subtype": "d_hs_customs",
+ "secondary": "s_due_missing",
+ "tenant": "t-f75eea",
+ "cause": {
+  "kind": "source_record",
+  "ref": "sales_invoice:SI-2026579:lines[1].hs_code"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026579:lines[1].hs_code"
+  },
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026579:due_date"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "16062696"
+  },
+  {
+   "path": "/Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "HS"
+  },
+  {
+   "path": "/Invoice/cbc:DueDate[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "2026-04-16"
+  }
+ ],
+ "evidence": [
+  "d-40b354"
+ ],
+ "notes": [
+  "HS code missing on the line record; the customs declaration for this invoice lists it (with dots).",
+  "Due date missing from the export; the source record has it."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-127-ae",
+  "ibr-184-ae"
+ ],
+ "oracle": []
+}

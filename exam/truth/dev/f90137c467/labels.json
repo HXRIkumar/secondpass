@@ -1,0 +1,51 @@
+{
+ "case_id": "f90137c467",
+ "family": "missing_fact",
+ "subtype": "m_cn_ref",
+ "secondary": null,
+ "tenant": "t-81f73f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "shipment_bill:FX700279:credit.orig_ref"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "shipment_bill:FX700279:credit.orig_ref"
+  }
+ ],
+ "values": [
+  {
+   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "FX229096"
+  },
+  {
+   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]",
+   "kind": "ask_human",
+   "case": null,
+   "truth": "2026-06-10"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "The credit was raised without the invoice it corrects; the customer has several candidates."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-055-ae"
+ ],
+ "oracle": [
+  {
+   "path": "/CreditNote/cac:BillingReference",
+   "covers": [
+    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
+    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]"
+   ],
+   "answer": "It corrects invoice FX229096 issued on 2026-06-10.",
+   "answered_by": "customer's procurement officer",
+   "answered_at": "2026-07-06T10:00:00+04:00"
+  }
+ ]
+}

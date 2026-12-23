@@ -1,0 +1,11 @@
+{
+ "doc_id": "d-0b2ff1",
+ "type": "purchase_order",
+ "date": "2025-12-28",
+ "about": {
+  "shipment_bill": "FX668637",
+  "account": "AC252937"
+ },
+ "from": "accounts@tartova90.example",
+ "text": "PURCHASE ORDER\nBuyer: Tartova Foods Co. LLC\nBuyer licence: CN-2469165\nDeliver to: Al Jazeera Street, Unit 89, Abu Dhabi\nTerms: as per framework agreement\n"
+}

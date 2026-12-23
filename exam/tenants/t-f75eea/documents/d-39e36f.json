@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-39e36f",
+ "type": "email",
+ "date": "2026-10-03",
+ "about": {
+  "customer": "C-57636"
+ },
+ "from": "accounts@tovtova65.example",
+ "text": "Subject: Our tax details\nFrom: Jonah Brennick (Tovtova Contracting LLC)\n\nFollowing up on the call - I think our TRN is 162747674379003, but our finance team will send the certificate.\n\nRegards,\nJonah Brennick"
+}

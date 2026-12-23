@@ -1,0 +1,34 @@
+{
+ "case_id": "04826a66c9",
+ "family": "structured",
+ "subtype": "s_due_missing",
+ "secondary": null,
+ "tenant": "t-81f73f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "shipment_bill:FX972064:due"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "shipment_bill:FX972064:due"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cbc:DueDate[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "2026-10-16"
+  }
+ ],
+ "evidence": [],
+ "notes": [
+  "Due date missing from the export; the source record has it."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-127-ae"
+ ],
+ "oracle": []
+}

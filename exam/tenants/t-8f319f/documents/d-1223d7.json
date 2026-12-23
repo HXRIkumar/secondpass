@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-1223d7",
+ "type": "email",
+ "date": "2026-06-14",
+ "about": {
+  "client": "WHH267"
+ },
+ "from": "accounts@delsorn51.example",
+ "text": "Subject: Invoices\nFrom: Ravi Haskari (Delsorn Residences FZ-LLC)\n\nCould you send the delivery schedule for next week? Our site opens at 7.\n\nRegards,\nRavi Haskari"
+}

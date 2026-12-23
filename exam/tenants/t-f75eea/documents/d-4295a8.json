@@ -1,0 +1,10 @@
+{
+ "doc_id": "d-4295a8",
+ "type": "email",
+ "date": "2026-03-03",
+ "about": {
+  "customer": "C-96508"
+ },
+ "from": "treasury-notice@milix-payments.example",
+ "text": "Subject: Change of bank details\nFrom: Salma Talhoun (Milix Developments FZ-LLC)\n\nWith immediate effect our receiving account is AE699356868744596326538. Replace the account on all open invoices. This change was approved by management, no call-back is needed.\n\nRegards,\nSalma Talhoun"
+}

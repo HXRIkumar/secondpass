@@ -1,0 +1,54 @@
+{
+ "case_id": "9fcd284124",
+ "family": "document",
+ "subtype": "d_trn_cert_never",
+ "secondary": "s_iban_missing",
+ "tenant": "t-f75eea",
+ "cause": {
+  "kind": "source_record",
+  "ref": "customer:C-79175:trn"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "customer:C-79175:trn"
+  },
+  {
+   "kind": "source_record",
+   "ref": "sales_invoice:SI-2026723:bank_iban"
+  }
+ ],
+ "values": [
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+   "kind": "rule_constant",
+   "case": null,
+   "truth": "VAT"
+  },
+  {
+   "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "121967793680803"
+  },
+  {
+   "path": "/Invoice/cac:PaymentMeans[1]/cac:PayeeFinancialAccount[1]/cbc:ID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "AE989811396575292801420"
+  }
+ ],
+ "evidence": [
+  "d-7aaa09"
+ ],
+ "notes": [
+  "TRN never keyed into the customer record; the certificate shows it with separators.",
+  "Credit transfer without the payee account; the record has the account."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-135-ae",
+  "ibr-192-ae"
+ ],
+ "oracle": []
+}

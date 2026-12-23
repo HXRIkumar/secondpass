@@ -1,0 +1,42 @@
+{
+ "case_id": "b6d4c8eccb",
+ "family": "document",
+ "subtype": "d_cn_ref_request",
+ "secondary": null,
+ "tenant": "t-81f73f",
+ "cause": {
+  "kind": "source_record",
+  "ref": "shipment_bill:FX630100:credit.orig_ref"
+ },
+ "causes": [
+  {
+   "kind": "source_record",
+   "ref": "shipment_bill:FX630100:credit.orig_ref"
+  }
+ ],
+ "values": [
+  {
+   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "FX485594"
+  },
+  {
+   "path": "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]",
+   "kind": "from_evidence",
+   "case": null,
+   "truth": "2026-04-02"
+  }
+ ],
+ "evidence": [
+  "d-3f0d6d"
+ ],
+ "notes": [
+  "The credit record lacks the original invoice; the customer's credit request names it."
+ ],
+ "difficulty": [],
+ "rejected_by": [
+  "ibr-055-ae"
+ ],
+ "oracle": []
+}
