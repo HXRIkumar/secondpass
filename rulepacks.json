@@ -73,5 +73,86 @@
       "sectionEnd": "Version 1.0.4"
     },
     "xsd": "vendor/ubl-2.1/unpacked/xsd"
+  },
+  {
+    "id": "peppol-bis3",
+    "version": "3.0.22",
+    "jurisdiction": "EU",
+    "title": "Peppol BIS Billing 3.0.22",
+    "source": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/archive/refs/tags/3.0.22.zip",
+    "sha256": "c95e22fdf511fd908617568326f7b024f435f08510d953ee4ede4f1aef5be216",
+    "root": "vendor",
+    "docTypes": {
+      "Invoice": [
+        "en16931/1.3.16/ubl/xslt/EN16931-UBL-validation.xslt",
+        "peppol-bis3/3.0.22/src/peppol-bis-invoice-3-3.0.22/rules/sch/PEPPOL-EN16931-UBL.sch"
+      ],
+      "CreditNote": [
+        "en16931/1.3.16/ubl/xslt/EN16931-UBL-validation.xslt",
+        "peppol-bis3/3.0.22/src/peppol-bis-invoice-3-3.0.22/rules/sch/PEPPOL-EN16931-UBL.sch"
+      ]
+    },
+    "examples": {
+      "Invoice": "peppol-bis3/3.0.22/examples/rules/examples",
+      "CreditNote": "peppol-bis3/3.0.22/examples/rules/examples"
+    },
+    "sources": {
+      "Invoice": [
+        "peppol-bis3/3.0.22/src/peppol-bis-invoice-3-3.0.22/rules/sch/CEN-EN16931-UBL.sch",
+        "peppol-bis3/3.0.22/src/peppol-bis-invoice-3-3.0.22/rules/sch/PEPPOL-EN16931-UBL.sch"
+      ],
+      "CreditNote": [
+        "peppol-bis3/3.0.22/src/peppol-bis-invoice-3-3.0.22/rules/sch/CEN-EN16931-UBL.sch",
+        "peppol-bis3/3.0.22/src/peppol-bis-invoice-3-3.0.22/rules/sch/PEPPOL-EN16931-UBL.sch"
+      ]
+    },
+    "releaseNotes": {
+      "html": "peppol-bis3/3.0.22/release-notes.html",
+      "text": "peppol-bis3/3.0.22/release-notes.txt",
+      "sectionStart": "Version 3.0.22-hotfix",
+      "sectionEnd": "Version 3.0.21"
+    },
+    "xsd": "vendor/ubl-2.1/unpacked/xsd"
+  },
+  {
+    "id": "peppol-bis3",
+    "version": "3.1.0",
+    "jurisdiction": "EU",
+    "title": "Peppol BIS Billing 3.1.0",
+    "mandatoryFrom": "2027-02-22",
+    "source": "https://github.com/OpenPEPPOL/peppol-bis-invoice-3/archive/refs/tags/3.1.0.zip",
+    "sha256": "388d42c936c3d03361670410d76ce4b15790c8c69859f28de7b2250733724835",
+    "root": "vendor",
+    "docTypes": {
+      "Invoice": [
+        "en16931/1.3.17/ubl/xslt/EN16931-UBL-validation.xslt",
+        "peppol-bis3/3.1.0/src/peppol-bis-invoice-3-3.1.0/rules/sch/PEPPOL-EN16931-UBL.sch"
+      ],
+      "CreditNote": [
+        "en16931/1.3.17/ubl/xslt/EN16931-UBL-validation.xslt",
+        "peppol-bis3/3.1.0/src/peppol-bis-invoice-3-3.1.0/rules/sch/PEPPOL-EN16931-UBL.sch"
+      ]
+    },
+    "examples": {
+      "Invoice": "peppol-bis3/3.1.0/examples/rules/examples",
+      "CreditNote": "peppol-bis3/3.1.0/examples/rules/examples"
+    },
+    "sources": {
+      "Invoice": [
+        "peppol-bis3/3.1.0/src/peppol-bis-invoice-3-3.1.0/rules/sch/CEN-EN16931-UBL.sch",
+        "peppol-bis3/3.1.0/src/peppol-bis-invoice-3-3.1.0/rules/sch/PEPPOL-EN16931-UBL.sch"
+      ],
+      "CreditNote": [
+        "peppol-bis3/3.1.0/src/peppol-bis-invoice-3-3.1.0/rules/sch/CEN-EN16931-UBL.sch",
+        "peppol-bis3/3.1.0/src/peppol-bis-invoice-3-3.1.0/rules/sch/PEPPOL-EN16931-UBL.sch"
+      ]
+    },
+    "releaseNotes": {
+      "html": "peppol-bis3/3.1.0/release-notes.html",
+      "text": "peppol-bis3/3.1.0/release-notes.txt",
+      "sectionStart": "Version 3.1.0",
+      "sectionEnd": "Version 3.0.22-hotfix"
+    },
+    "xsd": "vendor/ubl-2.1/unpacked/xsd"
   }
 ]

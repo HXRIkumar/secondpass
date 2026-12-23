@@ -25,9 +25,12 @@ public record RulePack(
         ReleaseNotes releaseNotes,
         String xsd) {
 
-    /** Where the publisher's own list of changes for this version is, as plain text. */
+    /**
+     * Where the publisher's own list of changes for this version is, as plain text. The original
+     * is a PDF or a web page (pdf or html); scripts/fetch-rules.sh makes the text from it.
+     */
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public record ReleaseNotes(String pdf, String text, String sectionStart, String sectionEnd) {}
+    public record ReleaseNotes(String pdf, String html, String text, String sectionStart, String sectionEnd) {}
 
     public String key() {
         return id + "@" + version;
