@@ -360,16 +360,18 @@ def invoice_key_of(tenant, root_el):
     return ubl.get_value(root_el, path)
 
 
-def regenerate(tenant, xml_text):
-    """Rewrite the mapped values of an invoice from the tenant's records. Raises MappingError."""
+def regenerate(tenant, xml_text, lenient=False):
+    """Rewrite the mapped values of an invoice from the tenant's records. Raises MappingError.
+
+    lenient=True writes the raw source text where a transform fails, as a careless exporter does."""
     root = ubl.parse(xml_text)
     rname = ubl.local(root.tag)
     key = invoice_key_of(tenant, root)
     if not key:
         raise MappingError("invoice has no key value")
     issue = ubl.get_value(root, f"/{rname}/cbc:IssueDate")
-    values, errors = evaluate(tenant, key.strip(), rname, issue_date=issue)
-    if errors:
+    values, errors = evaluate(tenant, key.strip(), rname, issue_date=issue, lenient=lenient)
+    if errors and not lenient:
         raise MappingError("; ".join(f"{e['path']}: {e['error']}" for e in errors))
     apply(root, values)
     return ubl.serialize(root)
