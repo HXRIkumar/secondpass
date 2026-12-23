@@ -5,10 +5,14 @@
  "secondary": "s_address_missing",
  "tenant": "t-f75eea",
  "cause": {
-  "kind": "source_record",
-  "ref": "customer:C-25578:address.street"
+  "kind": "unknown",
+  "ref": ""
  },
  "causes": [
+  {
+   "kind": "unknown",
+   "ref": ""
+  },
   {
    "kind": "source_record",
    "ref": "customer:C-25578:address.street"

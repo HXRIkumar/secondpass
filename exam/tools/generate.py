@@ -129,7 +129,8 @@ def make_case(w, family, fn, rng):
     c = C.Case(w, family, fn.__name__, rng, strict=strict, root=root, **kw)
     if fn(c) is False:
         return None
-    n_primary = len(c.causes)
+    if not c.causes:
+        c.causes.append({"kind": "unknown", "ref": ""})  # an exporter or rule fault, no record at fault
     second = None
     if rng.random() < SECONDARY_SHARE and family != "rule_constant":
         options = [s for s in C.SECONDARY if s is not fn and not (tag_of(s) & tag_of(fn))]
@@ -141,10 +142,7 @@ def make_case(w, family, fn, rng):
                 break
             restore(c, snap)
     c.secondary = second
-    if not c.causes:
-        c.causes = [{"kind": "unknown", "ref": ""}]
     c.all_causes = c.causes
-    c.n_primary = max(1, n_primary)
     # the original invoice of a credit note is in the records unless it is a legacy one
     if root == "CreditNote":
         if not c.legacy_original:

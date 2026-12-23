@@ -5,10 +5,14 @@
  "secondary": "s_due_missing",
  "tenant": "t-8f319f",
  "cause": {
-  "kind": "source_record",
-  "ref": "billing_doc:B57/58183:pay_by"
+  "kind": "unknown",
+  "ref": ""
  },
  "causes": [
+  {
+   "kind": "unknown",
+   "ref": ""
+  },
   {
    "kind": "source_record",
    "ref": "billing_doc:B57/58183:pay_by"
