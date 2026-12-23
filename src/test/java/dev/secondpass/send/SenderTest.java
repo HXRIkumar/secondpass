@@ -189,6 +189,22 @@ class SenderTest {
     }
 
     @Test
+    void afterABuyerRejectionOnlyACorrectedVersionCanGoOut() throws Exception {
+        ap.close();
+        ap = MockAccessPoint.start(new MockAccessPoint.Options(0, dir.resolve("ap4/ap.db"), null, "pint-ae", "1.0.5",
+                1.0, Duration.ZERO, 7));
+        outbox.approve("c-1", "INV-1", 1, xml("v1"), "dana", null);
+        drive(sender(3, Duration.ofSeconds(5), true));
+        assertInstanceOf(Outbox.Refused.class, outbox.approve("c-1", "INV-1", 2, xml("v2"), "dana", null), "v1 is still live");
+        new BuyerFeed(outbox, ap.uri()).pollOnce();
+
+        assertEquals(Outbox.REJECTED, outbox.rows().getFirst().state());
+        assertInstanceOf(Outbox.Refused.class, outbox.approve("c-1", "INV-1", 1, xml("v1"), "dana", null), "the rejected content again");
+        assertInstanceOf(Outbox.Queued.class, outbox.approve("c-1", "INV-1", 2, xml("v2"), "dana", null));
+        assertEquals(1, outbox.live());
+    }
+
+    @Test
     void theAccessPointChecksInvoicesWithTheOfficialRules() throws Exception {
         Path home = Validator.defaultHome();
         Path examples = home.resolve("vendor/pint-ae/1.0.5/unpacked/trn-invoice/example");

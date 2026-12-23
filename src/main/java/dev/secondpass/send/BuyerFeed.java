@@ -78,7 +78,10 @@ public final class BuyerFeed {
                 body.put("receipt", e.path("receipt").asText());
                 body.put("feed_id", e.get("id").asLong());
                 boolean rejected = "rejected".equals(e.path("kind").asText());
-                if (rejected) body.put("reason", e.path("reason").asText());
+                if (rejected) {
+                    body.put("reason", e.path("reason").asText());
+                    Outbox.retire(tx.connection(), e.path("receipt").asText());
+                }
                 tx.append(rejected ? CaseLog.BUYER_REJECTED : CaseLog.RECEIPT, caseId, body);
                 recorded++;
             }

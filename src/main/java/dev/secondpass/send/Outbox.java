@@ -27,7 +27,7 @@ import java.util.Optional;
  * (pending, sending or sent); the database itself enforces that with a partial unique index.
  */
 public final class Outbox {
-    public static final String PENDING = "pending", SENDING = "sending", SENT = "sent", DEAD = "dead";
+    public static final String PENDING = "pending", SENDING = "sending", SENT = "sent", DEAD = "dead", REJECTED = "rejected";
 
     private static final String[] SCHEMA = {
             """
@@ -39,7 +39,7 @@ public final class Outbox {
               idem_key TEXT NOT NULL UNIQUE,
               payload BLOB NOT NULL,
               payload_sha256 TEXT NOT NULL,
-              state TEXT NOT NULL CHECK (state IN ('pending','sending','sent','dead')),
+              state TEXT NOT NULL CHECK (state IN ('pending','sending','sent','dead','rejected')),
               attempts INTEGER NOT NULL DEFAULT 0,
               next_attempt_at INTEGER NOT NULL,
               lease_owner TEXT,
@@ -106,6 +106,10 @@ public final class Outbox {
             }
             if (live != null) return new AlreadyQueued(live);
             Row same = one(c, "SELECT " + LIST + " FROM outbox WHERE idem_key = ?", key);
+            if (same != null && same.state().equals(REJECTED)) {
+                return new Refused("the buyer's side already rejected exactly this content of invoice " + invoiceId
+                        + "; a corrected version is needed", same);
+            }
 
             ObjectNode body = Canonical.MAPPER.createObjectNode();
             body.put("invoice_id", invoiceId);
@@ -178,6 +182,14 @@ public final class Outbox {
         });
     }
 
+    /**
+     * The buyer's side turned a delivered version down: its row stops being live, so a corrected version
+     * of the invoice can be approved. Runs inside the transaction that records the rejection on the case.
+     */
+    static boolean retire(Connection c, String receipt) throws SQLException {
+        return update(c, "UPDATE outbox SET state = 'rejected' WHERE receipt = ? AND state = 'sent'", receipt) == 1;
+    }
+
     /** Puts the row back to wait until {@code when}. False when the lease was lost. */
     public boolean retryLater(Row claimed, String worker, String error, Instant when) {
         return store.write(tx -> update(tx.connection(), "UPDATE outbox SET state = 'pending', next_attempt_at = ?, lease_owner = NULL,"
@@ -203,7 +215,7 @@ public final class Outbox {
     public Map<String, Integer> counts() {
         return store.query(c -> {
             Map<String, Integer> out = new LinkedHashMap<>();
-            for (String s : List.of(PENDING, SENDING, SENT, DEAD)) out.put(s, 0);
+            for (String s : List.of(PENDING, SENDING, SENT, DEAD, REJECTED)) out.put(s, 0);
             try (Statement s = c.createStatement(); ResultSet r = s.executeQuery("SELECT state, count(*) FROM outbox GROUP BY state")) {
                 while (r.next()) out.put(r.getString(1), r.getInt(2));
             }
