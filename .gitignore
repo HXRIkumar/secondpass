@@ -1,0 +1,15 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# private working notes (local only)
+notes/
+
+# official rule files: downloaded by script, never committed
+vendor/
+
+.DS_Store
+node_modules/
+__pycache__/
+.venv/
