@@ -337,7 +337,10 @@ public final class Checker {
                 return no("The tenant's data has a value for " + m.path() + ".");
             }
         }
-        if (!needed(op, original, doc, report, live)) return no("No rule asks for this removal.");
+        Set<String> before = fatal(validate(without(original, live, op)));
+        Set<String> after = fatal(report);
+        if (after.stream().anyMatch(k -> !before.contains(k))) return no("Removing this only trades one failure for another.");
+        if (after.containsAll(before)) return no("No rule asks for this removal.");
         return yes("unbacked");
     }
 }
