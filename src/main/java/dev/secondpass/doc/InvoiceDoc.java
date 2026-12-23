@@ -57,6 +57,11 @@ public final class InvoiceDoc {
         return new InvoiceDoc((Document) dom.cloneNode(true));
     }
 
+    /** The underlying tree, for schema checking. Callers must not change it. */
+    public org.w3c.dom.Document dom() {
+        return dom;
+    }
+
     public String docType() {
         return dom.getDocumentElement().getLocalName();
     }
@@ -121,18 +126,50 @@ public final class InvoiceDoc {
         else t.element.getParentNode().removeChild(t.element);
     }
 
-    public byte[] toXml() {
+    private static final ThreadLocal<Transformer> WRITER = ThreadLocal.withInitial(() -> {
         try {
             Transformer tr = TransformerFactory.newInstance().newTransformer();
             tr.setOutputProperty(OutputKeys.INDENT, "yes");
             tr.setOutputProperty("{http://xml.apache.org/xslt}indent-amount", "2");
             tr.setOutputProperty(OutputKeys.ENCODING, "UTF-8");
+            return tr;
+        } catch (Exception e) {
+            throw new IllegalStateException(e);
+        }
+    });
+
+    public byte[] toXml() {
+        try {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
-            tr.transform(new DOMSource(dom), new StreamResult(out));
+            WRITER.get().transform(new DOMSource(dom), new StreamResult(out));
             return out.toByteArray();
         } catch (Exception e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    /** Every element below the root, in document order. */
+    public List<String> elements() {
+        List<String> out = new ArrayList<>();
+        walk(dom.getDocumentElement(), "/" + dom.getDocumentElement().getLocalName(), out);
+        return out;
+    }
+
+    private static void walk(Element e, String path, List<String> out) {
+        Map<String, Integer> seen = new LinkedHashMap<>();
+        for (Element k : children(e)) {
+            String step = step(k);
+            String p = path + "/" + step + "[" + seen.merge(step, 1, Integer::sum) + "]";
+            out.add(p);
+            walk(k, p, out);
+        }
+    }
+
+    /** Repeats an element (with everything inside it) right after itself. */
+    public void duplicate(String path) {
+        Target t = resolve(path, false);
+        if (t == null || t.attribute != null) throw new IllegalArgumentException("No element at " + path);
+        t.element.getParentNode().insertBefore(t.element.cloneNode(true), t.element.getNextSibling());
     }
 
     /** The same address with the position numbers removed: used to compare a field across documents. */

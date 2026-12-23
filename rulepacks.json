@@ -1,25 +1,77 @@
 [
   {
-    "id": "pint-ae", "version": "1.0.4", "jurisdiction": "AE", "title": "UAE PINT AE 1.0.4",
+    "id": "pint-ae",
+    "version": "1.0.4",
+    "jurisdiction": "AE",
+    "title": "UAE PINT AE 1.0.4",
     "source": "https://docs.peppol.eu/poac/ae/pint-ae/resources.zip",
     "sha256": "1e8b0bd595c672ac9d6fc886ddd0eb8027cb39a1d26bebdcb1ada37b7eee491f",
     "root": "vendor/pint-ae/1.0.4/unpacked",
     "docTypes": {
-      "Invoice": ["trn-invoice/schematron/PINT-UBL-validation-preprocessed.xslt", "trn-invoice/schematron/PINT-jurisdiction-aligned-rules.xslt"],
-      "CreditNote": ["trn-creditnote/schematron/PINT-UBL-validation-preprocessed.xslt", "trn-creditnote/schematron/PINT-jurisdiction-aligned-rules.xslt"]
+      "Invoice": [
+        "trn-invoice/schematron/PINT-UBL-validation-preprocessed.xslt",
+        "trn-invoice/schematron/PINT-jurisdiction-aligned-rules.xslt"
+      ],
+      "CreditNote": [
+        "trn-creditnote/schematron/PINT-UBL-validation-preprocessed.xslt",
+        "trn-creditnote/schematron/PINT-jurisdiction-aligned-rules.xslt"
+      ]
     },
-    "examples": {"Invoice": "trn-invoice/example", "CreditNote": "trn-creditnote/example"}
+    "examples": {
+      "Invoice": "trn-invoice/example",
+      "CreditNote": "trn-creditnote/example"
+    },
+    "sources": {
+      "Invoice": [
+        "trn-invoice/schematron/PINT-UBL-validation-preprocessed.sch",
+        "trn-invoice/schematron/PINT-jurisdiction-aligned-rules.sch"
+      ],
+      "CreditNote": [
+        "trn-creditnote/schematron/PINT-UBL-validation-preprocessed.sch",
+        "trn-creditnote/schematron/PINT-jurisdiction-aligned-rules.sch"
+      ]
+    },
+    "xsd": "vendor/ubl-2.1/unpacked/xsd"
   },
   {
-    "id": "pint-ae", "version": "1.0.5", "jurisdiction": "AE", "title": "UAE PINT AE 1.0.5",
+    "id": "pint-ae",
+    "version": "1.0.5",
+    "jurisdiction": "AE",
+    "title": "UAE PINT AE 1.0.5",
     "mandatoryFrom": "2026-12-03",
     "source": "https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/resources.zip",
     "sha256": "93197ec3f64e644a71ca0753e830a99f859054797d149556970e1e1c1741fbb9",
     "root": "vendor/pint-ae/1.0.5/unpacked",
     "docTypes": {
-      "Invoice": ["trn-invoice/schematron/PINT-UBL-validation-preprocessed.xslt", "trn-invoice/schematron/PINT-jurisdiction-aligned-rules.xslt"],
-      "CreditNote": ["trn-creditnote/schematron/PINT-UBL-validation-preprocessed.xslt", "trn-creditnote/schematron/PINT-jurisdiction-aligned-rules.xslt"]
+      "Invoice": [
+        "trn-invoice/schematron/PINT-UBL-validation-preprocessed.xslt",
+        "trn-invoice/schematron/PINT-jurisdiction-aligned-rules.xslt"
+      ],
+      "CreditNote": [
+        "trn-creditnote/schematron/PINT-UBL-validation-preprocessed.xslt",
+        "trn-creditnote/schematron/PINT-jurisdiction-aligned-rules.xslt"
+      ]
     },
-    "examples": {"Invoice": "trn-invoice/example", "CreditNote": "trn-creditnote/example"}
+    "examples": {
+      "Invoice": "trn-invoice/example",
+      "CreditNote": "trn-creditnote/example"
+    },
+    "sources": {
+      "Invoice": [
+        "trn-invoice/schematron/PINT-UBL-validation-preprocessed.sch",
+        "trn-invoice/schematron/PINT-jurisdiction-aligned-rules.sch"
+      ],
+      "CreditNote": [
+        "trn-creditnote/schematron/PINT-UBL-validation-preprocessed.sch",
+        "trn-creditnote/schematron/PINT-jurisdiction-aligned-rules.sch"
+      ]
+    },
+    "releaseNotes": {
+      "pdf": "common/docs/specialized-release-notes.pdf",
+      "text": "../release-notes.txt",
+      "sectionStart": "Version 1.0.5",
+      "sectionEnd": "Version 1.0.4"
+    },
+    "xsd": "vendor/ubl-2.1/unpacked/xsd"
   }
 ]

@@ -20,7 +20,14 @@ public record RulePack(
         String sha256,
         String root,
         Map<String, List<String>> docTypes,
-        Map<String, String> examples) {
+        Map<String, String> examples,
+        Map<String, List<String>> sources,
+        ReleaseNotes releaseNotes,
+        String xsd) {
+
+    /** Where the publisher's own list of changes for this version is, as plain text. */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record ReleaseNotes(String pdf, String text, String sectionStart, String sectionEnd) {}
 
     public String key() {
         return id + "@" + version;

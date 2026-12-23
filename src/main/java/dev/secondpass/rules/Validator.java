@@ -1,5 +1,6 @@
 package dev.secondpass.rules;
 
+import dev.secondpass.doc.InvoiceDoc;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import net.sf.saxon.s9api.Processor;
@@ -66,20 +67,68 @@ public final class Validator {
         return processor;
     }
 
-    public Report validate(String packId, String version, byte[] xml) {
-        RulePack pack = pack(packId, version);
+    private final Map<String, UblSchema> schemas = new ConcurrentHashMap<>();
+
+    /** The structure schema the pack is built on, or null when the pack names none. */
+    public UblSchema schema(RulePack pack) {
+        if (pack.xsd() == null) return null;
+        return schemas.computeIfAbsent(pack.xsd(), dir -> new UblSchema(home.resolve(dir)));
+    }
+
+    /** Structure first, then the official business rules: the order a real access point uses. */
+    public Report validate(String packId, String version, InvoiceDoc invoice) {
+        UblSchema schema = schema(pack(packId, version));
+        List<Finding> structure = new ArrayList<>();
+        if (schema != null) {
+            for (String error : schema.check(invoice)) structure.add(new Finding("SP-XSD", "fatal", "/", error, ""));
+        }
+        Report rules = validate(packId, version, invoice.toXml());
+        if (structure.isEmpty()) return rules;
+        structure.addAll(rules.findings());
+        return new Report(packId, version, rules.docType(), structure, rules.firedRules());
+    }
+
+    /** The full check on raw bytes: readable, well-shaped, then the official rules. */
+    public Report check(String packId, String version, byte[] xml) {
+        InvoiceDoc invoice;
         try {
-            XdmNode doc = processor.newDocumentBuilder().build(new StreamSource(new ByteArrayInputStream(xml)));
-            String docType = rootName(doc);
-            List<String> sheets = pack.docTypes().get(docType);
-            if (sheets == null) {
-                return new Report(packId, version, docType, List.of(new Finding(
-                        "SP-DOCTYPE", "fatal", "/", "This rule pack has no rules for a <" + docType + "> document.", "")), 0);
-            }
-            List<Finding> findings = new ArrayList<>();
-            int fired = 0;
-            for (String sheet : sheets) {
+            invoice = InvoiceDoc.parse(xml);
+        } catch (RuntimeException e) {
+            return validate(packId, version, xml);
+        }
+        return validate(packId, version, invoice);
+    }
+
+    public Report validate(String packId, String version, byte[] xml) {
+        XdmNode doc;
+        try {
+            doc = parse(xml);
+        } catch (SaxonApiException e) {
+            return new Report(packId, version, "?", List.of(new Finding(
+                    "SP-XML", "fatal", "/", "Not readable as XML: " + e.getMessage(), "")), 0);
+        }
+        return validate(packId, version, doc);
+    }
+
+    public XdmNode parse(byte[] xml) throws SaxonApiException {
+        return processor.newDocumentBuilder().build(new StreamSource(new ByteArrayInputStream(xml)));
+    }
+
+    /** Runs every official stylesheet of the pack over the document and collects what they report. */
+    public Report validate(String packId, String version, XdmNode doc) {
+        RulePack pack = pack(packId, version);
+        String docType = rootName(doc);
+        List<String> sheets = pack.docTypes().get(docType);
+        if (sheets == null) {
+            return new Report(packId, version, docType, List.of(new Finding(
+                    "SP-DOCTYPE", "fatal", "/", "This rule pack has no rules for a <" + docType + "> document.", "")), 0);
+        }
+        List<Finding> findings = new ArrayList<>();
+        int fired = 0;
+        for (String sheet : sheets) {
+            try {
                 Xslt30Transformer t = executable(root(pack).resolve(sheet)).load30();
+                t.setErrorReporter(error -> { });
                 XdmDestination out = new XdmDestination();
                 t.applyTemplates(doc, out);
                 for (XdmNode n : out.getXdmNode().select(Steps.descendant().where(x -> x.getNodeKind() == XdmNodeKind.ELEMENT)).asList()) {
@@ -92,12 +141,13 @@ public final class Validator {
                                 attr(n, "location"), n.getStringValue().strip().replaceAll("\\s+", " "), attr(n, "test")));
                     }
                 }
+            } catch (SaxonApiException e) {
+                // The official rules themselves stopped with an error. The document cannot be called valid.
+                findings.add(new Finding("SP-ENGINE", "fatal", "/",
+                        "The official rules stopped with an error in " + Path.of(sheet).getFileName() + ": " + e.getMessage(), ""));
             }
-            return new Report(packId, version, docType, findings, fired);
-        } catch (SaxonApiException e) {
-            return new Report(packId, version, "?", List.of(new Finding(
-                    "SP-XML", "fatal", "/", "Not readable as XML: " + e.getMessage(), "")), 0);
         }
+        return new Report(packId, version, docType, findings, fired);
     }
 
     private XsltExecutable executable(Path sheet) {
@@ -106,7 +156,9 @@ public final class Validator {
                 throw new IllegalStateException("Rule file missing: " + p + ". Run scripts/fetch-rules.sh first.");
             }
             try {
-                return processor.newXsltCompiler().compile(new StreamSource(p.toFile()));
+                var compiler = processor.newXsltCompiler();
+                compiler.setErrorReporter(error -> { });
+                return compiler.compile(new StreamSource(p.toFile()));
             } catch (SaxonApiException e) {
                 throw new IllegalStateException("Cannot compile " + p, e);
             }
