@@ -12,6 +12,7 @@ import dev.secondpass.rules.Report;
 import dev.secondpass.tenant.Evidence;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -225,6 +226,13 @@ public final class Kernel {
                         if (found.value() == null && found.why() != null) note.append(found.why()).append(' ');
                     }
                 }
+            }
+            if (address != null) {
+                // The first field is the one a person is asked about: prefer the reported place itself over the
+                // wider part of the invoice the test reaches into, and a value that is missing over one that is there.
+                String here = InvoiceDoc.elementOf(address);
+                fields.sort(Comparator.comparingInt((String p) -> (p.startsWith(here + "/") || p.equals(address) ? 0 : 2)
+                        + (r.doc().get(p) == null ? 0 : 1)));
             }
             out.add(new Open(f.ruleId(), address, f.text(), fields, note.toString().strip()));
         }
