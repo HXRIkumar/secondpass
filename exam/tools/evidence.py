@@ -8,7 +8,7 @@ import datetime as dt
 import json
 import re
 
-_SEP = re.compile(r"(?<=[0-9A-Za-z])[\s.\-/,]+(?=[0-9A-Za-z])")
+_SEP = re.compile(r"(?<=[0-9A-Za-z])[ \t.\-/,]+(?=[0-9A-Za-z])")  # not across line breaks
 _MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
            "October", "November", "December"]
 
@@ -30,6 +30,8 @@ def forms(value):
         d = dt.date.fromisoformat(v)
         out |= {d.strftime("%d/%m/%Y"), f"{d.day}/{d.month}/{d.year}", d.strftime("%Y%m%d"),
                 f"{d.day} {_MONTHS[d.month - 1]} {d.year}"}
+    elif re.fullmatch(r"\d+\.\d+", v):
+        out.add(v.rstrip("0").rstrip("."))  # 130.00 is written 130 in a record
     return out
 
 
