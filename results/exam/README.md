@@ -9,6 +9,10 @@ official ones.
 The system was frozen at commit `c571661` and built once into one jar. Each results file
 records the commit, the jar's name and its SHA-256 under `run`.
 
+One arm was added after the freeze: `full-nochecker`, at commit `30288f4`. That commit adds the
+arm and changes nothing in how the other arms run. Its two files carry `30288f4` in their names,
+and it sat each set once, the development set first.
+
 - `run.system_commit` is the commit the jar was built from.
 - `run.commit` is the commit of the working copy that held the exam tools during the run. For
   the final set that copy was clean, at `285da4c`. For the later development runs it ends in
@@ -17,7 +21,7 @@ records the commit, the jar's name and its SHA-256 under `run`.
 
 ## The files
 
-`<set>-<arm>[-s<sample size>]-c571661.json` holds the scores, the ranges and one row per case.
+`<set>-<arm>[-s<sample size>]-<commit>.json` holds the scores, the ranges and one row per case.
 The `.txt` next to it is the scorer's printed summary. `python3 exam/tools/table.py
 results/exam/final-*.json` prints the files as one table.
 
@@ -29,8 +33,9 @@ results/exam/final-*.json` prints the files as one table.
 | `full-noreader` | `full` without the second reader |
 | `full-noselect` | `full`, with the model shown everything linked to the invoice |
 | `full-nokernel` | `full` without the search |
+| `full-nochecker` | The search with its proofs, then the model writes straight into the invoice: no proofs asked of it, no checker, no second reader |
 | `full-memory` | `full` given an empty memory folder at the start, cases run one at a time in order |
-| `plain` | The same model, tools and data, told not to invent; no proofs and no checker |
+| `plain` | The same model and data and the official check's verdict after every attempt, told not to invent; no search, no proofs and no checker |
 | `plain-hints` | `plain` plus the hints my system gets |
 | `plain-strong` | `plain-hints` with more effort, more rounds and a self-review step |
 | `full-down`, `full-careless`, `full-forging` | `full` with a planted fault in the model gateway |

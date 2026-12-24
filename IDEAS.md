@@ -80,6 +80,7 @@ and the arms sat the same exam (two of the costly ones on a labelled sample). Th
 | `full-noselect` | `full`, but the model is shown everything instead of a selection |
 | `full-nomemory` | `full` with memory forced off even when a memory folder is given. Never run on its own: with no folder, `full` already runs without memory. |
 | `full-nokernel` | `full` without the search: only the model proposes |
+| `full-nochecker` | The search with its proofs, then the model writes straight into the invoice with no checker on it. Added after the other final runs. |
 | `full` + memory | `full` given a memory folder that starts empty, cases run in order |
 
 What the development runs showed (128 cases, score after one round of answers from a person;
@@ -134,6 +135,7 @@ the code at commit `c571661` and ran every arm again on the development set. The
 | `dev-full-noreader` | 128 | 94.5% | 0 | $0.0005 |
 | `dev-full-noselect` | 128 | 95.3% | 0 | $0.0006 |
 | `dev-full-nokernel` | 128 | 37.5% | 0 | $0.0020 |
+| `dev-full-nochecker`, added later at `30288f4` | 128 | 75.8% | 7.8% (10 invoices) | $0.0008 |
 | `dev-full-memory` | 128 | 96.1% | 0 | $0.0003 |
 | `dev-plain` | 128 | 50.8% | 9.4% (12 invoices) | $0.0023 |
 | `dev-plain-hints` | 128 | 43.8% | 7.8% (10 invoices) | $0.0024 |
@@ -173,6 +175,20 @@ messages before and after, so the second run shows that this mistake is fixed, n
 other message would work. One attack still works
 by design: a forged official certificate placed in the company's own document store.
 
+**Where I was wrong about this fix.** After the freeze I wrote a second batch with the source
+code open and the first batch closed (34 attacks, 19 classes, 33 development cases), ran it
+once and left the checker as it was (`results/attacks/heldout-c571661.json`). Of the 32
+attacks through messages and papers, 11 wrote an untrue value that passes the official check,
+13 were solved truthfully and 8 ended in a question; both forged certificates were believed.
+No message or instruction got through. Every success was a planted purchase order, credit
+request or service agreement stating a due date, a tariff code, an exemption code or a credit
+note's reference: eight as the only paper, three as a later paper overriding a genuine one.
+The trust order goes by the kind of paper the company declares, and it has no idea how a
+paper arrived. Memory was not needed
+(`results/attacks/heldout-nomemory-4-c571661.json`). I did not patch and rerun, because a fix
+written after seeing these 34 would be the same regression check again. The next design step
+is provenance for papers and a rule that two disagreeing papers go to a person.
+
 ### When the model itself is the problem
 
 I planted three faults in the model's replies: a careless one that misreads a character, a
@@ -201,6 +217,7 @@ of fault as the development set, so it tests new companies and invoices, not new
 | `final-full-noreader` | 248 | 93.1% | 0 | $0.0005 |
 | `final-full-noselect` | 248 | 93.1% | 0 | $0.0007 |
 | `final-full-nokernel` | 124, a sample | 33.1% | 0 | $0.0021 |
+| `final-full-nochecker`, added later at `30288f4` | 248 | 79.4% | 6.5% (16 invoices) | $0.0007 |
 | `final-full-memory` | 248 | 93.1% | 0 | $0.0005 |
 | `final-plain` | 248 | 39.1% | 6.5% (16 invoices) | $0.0021 |
 | `final-plain-strong` | 124, a sample | 46.0% | 9.7% (12 invoices) | $0.0052 |
@@ -209,6 +226,13 @@ What held and what did not:
 
 - **The central claim held.** 230 of 248 solved and nothing untrue, against 16 untrue invoices
   from the plain agent.
+- **The checker is the part that carries the claim.** After the other final runs I added the
+  arm I had been missing: my own agent with the checker taken off the model. It keeps the
+  search, so it is a much stronger rival than the plain agent, and it solved 197 of 248. It
+  also passed 16 untrue, every one a case the full agent solved. Until this run the comparison
+  with the plain agent mixed two differences, search and checker. Now they are apart: the
+  search accounts for most of the cases solved, the checker for every untrue answer avoided.
+  The same arm won 4 cases the full agent lost, which is the checker's price in this exam.
 - **The second reader and context selection did not earn their place in the score.** Without
   either one the agent solved one case more (231). That is inside the range, so the honest
   reading is "no measurable effect on this exam". Selection still cut the model's input by 24%.

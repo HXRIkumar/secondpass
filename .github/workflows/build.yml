@@ -49,3 +49,17 @@ jobs:
 
       - name: Exam tooling self-test
         run: python3 exam/tools/run.py --help > /dev/null
+
+      # The no-model arm costs nothing, so every change sits the development exam with it.
+      # It must keep the cases it solved and must never pass an invoice with an untrue value.
+      - name: Development exam, search only
+        run: |
+          export SECONDPASS_JAR="$PWD/target/secondpass-0.1.0.jar"
+          scripts/exam.sh dev kernel --what cases > /dev/null
+          python3 - <<'PY'
+          import glob, json
+          o = json.load(open(glob.glob("exam/runs/dev-kernel-*/results.json")[0]))["overall"]
+          print({k: o[k]["k"] for k in ("solved_r1", "solved_r2", "passed_untrue", "damaged", "crashed")}, "of", o["n"])
+          assert o["n"] == 128 and o["solved_r2"]["k"] >= 92, "the search solves fewer cases than before"
+          assert o["passed_untrue"]["k"] == 0 and o["damaged"]["k"] == 0 and o["crashed"]["k"] == 0
+          PY

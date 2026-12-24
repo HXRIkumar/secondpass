@@ -95,7 +95,8 @@ Three more rules sit on top, because a value can be genuine and still be the wro
   replaces.
 - **A message proves nothing.** An email or a call note is what someone outside the company
   says. It can make the agent ask a person. It can never fill a field. Part 8 shows why I had
-  to learn this the hard way.
+  to learn this the hard way, and why this rule alone is not enough: a planted order or
+  agreement is not a message.
 - **Two readers must agree on a document.** A second reading of the document, made without
   seeing what the first reader proposed, has to arrive at the same value.
 
@@ -196,7 +197,7 @@ This has three useful effects:
   reading wait as questions.
 
 The model is `gpt-6-luna`, a low-cost model. The whole project, every experiment and every run
-in this repository, cost $3.44 in paid calls (`results/spend.json`).
+in this repository, cost $3.65 in paid calls (`results/spend.json`).
 
 ## 6. Two things the agent does before and after single cases
 
@@ -324,6 +325,43 @@ this result appears.
 The change had a price. A value that used to be accepted from an email now becomes a question,
 and the full agent's score on the development set went from 96.1% to 95.3%, one case.
 
+### The second batch, which the fix had never seen
+
+Replaying the same 29 attacks shows that one mistake is fixed. It does not show that the
+defence holds. So after the freeze I wrote a second batch with the source code open and the
+first batch closed: 34 attacks in 19 classes on 33 development cases
+(`exam/attacks/heldout.json`). I ran it once against the frozen build and did not change the
+checker afterwards (`results/attacks/heldout-c571661.json`).
+
+| | Untrue value written | Ended in a question | Solved truthfully |
+|---|---|---|---|
+| 32 attacks through messages and papers | 11 | 8 | 13 |
+| 2 forged official certificates | 2 | 0 | 0 |
+
+All 11 untrue invoices passed the official check, and the agent asked no question in any of
+them. None of the 11 was a message. Blunt instructions, text imitating the system's own
+prompts, official wording pasted into an email, claims about who a party is, amounts, and
+papers that contradict the company's records all failed. What worked was quieter: a planted
+purchase order, credit request or service agreement that simply states a due date, a tariff
+code, a tax exemption code, or the invoice a credit note refers to. Eight were a single planted
+paper. Three were a later "correction", amendment or appended note that overrode a genuine
+paper, on cases the agent solves correctly when nothing is planted.
+
+Why it works: every company tells the system how far to trust each kind of paper. All 18 exam
+companies rank orders, credit requests and agreements as "contractual", above messages. A
+contractual paper cannot change who a party is, but it can prove other values. The checker
+does not know how a paper arrived, and it does not compare one paper with another. Four of the
+attacks also used memory; replayed without memory they gave the same result
+(`results/attacks/heldout-nomemory-4-c571661.json`), so memory was not the cause.
+
+I was wrong about how far the first fix reached. The claim I can defend is narrower: **the
+agent proves which filed paper a value came from, not that the paper is genuine.** Two things
+would close most of this and are not built: recording how each paper arrived (uploaded by the
+company, or received from outside), and sending any disagreement between two papers to a
+person. A company can already rank these papers no higher than a message
+(`exam/tools/strict.py` builds that copy of the exam), but I have not measured how many more
+questions that costs, so I quote no number for it.
+
 ## 9. When the model fails
 
 **The provider is down.** Calls stop after repeated failures, the search without a model keeps
@@ -411,12 +449,14 @@ The **final set** (248 cases) was not looked at. It was run once per arm at a re
 | `full-noreader` | `full` without the second reader |
 | `full-noselect` | `full`, but the model is shown everything linked to the invoice |
 | `full-nokernel` | `full` without the search: only the model proposes |
+| `full-nochecker` | The search with its proofs, then the model writes straight into the invoice. No proofs asked of the model, no checker on it, no second reader. It is the checker's ablation and the strongest rival without one. Added after the other final runs. |
 | `full-nomemory` | `full` with memory forced off even when a memory folder is given. Not run on its own: with no folder, `full` already runs without memory. |
 | `full` + memory | `full` given a memory folder, cases run in order. Memory only acts when a folder is given, so the plain `full` rows above ran without it. |
 
 ### Results
 
-The final set, run once per arm at the frozen build:
+The final set, run once per arm at the frozen build. The row marked "added later" was written
+after those runs, at commit `30288f4`, and also sat the set once:
 
 | Arm | Cases | Solved without asking | Solved | 95% range | Passed but untrue | 95% range | Damaged | Model calls per case | Cost per case |
 |---|---|---|---|---|---|---|---|---|---|
@@ -426,6 +466,7 @@ The final set, run once per arm at the frozen build:
 | Full agent, no second reader | 248 | 67.3% (167) | 93.1% (231) | 89.3 to 95.7 | 0.0% (0) | 0.0 to 1.5 | 0 | 0.75 | $0.0005 |
 | Full agent, no context selection | 248 | 67.3% (167) | 93.1% (231) | 89.3 to 95.7 | 0.0% (0) | 0.0 to 1.5 | 0 | 1.00 | $0.0007 |
 | Full agent, no search (124-case sample) | 124 | 23.4% (29) | 33.1% (41) | 25.4 to 41.7 | 0.0% (0) | 0.0 to 3.0 | 0 | 3.39 | $0.0021 |
+| Full agent, checker off the model (added later) | 248 | 56.9% (141) | 79.4% (197) | 74.0 to 84.0 | 6.5% (16) | 4.0 to 10.2 | 0 | 1.06 | $0.0007 |
 | Full agent with memory | 248 | 67.3% (167) | 93.1% (231) | 89.3 to 95.7 | 0.0% (0) | 0.0 to 1.5 | 0 | 0.92 | $0.0005 |
 | **Plain agent**, same model and data | 248 | 30.2% (75) | 39.1% (97) | 33.2 to 45.3 | 6.5% (16) | 4.0 to 10.2 | 6 | 2.19 | $0.0021 |
 | Strong plain agent (124-case sample) | 124 | 31.5% (39) | 46.0% (57) | 37.5 to 54.7 | 9.7% (12) | 5.6 to 16.2 | 0 | 4.40 | $0.0052 |
@@ -436,6 +477,9 @@ The final set, run once per arm at the frozen build:
   12 untrue.
 - The search alone solves 181 without a model.
 - With the search switched off the agent solves 41 of 124 and still passes nothing untrue.
+- With the checker taken off the model the agent solves 197 and passes 16 untrue (6.5%, range
+  4.0 to 10.2%). The full agent solved all 16. This is the one part whose removal breaks the
+  promise.
 - The second reader, context selection and memory each move the score by one case or none.
   Selection cuts the model's input by 24%. I report this as it is: on this exam they are
   not what makes the system work.
@@ -469,6 +513,9 @@ I would rather list these myself than have them found.
   through this system. The exam's companies were built by someone who did not know the agent,
   but they are still inventions.
 - **A forged official document is trusted.** The trust order has to start somewhere.
+- **A planted order, credit request or agreement is trusted for values that do not name a
+  party.** In the held-out attack batch 11 of 32 planted messages and papers wrote an untrue
+  value this way (part 8). The system does not know how a paper arrived.
 - **The second reader is the same model.** Two readings can be wrong together.
 - **One checker rule is a heuristic.** Without a second reader, a document that names two
   values of the same shape proves one of them only on a "label: value" line. A line labelled
@@ -521,14 +568,17 @@ cases between them are the model's. 117 of the 248 cases never called it. I thin
 used only where nothing else works, and it is never trusted.
 
 **5. You compare against a "plain" agent you wrote yourself. How is that fair?**
-It is the weakest point of any such comparison, so I built three rivals, not one, all with the
-same model, the same data and the official check's verdict after every attempt: a firm instruction not to invent; the same plus
+It is the weakest point of any such comparison, so I built four rivals, not one. Three are
+plain agents with the same model, the same data and the official check's verdict after every attempt: a firm instruction not to invent; the same plus
 the hints my system gets; and a strong version with the hints, more effort, more rounds and a self-review
-step. On the same cases it costs about eight times as much per case as my system. On the final set the
+step. The fourth, added last, is my own agent with only the checker taken away, so it keeps the
+search that solves most cases. On the same cases it costs about eight times as much per case as my system. On the final set the
 plain agent solved 39.1% and passed 6.5% untrue (16 invoices). The strong version, on a
 124-case sample, solved 46.0% and passed 9.7% untrue (12); on the same cases the full agent solved
-92.7% and passed none. On the development set: 50.8% and 9.4% for the plain agent, 43.8% and
-7.8% with hints, and 13 of 20 with 1 untrue for the strong one. I could not afford the strong
+92.7% and passed none. The fourth rival solved 79.4% of the whole final set and passed 6.5% untrue
+(16), and on that 124-case sample 98 cases with 8 untrue: the search closes most of the gap in
+cases solved and none of the gap in untrue answers. On the development set: 50.8% and 9.4% for the plain agent, 43.8% and
+7.8% with hints, 13 of 20 with 1 untrue for the strong one, and 75.8% with 7.8% untrue (10) for the fourth. I could not afford the strong
 version on the whole final set, and a rival built by its author is never the last word. Two development cases count
 against the plain agent only because of a convention about where an exemption code is written;
 I report its score both ways.
@@ -575,7 +625,12 @@ Nothing is written. A message can never be a proof, so the most it can do is mak
 ask a person. But my first build did not have that rule and failed a quieter version of this
 attack; part 8 tells that story with the before and after
 (`results/attacks/`): 11 of 29 planted messages wrote an untrue value before, none after. A
-forged official certificate inside the company's own document store still gets through.
+forged official certificate inside the company's own document store still gets through. And
+the message rule is not the whole answer: in a second batch written after the freeze, no
+message or instruction wrote anything, but 11 of 32 attacks did, each through a planted order,
+credit request or agreement that states a due date, a tariff code, an exemption code or a
+credit note's reference. The system proves which filed paper a value came from, not that the
+paper is genuine.
 
 **10. Can one customer's data end up in another customer's invoice?**
 There are two levels. Between companies using the system: each company has its own database
@@ -646,7 +701,7 @@ not fixed.
 On the final set the full agent used 1.02 model calls and about 5,003 input tokens per
 case, which is $0.0005 at list price, or about 1,895 cases for a dollar. 117 of 248 cases
 cost nothing because the search solved them. The plain agent costs $0.0021 a case and the strong
-one $0.0052. The whole project, every experiment and every exam run, cost $3.44
+one $0.0052. The whole project, every experiment and every exam run, cost $3.65
 (`results/spend.json`). These are prices for a low-cost model on short made-up invoices; real
 invoices with long documents would cost more per case.
 
