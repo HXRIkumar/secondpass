@@ -27,7 +27,8 @@ public final class Main {
                       batch --batch <dir> --tenant <dir> --out <dir>
                                                              find the one cause behind a batch of rejections, prove the fix by replay
                       serve --data <dir> [--port 8080] [--arm <name>] [--tenants <dir> --cases <dir>] [--per-company 40] [--batches <dir>]
-                                                             run the case desk and its screens on this machine
+                            [--examples <pack>@<version>]    run the case desk and its screens on this machine; --examples adds a room
+                                                             holding the publisher's own example invoices for that version
                     """);
             System.exit(2);
         }
@@ -94,6 +95,11 @@ public final class Main {
                 if (opt.containsKey("batches")) {
                     int n = app.seedBatches(Path.of(opt.get("tenants")), Path.of(opt.get("batches")));
                     System.err.println("Loaded " + n + " rejected invoices from batches for " + app.desk().tenants().size() + " companies.");
+                }
+                if (opt.containsKey("examples")) {
+                    String[] pv = opt.get("examples").split("@", 2);
+                    int n = app.seedExamples(pv[0], pv[1]);
+                    System.err.println("Loaded " + n + " of the publisher's example invoices for " + opt.get("examples") + ".");
                 }
                 app.resume();
                 dev.secondpass.web.Http http;

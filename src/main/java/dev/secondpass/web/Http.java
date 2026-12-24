@@ -111,6 +111,7 @@ public final class Http implements AutoCloseable {
             Session s = session(ex);
             ObjectNode n = JSON.createObjectNode().put("tenant", s.tenant()).put("name", s.name());
             n.put("rule_pack", desk.network(s.tenant()).pack()).put("rule_version", desk.network(s.tenant()).version());
+            n.put("label", app.label(s.tenant()));
             n.set("system", app.system());
             return n;
         }
@@ -171,7 +172,8 @@ public final class Http implements AutoCloseable {
         ObjectNode n = JSON.createObjectNode();
         ArrayNode list = n.putArray("companies");
         for (String t : desk.tenants()) {
-            list.addObject().put("id", t).put("rule_pack", desk.network(t).pack()).put("rule_version", desk.network(t).version());
+            list.addObject().put("id", t).put("rule_pack", desk.network(t).pack()).put("rule_version", desk.network(t).version())
+                    .put("label", app.label(t));
         }
         return n;
     }

@@ -118,7 +118,7 @@ label { display: block; font-size: 13px; color: var(--slate); margin-bottom: 6px
 
 /* ---------- desk list ---------- */
 .rows li { border-bottom: 1px solid var(--line); }
-.rows a {
+.rows a, .rows .row {
   display: grid; grid-template-columns: 130px minmax(0, 1.1fr) minmax(0, 1.6fr) 120px;
   gap: 20px; align-items: baseline; padding: 13px 8px; text-decoration: none;
 }
@@ -291,7 +291,7 @@ details.file pre { font: 11.5px/1.55 var(--data); color: var(--slate); backgroun
   .head { flex-direction: column; gap: 18px; }
   .case { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .tape { position: static; }
-  .rows a { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
+  .rows a, .rows .row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
   .rows .rules { grid-column: 1 / -1; order: 3; }
   .rows .what { grid-column: 1 / -1; order: 2; }
   .entry { grid-template-columns: minmax(0, 1fr); }
