@@ -126,6 +126,21 @@ public final class InvoiceDoc {
         else t.element.getParentNode().removeChild(t.element);
     }
 
+    /** Removes a value together with every container the removal leaves empty, as an exporter that skips an empty column would. */
+    public void removeWithEmptyParents(String path) {
+        Target t = resolve(path, false);
+        if (t == null) throw new IllegalArgumentException("Nothing at " + path);
+        if (t.attribute != null) { t.element.removeAttribute(t.attribute); return; }
+        org.w3c.dom.Node n = t.element;
+        while (true) {
+            org.w3c.dom.Node parent = n.getParentNode();
+            parent.removeChild(n);
+            if (!(parent instanceof Element e) || e == e.getOwnerDocument().getDocumentElement()
+                    || !children(e).isEmpty() || !e.getTextContent().isBlank()) return;
+            n = parent;
+        }
+    }
+
     private static final ThreadLocal<Transformer> WRITER = ThreadLocal.withInitial(() -> {
         try {
             Transformer tr = TransformerFactory.newInstance().newTransformer();
