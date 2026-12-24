@@ -1,0 +1,48 @@
+{
+ "what": "Every paid model call of the project so far, summed from the spend ledger. Answers that were replayed from the local store cost nothing and are not in it.",
+ "first_call": "2026-12-23T21:39:46.000634Z",
+ "last_call": "2026-12-24T10:42:55.158220Z",
+ "calls": 5167,
+ "cost_usd": 3.4365,
+ "by_purpose": {
+  "ping": {
+   "calls": 2,
+   "input_tokens": 124,
+   "cached_input_tokens": 0,
+   "output_tokens": 36,
+   "cost_usd": 3e-05
+  },
+  "plain": {
+   "calls": 1698,
+   "input_tokens": 14607839,
+   "cached_input_tokens": 0,
+   "output_tokens": 571563,
+   "cost_usd": 1.74657
+  },
+  "propose": {
+   "calls": 2687,
+   "input_tokens": 15902718,
+   "cached_input_tokens": 5634165,
+   "output_tokens": 786331,
+   "cost_usd": 1.47636
+  },
+  "reader": {
+   "calls": 625,
+   "input_tokens": 366040,
+   "cached_input_tokens": 0,
+   "output_tokens": 39119,
+   "cost_usd": 0.05616
+  },
+  "review": {
+   "calls": 155,
+   "input_tokens": 1378360,
+   "cached_input_tokens": 0,
+   "output_tokens": 39077,
+   "cost_usd": 0.15737
+  }
+ },
+ "by_day_utc": {
+  "2026-12-23": 0.00557,
+  "2026-12-24": 3.43093
+ }
+}
