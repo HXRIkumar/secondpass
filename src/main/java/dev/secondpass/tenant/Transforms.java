@@ -52,7 +52,7 @@ public final class Transforms {
             case "nospace": return raw.replaceAll("[\\s\\u00A0-]", "");
             case "date":
                 try {
-                    DateTimeFormatter f = DateTimeFormatter.ofPattern(arg.replace("yyyy", "uuuu"), Locale.ROOT)
+                    DateTimeFormatter f = DateTimeFormatter.ofPattern(arg.replace("yyyy", "uuuu"), Locale.ENGLISH)
                             .withResolverStyle(ResolverStyle.STRICT);
                     return LocalDate.parse(raw.strip(), f).toString();
                 } catch (RuntimeException e) {
