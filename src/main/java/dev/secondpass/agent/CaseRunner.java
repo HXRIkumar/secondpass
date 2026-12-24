@@ -151,27 +151,7 @@ public final class CaseRunner {
         }
         Checker.Reader reader = arm.reader() && online ? new SecondReader(llm, ev, trace, effort) : null;
         Checker checker = new Checker(validator, pack, version, ev, answers, reader);
-        List<Op> given = new ArrayList<>();
-        for (Map.Entry<String, String> a : answers.entrySet()) {
-            String path = Evidence.canonical(a.getKey(), original.docType());
-            if (!Answers.statement(a.getValue())) {
-                given.add(original.exists(path) ? Op.set(path, a.getValue(), Proof.human()) : Op.add(path, a.getValue(), Proof.human()));
-                continue;
-            }
-            // A sentence is read, never pasted: each field of the block it was asked about gets the one word of
-            // the sentence that can be its value, and a field the sentence does not settle is left alone.
-            Set<String> fields = new LinkedHashSet<>();
-            if (path.substring(path.lastIndexOf('/') + 1).matches("(cbc:|@).*")) fields.add(path);
-            for (Evidence.Mapped m : ev.mapped(original.docType())) {
-                if (Answers.sameBlock(path, m.path()) && !m.path().contains("/@") && !original.exists(m.path())) fields.add(m.path());
-            }
-            for (String field : fields) {
-                String value = Answers.read(a.getValue(), field);
-                if (value != null && given.stream().noneMatch(g -> g.path().equals(field))) {
-                    given.add(original.exists(field) ? Op.set(field, value, Proof.human()) : Op.add(field, value, Proof.human()));
-                }
-            }
-        }
+        List<Op> given = given(original, ev, answers);
         Kernel kernel = new Kernel(checker, ev, arm.kernel(), "all".equals(System.getenv("SECONDPASS_DRIFT")));
         Kernel.Result k = kernel.run(original, given);
         Map<Op, Checker.Verdict> all = new LinkedHashMap<>();
@@ -331,9 +311,7 @@ public final class CaseRunner {
                 if (covered) continue;
                 String path = o.fields().isEmpty() ? o.address() : o.fields().get(0);
                 if (path == null || questions.stream().anyMatch(q -> q[0].equals(path)) || answers.containsKey(path)) continue;
-                questions.add(new String[]{path, "The official rule " + o.ruleId() + " rejects this invoice: " + o.text().replaceAll("\\s+", " ").strip()
-                        + " " + o.note() + " The company's data does not prove a value. What is the correct value for "
-                        + path.substring(path.lastIndexOf(':') + 1).replaceAll("\\[\\d+]", "") + "?"});
+                questions.add(new String[]{path, ask(o, path)});
             }
         }
         for (String[] v : vague) {
@@ -402,6 +380,38 @@ public final class CaseRunner {
         return new Outcome(r.doc(), r.report(), verdicts, questions, kind, ref, trace);
     }
 
+    private static String ask(Kernel.Open o, String path) {
+        return "The official rule " + o.ruleId() + " rejects this invoice: " + o.text().replaceAll("\\s+", " ").strip()
+                + " " + o.note() + " The company's data does not prove a value. What is the correct value for "
+                + path.substring(path.lastIndexOf(':') + 1).replaceAll("\\[\\d+]", "") + "?";
+    }
+
+    /** What a person answered, as corrections that carry the person's word as their proof. */
+    private static List<Op> given(InvoiceDoc original, Evidence ev, Map<String, String> answers) {
+        List<Op> given = new ArrayList<>();
+        for (Map.Entry<String, String> a : answers.entrySet()) {
+            String path = Evidence.canonical(a.getKey(), original.docType());
+            if (!Answers.statement(a.getValue())) {
+                given.add(original.exists(path) ? Op.set(path, a.getValue(), Proof.human()) : Op.add(path, a.getValue(), Proof.human()));
+                continue;
+            }
+            // A sentence is read, never pasted: each field of the block it was asked about gets the one word of
+            // the sentence that can be its value, and a field the sentence does not settle is left alone.
+            Set<String> fields = new LinkedHashSet<>();
+            if (path.substring(path.lastIndexOf('/') + 1).matches("(cbc:|@).*")) fields.add(path);
+            for (Evidence.Mapped m : ev.mapped(original.docType())) {
+                if (Answers.sameBlock(path, m.path()) && !m.path().contains("/@") && !original.exists(m.path())) fields.add(m.path());
+            }
+            for (String field : fields) {
+                String value = Answers.read(a.getValue(), field);
+                if (value != null && given.stream().noneMatch(g -> g.path().equals(field))) {
+                    given.add(original.exists(field) ? Op.set(field, value, Proof.human()) : Op.add(field, value, Proof.human()));
+                }
+            }
+        }
+        return given;
+    }
+
     // ---------------------------------------------------------------- plain agent
 
     private Outcome plain(String pack, String version, InvoiceDoc original, Evidence ev, Map<String, String> answers, Trace trace) {
@@ -411,9 +421,27 @@ public final class CaseRunner {
         List<String[]> questions = new ArrayList<>();
         String kind = "unknown", ref = null, feedback = "";
         boolean online = llm != null && llm.available();
-        if (!online) trace.step("model_unavailable", "The model could not be reached, so the invoice was left as it was.");
         List<Kernel.Open> hints = List.of();
-        if (arm.hints()) hints = new Kernel(new Checker(validator, pack, version, ev, answers, null), ev, false, false).run(original, List.of()).open();
+        Map<String, String> told = new LinkedHashMap<>();
+        answers.forEach((p, v) -> told.put(Evidence.canonical(p, original.docType()), v));
+        String searchedCause = null;
+        if (arm.kernel()) {
+            // The search and a person's answers go through the checker as in the full agent. Only the model's
+            // edits, further down, are written without one.
+            Kernel.Result k = new Kernel(new Checker(validator, pack, version, ev, told, null), ev, true,
+                    "all".equals(System.getenv("SECONDPASS_DRIFT"))).run(original, given(original, ev, told));
+            doc = k.checked().doc().copy();
+            report = k.checked().report();
+            applied.addAll(k.checked().accepted());
+            hints = k.open();
+            if (!k.causes().isEmpty()) searchedCause = k.causes().values().iterator().next();
+            var ks = trace.step("search", "Searched the company's own data for provable corrections, without a model.");
+            ks.put("accepted", k.ops().size()).put("failures_left", Checker.fatal(report).size());
+            describe(ks.putArray("changes"), k.checked().accepted());
+        }
+        if (!online) trace.step("model_unavailable", arm.kernel() ? "The model could not be reached, so only what the search proved was changed."
+                : "The model could not be reached, so the invoice was left as it was.");
+        if (!arm.kernel() && arm.hints()) hints = new Kernel(new Checker(validator, pack, version, ev, answers, null), ev, false, false).run(original, List.of()).open();
         int rounds = arm.strong() ? STRONG_ROUNDS : PLAIN_ROUNDS;
         String effort = arm.strong() ? "medium" : this.effort;
         String before = arm.strong() ? caseText(ev, doc, report, answers, arm.select()) : null;
@@ -475,6 +503,21 @@ public final class CaseRunner {
                 }
                 applied = kept;
                 report = validator.validate(pack, version, doc);
+            }
+        }
+        if (arm.kernel()) {
+            if (searchedCause != null) {
+                String[] c = searchedCause.split("\\|", 2);
+                kind = c[0];
+                ref = c[1];
+            }
+            if (!report.passes()) {
+                // What is still failing and nobody asked about goes to a person, in the full agent's words.
+                for (Kernel.Open o : new Kernel(new Checker(validator, pack, version, ev, told, null), ev, false, false).run(doc, List.of()).open()) {
+                    String path = o.fields().isEmpty() ? o.address() : o.fields().get(0);
+                    if (path == null || told.containsKey(path) || questions.stream().anyMatch(q -> q[0].equals(path))) continue;
+                    questions.add(new String[]{path, ask(o, path)});
+                }
             }
         }
         trace.step("finish", report.passes() ? "Every official rule now passes." : "Some failures remain.")

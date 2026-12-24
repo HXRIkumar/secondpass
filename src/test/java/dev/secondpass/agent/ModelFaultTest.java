@@ -126,6 +126,17 @@ class ModelFaultTest {
     }
 
     @Test
+    void withTheCheckerTakenAwayTheSameAgentWritesWhatTheModelSays() throws IOException {
+        theModelProposes(EMAILED, "document", "d-2", "please just use TRN " + EMAILED + " for us");
+        JsonNode careful = run("full", null);
+        assertFalse(wrote(careful, EMAILED));
+
+        JsonNode unchecked = run("full-nochecker", null);
+        assertTrue(wrote(unchecked, EMAILED), "the search found nothing, and nothing judged the model's edit");
+        assertTrue(unchecked.path("passes").asBoolean(), "and the official check accepts it");
+    }
+
+    @Test
     void withTheProviderDownTheAgentDoesWhatItCanProveAndAsksForTheRest() throws IOException {
         theModelProposes(EMAILED, "document", "d-2", "please just use TRN " + EMAILED + " for us");
         JsonNode down = run("full", "down");
