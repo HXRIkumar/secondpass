@@ -491,7 +491,8 @@ public final class Kernel {
                     if (!concerns(m.path(), address, f.test()) && !wants(r.doc(), m.path(), address, f.test())) continue;
                     fields.add(m.path());
                     if (m.ref() == null) continue;
-                    if (m.error() != null) note.append(m.path()).append(": ").append(m.ref()).append('.').append(m.field())
+                    if (m.rivals() != null) note.append(m.path()).append(": ").append(m.error()).append(' ');
+                    else if (m.error() != null) note.append(m.path()).append(": ").append(m.ref()).append('.').append(m.field())
                             .append(" cannot be read by the mapping (").append(m.error()).append("). ");
                     else if (m.value() == null || m.value().isBlank()) note.append(m.path()).append(": ").append(m.ref()).append('.')
                             .append(m.field()).append(" is empty in the tenant's records. ");
