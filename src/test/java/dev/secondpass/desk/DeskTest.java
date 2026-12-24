@@ -1,6 +1,7 @@
 package dev.secondpass.desk;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.secondpass.Fixture;
 import dev.secondpass.agent.Arm;
 import dev.secondpass.doc.InvoiceDoc;
@@ -11,8 +12,11 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashSet;
 import java.util.NoSuchElementException;
+import java.util.Set;
 
 import static dev.secondpass.Fixture.TRN_PATH;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -163,5 +167,48 @@ class DeskTest {
         assertThrows(IllegalArgumentException.class, () -> desk.archive("noor", "h-1", Fixture.brokenTrn().getBytes(StandardCharsets.UTF_8)));
         assertEquals(1, desk.archived("noor"));
         assertEquals(0, desk.archived("acme"));
+    }
+
+    @Test
+    void theCausesOfADevBatchNameOnlyThatCompanysInvoices() throws IOException {
+        Path batch = Path.of("exam/batches/dev/3d4f4372d9");
+        assumeTrue(Files.exists(batch), "dev batches not here");
+        JsonNode b = new ObjectMapper().readTree(batch.resolve("batch.json").toFile());
+        String tenant = b.path("tenant").asText();
+        desk.register(tenant, Path.of("exam/tenants").resolve(tenant), new Desk.Network(b.path("pack").asText(), b.path("version").asText()));
+        Set<String> mine = new HashSet<>();
+        for (JsonNode id : b.path("case_ids")) {
+            Path dir = batch.resolve("cases").resolve(id.asText());
+            desk.open(tenant, id.asText(), b.path("pack").asText(), b.path("version").asText(), Files.readAllBytes(dir.resolve("invoice.xml")), null);
+            mine.add(id.asText());
+        }
+        for (JsonNode h : b.path("history")) {
+            desk.archive(tenant, h.asText(), Files.readAllBytes(batch.resolve("history").resolve(h.asText() + ".xml")));
+        }
+
+        JsonNode v = desk.causes(tenant);
+        assertEquals(mine.size(), v.path("rejected").asInt());
+        assertEquals(b.path("history").size(), v.path("archived").asInt());
+        assertTrue(v.path("ran").asBoolean());
+        assertFalse(v.path("cached").asBoolean());
+        int seen = 0;
+        for (JsonNode g : v.path("groups")) {
+            for (JsonNode i : g.path("invoices")) {
+                assertTrue(mine.contains(i.path("case_id").asText()), i.toString());
+                seen++;
+            }
+        }
+        assertEquals(mine.size(), seen, "every rejected invoice is in exactly one group");
+        assertTrue(desk.causes(tenant).path("cached").asBoolean(), "nothing changed, so the engine is not run again");
+        assertEquals(0, desk.causes("noor").path("groups").size(), "another company sees none of it");
+    }
+
+    @Test
+    void aCompanyWithoutRejectedInvoicesGetsAnEmptyView() {
+        JsonNode v = desk.causes("acme");
+        assertEquals(0, v.path("rejected").asInt());
+        assertFalse(v.path("ran").asBoolean());
+        assertTrue(v.path("groups").isArray() && v.path("groups").isEmpty());
+        assertTrue(v.path("questions").isArray() && v.path("questions").isEmpty());
     }
 }
