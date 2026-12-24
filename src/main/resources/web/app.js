@@ -166,10 +166,10 @@
     ];
     if (!sys.uses_model) {
       kids.push(h('div', { class: 'notice' }, h('b', {}, 'Working without a model. '),
-        'Only corrections that your own records prove are made. Everything else becomes a question for you.'));
+        'Only corrections proved by your records, the official rules or arithmetic are made. Everything else becomes a question for you.'));
     } else if (!sys.model_reachable) {
       kids.push(h('div', { class: 'notice' }, h('b', {}, 'The model cannot be reached. '),
-        'Only corrections that your own records prove are made until it is back. Everything else becomes a question for you.'));
+        'Only corrections proved by your records, the official rules or arithmetic are made until it is back. Everything else becomes a question for you.'));
     }
     if (extra) kids.push(extra);
     kids.push(h('main', {}, body));
@@ -301,22 +301,38 @@
   function proofLine(c) {
     const p = c.proof || {}, s = String(c.strength || '');
     if (p.kind === 'record') {
+      if (s === 'mapping_constant') return ['Your connector writes the same fixed value here on every invoice.'];
       const line = ['Your record ', mono(p.source), ' holds this value in ', mono(p.field), '.'];
       if (s.startsWith('record_offmap')) line.push(' The field your connector points at did not pass; this is the only other reading of that record that does.');
       else if (p.via && p.via !== 'trim' && p.via !== 'none') line.push(' Read as ', mono(p.via), '.');
       return line;
     }
     if (p.kind === 'document') return ['Quoted from document ', mono(p.source), ': ', h('q', {}, p.quote || ''), p.via && p.via !== 'trim' ? [' Read as ', mono(p.via), '.'] : ''];
-    if (p.kind === 'compute') return ['Worked out from the invoice\u2019s own numbers: ', mono(p.expr || ''), '.'];
-    if (p.kind === 'rule') return ['Rule ', mono(p.rule), ' accepts only this value.'];
+    if (p.kind === 'compute') {
+      const sum = mono(p.expr || '');
+      if (s === 'compute_kept') return ['The invoice already worked this number out this way. Worked out again from the corrected numbers: ', sum, '.'];
+      if (s === 'compute_converted') return ['The tax total, converted at the rate stated on this invoice: ', sum, '.'];
+      if (s === 'compute_example') return ['No official rule checks this number. The sum is the one the rule publisher\u2019s own example invoices follow: ', sum, '.'];
+      return ['Worked out from the invoice\u2019s own numbers: ', sum, '.'];
+    }
+    if (p.kind === 'rule') {
+      if (s === 'rule_echo') return ['Rule ', mono(p.rule), ' requires this field to repeat a value the invoice states elsewhere.'];
+      if (s === 'rule_one_keystroke') return ['Rule ', mono(p.rule), ' rejected what was written. This is the only one-character correction it accepts.'];
+      if (s === 'rule_nearest') return ['Rule ', mono(p.rule), ' accepts a short list of values. This is the one closest to what was written.'];
+      return ['Rule ', mono(p.rule), ' accepts only this value.'];
+    }
+    if (p.kind === 'example') return ['No official rule fixes this value. Every example invoice from the rule publisher writes the same one here.'];
     if (p.kind === 'human') return ['Given by a person in answer to a question on this case.'];
     return ['No proof was given for this value.'];
   }
+  /* Proofs that rest on a reading of the evidence, not on the evidence alone. The screen says so. */
+  const READINGS = ['record_offmap', 'rule_one_keystroke', 'rule_nearest', 'pack_example', 'compute_example'];
   function stamp(c) {
     if (!c.accepted) return h('div', { class: 'stamp no' }, 'Refused', h('small', {}, 'not written'));
-    const kind = (c.proof || {}).kind;
-    const by = { record: 'your record', document: 'document', compute: 'arithmetic', rule: 'official rule', human: 'a person' }[kind] || kind;
-    return h('div', { class: 'stamp' }, kind === 'human' ? 'Answered' : 'Proved', h('small', {}, by));
+    const kind = (c.proof || {}).kind, s = String(c.strength || '');
+    const by = { record: 'your record', document: 'document', compute: 'arithmetic', rule: 'official rule', human: 'a person', example: 'published examples' }[kind] || kind;
+    const reading = READINGS.some((r) => s.startsWith(r));
+    return h('div', { class: 'stamp' + (reading ? ' reading' : '') }, kind === 'human' ? 'Answered' : reading ? 'Best reading' : 'Proved', h('small', {}, by));
   }
   function entry(c) {
     const before = c.before === null || c.before === undefined || c.before === ''

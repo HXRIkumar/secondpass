@@ -187,6 +187,10 @@ public final class Checker {
     private InvoiceDoc without(InvoiceDoc original, List<Op> live, Op op) {
         List<Op> rest = new ArrayList<>(live);
         rest.remove(op);
+        // What describes a value goes with it: the currency of an amount is not left behind when the amount is taken out.
+        if (op.op().equals("add") && !op.path().contains("/@")) {
+            rest.removeIf(o -> o.op().equals("add") && o.path().startsWith(op.path() + "/@"));
+        }
         Built b = build(original, rest);
         return b.doc;
     }
@@ -201,6 +205,7 @@ public final class Checker {
                 case "compute" -> compute(op, original, doc, report, live);
                 case "rule" -> rule(op, original, doc, report, live);
                 case "human" -> human(op);
+                case "example" -> example(op, original, doc, report, live);
                 case "unbacked" -> unbacked(op, original, doc, report, live);
                 default -> no("Unknown kind of proof: " + p.kind() + ".");
             };
@@ -461,7 +466,13 @@ public final class Checker {
         Expr.Result r = Expr.eval(op.proof().expr(), leaves);
         if (r.refs().isEmpty()) return no("The formula does not use any value of the invoice.");
         if (r.value().compareTo(target) != 0) return no("The formula gives " + r.value().toPlainString() + ", not " + op.value() + ".");
-        if (needed(op, original, doc, report, live)) return yes("compute");
+        if (needed(op, original, doc, report, live)) {
+            if (!op.op().equals("add") || weighed(op, target, doc, report)) return yes("compute");
+            // A rule wants a number here and takes any. The formula then needs something else to hold it.
+            if (converted(op, doc)) return yes("compute_converted");
+            String gap = exampled(op, doc);
+            return gap == null ? yes("compute_example") : no("A rule asks for a number here but accepts any number. " + gap);
+        }
         String why = kept(op, original, doc, report, live, r.refs());
         return why == null ? yes("compute_kept") : no(why);
     }
@@ -481,6 +492,15 @@ public final class Checker {
         if (was == null) return none;
         Map<String, String> then = new LinkedHashMap<>(original.leaves());
         then.remove(op.path());
+        // An invoice that gives no exchange rate states its amounts unconverted: its rate was one. Once the rate is
+        // proven from the company's own data, an amount in the rate's target currency follows it.
+        Set<String> unstated = new LinkedHashSet<>();
+        for (Op o : live) {
+            if (o.op().equals("add") && !then.containsKey(o.path()) && standsAlone(o) && convertsInto(doc, o.path(), op.path())) {
+                then.put(o.path(), "1");
+                unstated.add(o.path());
+            }
+        }
         Expr.Result before;
         try {
             before = Expr.eval(op.proof().expr(), then);
@@ -494,6 +514,10 @@ public final class Checker {
         Map<String, String> now = doc.leaves();
         boolean moved = false;
         for (String ref : refs) {
+            if (unstated.contains(ref)) {
+                moved = true;
+                continue;
+            }
             String a = then.get(ref), b = now.get(ref);
             if (a == null || b == null) return none + " The formula reads " + ref + ", which is not in both invoices.";
             if (Values.same(a, b)) continue;
@@ -505,6 +529,97 @@ public final class Checker {
             }
         }
         return moved ? null : none;
+    }
+
+    /** True when the rules look at the number itself: another number in its place changes what fails. */
+    private boolean weighed(Op op, BigDecimal target, InvoiceDoc doc, Report report) {
+        Set<String> other = after(doc, op.path(), target.add(BigDecimal.ONE).toPlainString());
+        return other == null || !other.equals(fatal(report));
+    }
+
+    private static final Pattern CONVERSION = Pattern.compile("round\\((/\\S+) \\* (/\\S+), 2\\)");
+
+    /**
+     * True when the formula restates one amount of the invoice in another currency: the same field, held once in
+     * the currency the invoice's exchange rate converts from and once in the currency it converts into.
+     */
+    private static boolean converted(Op op, InvoiceDoc doc) {
+        Matcher m = CONVERSION.matcher(op.proof().expr().strip());
+        if (!m.matches()) return false;
+        String amount = m.group(1), rate = m.group(2);
+        if (!InvoiceDoc.generic(amount).equals(InvoiceDoc.generic(op.path())) || !convertsInto(doc, rate, op.path())) return false;
+        String from = doc.get(rate.substring(0, rate.lastIndexOf('/')) + "/cbc:SourceCurrencyCode[1]");
+        return from.strip().equals(doc.get(amount + "/@currencyID"));
+    }
+
+    /**
+     * Null when the publisher's own example invoices compute this field by this formula: at least two of them
+     * carry the field in the same kind of group with a number that is not zero, and the formula gives that number
+     * in every one that carries it. Otherwise the reason.
+     */
+    private String exampled(Op op, InvoiceDoc doc) {
+        // The examples can vouch for how fields relate, not for a number written into the formula: their rate
+        // typed out as a constant would agree with every one of them.
+        String bare = op.proof().expr().replaceAll("/[^\\s,()]+", "").replaceAll(",\\s*\\d+\\s*\\)", ")");
+        if (bare.matches(".*\\d.*")) return "The formula holds a number of its own.";
+        Map<String, String> marks = marks(doc, op.path());
+        if (marks.isEmpty()) return "Nothing tells this group from others of its kind.";
+        int confirmed = 0;
+        for (Map<String, String> example : PackExamples.passing(validator, pack, version)) {
+            for (String at : occurrences(example, op.path(), marks)) {
+                BigDecimal written = Values.decimal(example.get(at));
+                Map<String, String> rest = new LinkedHashMap<>(example);
+                rest.remove(at);
+                BigDecimal computed;
+                try {
+                    computed = Expr.eval(op.proof().expr(), rest).value();
+                } catch (IllegalArgumentException e) {
+                    continue;
+                }
+                if (written == null || computed.compareTo(written) != 0) return "The publisher's examples do not compute it this way.";
+                if (written.signum() != 0) confirmed++;
+            }
+        }
+        return confirmed >= 2 ? null : "Fewer than two of the publisher's examples show how it is computed.";
+    }
+
+    /** What tells one group from others of its kind: its plain, non-numeric values next to the field. */
+    private static Map<String, String> marks(InvoiceDoc doc, String path) {
+        String group = path.substring(0, path.lastIndexOf('/'));
+        Map<String, String> marks = new LinkedHashMap<>();
+        for (Map.Entry<String, String> leaf : doc.leaves().entrySet()) {
+            String at = leaf.getKey();
+            if (!at.startsWith(group + "/") || at.equals(path) || at.contains("/@")) continue;
+            String rest = at.substring(group.length());
+            if (rest.indexOf('/', 1) >= 0 || leaf.getValue() == null || Values.decimal(leaf.getValue()) != null) continue;
+            marks.put(rest, leaf.getValue().strip());
+        }
+        return marks;
+    }
+
+    /** Where an example invoice carries the same field in a group with the same marks. */
+    private static List<String> occurrences(Map<String, String> example, String path, Map<String, String> marks) {
+        String field = path.substring(path.lastIndexOf('/'));
+        List<String> out = new ArrayList<>();
+        for (String at : example.keySet()) {
+            if (!at.endsWith(field) || !InvoiceDoc.generic(at).equals(InvoiceDoc.generic(path))) continue;
+            String group = at.substring(0, at.length() - field.length());
+            if (marks.entrySet().stream().allMatch(k -> k.getValue().equals(strip(example.get(group + k.getKey()))))) out.add(at);
+        }
+        return out;
+    }
+
+    /** A change whose proof does not lean on the rest of the invoice: the company's data, a paper, or a person. */
+    private static boolean standsAlone(Op o) {
+        return List.of("record", "document", "human").contains(o.proof().kind());
+    }
+
+    /** True when the first address is an exchange rate and the second an amount stated in the currency it converts into. */
+    private static boolean convertsInto(InvoiceDoc doc, String rate, String amount) {
+        if (!rate.endsWith("/cbc:CalculationRate[1]")) return false;
+        String group = rate.substring(0, rate.lastIndexOf('/'));
+        String from = doc.get(group + "/cbc:SourceCurrencyCode[1]"), to = doc.get(group + "/cbc:TargetCurrencyCode[1]");
+        return from != null && to != null && !from.strip().equals(to.strip()) && to.strip().equals(doc.get(amount + "/@currencyID"));
     }
 
     private boolean needed(Op op, InvoiceDoc original, InvoiceDoc doc, Report report, List<Op> live) {
@@ -623,18 +738,27 @@ public final class Checker {
     private String[] rule(Op op, InvoiceDoc original, InvoiceDoc doc, Report report, List<Op> live) {
         String id = op.proof().rule();
         if (id == null) return no("No rule named.");
-        InvoiceDoc base = without(original, live, op);
-        Report beforeReport = validate(base);
+        InvoiceDoc plain = without(original, live, op);
+        Report plainReport = plain == null ? null : validate(plain);
+        // The format can tie values together so that none can be left out alone: a rate needs both its currencies,
+        // an amount its currency. Rules are not read on such an invoice, so there the value is weighed against a
+        // meaningless one in its place instead of against its absence.
+        boolean standIn = op.op().equals("add") && (plain == null || malformed(plainReport)) && !malformed(report);
+        InvoiceDoc base = standIn ? trial(doc, op.path(), DECOY) : plain;
+        if (base == null) return no("The invoice cannot be put together without this change.");
+        Report beforeReport = standIn ? validate(base) : plainReport;
+        if (standIn && malformed(beforeReport)) return no("The format does not let this value be tested on its own.");
         List<Finding> fired = beforeReport.findings().stream().filter(f -> f.fatal() && f.ruleId().equals(id)).toList();
         Set<String> before = fatal(beforeReport);
         if (fired.isEmpty()) {
+            if (standIn) return no("Rule " + id + " accepts a meaningless value here, so it does not say what belongs here.");
             // The rule is silent while the value is absent. It still decides the value when writing a
             // meaningless one there makes exactly this rule fail.
             if (base.exists(op.path())) return no("Rule " + id + " does not fail on this invoice.");
             fired = probe(base, op.path(), before).stream().filter(f -> f.ruleId().equals(id)).toList();
             if (fired.isEmpty()) return no("Rule " + id + " does not fail on this invoice, with or without a value here.");
         }
-        if (base.exists(op.path()) && !constrains(base, op.path(), id)) {
+        if (!standIn && base.exists(op.path()) && !constrains(base, op.path(), id)) {
             return no("Rule " + id + " goes quiet when anything else is written here, so it does not say what belongs here. "
                     + "Changing this value would only move the invoice out of the rule's reach.");
         }
@@ -645,10 +769,16 @@ public final class Checker {
             if (working.stream().anyMatch(w -> Values.same(w, c))) continue;
             if (settles(base, op.path(), c, before)) working.add(c);
         }
+        boolean added = standIn || !base.exists(op.path());
+        if (working.isEmpty() && added) {
+            // The rule names no fixed value, but it may say that this value repeats another one of the invoice.
+            String echo = echo(base, op.path(), id, fired, before);
+            if (echo != null) return Values.same(echo, op.value()) ? yes("rule_echo") : no("Rule " + id + " leaves only " + echo + ".");
+        }
         if (working.isEmpty()) {
             // The rule names no value that works. One slip of the keyboard is still provable: of all values one
             // keystroke from what is written, exactly one passes.
-            if (fired.stream().anyMatch(f -> !aboutOnly(f.test(), op.path()))) {
+            if (standIn || fired.stream().anyMatch(f -> !aboutOnly(f.test(), op.path()))) {
                 return no("No value named by rule " + id + " makes it pass here, and the rule weighs this value against others.");
             }
             List<String> repairs = oneKeystroke(base.get(op.path())).stream().filter(c -> settles(base, op.path(), c, before)).toList();
@@ -659,13 +789,97 @@ public final class Checker {
         if (working.size() > 1) {
             // Several values are allowed. The invoice already said something there: the allowed value it is
             // closest to keeps what was written, and only when no other is as close.
-            String near = nearest(base.get(op.path()), working);
+            String near = standIn ? null : nearest(base.get(op.path()), working);
             if (near == null) return no("Rule " + id + " allows " + working.size() + " values here (" + working + "), so the rule does not decide it.");
             if (!Values.same(near, op.value())) return no("Of the values rule " + id + " allows, " + near + " is closest to what the invoice says.");
             return yes("rule_nearest");
         }
         if (!Values.same(working.get(0), op.value())) return no("Rule " + id + " leaves only " + working.get(0) + ".");
         return yes("rule");
+    }
+
+    private static final Pattern BASIC = Pattern.compile("cbc:([A-Za-z]+)");
+    /** More repeated values than this and the rule is not about one other field. */
+    private static final int ECHOES = 8;
+
+    /**
+     * The one value a rule makes a new field repeat from elsewhere in the invoice, or null. The rule's test must
+     * name the kind of field the value is taken from, the value must settle the rule, and the rule must really tie
+     * the two together: with the value in place, a meaningless value in the other field makes the same rule fail
+     * again. A rule that only checks a format accepts another party's number just as well, and is refused by that.
+     */
+    private String echo(InvoiceDoc base, String path, String id, List<Finding> fired, Set<String> before) {
+        Set<String> names = new LinkedHashSet<>();
+        for (Finding f : fired) {
+            if (f.test() == null) continue;
+            Matcher m = BASIC.matcher(f.test());
+            while (m.find()) names.add("/cbc:" + m.group(1));
+        }
+        Map<String, List<String>> sources = new LinkedHashMap<>(); // value -> the fields that hold it
+        for (Map.Entry<String, String> leaf : base.leaves().entrySet()) {
+            String at = leaf.getKey(), value = leaf.getValue() == null ? "" : leaf.getValue().strip();
+            if (at.equals(path) || at.contains("/@") || value.isEmpty()) continue;
+            String generic = InvoiceDoc.generic(at);
+            if (names.stream().noneMatch(generic::endsWith)) continue;
+            sources.computeIfAbsent(value, k -> new ArrayList<>()).add(at);
+        }
+        if (sources.size() > ECHOES) return null;
+        String found = null;
+        for (Map.Entry<String, List<String>> e : sources.entrySet()) {
+            if (!settles(base, path, e.getKey(), before)) continue;
+            InvoiceDoc with = trial(base, path, e.getKey());
+            boolean tied = e.getValue().stream().anyMatch(source -> {
+                Set<String> broken = after(with, source, DECOY);
+                return broken != null && broken.stream().anyMatch(k -> k.startsWith(id + "@"));
+            });
+            if (!tied) continue;
+            if (found != null) return null;
+            found = e.getKey();
+        }
+        return found;
+    }
+
+    /**
+     * The weakest proof: the format needs a value here, no rule looks at it, and every example invoice the
+     * publisher of the rules ships with the same kind of group writes the same value. It says what the publisher
+     * writes there, not what a rule demands, and is reported under its own name.
+     */
+    private String[] example(Op op, InvoiceDoc original, InvoiceDoc doc, Report report, List<Op> live) {
+        if (!op.op().equals("add") || op.path().contains("/@")) return no("An example can only back a new value.");
+        Evidence.Mapped m = mappedAt(op.path(), doc.docType());
+        if (m != null && m.ref() != null) return no("The company's own data feeds this field.");
+        if (malformed(report)) return no("The invoice does not fit the format, so nothing can be said about this value.");
+        InvoiceDoc base = without(original, live, op);
+        if (base != null && !malformed(validate(base))) return no("The format does not need a value here.");
+        Set<String> other = after(doc, op.path(), DECOY);
+        if (other == null || !other.equals(fatal(report))) return no("A rule looks at this value, so an example cannot decide it.");
+        Map<String, String> marks = marks(doc, op.path());
+        if (marks.isEmpty()) return no("Nothing tells this group from others of its kind.");
+        Set<String> written = written(op.path(), marks);
+        if (written == null) return no("Fewer than two of the publisher's examples carry this group.");
+        if (written.size() != 1) return no("The publisher's examples write different values here (" + written + ").");
+        String value = written.iterator().next();
+        if (!Values.same(value, op.value())) return no("The publisher's examples write " + value + " here.");
+        return yes("pack_example");
+    }
+
+    /**
+     * What the publisher's example invoices write at a field, in groups that carry the given marks (address below
+     * the group, value); null when fewer than two examples have such a group.
+     */
+    public Set<String> written(String path, Map<String, String> marks) {
+        Set<String> written = new LinkedHashSet<>();
+        int files = 0;
+        for (Map<String, String> example : PackExamples.passing(validator, pack, version)) {
+            List<String> here = occurrences(example, path, marks);
+            for (String at : here) written.add(strip(example.get(at)));
+            if (!here.isEmpty()) files++;
+        }
+        return files < 2 ? null : written;
+    }
+
+    private static String strip(String s) {
+        return s == null ? null : s.strip();
     }
 
     private String[] human(Op op) {

@@ -104,7 +104,8 @@ public final class Kernel {
             }
             // The amounts the invoice's own calculation decides, worked out together from its inputs once the
             // inputs are settled.
-            if (s.passes() || !s.propose(Arithmetic.derive(ev, original, s.r.doc(), s.ops))) break;
+            if (s.passes() || !s.propose(Arithmetic.derive(ev, original, s.r.doc(), s.ops, checker,
+                    s.r.report().findings().stream().filter(Finding::fatal).toList()))) break;
         }
         // The rules stop complaining as soon as the one value they test is right. The rest of the same small group
         // (the street and city beside a corrected emirate) comes from the same record and is no less wrong.
@@ -214,7 +215,118 @@ public final class Kernel {
             }
             if (hits.size() == 1) out.add(hits.get(0));
         }
+        return out.isEmpty() ? together(s, docType) : out;
+    }
+
+    private static final Pattern MISPLACED = Pattern.compile(
+            "Invalid content was found starting with element '\\{\"[^\"]+\":(\\w+)}'\\. One of '\\{([^}]*)}' is expected");
+    private static final Pattern BASIC = Pattern.compile("cbc:([A-Za-z]+)");
+    /** No more than this many values are looked for as one set, and no more than this many sets are tried. */
+    private static final int TIED = 3, SETS = 64;
+
+    /**
+     * Values the format ties together: none can be written alone without breaking the format, so they are looked
+     * for as one set. Every missing piece first gets a meaningless value. The rules that then fail name the
+     * candidates: the values they quote and the values of the fields they compare with. The one set that settles
+     * the most is proposed, and the checker still has to prove each value of it on its own.
+     */
+    private List<Op> together(Search s, String docType) {
+        InvoiceDoc trial = s.r.doc();
+        Report report = s.r.report();
+        List<String> paths = new ArrayList<>();
+        while (Checker.malformed(report)) {
+            String path = paths.size() < TIED ? missing(trial, report) : null;
+            if (path == null || taken(s.ops, path)) return List.of();
+            Evidence.Mapped mapped = mapped(path, docType);
+            if (mapped != null && mapped.ref() != null) return List.of();
+            trial = checker.trial(trial, path, Checker.DECOY);
+            if (trial == null) return List.of();
+            paths.add(path);
+            report = checker.validate(trial);
+        }
+        if (paths.isEmpty()) return List.of();
+        Set<String> before = Checker.fatal(report);
+        List<List<String>> candidates = new ArrayList<>();
+        int sets = 1;
+        for (String path : paths) {
+            String name = path.substring(path.lastIndexOf('/') + 1).replaceAll("\\[\\d+]", "");
+            List<String> values = new ArrayList<>();
+            for (Finding f : report.findings()) {
+                if (!f.fatal() || f.test() == null || !f.test().contains(name)) continue;
+                for (String lit : Checker.literals(f.test())) if (!values.contains(lit)) values.add(lit);
+                Set<String> named = new LinkedHashSet<>();
+                Matcher m = BASIC.matcher(f.test());
+                while (m.find()) named.add("/cbc:" + m.group(1));
+                for (Map.Entry<String, String> leaf : trial.leaves().entrySet()) {
+                    String at = leaf.getKey(), value = leaf.getValue() == null ? "" : leaf.getValue().strip();
+                    if (paths.contains(at) || at.contains("/@") || value.isEmpty() || values.contains(value)) continue;
+                    if (named.stream().anyMatch(InvoiceDoc.generic(at)::endsWith)) values.add(value);
+                }
+            }
+            if (values.isEmpty() || (sets *= values.size()) > SETS) return List.of();
+            candidates.add(values);
+        }
+        List<String> best = null;
+        Set<String> left = null;
+        boolean alone = false;
+        for (int n = 0; n < sets; n++) {
+            InvoiceDoc with = trial;
+            List<String> set = new ArrayList<>();
+            for (int i = 0, k = n; i < paths.size() && with != null; k /= candidates.get(i).size(), i++) {
+                set.add(candidates.get(i).get(k % candidates.get(i).size()));
+                with = checker.trial(with, paths.get(i), set.get(i));
+            }
+            if (with == null) continue;
+            Set<String> after = Checker.fatal(checker.validate(with));
+            if (!before.containsAll(after) || after.size() >= before.size()) continue;
+            if (left == null || after.size() < left.size()) {
+                best = set;
+                left = after;
+                alone = true;
+            } else if (after.size() == left.size()) {
+                alone = false;
+            }
+        }
+        if (best == null || !alone) return List.of();
+        List<Op> out = new ArrayList<>();
+        for (int i = 0; i < paths.size(); i++) {
+            String name = paths.get(i).substring(paths.get(i).lastIndexOf('/') + 1).replaceAll("\\[\\d+]", "");
+            Set<String> gone = left;
+            Finding rule = report.findings().stream()
+                    .filter(f -> f.fatal() && f.test() != null && f.test().contains(name) && gone.stream().noneMatch(k -> k.startsWith(f.ruleId() + "@")))
+                    .findFirst().orElse(null);
+            if (rule == null) return List.of();
+            out.add(Op.add(paths.get(i), best.get(i), Proof.rule(rule.ruleId())));
+        }
         return out;
+    }
+
+    /** The plain value the format says is missing, read from its own message; null when it does not name one. */
+    private static String missing(InvoiceDoc doc, Report report) {
+        for (Finding f : report.findings()) {
+            if (!f.fatal() || !f.ruleId().equals("SP-XSD")) continue;
+            Matcher incomplete = INCOMPLETE.matcher(f.text()), misplaced = MISPLACED.matcher(f.text());
+            String wanted;
+            List<String> parents = new ArrayList<>();
+            if (incomplete.find()) {
+                wanted = incomplete.group(2);
+                for (String at : doc.elements()) if (InvoiceDoc.generic(at).endsWith("/" + incomplete.group(1))) parents.add(at);
+            } else if (misplaced.find()) {
+                wanted = misplaced.group(2);
+                for (String at : doc.elements()) {
+                    String g = InvoiceDoc.generic(at);
+                    if (g.substring(g.lastIndexOf(':') + 1).equals(misplaced.group(1))) parents.add(at.substring(0, at.lastIndexOf('/')));
+                }
+            } else {
+                continue;
+            }
+            // The message lists what may come next in order; the last one is the one that has to.
+            String last = wanted.substring(wanted.lastIndexOf(',') + 1).strip();
+            if (!last.contains("CommonBasicComponents")) continue;
+            String child = "cbc:" + last.substring(last.lastIndexOf(':') + 1) + "[1]";
+            for (String parent : parents) if (!doc.exists(parent + "/" + child)) return parent + "/" + child;
+        }
+        return null;
     }
 
     /**
