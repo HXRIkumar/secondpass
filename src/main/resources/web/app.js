@@ -109,7 +109,7 @@
     TaxExemptionReasonCode: 'exemption reason code', TaxExemptionReason: 'exemption reason', ElectronicMail: 'email',
   };
   function segments(path) {
-    return String(path || '').replace(/\[namespace-uri\(\)='[^']*'\]/g, '').split('/').filter(Boolean).map((s) => {
+    return String(path || '').replace(/\[namespace-uri\(\)='[^']*'\]/g, '').replace(/Q\{[^}]*\}/g, '').split('/').filter(Boolean).map((s) => {
       const m = /^(@)?(?:\*:|[A-Za-z]+:)?([A-Za-z]+)(?:\[(\d+)\])?$/.exec(s);
       return m ? { name: m[2], idx: m[3] ? Number(m[3]) : 0 } : { name: s, idx: 0 };
     });
