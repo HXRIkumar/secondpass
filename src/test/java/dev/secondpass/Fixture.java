@@ -61,6 +61,15 @@ public final class Fixture {
         }
     }
 
+    /** The official example of an invoice in another currency than the tax currency, under the fixture's number. */
+    public static String export() {
+        try {
+            return Files.readString(example().resolveSibling("Exports.xml")).replace(">AE-001-Exports-TEST<", ">AE-01TEST<");
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
     /** The example with the buyer's tax number replaced by something the rules reject. */
     public static String brokenTrn() {
         return invoice().replace(BUYER_TRN, "1345");

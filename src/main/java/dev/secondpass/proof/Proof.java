@@ -12,6 +12,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
  * <li>rule: {@code rule} = id of the rule that leaves only one possible value</li>
  * <li>human: a person answered the question for this field</li>
  * <li>unbacked: (remove only) the tenant's own source for this field is empty</li>
+ * <li>example: (add only) the format needs a value, no rule looks at it, and the publisher's examples all write this one</li>
  * </ul>
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -21,5 +22,6 @@ public record Proof(String kind, String source, String field, String quote, Stri
     public static Proof compute(String expr) { return new Proof("compute", null, null, null, null, null, expr, null); }
     public static Proof rule(String ruleId) { return new Proof("rule", null, null, null, null, null, null, ruleId); }
     public static Proof human() { return new Proof("human", null, null, null, null, null, null, null); }
+    public static Proof example() { return new Proof("example", null, null, null, null, null, null, null); }
     public static Proof unbacked() { return new Proof("unbacked", null, null, null, null, null, null, null); }
 }
