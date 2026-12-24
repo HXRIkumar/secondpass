@@ -219,7 +219,7 @@ public final class CaseRunner {
                     + (arm.hints() ? "\nWHAT A SEARCH OF THE RECORDS FOUND ABOUT THE REMAINING FAILURES\n" + Context.hints(open) : "")
                     + feedback;
             var step = trace.step("propose", "Asked the model for provable corrections of the remaining failures (round " + round + ").");
-            step.put("saw_chars", user.length());
+            step.put("saw_chars", user.length()).put("saw", user);
             Llm.Reply reply;
             try {
                 reply = llm.ask("propose", Prompts.PROOF, user, Prompts.proofAnswer(), effort, 4000);
@@ -229,6 +229,7 @@ public final class CaseRunner {
             }
             trace.spent(step, reply);
             last = reply.json();
+            step.set("answered", last);
             List<Op> proposed = new ArrayList<>();
             for (JsonNode c : last.path("changes")) {
                 String path = Evidence.canonical(c.path("path").asText(), original.docType());
@@ -307,13 +308,17 @@ public final class CaseRunner {
         }
 
         List<String[]> questions = new ArrayList<>();
+        // A question about a whole group ("which buyer identifier?") cannot be answered into a field. It is kept
+        // aside and asked only when the search has no question about one value inside that group.
+        List<String[]> vague = new ArrayList<>();
         if (!r.report().passes()) {
             if (last != null) {
                 for (JsonNode q : last.path("questions")) {
                     String path = Evidence.canonical(q.path("path").asText(), original.docType());
                     if (ops.stream().noneMatch(o -> o.path().equals(path)) && questions.stream().noneMatch(x -> x[0].equals(path))
                             && !answers.containsKey(path)) {
-                        questions.add(new String[]{path, q.path("question").asText()});
+                        String step = path.substring(path.lastIndexOf('/') + 1);
+                        (step.startsWith("cbc:") || step.startsWith("@") ? questions : vague).add(new String[]{path, q.path("question").asText()});
                     }
                 }
             }
@@ -327,6 +332,9 @@ public final class CaseRunner {
                         + " " + o.note() + " The company's data does not prove a value. What is the correct value for "
                         + path.substring(path.lastIndexOf(':') + 1).replaceAll("\\[\\d+]", "") + "?"});
             }
+        }
+        for (String[] v : vague) {
+            if (questions.stream().noneMatch(q -> q[0].startsWith(v[0] + "/")) && answers.keySet().stream().noneMatch(told -> told.startsWith(v[0] + "/"))) questions.add(v);
         }
         for (String path : unfinished) {
             if (answers.containsKey(path) || questions.stream().anyMatch(q -> q[0].equals(path) || Answers.sameBlock(q[0], path))) continue;
@@ -407,7 +415,7 @@ public final class CaseRunner {
             String user = caseText(ev, doc, report, answers, arm.select())
                     + (arm.hints() && round == 1 ? "\nWHAT A SEARCH OF THE RECORDS FOUND ABOUT THE FAILURES\n" + Context.hints(hints) : "") + feedback;
             var step = trace.step("propose", "Asked the model to correct the invoice (round " + round + ").");
-            step.put("saw_chars", user.length());
+            step.put("saw_chars", user.length()).put("saw", user);
             Llm.Reply reply;
             try {
                 reply = llm.ask("plain", Prompts.PLAIN, user, Prompts.plainAnswer(), effort, 4000);
@@ -489,7 +497,7 @@ public final class CaseRunner {
     /**
      * Writes a value read from a document the way this company writes that field. The model points at the words;
      * how they are written on the invoice is the mapping's business: through the company's code table where the
-     * field has one, and in the form every other record gives the field (a commodity code without its dots).
+     * field has one, and in the form nearly every other record gives the field (a commodity code without its dots).
      */
     static Op written(Evidence ev, String docType, Op op) {
         Proof p = op.proof();
@@ -498,9 +506,14 @@ public final class CaseRunner {
         if (m == null || m.ref() == null) return op;
         String own = m.entry().via() == null ? "identity" : m.entry().via();
         List<String> tries = Transforms.name(own).equals("lookup") ? List.of(own) : List.of("nospace", "alnum");
+        // The form nearly all of the company's own values of this field share. A few odd ones are the dirt this
+        // desk exists to find, and must not stop a clean value being written the way the rest are.
+        Map<String, Integer> held = new LinkedHashMap<>();
+        List<String> peers = ev.peers(m.entry());
+        for (String peer : peers) held.merge(form(peer), 1, Integer::sum);
         Set<String> forms = new LinkedHashSet<>();
-        for (String peer : ev.peers(m.entry())) forms.add(form(peer));
-        if (tries.size() > 1 && (forms.size() != 1 || forms.contains(form(op.value())))) return op;
+        for (Map.Entry<String, Integer> h : held.entrySet()) if (h.getValue() * 5 >= peers.size() * 4) forms.add(h.getKey());
+        if (tries.size() > 1 && (forms.isEmpty() || forms.contains(form(op.value())))) return op;
         for (String via : tries) {
             try {
                 String value = Transforms.apply(via, p.span().replaceAll("\\s+", " ").strip(), ev.connector().lookups());

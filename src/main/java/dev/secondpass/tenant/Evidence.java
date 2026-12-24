@@ -151,6 +151,30 @@ public final class Evidence {
 
     public Map<String, Rec> records() { return records; }
 
+    /**
+     * The records a document is filed under, out of this record and the records it names through the connector's
+     * declared links: an invoice record names its customer and its contract, so their papers speak for it too.
+     * The other way round does not hold. A paper filed under one invoice says nothing about the customer.
+     */
+    public List<Rec> filedUnder(Tenant.Doc d, Rec rec) {
+        List<Rec> out = new ArrayList<>();
+        if (about(d, rec.type(), rec.key())) out.add(rec);
+        Connector.RecordType type = connector.recordTypes().get(rec.type());
+        if (type == null || type.links() == null) return out;
+        for (Map.Entry<String, String> link : type.links().entrySet()) {
+            String pointer = read(rec.data(), link.getKey());
+            Rec named = pointer == null ? null : records.get(link.getValue() + ":" + pointer);
+            if (named != null && about(d, named.type(), named.key())) out.add(named);
+        }
+        return out;
+    }
+
+    private boolean about(Tenant.Doc d, String type, String key) {
+        Connector.RecordType t = connector.recordTypes().get(type);
+        return d.about().entrySet().stream().anyMatch(a -> a.getValue().equals(key)
+                && (a.getKey().equals(type) || t != null && a.getKey().equals(t.key())));
+    }
+
     public Map<String, Tenant.Doc> documents() { return documents; }
 
     public List<String> notes() { return notes; }

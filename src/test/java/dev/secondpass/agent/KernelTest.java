@@ -108,6 +108,20 @@ class KernelTest {
     }
 
     @Test
+    void aTaxNumberFromTheRecordBringsTheRestOfAGroupTheInvoiceNeverHad() throws IOException {
+        assumeTrue(Fixture.available(), "official rule files not downloaded");
+        InvoiceDoc original = InvoiceDoc.parse(Fixture.buyerWithoutTaxNumber().getBytes(StandardCharsets.UTF_8));
+        Evidence ev = Evidence.link(new Tenant(Fixture.tenant(tmp.resolve("t"), Fixture.BUYER_TRN)), original);
+        Checker checker = new Checker(Fixture.validator(), Fixture.PACK, Fixture.VERSION, ev, Map.of(), null);
+        Kernel.Result k = new Kernel(checker, ev, true, false).run(original, List.of());
+
+        assertTrue(k.checked().report().passes());
+        assertEquals(Fixture.BUYER_TRN, k.checked().doc().get(BUYER + "/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"));
+        assertEquals("VAT", k.checked().doc().get(BUYER + "/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]"));
+        assertEquals("0235", k.checked().doc().get(BUYER + "/cbc:EndpointID[1]/@schemeID"), "who the rule applies to is not touched");
+    }
+
+    @Test
     void aCorrectedValueBringsTheRestOfItsAddressFromTheSameRecord() throws IOException {
         assumeTrue(Fixture.available(), "official rule files not downloaded");
         String address = BUYER + "/cac:PostalAddress[1]";

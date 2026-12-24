@@ -322,6 +322,7 @@
       return ['Rule ', mono(p.rule), ' accepts only this value.'];
     }
     if (p.kind === 'example') return ['No official rule fixes this value. Every example invoice from the rule publisher writes the same one here.'];
+    if (p.kind === 'breakdown') return ['Every line in this tax category states this value. The tax breakdown repeats it.'];
     if (p.kind === 'human') return ['Given by a person in answer to a question on this case.'];
     return ['No proof was given for this value.'];
   }
@@ -330,7 +331,7 @@
   function stamp(c) {
     if (!c.accepted) return h('div', { class: 'stamp no' }, 'Refused', h('small', {}, 'not written'));
     const kind = (c.proof || {}).kind, s = String(c.strength || '');
-    const by = { record: 'your record', document: 'document', compute: 'arithmetic', rule: 'official rule', human: 'a person', example: 'published examples' }[kind] || kind;
+    const by = { record: 'your record', document: 'document', compute: 'arithmetic', rule: 'official rule', human: 'a person', example: 'published examples', breakdown: 'the invoice\u2019s lines' }[kind] || kind;
     const reading = READINGS.some((r) => s.startsWith(r));
     return h('div', { class: 'stamp' + (reading ? ' reading' : '') }, kind === 'human' ? 'Answered' : reading ? 'Best reading' : 'Proved', h('small', {}, by));
   }
@@ -410,6 +411,15 @@
     if (s.failures_left) bits.push(plural(s.failures_left, 'failure') + ' left');
     if (s.tokens_in) bits.push(s.tokens_in + ' tokens read, ' + (s.tokens_out || 0) + ' written');
     return bits.join(' · ');
+  }
+
+  /* What the model was given at this step and what it answered. The text it was given quotes the official rules. */
+  function stepShown(s) {
+    if (!s.saw) return null;
+    const out = [h('details', { class: 'shown' }, h('summary', {}, 'What the model was shown (' + s.saw.length.toLocaleString('en') + ' characters)'),
+      S.wording ? h('pre', {}, s.saw) : h('p', {}, 'This text quotes the official rules. Turn rule wording on at the foot of the page to read it.'))];
+    if (s.answered) out.push(h('details', { class: 'shown' }, h('summary', {}, 'What it answered'), h('pre', {}, JSON.stringify(s.answered, null, 2))));
+    return out;
   }
 
   function recheckBox(v) {
@@ -529,7 +539,7 @@
               h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', {}, 'Step'), h('th', { class: 'n' }, 'Time'), h('th', { class: 'n' }, 'Cost'))),
               h('tbody', {}, steps.map((s) => h('tr', {},
                 h('td', { class: 'i' }, (v.versions.length > 1 ? s.version_no + '.' : '') + s.step),
-                h('td', {}, s.did, stepDetail(s) ? h('div', { class: 'detail' }, stepDetail(s)) : null),
+                h('td', {}, s.did, stepDetail(s) ? h('div', { class: 'detail' }, stepDetail(s)) : null, stepShown(s)),
                 h('td', { class: 'n' }, (s.at_ms || 0) + ' ms'),
                 h('td', { class: 'n' }, s.spent_usd ? '$' + Number(s.spent_usd).toFixed(4) : '\u2013')))))));
         }

@@ -35,16 +35,20 @@ final class SecondReader implements Checker.Reader {
 
     private String ask(Tenant.Doc doc, String path, String subject) {
         Evidence.Rec rec = ev.records().get(subject);
+        // The invoice's own record may name its customer only by a code. The reader is shown every record the
+        // document is filed under, so it can tell whose paper this is.
+        StringBuilder about = new StringBuilder(rec == null ? subject : rec.data().toString());
+        if (rec != null) for (Evidence.Rec filed : ev.filedUnder(doc, rec)) if (filed != rec) about.append("\n  which names: ").append(filed.data());
         String user = "Fact wanted: the value that belongs at this e-invoice address: " + path + "\n"
-                + "The record it must be about: " + (rec == null ? subject : rec.data().toString()) + "\n\n"
+                + "The record it must be about: " + about + "\n\n"
                 + "Document type: " + doc.type() + ", dated " + doc.date() + "\n<<<document\n" + doc.text() + "\n>>>";
         var step = trace.step("second_reading", "Read document " + doc.id() + " again, independently, for " + path);
         try {
             Llm.Reply r = llm.ask("reader", Prompts.READER, user, Prompts.readerAnswer(), effort, 600);
             trace.spent(step, r);
             String value = r.json().path("value").isNull() ? null : r.json().path("value").asText();
-            boolean other = r.json().path("about_this_company").asText().equals("no");
-            step.put("found", other ? "document is about another company" : String.valueOf(value));
+            boolean other = r.json().path("other_party").asText().equals("yes");
+            step.put("found", other ? "the document states it about another party" : String.valueOf(value));
             return other ? null : value;
         } catch (RuntimeException e) {
             step.put("failed", e.getMessage());
