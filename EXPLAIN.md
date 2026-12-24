@@ -411,12 +411,14 @@ The **final set** (248 cases) was not looked at. It was run once per arm at a re
 | `full-noreader` | `full` without the second reader |
 | `full-noselect` | `full`, but the model is shown everything linked to the invoice |
 | `full-nokernel` | `full` without the search: only the model proposes |
+| `full-nochecker` | The search with its proofs, then the model writes straight into the invoice. No proofs asked of the model, no checker on it, no second reader. It is the checker's ablation and the strongest rival without one. Added after the other final runs. |
 | `full-nomemory` | `full` with memory forced off even when a memory folder is given. Not run on its own: with no folder, `full` already runs without memory. |
 | `full` + memory | `full` given a memory folder, cases run in order. Memory only acts when a folder is given, so the plain `full` rows above ran without it. |
 
 ### Results
 
-The final set, run once per arm at the frozen build:
+The final set, run once per arm at the frozen build. The row marked "added later" was written
+after those runs, at commit `30288f4`, and also sat the set once:
 
 | Arm | Cases | Solved without asking | Solved | 95% range | Passed but untrue | 95% range | Damaged | Model calls per case | Cost per case |
 |---|---|---|---|---|---|---|---|---|---|
@@ -426,6 +428,7 @@ The final set, run once per arm at the frozen build:
 | Full agent, no second reader | 248 | 67.3% (167) | 93.1% (231) | 89.3 to 95.7 | 0.0% (0) | 0.0 to 1.5 | 0 | 0.75 | $0.0005 |
 | Full agent, no context selection | 248 | 67.3% (167) | 93.1% (231) | 89.3 to 95.7 | 0.0% (0) | 0.0 to 1.5 | 0 | 1.00 | $0.0007 |
 | Full agent, no search (124-case sample) | 124 | 23.4% (29) | 33.1% (41) | 25.4 to 41.7 | 0.0% (0) | 0.0 to 3.0 | 0 | 3.39 | $0.0021 |
+| Full agent, checker off the model (added later) | 248 | 56.9% (141) | 79.4% (197) | 74.0 to 84.0 | 6.5% (16) | 4.0 to 10.2 | 0 | 1.06 | $0.0007 |
 | Full agent with memory | 248 | 67.3% (167) | 93.1% (231) | 89.3 to 95.7 | 0.0% (0) | 0.0 to 1.5 | 0 | 0.92 | $0.0005 |
 | **Plain agent**, same model and data | 248 | 30.2% (75) | 39.1% (97) | 33.2 to 45.3 | 6.5% (16) | 4.0 to 10.2 | 6 | 2.19 | $0.0021 |
 | Strong plain agent (124-case sample) | 124 | 31.5% (39) | 46.0% (57) | 37.5 to 54.7 | 9.7% (12) | 5.6 to 16.2 | 0 | 4.40 | $0.0052 |
@@ -436,6 +439,9 @@ The final set, run once per arm at the frozen build:
   12 untrue.
 - The search alone solves 181 without a model.
 - With the search switched off the agent solves 41 of 124 and still passes nothing untrue.
+- With the checker taken off the model the agent solves 197 and passes 16 untrue (6.5%, range
+  4.0 to 10.2%). The full agent solved all 16. This is the one part whose removal breaks the
+  promise.
 - The second reader, context selection and memory each move the score by one case or none.
   Selection cuts the model's input by 24%. I report this as it is: on this exam they are
   not what makes the system work.
@@ -521,14 +527,17 @@ cases between them are the model's. 117 of the 248 cases never called it. I thin
 used only where nothing else works, and it is never trusted.
 
 **5. You compare against a "plain" agent you wrote yourself. How is that fair?**
-It is the weakest point of any such comparison, so I built three rivals, not one, all with the
-same model, the same data and the official check's verdict after every attempt: a firm instruction not to invent; the same plus
+It is the weakest point of any such comparison, so I built four rivals, not one. Three are
+plain agents with the same model, the same data and the official check's verdict after every attempt: a firm instruction not to invent; the same plus
 the hints my system gets; and a strong version with the hints, more effort, more rounds and a self-review
-step. On the same cases it costs about eight times as much per case as my system. On the final set the
+step. The fourth, added last, is my own agent with only the checker taken away, so it keeps the
+search that solves most cases. On the same cases it costs about eight times as much per case as my system. On the final set the
 plain agent solved 39.1% and passed 6.5% untrue (16 invoices). The strong version, on a
 124-case sample, solved 46.0% and passed 9.7% untrue (12); on the same cases the full agent solved
-92.7% and passed none. On the development set: 50.8% and 9.4% for the plain agent, 43.8% and
-7.8% with hints, and 13 of 20 with 1 untrue for the strong one. I could not afford the strong
+92.7% and passed none. The fourth rival solved 79.4% of the whole final set and passed 6.5% untrue
+(16), and on that 124-case sample 98 cases with 8 untrue: the search closes most of the gap in
+cases solved and none of the gap in untrue answers. On the development set: 50.8% and 9.4% for the plain agent, 43.8% and
+7.8% with hints, 13 of 20 with 1 untrue for the strong one, and 75.8% with 7.8% untrue (10) for the fourth. I could not afford the strong
 version on the whole final set, and a rival built by its author is never the last word. Two development cases count
 against the plain agent only because of a convention about where an exemption code is written;
 I report its score both ways.

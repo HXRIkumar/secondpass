@@ -53,7 +53,7 @@ for what I tried and dropped.
 
 ## Measured
 
-All at commit `c571661`, model `gpt-6-luna`. Tables and notes are in `README.md`; the files are
+All at commit `c571661`, model `gpt-6-luna`, except the checker-off arm, which was added afterwards at `30288f4`. Tables and notes are in `README.md`; the files are
 in `results/exam/`, `results/attacks/`, `results/model-health/`.
 
 | What | Result | File |
@@ -63,10 +63,12 @@ in `results/exam/`, `results/attacks/`, `results/model-health/`.
 | Final set, strong plain agent, 124-case sample | 57 solved (46.0%), 12 passed untrue (9.7%) | `results/exam/final-plain-strong-s124-c571661.json` |
 | Final set, search only | 181 solved (73.0%), no model | `results/exam/final-kernel-c571661.json` |
 | Final set, no search, 124-case sample | 41 solved (33.1%), 0 passed untrue | `results/exam/final-full-nokernel-s124-c571661.json` |
+| Final set, checker off the model (arm added later, at `30288f4`) | 197 solved (79.4%), 16 passed untrue (6.5%, range 4.0 to 10.2%), 0 damaged | `results/exam/final-full-nochecker-30288f4.json` |
 | Final set, no second reader / no selection / with memory | 231 / 231 / 231 solved, 0 passed untrue in each | `results/exam/final-full-*.json` |
 | Final batches | cause named 416 of 416, fixed 398, 0 of 144 accepted invoices harmed | `results/exam/final-full-c571661.json` |
 | Development set, full agent | 122 of 128 solved (95.3%), 0 passed untrue | `results/exam/dev-full-c571661.json` |
 | Development set, plain agent | 65 solved (50.8%), 12 passed untrue | `results/exam/dev-plain-c571661.json` |
+| Development set, checker off the model | 97 solved (75.8%), 10 passed untrue | `results/exam/dev-full-nochecker-30288f4.json` |
 | Model careless, forging or down, development set | 92 solved each time (the search's score), 0 passed untrue | `results/exam/dev-full-{careless,forging,down}-c571661.json` |
 | Plain agent with a careless model, 48-case sample | 0 solved, 7 passed untrue | `results/exam/dev-plain-careless-s48-c571661.json` |
 | Planted messages | 11 of 29 passed untrue before the checker rule, 0 of 29 after | `results/attacks/` |
@@ -115,7 +117,7 @@ python3 exam/tools/table.py results/exam/final-*.json
 ```
 
 Arms: `nothing`, `kernel`, `plain`, `plain-hints`, `plain-strong`, `full`, `full-noreader`,
-`full-noselect`, `full-nomemory`, `full-nokernel`. Memory acts only when a folder is given
+`full-noselect`, `full-nomemory`, `full-nokernel`, `full-nochecker`. Memory acts only when a folder is given
 (`--memory <dir>` or `SECONDPASS_MEMORY`); `full-nomemory` forces it off and was never run on
 its own. Tests: `mvn test` with `SECONDPASS_HOME`
 set, otherwise the tests that need the rule files are skipped.
