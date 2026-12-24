@@ -1,0 +1,32 @@
+# Development cases the search alone does not resolve and the model does.
+# The canary runs these to notice a model that got worse. See docs/model-health.md.
+01a5a3c20c
+0af07ca4d2
+1bff4bc436
+1cae16d573
+230ddf0b23
+245dad6161
+4c4d9474a2
+56afd601b8
+5a9223f6df
+5b0ac5dbc7
+6044521d6c
+66c126442c
+73cced7ebc
+943368540d
+96a994f0f8
+9b418a3a1a
+9b422df7f9
+ad4eac56e7
+b5161a5be1
+b61805be63
+b61959d7bb
+d31701a5f3
+ddec9836c5
+e699e6a7e1
+eb8f8e7594
+edab8ce040
+f80b50e227
+f85f6d5a91
+fe316fb337
+ff7259c37f
