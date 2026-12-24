@@ -107,4 +107,34 @@ class CaseRunnerTest {
         assertFalse(a.path("passes").asBoolean());
         assertEquals("1345", trn(a));
     }
+
+    @Test
+    void aBlockIsWrittenWholeOrNotAtAll() throws IOException {
+        String address = Fixture.BUYER.replace("cac:Party/", "cac:Party[1]/").replace("/cac:AccountingCustomerParty/", "/cac:AccountingCustomerParty[1]/") + "cac:PostalAddress[1]";
+        InvoiceDoc original = InvoiceDoc.parse(Fixture.invoice().getBytes(StandardCharsets.UTF_8));
+        String country = original.get(address + "/cac:Country[1]/cbc:IdentificationCode[1]");
+        original.remove(address);
+        Path tenant = Fixture.tenant(tmp.resolve("tenant"), Fixture.BUYER_TRN);
+        String block = Fixture.BUYER + "cac:PostalAddress/";
+        Files.writeString(tenant.resolve("connector.json"), Files.readString(tenant.resolve("connector.json")).replace("\"field_map\":[", """
+                "field_map":[
+                  {"path":"%1$scac:Country/cbc:IdentificationCode","from":"customer.country","via":"trim"},
+                  {"path":"%1$scbc:StreetName","from":"customer.street","via":"trim"},""".formatted(block)));
+        Files.writeString(tenant.resolve("records/customer.jsonl"),
+                "{\"customer_no\":\"C-1\",\"legal_name\":\"Noor Electronics\",\"trn\":\"" + Fixture.BUYER_TRN + "\",\"country\":\"" + country + "\"}\n");
+        Path cas = Fixture.caseDir(tmp.resolve("case"), "c-1", new String(original.toXml(), StandardCharsets.UTF_8));
+
+        JsonNode a = new CaseRunner(Fixture.validator(), null, Arm.of("kernel")).run(cas, tenant, tmp.resolve("out"), null);
+        InvoiceDoc out = InvoiceDoc.parse(a.path("final_invoice").asText().getBytes(StandardCharsets.UTF_8));
+        assertFalse(out.exists(address + "/cac:Country[1]/cbc:IdentificationCode[1]"), "the record proves the country, but half an address is not written");
+        assertFalse(a.path("passes").asBoolean());
+        assertEquals(address + "/cbc:StreetName[1]", a.path("questions").get(0).path("path").asText());
+
+        Path answers = tmp.resolve("answers.json");
+        Files.writeString(answers, "[{\"path\":\"" + address + "/cbc:StreetName[1]\",\"answer\":\"14 Creek Road\",\"answered_by\":\"finance\",\"answered_at\":\"2026-12-24\"}]");
+        JsonNode b = new CaseRunner(Fixture.validator(), null, Arm.of("kernel")).run(cas, tenant, tmp.resolve("out2"), answers);
+        InvoiceDoc whole = InvoiceDoc.parse(b.path("final_invoice").asText().getBytes(StandardCharsets.UTF_8));
+        assertEquals(country, whole.get(address + "/cac:Country[1]/cbc:IdentificationCode[1]"));
+        assertEquals("14 Creek Road", whole.get(address + "/cbc:StreetName[1]"));
+    }
 }
