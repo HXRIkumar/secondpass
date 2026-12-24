@@ -151,7 +151,15 @@ public final class SourceFix {
                 InvoiceDoc d = write(r.doc(), values, run.order);
                 if (d != null && validator.validate(run.pack, run.version, d).passes()) { ids.add(r.id()); traced.add(r.id()); }
             }
-            out.add(ids.size() == p.caseIds().size() ? p : new Proposal(p.priority(), p.order(), p.cause(), ids, p.explain(), p.question(), p.patch(), p.recordPatch()));
+            int adopted = ids.size() - p.caseIds().size();
+        if (adopted == 0) { out.add(p); continue; }
+        GroupExplain x = p.explain();
+        List<String> notes = new ArrayList<>(x.notes() == null ? List.of() : x.notes());
+        notes.add(adopted + " more rejected invoice(s) do not fit the document format, so no rule was read on them and nothing pointed at"
+                + " this entry. Each passes the official check once the entry is changed and nothing else is, so they belong to this cause.");
+        out.add(new Proposal(p.priority(), p.order(), p.cause(), ids, new GroupExplain(x.cause(), x.cases(), x.fingerprint(), x.suspectedEntry(),
+                x.candidatesTried(), x.eliminatedBeforeReplay(), x.replayed(), x.decision(), notes, x.suspectHistory(), adopted),
+                p.question(), p.patch(), p.recordPatch()));
         }
         return out;
     }
@@ -727,7 +735,7 @@ public final class SourceFix {
         if (trials.size() > shown.size()) allNotes.add((trials.size() - shown.size()) + " more replayed candidates are not listed.");
         if (!suspects.isEmpty()) allNotes.add("History invoices to check: " + String.join(", ", suspects.subList(0, Math.min(50, suspects.size())))
                 + (suspects.size() > 50 ? " and " + (suspects.size() - 50) + " more" : "") + ".");
-        return new GroupExplain(cause, cases, fingerprint, e, tried, eliminated, shown, decision, allNotes, suspects);
+        return new GroupExplain(cause, cases, fingerprint, e, tried, eliminated, shown, decision, allNotes, suspects, 0);
     }
 
     private BatchAnswer assemble(Batch batch, List<Rejected> rejected, List<Proposal> proposals, long start) {
@@ -749,7 +757,7 @@ public final class SourceFix {
             if (p.question() != null) questions.add(p.question());
             GroupExplain x = p.explain();
             explain.add(new GroupExplain(x.cause(), members.size(), x.fingerprint(), x.suspectedEntry(), x.candidatesTried(),
-                    x.eliminatedBeforeReplay(), x.replayed(), x.decision(), x.notes(), x.suspectHistory()));
+                    x.eliminatedBeforeReplay(), x.replayed(), x.decision(), x.notes(), x.suspectHistory(), x.adopted()));
         }
         // Whatever no entry explains: one group per fingerprint, so unrelated rejections stay apart.
         Map<String, List<Rejected>> unknown = new LinkedHashMap<>();
