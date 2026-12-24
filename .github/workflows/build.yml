@@ -1,0 +1,51 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SECONDPASS_HOME: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      # The official rule files may not be redistributed, so they are never in the
+      # repository. They are downloaded here and checked against pinned hashes.
+      - name: Cache rule files
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: rules-${{ hashFiles('scripts/fetch-rules.sh', 'rulepacks.json') }}
+
+      - name: Download official rule files
+        run: scripts/fetch-rules.sh
+
+      - name: Build and test
+        run: mvn -B -q package
+
+      - name: Tests must have run against the rules, not skipped
+        run: |
+          skipped=$(cat target/surefire-reports/*.txt | awk -F'[:,]' '/Tests run/ {s+=$8} END {print s+0}')
+          echo "skipped tests: $skipped"
+          test "$skipped" -eq 0
+
+      - name: Exam tooling self-test
+        run: python3 exam/tools/run.py --help > /dev/null
