@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-label="Final set of 248 rejected invoices. Plain agent: 97 corrected, 16 passed with a false value. Same model with the search and no checker: 197 and 16. Search alone: 181 and 0. SecondPass: 230 and 0.">
+<style>text{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;fill:#E9E4D8}.s{fill:#8792A8;font-size:14px}.h{fill:#8792A8;font-size:12px;letter-spacing:.14em}.n{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:26px}.name{font-size:18px}</style>
+<rect width="1000" height="400" rx="10" fill="#070A12"/>
+<text x="36" y="46" class="h">248 REJECTED INVOICES NEITHER AGENT HAD SEEN, RUN ONCE</text>
+<text x="330" y="78" class="h">CORRECTED, AND EVERY VALUE TRUE</text>
+<text x="964" y="78" class="h" text-anchor="end">PASSED THE CHECK WITH A FALSE VALUE</text>
+<line x1="36" x2="964" y1="100" y2="100" stroke="#1B2740"/>
+<text x="36" y="134" class="name" >A plain AI agent</text>
+<text x="36" y="156" class="s">same model, same data, no checker</text>
+<rect x="330" y="124" width="420" height="22" rx="3" fill="#101A2E"/>
+<rect x="330" y="124" width="164" height="22" rx="3" fill="#5F6B82"/>
+<text x="766" y="144" class="n">97</text>
+<text x="964" y="144" class="n" text-anchor="end" style="fill:#C4695B">16</text>
+<line x1="36" x2="964" y1="170" y2="170" stroke="#1B2740"/>
+<text x="36" y="204" class="name" >The same model with my search</text>
+<text x="36" y="226" class="s">checker switched off</text>
+<rect x="330" y="194" width="420" height="22" rx="3" fill="#101A2E"/>
+<rect x="330" y="194" width="334" height="22" rx="3" fill="#5F6B82"/>
+<text x="766" y="214" class="n">197</text>
+<text x="964" y="214" class="n" text-anchor="end" style="fill:#C4695B">16</text>
+<line x1="36" x2="964" y1="240" y2="240" stroke="#1B2740"/>
+<text x="36" y="274" class="name" >My search alone</text>
+<text x="36" y="296" class="s">no model at all</text>
+<rect x="330" y="264" width="420" height="22" rx="3" fill="#101A2E"/>
+<rect x="330" y="264" width="307" height="22" rx="3" fill="#5F6B82"/>
+<text x="766" y="284" class="n">181</text>
+<text x="964" y="284" class="n" text-anchor="end" style="fill:#7FA98A">0</text>
+<line x1="36" x2="964" y1="310" y2="310" stroke="#1B2740"/>
+<text x="36" y="344" class="name" fill="#C8A45C" style="fill:#C8A45C">SecondPass</text>
+<text x="36" y="366" class="s">search, then model, then checker</text>
+<rect x="330" y="334" width="420" height="22" rx="3" fill="#101A2E"/>
+<rect x="330" y="334" width="390" height="22" rx="3" fill="#C8A45C"/>
+<text x="766" y="354" class="n">230</text>
+<text x="964" y="354" class="n" text-anchor="end" style="fill:#7FA98A">0</text>
+<line x1="36" x2="964" y1="380" y2="380" stroke="#1B2740"/>
+</svg>

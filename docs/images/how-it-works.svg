@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" role="img" aria-label="A rejected invoice goes to a search with no AI, then to a model that may only propose, then to a checker with no AI that opens every proof itself. Proven changes become the corrected invoice, which a named person approves and which is sent exactly once. What cannot be proved becomes a question for a person, and the answer is checked like any other evidence. Every step is an entry in a sealed record.">
+<style>text{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;fill:#E9E4D8}.s{fill:#8792A8;font-size:13.5px}.h{fill:#8792A8;font-size:11px;letter-spacing:.14em}.t{font-size:17px;font-weight:500}.l{fill:#8792A8;font-size:13px}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5F6B82"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C8A45C"/></marker></defs>
+<rect width="1000" height="430" rx="10" fill="#070A12"/>
+<rect x="24" y="40" width="172" height="112" rx="6" fill="#0C1424" stroke="#26344F"/>
+<text x="40" y="64" class="h">IN</text>
+<text x="40" y="88" class="t" style="fill:#E9E4D8">Rejected invoice</text>
+<text x="40" y="110" class="s">and the official</text>
+<text x="40" y="128" class="s">check's findings</text>
+<rect x="219" y="40" width="172" height="112" rx="6" fill="#0C1424" stroke="#26344F"/>
+<text x="235" y="64" class="h">1 · NO AI</text>
+<text x="235" y="88" class="t" style="fill:#E9E4D8">Search</text>
+<text x="235" y="110" class="s">the company's own</text>
+<text x="235" y="128" class="s">records and mapping</text>
+<rect x="414" y="40" width="172" height="112" rx="6" fill="#0C1424" stroke="#26344F"/>
+<text x="430" y="64" class="h">2 · AI</text>
+<text x="430" y="88" class="t" style="fill:#E9E4D8">Model</text>
+<text x="430" y="110" class="s">reads the papers the</text>
+<text x="430" y="128" class="s">search cannot; may</text>
+<text x="430" y="146" class="s">only propose</text>
+<rect x="609" y="40" width="172" height="112" rx="6" fill="#0C1424" stroke="#8C7443"/>
+<text x="625" y="64" class="h">3 · NO AI</text>
+<text x="625" y="88" class="t" style="fill:#C8A45C">Checker</text>
+<text x="625" y="110" class="s">opens every proof</text>
+<text x="625" y="128" class="s">itself and rebuilds</text>
+<text x="625" y="146" class="s">the invoice</text>
+<rect x="804" y="40" width="172" height="112" rx="6" fill="#0C1424" stroke="#26344F"/>
+<text x="820" y="64" class="h">OUT</text>
+<text x="820" y="88" class="t" style="fill:#E9E4D8">Corrected invoice</text>
+<text x="820" y="110" class="s">only proven changes;</text>
+<text x="820" y="128" class="s">official check re-run</text>
+<line x1="199" y1="96.0" x2="215" y2="96.0" stroke="#5F6B82" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="394" y1="96.0" x2="410" y2="96.0" stroke="#5F6B82" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="589" y1="96.0" x2="605" y2="96.0" stroke="#5F6B82" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="784" y1="96.0" x2="800" y2="96.0" stroke="#5F6B82" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="511" y="250" width="270" height="92" rx="6" fill="#0C1424" stroke="#26344F"/>
+<text x="527" y="280" class="t" style="fill:#E9E4D8">A question for a person</text>
+<text x="527" y="302" class="s">in business words; the answer is</text>
+<text x="527" y="320" class="s">checked like any other evidence</text>
+<rect x="804" y="250" width="172" height="92" rx="6" fill="#0C1424" stroke="#26344F"/>
+<text x="820" y="280" class="t" style="fill:#E9E4D8">A named person</text>
+<text x="820" y="302" class="s">approves; sent</text>
+<text x="820" y="320" class="s">exactly once</text>
+<line x1="659" y1="156" x2="659" y2="245" stroke="#C8A45C" stroke-width="1.5" marker-end="url(#ab)"/>
+<text x="649" y="204" class="l" text-anchor="end">no proof</text>
+<line x1="729" y1="246" x2="729" y2="157" stroke="#5F6B82" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="739" y="204" class="l">answer</text>
+<line x1="890.0" y1="156" x2="890.0" y2="245" stroke="#5F6B82" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="24" y="372" width="952" height="36" rx="6" fill="none" stroke="#1B2740" stroke-dasharray="4 4"/>
+<text x="500.0" y="395" class="s" text-anchor="middle">Every step above is an entry in a sealed, append-only record per company, so any case can be shown as it stood on any day.</text>
+</svg>
