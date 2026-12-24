@@ -25,6 +25,8 @@ import java.util.Optional;
  * approval event and the outbox row in one transaction, so there is never an approval without a
  * row to send, or a row without its approval. One invoice has at most one live version
  * (pending, sending or sent); the database itself enforces that with a partial unique index.
+ * A version that was given up on without a clear answer from the network may have been delivered
+ * all the same, so it keeps the invoice for itself too (see {@link #approve}).
  */
 public final class Outbox {
     public static final String PENDING = "pending", SENDING = "sending", SENT = "sent", DEAD = "dead", REJECTED = "rejected";
@@ -46,7 +48,8 @@ public final class Outbox {
               lease_until INTEGER,
               receipt TEXT,
               last_error TEXT,
-              approval_seq INTEGER NOT NULL)""",
+              approval_seq INTEGER NOT NULL,
+              outcome_unknown INTEGER NOT NULL DEFAULT 0)""",
             "CREATE UNIQUE INDEX IF NOT EXISTS outbox_one_live ON outbox(invoice_id) WHERE state IN ('pending','sending','sent')",
             "CREATE INDEX IF NOT EXISTS outbox_due ON outbox(state, next_attempt_at)",
     };
@@ -54,7 +57,7 @@ public final class Outbox {
     /** One outbox row. {@code payload} is null when the row was listed rather than claimed. */
     public record Row(long id, String caseId, String invoiceId, int versionNo, String idemKey, byte[] payload,
                       String payloadSha256, String state, int attempts, long nextAttemptAt, String leaseOwner,
-                      long leaseUntil, String receipt, String lastError, long approvalSeq) {}
+                      long leaseUntil, String receipt, String lastError, long approvalSeq, boolean outcomeUnknown) {}
 
     public sealed interface Approval permits Queued, AlreadyQueued, Refused {}
 
@@ -74,6 +77,12 @@ public final class Outbox {
         store.write(tx -> {
             try (Statement s = tx.connection().createStatement()) {
                 for (String ddl : SCHEMA) s.execute(ddl);
+                // Data folders written before the column existed: their dead rows are taken as definite.
+                boolean has = false;
+                try (ResultSet r = s.executeQuery("PRAGMA table_info(outbox)")) {
+                    while (r.next()) has |= r.getString("name").equals("outcome_unknown");
+                }
+                if (!has) s.execute("ALTER TABLE outbox ADD COLUMN outcome_unknown INTEGER NOT NULL DEFAULT 0");
             }
             return null;
         });
@@ -90,9 +99,11 @@ public final class Outbox {
 
     /**
      * Records a human's approval of one corrected version and queues it for sending, in one transaction.
-     * A different version of the same invoice that is pending, sending or sent is refused. Approving the
-     * exact same content again returns the row already queued; if that row had been given up on (dead),
-     * it is queued again under the same key, which is safe because the network deduplicates on it.
+     * A different version of the same invoice that is pending, sending or sent is refused, and so is one
+     * while an earlier version was given up on without a definite answer: that one may have reached the
+     * buyer, and two versions of one invoice must never both arrive. Approving the exact same content
+     * again returns the row already queued; if that row had been given up on (dead), it is queued again
+     * under the same key, which is safe because the network deduplicates on it.
      */
     public Approval approve(String caseId, String invoiceId, int versionNo, byte[] payload, String approvedBy, JsonNode note) {
         String sha = Canonical.sha256(payload);
@@ -105,6 +116,13 @@ public final class Outbox {
                         + " " + live.state() + "; only one version of an invoice may be live", live);
             }
             if (live != null) return new AlreadyQueued(live);
+            Row unsure = one(c, "SELECT " + LIST + " FROM outbox WHERE invoice_id = ? AND state = 'dead' AND outcome_unknown = 1"
+                    + " AND idem_key <> ?", invoiceId, key);
+            if (unsure != null) {
+                return new Refused("version " + unsure.versionNo() + " of invoice " + invoiceId + " may already have reached the buyer,"
+                        + " because sending it never got a clear answer; approve that same version again to resend it"
+                        + " (safe: the network recognises it and keeps one copy) until the answer is definite", unsure);
+            }
             Row same = one(c, "SELECT " + LIST + " FROM outbox WHERE idem_key = ?", key);
             if (same != null && same.state().equals(REJECTED)) {
                 return new Refused("the buyer's side already rejected exactly this content of invoice " + invoiceId
@@ -124,7 +142,7 @@ public final class Outbox {
             long now = tx.now().toEpochMilli();
             if (same != null) {
                 update(c, "UPDATE outbox SET state = 'pending', attempts = 0, next_attempt_at = ?, lease_owner = NULL,"
-                        + " lease_until = NULL, last_error = NULL, approval_seq = ? WHERE id = ?", now, approval.seq(), same.id());
+                        + " lease_until = NULL, last_error = NULL, approval_seq = ?, outcome_unknown = 0 WHERE id = ?", now, approval.seq(), same.id());
             } else {
                 try (PreparedStatement p = c.prepareStatement("""
                         INSERT INTO outbox(case_id, invoice_id, version_no, idem_key, payload, payload_sha256, state,
@@ -197,15 +215,22 @@ public final class Outbox {
                 when.toEpochMilli(), error, claimed.id(), worker) == 1);
     }
 
-    /** Gives up on the row and records why, in one transaction. False when the lease was lost. */
-    public boolean markDead(Row claimed, String worker, String error) {
+    /**
+     * Gives up on the row and records why, in one transaction. False when the lease was lost.
+     *
+     * @param outcomeUnknown true when no attempt got a definite answer (timeouts, no answer, 5xx), so
+     *                       the network may hold the invoice; false when it clearly refused it
+     */
+    public boolean markDead(Row claimed, String worker, String error, boolean outcomeUnknown) {
         return store.write(tx -> {
-            int n = update(tx.connection(), "UPDATE outbox SET state = 'dead', lease_owner = NULL, lease_until = NULL, last_error = ?"
-                    + " WHERE id = ? AND state = 'sending' AND lease_owner = ?", error, claimed.id(), worker);
+            int n = update(tx.connection(), "UPDATE outbox SET state = 'dead', lease_owner = NULL, lease_until = NULL, last_error = ?,"
+                    + " outcome_unknown = ? WHERE id = ? AND state = 'sending' AND lease_owner = ?",
+                    error, outcomeUnknown ? 1 : 0, claimed.id(), worker);
             if (n == 0) return false;
             ObjectNode body = event(claimed);
             body.put("attempts", claimed.attempts());
             body.put("error", error);
+            if (outcomeUnknown) body.put("outcome_unknown", true);
             tx.append(CaseLog.SEND_DEAD, claimed.caseId(), body);
             return true;
         });
@@ -241,7 +266,7 @@ public final class Outbox {
     // ---- plumbing ----
 
     private static final String LIST = "id, case_id, invoice_id, version_no, idem_key, NULL AS payload, payload_sha256, state,"
-            + " attempts, next_attempt_at, lease_owner, lease_until, receipt, last_error, approval_seq";
+            + " attempts, next_attempt_at, lease_owner, lease_until, receipt, last_error, approval_seq, outcome_unknown";
 
     private static ObjectNode event(Row r) {
         ObjectNode b = Canonical.MAPPER.createObjectNode();
@@ -270,7 +295,7 @@ public final class Outbox {
                 while (r.next()) {
                     out.add(new Row(r.getLong(1), r.getString(2), r.getString(3), r.getInt(4), r.getString(5), r.getBytes(6),
                             r.getString(7), r.getString(8), r.getInt(9), r.getLong(10), r.getString(11), r.getLong(12),
-                            r.getString(13), r.getString(14), r.getLong(15)));
+                            r.getString(13), r.getString(14), r.getLong(15), r.getInt(16) != 0));
                 }
             }
             return out;

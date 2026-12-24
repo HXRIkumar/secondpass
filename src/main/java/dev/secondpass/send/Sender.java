@@ -68,7 +68,9 @@ public final class Sender {
         if (claimed.isEmpty()) return Result.IDLE;
         Outbox.Row row = claimed.get();
         if (!asApproved(row)) {
-            return outbox.markDead(row, worker, "the queued content is not what was approved") ? Result.DEAD : Result.LEASE_LOST;
+            // An earlier attempt of this row (before the bytes changed) may have been delivered.
+            return outbox.markDead(row, worker, "the queued content is not what was approved", row.attempts() > 1)
+                    ? Result.DEAD : Result.LEASE_LOST;
         }
         HttpRequest.Builder req = HttpRequest.newBuilder(options.accessPoint().resolve("/invoices"))
                 .timeout(options.requestTimeout())
@@ -100,7 +102,7 @@ public final class Sender {
         }
         // 409 (key reused for other content), 422 (fails the network's rules) and other 4xx will not
         // get better by trying again.
-        return outbox.markDead(row, worker, "status " + status + ": " + resp.body()) ? Result.DEAD : Result.LEASE_LOST;
+        return outbox.markDead(row, worker, "status " + status + ": " + resp.body(), false) ? Result.DEAD : Result.LEASE_LOST;
     }
 
     /**
@@ -122,7 +124,8 @@ public final class Sender {
 
     private Result retryOrDie(Outbox.Row row, String worker, String error) {
         if (row.attempts() >= options.maxAttempts()) {
-            return outbox.markDead(row, worker, "gave up after " + row.attempts() + " attempts; last: " + error)
+            // Every failure that ends up here was ambiguous: the network may have stored the invoice.
+            return outbox.markDead(row, worker, "gave up after " + row.attempts() + " attempts; last: " + error, true)
                     ? Result.DEAD : Result.LEASE_LOST;
         }
         return outbox.retryLater(row, worker, error, outbox.store().now().plus(backoff(row.attempts())))

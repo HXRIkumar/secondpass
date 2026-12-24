@@ -168,8 +168,25 @@ class SenderTest {
         Outbox.Row row = outbox.rows().getFirst();
         assertEquals(Outbox.DEAD, row.state());
         assertTrue(row.lastError().contains("gave up after 3"), row.lastError());
+        assertTrue(row.outcomeUnknown(), "no attempt got a clear answer");
         assertEquals(CaseLog.SEND_DEAD, store.read("c-1").getLast().kind());
         assertEquals(0, get("/deliveries").size());
+        assertInstanceOf(Outbox.Refused.class, outbox.approve("c-1", "INV-1", 2, xml("v2"), "dana", null),
+                "v1 may have arrived, so v2 must wait");
+    }
+
+    @Test
+    void aClearRefusalFromTheNetworkFreesTheInvoice() throws Exception {
+        var q = (Outbox.Queued) outbox.approve("c-1", "INV-1", 1, xml("v1"), "dana", null);
+        // The key is already taken at the access point by other bytes, so it answers 409.
+        HttpClient.newHttpClient().send(HttpRequest.newBuilder(ap.uri().resolve("/invoices")).header("Idempotency-Key", q.row().idemKey())
+                .header("X-Tenant", "acme").POST(HttpRequest.BodyPublishers.ofByteArray(xml("other"))).build(),
+                HttpResponse.BodyHandlers.ofString());
+        assertEquals(List.of(Sender.Result.DEAD), drive(sender(3, Duration.ofSeconds(5), true)));
+        Outbox.Row row = outbox.rows().getFirst();
+        assertTrue(row.lastError().startsWith("status 409"), row.lastError());
+        assertFalse(row.outcomeUnknown());
+        assertInstanceOf(Outbox.Queued.class, outbox.approve("c-1", "INV-1", 2, xml("v2"), "dana", null));
     }
 
     @Test

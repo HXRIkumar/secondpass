@@ -36,7 +36,10 @@ Setup:
 
 Every check counts version by version (invoice plus content hash): each approved version must
 reach the access point exactly once, and a second version of an invoice is only allowed after the
-buyer rejected the first.
+buyer rejected the first. Outside these runs the desk also frees an invoice when the network
+clearly refused the first version (409 or 422). It does not free it when the sender gave up
+without ever getting a clear answer: that version may have reached the buyer, so I only let the
+same content be approved again, under the same key, until the answer is definite.
 
 With idempotency keys (the design), the run passed every check:
 
