@@ -242,7 +242,13 @@ public final class Checker {
         }
         if (!m.ref().equals(p.source())) return no("The mapping feeds this field from " + m.ref() + ", not from " + p.source() + ".");
         if (m.error() == null && m.value() != null && Values.same(m.value(), op.value())) {
-            String doubt = contested(m);
+            String own = m.entry().via() == null ? "identity" : m.entry().via();
+            if (p.field() != null && !p.field().equals(m.field()) || p.via() != null && !p.via().equals(own)) {
+                // The value is right, but what is written down as its origin is what an auditor will read later.
+                return no("The mapping reads this field from " + m.ref() + "." + m.field() + " through " + own + ", and the proof names "
+                        + p.field() + " through " + (p.via() == null ? "identity" : p.via()) + ".");
+            }
+            String doubt = contested(m.ref(), m.value(), false);
             return doubt == null ? yes("record") : no(doubt);
         }
 
@@ -253,19 +259,22 @@ public final class Checker {
         if (!Values.same(found.value(), op.value())) {
             return no("The only other value of " + m.ref() + " that passes is " + found.value() + " (" + found.field() + ").");
         }
-        return yes("record_offmap:" + found.field() + ":" + found.via());
+        String doubt = contested(m.ref(), found.value(), true);
+        return doubt == null ? yes("record_offmap:" + found.field() + ":" + found.via()) : no(doubt);
     }
 
     /**
      * A record is the tenant's own belief, and an official paper outranks it. When a more trusted document about
      * the same party names the record's value and, beside it, another value of the same shape, the record may be
      * the one that is out of date. The record alone no longer proves the value; someone has to read the paper.
+     * A value found in a field the mapping does not point at is held to more: the paper has only to name another
+     * value of that shape and not this one.
      */
-    private String contested(Evidence.Mapped m) {
-        Evidence.Rec rec = ev.records().get(m.ref());
+    private String contested(String ref, String found, boolean offMap) {
+        Evidence.Rec rec = ev.records().get(ref);
         Connector c = ev.connector();
-        if (rec == null || m.value() == null || m.value().strip().length() < 5) return null;
-        String value = m.value().strip(), shape = shape(value);
+        if (rec == null || found == null || found.strip().length() < 5) return null;
+        String value = found.strip(), shape = shape(value);
         for (Tenant.Doc d : ev.documents().values()) {
             String authority = c.documentAuthority(d.type());
             if (authority == null || c.rank(authority) >= c.rank(rec.authority())) continue;
@@ -273,8 +282,12 @@ public final class Checker {
                     && (a.getKey().equals(rec.type()) || a.getKey().equals(c.recordTypes().get(rec.type()).key())));
             if (!about) continue;
             List<String> tokens = java.util.Arrays.stream(d.text().split("\\s+")).map(t -> t.replaceAll("^[\\p{Punct}]+|[\\p{Punct}]+$", "")).toList();
-            if (!tokens.contains(value)) continue;
             String other = tokens.stream().filter(t -> !t.equals(value) && shape(t).equals(shape)).findFirst().orElse(null);
+            if (!tokens.contains(value)) {
+                if (!offMap || other == null) continue;
+                return "Document " + d.id() + " (" + d.type().replace('_', ' ') + ", more trusted than the record) names " + other
+                        + " and not " + value + ", which was only found in a field the mapping does not point at.";
+            }
             if (other != null) {
                 return "Document " + d.id() + " (" + d.type().replace('_', ' ') + ", more trusted than the record) names " + value
                         + " and also " + other + ", so the record may be out of date and does not settle this on its own.";
@@ -356,6 +369,7 @@ public final class Checker {
         Connector c = ev.connector();
         String authority = c.documentAuthority(d.type());
         if (authority == null) return no("Document type " + d.type() + " has no trust level.");
+        if (c.rank(authority) == Integer.MAX_VALUE) return no("Trust level " + authority + " is not in the company's order of trust.");
         if (Values.identity(op.path()) && authority.equals("correspondence")) {
             return no("A message is never enough to change a value that says who someone is.");
         }
@@ -364,12 +378,23 @@ public final class Checker {
         if (m == null || m.ref() == null) return no("No record feeds this field, so the document cannot be tied to the right party.");
         Evidence.Rec rec = ev.records().get(m.ref());
         if (rec == null || ev.filedUnder(d, rec).isEmpty()) return no("The document is not about " + m.ref() + ", which is where this field comes from.");
+        if (Values.identity(op.path()) && c.rank(authority) >= c.rank(rec.authority())) {
+            // An order or a contract is written by the other side. On who someone is it counts for no more than their word.
+            return no("Only a document more trusted than the company's own records can set a value that says who someone is.");
+        }
         if (p.quote() == null || p.span() == null) return no("No quote given.");
         String text = squash(d.text()), quote = squash(p.quote()), span = squash(p.span());
         String stranger = stranger(op.path(), m, docType, d.text());
         if (stranger != null) return no(stranger);
         if (quote.isEmpty() || !text.contains(quote)) return no("The quote is not in the document.");
-        if (span.isEmpty() || !quote.contains(span)) return no("The value is not inside the quote.");
+        if (span.isEmpty() || !whole(quote, span)) return no("The value is not inside the quote as a whole word or number.");
+        if (reader == null) {
+            String rival = rival(d.text(), span);
+            if (rival != null && !labelled(d.text(), quote, span)) {
+                return no("The document also names " + rival + ". Without a second reading, only a line of the document that gives this value"
+                        + " under its own label shows which one is meant.");
+            }
+        }
         String via = p.via() == null ? "identity" : p.via();
         // A code table is the company's own way of writing this field. Its text goes through that table and no
         // other, wherever the text was read.
@@ -429,7 +454,91 @@ public final class Checker {
         if (!names.isEmpty() && names.stream().noneMatch(n -> names(text, n))) {
             return "The document does not name " + names.get(0) + ", the party this field is about. It may be another party's paper.";
         }
+        // Naming the party somewhere is not enough when the paper says in so many words whose it is.
+        List<String> holders = holders(text);
+        if (!names.isEmpty() && !holders.isEmpty() && holders.stream().noneMatch(h -> names.stream().anyMatch(n -> letters(n).equals(letters(h))))) {
+            return "The document is made out to " + holders.get(0) + ", not to " + names.get(0) + ". It may be another party's paper.";
+        }
         return null;
+    }
+
+    private static final java.util.regex.Pattern HOLDER =
+            java.util.regex.Pattern.compile("(?i)^\\s*[\\p{L} ()/]{0,40}\\bname\\b[\\p{L} ()/]{0,20}\\s*[:\\-]\\s*(.+?)\\s*$");
+
+    /** The names a document gives under a label of its own ("Legal name of entity: ..."). */
+    private static List<String> holders(String text) {
+        List<String> out = new ArrayList<>();
+        for (String line : text.split("\\R")) {
+            java.util.regex.Matcher m = HOLDER.matcher(line);
+            if (m.matches()) out.add(m.group(1));
+        }
+        return out;
+    }
+
+    private static String letters(String s) {
+        return s.toLowerCase(java.util.Locale.ROOT).replaceAll("[^\\p{L}\\p{Nd}]+", "");
+    }
+
+    /**
+     * A value the formula names and does not use: "amount * 0 + anything" reads the invoice and says nothing about
+     * it. The formula is tried away from the invoice's own numbers, where a zero amount or a rounding cannot hide
+     * an honest dependence.
+     */
+    private static String idle(String expr, Map<String, String> leaves, Set<String> refs) {
+        Map<String, String> away = new LinkedHashMap<>(leaves);
+        int n = 0;
+        for (String ref : refs) {
+            if (Values.decimal(leaves.get(ref)) != null) away.put(ref, new BigDecimal("7.31").add(new BigDecimal("1.17").multiply(BigDecimal.valueOf(n++))).toPlainString());
+        }
+        try {
+            BigDecimal at = Expr.eval(expr, away).value();
+            for (String ref : refs) {
+                if (Values.decimal(leaves.get(ref)) == null) continue;
+                boolean still = true;
+                for (String other : List.of("23.9", "101.43")) {
+                    Map<String, String> moved = new LinkedHashMap<>(away);
+                    moved.put(ref, other);
+                    still &= Expr.eval(expr, moved).value().compareTo(at) == 0;
+                }
+                if (still) return ref;
+            }
+        } catch (RuntimeException e) {
+            return null; // a formula that cannot be tried elsewhere is judged on the invoice alone
+        }
+        return null;
+    }
+
+    /** True when the value stands in the text between word boundaries: not cut out of a longer word or number. */
+    private static boolean whole(String text, String value) {
+        for (int at = text.indexOf(value); at >= 0; at = text.indexOf(value, at + 1)) {
+            int end = at + value.length();
+            boolean before = at == 0 || !Character.isLetterOrDigit(text.charAt(at - 1)) || !Character.isLetterOrDigit(value.charAt(0));
+            boolean after = end == text.length() || !Character.isLetterOrDigit(text.charAt(end))
+                    || !Character.isLetterOrDigit(value.charAt(value.length() - 1));
+            if (before && after) return true;
+        }
+        return false;
+    }
+
+    /** Another number of the same shape in the document, when the value is one: the sign that a quote can pick the wrong one. */
+    private static String rival(String text, String value) {
+        if (!value.matches(".*\\d.*") || value.contains(" ")) return null;
+        String shape = shape(value);
+        for (String raw : text.split("\\s+")) {
+            String t = raw.replaceAll("^[\\p{Punct}]+|[\\p{Punct}]+$", "");
+            if (!t.equals(value) && shape(t).equals(shape)) return t;
+        }
+        return null;
+    }
+
+    /** True when the quote is one whole line of the document of the form "label: value". */
+    private static boolean labelled(String text, String quote, String value) {
+        for (String line : text.split("\\R")) {
+            String l = squash(line);
+            int colon = l.lastIndexOf(':', l.length() - value.length());
+            if (l.equals(quote) && l.endsWith(value) && colon > 0 && l.substring(colon + 1).strip().equals(value)) return true;
+        }
+        return false;
     }
 
     /**
@@ -460,10 +569,13 @@ public final class Checker {
         BigDecimal target = Values.decimal(op.value());
         if (target == null) return no("Only numbers can be computed.");
         if (op.proof().expr() == null) return no("No formula given.");
+        if (Values.identity(op.path())) return no("A value that says who someone is cannot be the result of arithmetic.");
         Map<String, String> leaves = new LinkedHashMap<>(doc.leaves());
         leaves.remove(op.path());
         Expr.Result r = Expr.eval(op.proof().expr(), leaves);
         if (r.refs().isEmpty()) return no("The formula does not use any value of the invoice.");
+        String idle = idle(op.proof().expr(), leaves, r.refs());
+        if (idle != null) return no("The result does not depend on " + idle + ", so the formula is a constant with an address written beside it.");
         if (r.value().compareTo(target) != 0) return no("The formula gives " + r.value().toPlainString() + ", not " + op.value() + ".");
         if (needed(op, original, doc, report, live)) {
             if (!op.op().equals("add") || weighed(op, target, doc, report)) return yes("compute");
@@ -934,10 +1046,39 @@ public final class Checker {
                 return no("The tenant's data has a value for " + m.path() + ".");
             }
         }
-        Set<String> before = fatal(validate(without(original, live, op)));
+        InvoiceDoc base = without(original, live, op);
+        Set<String> before = fatal(validate(base));
+        String held = onFile(under, base, before);
+        if (held != null) return no(held);
         Set<String> after = fatal(report);
         if (after.stream().anyMatch(k -> !before.contains(k))) return no("Removing this only trades one failure for another.");
         if (after.containsAll(before)) return no("No rule asks for this removal.");
         return yes("unbacked");
+    }
+
+    /**
+     * An empty record field is not the same as a fact that does not exist: the paper that gives it may be on file
+     * and never keyed in. When a document filed under the record holds a number that the rules take at this very
+     * field, and they do not take just anything there, the absence is not proven.
+     */
+    private String onFile(List<Evidence.Mapped> under, InvoiceDoc base, Set<String> before) {
+        for (Evidence.Mapped m : under) {
+            Evidence.Rec rec = m.ref() == null ? null : ev.records().get(m.ref());
+            if (rec == null || m.path().contains("/@") || !base.exists(m.path())) continue;
+            if (OffMap.DECOYS.stream().anyMatch(x -> improves(base, Op.set(m.path(), x, null), x, before))) continue;
+            for (Tenant.Doc d : ev.documents().values()) {
+                if (ev.filedUnder(d, rec).isEmpty()) continue;
+                Set<String> tried = new LinkedHashSet<>();
+                for (String raw : d.text().split("\\s+")) {
+                    String t = raw.replaceAll("^[\\p{Punct}]+|[\\p{Punct}]+$", "");
+                    if (t.length() < 4 || !t.matches(".*\\d.*") || !tried.add(t) || tried.size() > 60) continue;
+                    if (improves(base, Op.set(m.path(), t, null), t, before)) {
+                        return "Document " + d.id() + " (" + d.type().replace('_', ' ') + ") holds " + t + ", which the rules take at " + m.path()
+                                + ". The record being empty does not show that there is nothing to write.";
+                    }
+                }
+            }
+        }
+        return null;
     }
 }
