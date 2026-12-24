@@ -125,7 +125,7 @@ checker; the next run shows 0%.
 
 The runs above were made while the code was still moving. After the last attack pass I froze
 the code at commit `c571661` and ran every arm again on the development set. The files are in
-`results/exam/`, and the full table is in the README.
+`results/exam/`, and the full table is in `docs/results.md`.
 
 | Run | Cases | Solved | Passed the check but untrue | Cost per case |
 |---|---|---|---|---|

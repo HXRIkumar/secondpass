@@ -14,7 +14,7 @@ the UAE (PINT AE 1.0.5). A second set of official rules (Peppol BIS Billing 3.0.
 runs through the same core for checking, version comparison and the forecast. The companies and
 documents used for testing are made up. The rules are the official ones.
 
-Start here: `README.md` for the results, `EXPLAIN.md` for how it works from zero, `IDEAS.md`
+Start here: `README.md` for the short version, `docs/results.md` for every table, `EXPLAIN.md` for how it works from zero, `IDEAS.md`
 for what I tried and dropped.
 
 ## Rules I do not break
@@ -53,7 +53,7 @@ for what I tried and dropped.
 
 ## Measured
 
-All at commit `c571661`, model `gpt-6-luna`, except the checker-off arm, which was added afterwards at `30288f4`. Tables and notes are in `README.md`; the files are
+All at commit `c571661`, model `gpt-6-luna`, except the checker-off arm, which was added afterwards at `30288f4`. Tables and notes are in `docs/results.md`; the files are
 in `results/exam/`, `results/attacks/`, `results/model-health/`.
 
 | What | Result | File |
