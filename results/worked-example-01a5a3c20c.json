@@ -1,0 +1,283 @@
+{
+ "what": "Every step of one case run. Where the model was asked, 'saw' lists the sections of what it was shown and their sizes; the text itself is left out because it quotes the official rules.",
+ "steps": [
+  {
+   "step": 1,
+   "kind": "link",
+   "did": "Found the records and documents that belong to this invoice.",
+   "at_ms": 59,
+   "records": "sales_invoice:SI-2026504, customer:C-99507",
+   "documents": "d-4d2b0e",
+   "notes": ""
+  },
+  {
+   "step": 2,
+   "kind": "search",
+   "did": "Searched the company's own data for provable corrections, without a model.",
+   "at_ms": 4272,
+   "accepted": 0,
+   "failures_left": 1,
+   "validations": 72,
+   "changes": []
+  },
+  {
+   "step": 3,
+   "kind": "propose",
+   "did": "Asked the model for provable corrections of the remaining failures (round 1).",
+   "at_ms": 4295,
+   "saw_chars": 5912,
+   "saw": [
+    {
+     "section": "FAILURES REPORTED BY THE OFFICIAL RULES",
+     "characters": 476
+    },
+    {
+     "section": "INVOICE VALUES",
+     "characters": 1556
+    },
+    {
+     "section": "FIELD MAPPING",
+     "characters": 1759
+    },
+    {
+     "section": "THE COMPANY'S CODE TABLES",
+     "characters": 357
+    },
+    {
+     "section": "THE COMPANY'S ORDER OF TRUST, most trusted first",
+     "characters": 110
+    },
+    {
+     "section": "RECORDS LINKED TO THIS INVOICE",
+     "characters": 413
+    },
+    {
+     "section": "DOCUMENTS LINKED TO THIS INVOICE",
+     "characters": 226
+    },
+    {
+     "section": "COMMERCIAL LICENCE",
+     "characters": 235
+    },
+    {
+     "section": "ANSWERS FROM A PERSON",
+     "characters": 30
+    },
+    {
+     "section": "CHANGES ALREADY MADE AND VERIFIED",
+     "characters": 63
+    },
+    {
+     "section": "WHAT A SEARCH OF THE RECORDS FOUND ABOUT THE REMAINING FAILURES",
+     "characters": 688
+    }
+   ],
+   "input_tokens": 3185,
+   "cached_tokens": 1252,
+   "output_tokens": 234,
+   "cost_usd": 0.00032282,
+   "model_ms": 1684,
+   "replayed": true,
+   "answered": {
+    "changes": [
+     {
+      "op": "add",
+      "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+      "value": "SL-6304878",
+      "kind": "document",
+      "source": "d-4d2b0e",
+      "field": null,
+      "quote": "Licence No.: SL-6304878",
+      "span": "SL-6304878",
+      "via": "identity",
+      "expr": null,
+      "rule": null
+     }
+    ],
+    "questions": [],
+    "cause": {
+     "kind": "document_only",
+     "ref": "d-4d2b0e"
+    },
+    "note": null
+   },
+   "proposed": 1
+  },
+  {
+   "step": 4,
+   "kind": "second_reading",
+   "did": "Read document d-4d2b0e again, independently, for /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+   "at_ms": 4357,
+   "input_tokens": 546,
+   "cached_tokens": 0,
+   "output_tokens": 125,
+   "cost_usd": 0.0001171,
+   "model_ms": 1315,
+   "replayed": true,
+   "found": "SL-6304878"
+  },
+  {
+   "step": 5,
+   "kind": "check",
+   "did": "The checker rebuilt the invoice and re-checked each proposed change itself.",
+   "at_ms": 4361,
+   "accepted": 1,
+   "refused": 0,
+   "failures_left": 2,
+   "verdicts": [
+    {
+     "op": "add",
+     "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+     "value": "SL-6304878",
+     "proof": "document",
+     "accepted": true,
+     "strength": "document:official",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "kind": "complete",
+   "did": "Searched the company's own data again on top of the newly proven values.",
+   "at_ms": 5239,
+   "failures_left": 1,
+   "changes": [
+    {
+     "op": "add",
+     "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+     "value": "TL",
+     "proof": "record",
+     "accepted": true,
+     "strength": "mapping_constant",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "kind": "propose",
+   "did": "Asked the model for provable corrections of the remaining failures (round 2).",
+   "at_ms": 5242,
+   "saw_chars": 6753,
+   "saw": [
+    {
+     "section": "FAILURES REPORTED BY THE OFFICIAL RULES",
+     "characters": 689
+    },
+    {
+     "section": "INVOICE VALUES",
+     "characters": 1778
+    },
+    {
+     "section": "FIELD MAPPING",
+     "characters": 1759
+    },
+    {
+     "section": "THE COMPANY'S CODE TABLES",
+     "characters": 357
+    },
+    {
+     "section": "THE COMPANY'S ORDER OF TRUST, most trusted first",
+     "characters": 110
+    },
+    {
+     "section": "RECORDS LINKED TO THIS INVOICE",
+     "characters": 413
+    },
+    {
+     "section": "DOCUMENTS LINKED TO THIS INVOICE",
+     "characters": 226
+    },
+    {
+     "section": "COMMERCIAL LICENCE",
+     "characters": 235
+    },
+    {
+     "section": "ANSWERS FROM A PERSON",
+     "characters": 30
+    },
+    {
+     "section": "CHANGES ALREADY MADE AND VERIFIED",
+     "characters": 290
+    },
+    {
+     "section": "WHAT A SEARCH OF THE RECORDS FOUND ABOUT THE REMAINING FAILURES",
+     "characters": 867
+    }
+   ],
+   "input_tokens": 3460,
+   "cached_tokens": 1252,
+   "output_tokens": 193,
+   "cost_usd": 0.00032982,
+   "model_ms": 1474,
+   "replayed": true,
+   "answered": {
+    "changes": [
+     {
+      "op": "add",
+      "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+      "value": "Amberdune Commerce Office",
+      "kind": "document",
+      "source": "d-4d2b0e",
+      "field": null,
+      "quote": "Issued by: Amberdune Commerce Office",
+      "span": "Amberdune Commerce Office",
+      "via": "trim",
+      "expr": null,
+      "rule": null
+     }
+    ],
+    "questions": [],
+    "cause": {
+     "kind": "document_only",
+     "ref": null
+    },
+    "note": null
+   },
+   "proposed": 1
+  },
+  {
+   "step": 8,
+   "kind": "second_reading",
+   "did": "Read document d-4d2b0e again, independently, for /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+   "at_ms": 5252,
+   "input_tokens": 551,
+   "cached_tokens": 0,
+   "output_tokens": 21,
+   "cost_usd": 6.56e-05,
+   "model_ms": 866,
+   "replayed": true,
+   "found": "Amberdune Commerce Office"
+  },
+  {
+   "step": 9,
+   "kind": "check",
+   "did": "The checker rebuilt the invoice and re-checked each proposed change itself.",
+   "at_ms": 5254,
+   "accepted": 1,
+   "refused": 0,
+   "failures_left": 0,
+   "verdicts": [
+    {
+     "op": "add",
+     "path": "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName",
+     "value": "Amberdune Commerce Office",
+     "proof": "document",
+     "accepted": true,
+     "strength": "document:official",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "kind": "finish",
+   "did": "Every official rule now passes, and every change carries a proof the checker accepted.",
+   "at_ms": 5263,
+   "passes": true,
+   "questions": 0,
+   "validations": 195
+  }
+ ]
+}
