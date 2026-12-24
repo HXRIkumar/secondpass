@@ -171,7 +171,7 @@
       kids.push(h('div', { class: 'notice' }, h('b', {}, 'The model cannot be reached. '),
         'Only corrections proved by your records, the official rules or arithmetic are made until it is back. Everything else becomes a question for you.'));
     }
-    if (extra) kids.push(extra);
+    for (const x of [].concat(extra || [])) if (x) kids.push(x);
     kids.push(h('main', {}, body));
     kids.push(h('footer', { class: 'foot' },
       h('span', {}, 'Sending to: ' + (sys.sending_to || 'nowhere')),
@@ -565,7 +565,10 @@
         const past = v.historic ? h('div', { class: 'notice past' },
           h('span', {}, h('b', {}, 'You are looking at the past. '), 'This is the case as it stood at entry #' + v.as_of_seq + ', ' + when(v.as_of_time) + '. Nothing can be changed here.'),
           h('a', { class: 'link', href: '#/case/' + v.case_id }, 'Return to now')) : null;
-        return frame('desk', h('div', { class: 'case' }, h('div', {}, main), tape(v)), past);
+        const altered = v.log_intact === false ? h('div', { class: 'notice altered', role: 'alert' },
+          h('b', {}, 'This company\u2019s record has been altered since it was written. '), 'Do not rely on what this page shows.',
+          v.log_broken_reason ? h('span', { class: 'detail' }, 'First broken entry: ' + v.log_broken_reason) : null) : null;
+        return frame('desk', h('div', { class: 'case' }, h('div', {}, main), tape(v)), [altered, past]);
       },
     };
   }

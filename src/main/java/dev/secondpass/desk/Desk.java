@@ -335,7 +335,10 @@ public final class Desk implements AutoCloseable {
         return out;
     }
 
-    /** Everything about one case as it stood right after event {@code atSeq}, or now when that is null. */
+    /**
+     * Everything about one case as it stood right after event {@code atSeq}, or now when that is null.
+     * The whole chain is walked each time, so a page built from an altered record says so.
+     */
     public ObjectNode view(String tenantId, String caseId, Long atSeq) {
         Room room = room(tenantId);
         CaseState s = atSeq == null ? room.log().current(caseId) : room.log().stateAt(caseId, atSeq);
@@ -349,6 +352,9 @@ public final class Desk implements AutoCloseable {
         n.put("as_of_seq", s.asOfSeq());
         n.put("as_of_time", s.asOfTime());
         n.put("historic", atSeq != null);
+        Verification check = room.store().verify();
+        n.put("log_intact", check.ok());
+        if (!check.ok()) n.put("log_broken_reason", "event " + check.firstBrokenSeq() + ": " + check.reason());
         n.put("opened_at", s.opened().at());
         n.put("rule_pack", o.path("rule_pack").asText());
         n.put("rule_version", o.path("rule_version").asText());
