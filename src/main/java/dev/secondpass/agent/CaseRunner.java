@@ -31,7 +31,7 @@ import java.util.Set;
 /** Runs one rejected invoice through one arm and writes the answer and the step-by-step trace. */
 public final class CaseRunner {
     private static final ObjectMapper JSON = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
-    private static final int PROOF_ROUNDS = 2, PLAIN_ROUNDS = 3;
+    private static final int PROOF_ROUNDS = 3, PLAIN_ROUNDS = 3;
 
     private final Validator validator;
     private final Llm llm;
@@ -241,6 +241,7 @@ public final class CaseRunner {
             if (proposed.isEmpty()) break;
             List<Op> combined = new ArrayList<>(ops);
             combined.addAll(proposed);
+            Set<String> failing = Checker.fatal(r.report());
             r = checker.check(original, combined);
             StringBuilder fb = new StringBuilder("\nYOUR EARLIER PROPOSALS THAT THE CHECKER REFUSED (give a valid proof or ask a person instead)\n");
             int refused = 0;
@@ -271,7 +272,10 @@ public final class CaseRunner {
             open = done.open();
             unfinished = Kernel.unfinished(ev, original, r.doc(), ops);
             feedback = refused == 0 ? "" : fb.toString();
-            if (refused == 0 && unfinished.isEmpty()) break;
+            // A proven value can bring a failure the model has not seen yet (the code that belongs beside a
+            // number, say); it gets another turn for that. Otherwise it is asked again only about what was refused.
+            boolean news = !failing.containsAll(Checker.fatal(r.report()));
+            if (refused == 0 && unfinished.isEmpty() && !news) break;
         }
 
         // The answer may not leave the document format, whatever states the repair passed through on the way.
