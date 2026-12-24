@@ -54,6 +54,7 @@ jobs:
       # It must keep the cases it solved and must never pass an invoice with an untrue value.
       - name: Development exam, search only
         run: |
+          export SECONDPASS_JAR="$PWD/target/secondpass-0.1.0.jar"
           scripts/exam.sh dev kernel --what cases > /dev/null
           python3 - <<'PY'
           import glob, json
