@@ -96,7 +96,8 @@ class CaseRunnerTest {
         doc.set(payable, new java.math.BigDecimal(right).add(java.math.BigDecimal.TEN).toPlainString());
         JsonNode a = run("kernel", Fixture.BUYER_TRN, new String(doc.toXml(), StandardCharsets.UTF_8), null);
         assertTrue(a.path("passes").asBoolean());
-        assertEquals(right, InvoiceDoc.parse(a.path("final_invoice").asText().getBytes(StandardCharsets.UTF_8)).get(payable));
+        String repaired = InvoiceDoc.parse(a.path("final_invoice").asText().getBytes(StandardCharsets.UTF_8)).get(payable);
+        assertEquals(0, new java.math.BigDecimal(right).compareTo(new java.math.BigDecimal(repaired)), repaired);
         assertEquals(1, a.path("changes").size(), "only the wrong amount may change");
     }
 

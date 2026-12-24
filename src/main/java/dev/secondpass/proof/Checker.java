@@ -358,8 +358,50 @@ public final class Checker {
         Expr.Result r = Expr.eval(op.proof().expr(), leaves);
         if (r.refs().isEmpty()) return no("The formula does not use any value of the invoice.");
         if (r.value().compareTo(target) != 0) return no("The formula gives " + r.value().toPlainString() + ", not " + op.value() + ".");
-        if (!needed(op, original, doc, report, live)) return no("No rule asks for this change.");
-        return yes("compute");
+        if (needed(op, original, doc, report, live)) return yes("compute");
+        String why = kept(op, original, doc, report, live, r.refs());
+        return why == null ? yes("compute_kept") : no(why);
+    }
+
+    /**
+     * A value that no rule checks may still have to follow a proven change: the original invoice computed it by
+     * exactly this formula, and the formula's inputs moved only through changes that stand on their own (a record,
+     * a document, a rule, a person, or arithmetic a rule asks for). A value is never kept by another kept value,
+     * so two of them cannot hold each other up. Returns the reason for refusal, or null.
+     */
+    private String kept(Op op, InvoiceDoc original, InvoiceDoc doc, Report report, List<Op> live, Set<String> refsNow) {
+        String none = "No rule asks for this change.";
+        if (!op.op().equals("set")) return none;
+        Evidence.Mapped m = mappedAt(op.path(), doc.docType());
+        if (m != null && m.ref() != null) return none;
+        BigDecimal was = Values.decimal(original.get(op.path()));
+        if (was == null) return none;
+        Map<String, String> then = new LinkedHashMap<>(original.leaves());
+        then.remove(op.path());
+        Expr.Result before;
+        try {
+            before = Expr.eval(op.proof().expr(), then);
+        } catch (IllegalArgumentException e) {
+            return none + " The formula cannot be read on the original invoice.";
+        }
+        if (before.refs().size() < 2) return none;
+        if (before.value().compareTo(was) != 0) return none + " The original invoice did not compute this value by that formula.";
+        Set<String> refs = new LinkedHashSet<>(before.refs());
+        refs.addAll(refsNow);
+        Map<String, String> now = doc.leaves();
+        boolean moved = false;
+        for (String ref : refs) {
+            String a = then.get(ref), b = now.get(ref);
+            if (a == null || b == null) return none + " The formula reads " + ref + ", which is not in both invoices.";
+            if (Values.same(a, b)) continue;
+            moved = true;
+            Op by = live.stream().filter(o -> o.path().equals(ref) && !o.op().equals("remove")).findFirst().orElse(null);
+            if (by == null) return none;
+            if (by.proof().kind().equals("compute") && !needed(by, original, doc, report, live)) {
+                return none + " " + ref + " moved only by a change no rule asks for.";
+            }
+        }
+        return moved ? null : none;
     }
 
     private boolean needed(Op op, InvoiceDoc original, InvoiceDoc doc, Report report, List<Op> live) {

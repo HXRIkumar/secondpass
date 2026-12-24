@@ -94,18 +94,17 @@ public final class Kernel {
         Map<String, String> mapping = new LinkedHashMap<>();
         if (!search) return new Result(s.r, s.ops, open(s.r, docType), causes(ev, docType, s.r, mapping, List.of()));
 
-        for (int round = 0; round < ROUNDS && !s.passes(); round++) {
-            boolean moved = s.propose(drift(s, docType));
-            if (!s.passes()) moved |= s.propose(offMap(s, docType, mapping));
-            if (!s.passes()) moved |= s.propose(required(s, docType));
-            if (!s.passes()) moved |= s.propose(ruleValues(s, docType));
-            // A number that the other numbers of the same invoice decide.
-            for (int pass = 0; pass < 8 && !s.passes(); pass++) {
-                Op op = Arithmetic.find(checker, ev, s.r.doc(), s.r.report(), s.ops);
-                if (op == null || !s.propose(List.of(op))) break;
-                moved = true;
+        for (int sweep = 0; sweep < 2 && !s.passes(); sweep++) {
+            for (int round = 0; round < ROUNDS && !s.passes(); round++) {
+                boolean moved = s.propose(drift(s, docType));
+                if (!s.passes()) moved |= s.propose(offMap(s, docType, mapping));
+                if (!s.passes()) moved |= s.propose(required(s, docType));
+                if (!s.passes()) moved |= s.propose(ruleValues(s, docType));
+                if (!moved) break;
             }
-            if (!moved) break;
+            // The amounts the invoice's own calculation decides, worked out together from its inputs once the
+            // inputs are settled.
+            if (s.passes() || !s.propose(Arithmetic.derive(ev, original, s.r.doc(), s.ops))) break;
         }
         // The rules stop complaining as soon as the one value they test is right. The rest of the same small group
         // (the street and city beside a corrected emirate) comes from the same record and is no less wrong.
