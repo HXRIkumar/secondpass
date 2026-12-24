@@ -663,7 +663,9 @@ public final class Desk implements AutoCloseable {
                             .filter(t -> java.util.Objects.equals(t.from(), patch.from()) && java.util.Objects.equals(t.via(), patch.via()))
                             .findFirst().ifPresent(t -> gn.putObject("replay").put("fixed", t.fixed()).put("now_pass", t.nowPass())
                                     .put("history_replayed", t.historyCovered()).put("history_changed", t.historyChanged())
-                                    .put("history_reproduced", t.historyWitnesses()).put("new_findings", t.newFindings()));
+                                    .put("history_reproduced", t.historyWitnesses()).put("new_findings", t.newFindings())
+                                    // Invoices too broken to be read rule by rule, which pass once the entry is changed.
+                                    .put("also_pass", why.stream().mapToInt(BatchAnswer.GroupExplain::adopted).sum()));
                 }
             } else if (c.kind().equals("source_record")) {
                 int cut = c.ref().lastIndexOf(':');

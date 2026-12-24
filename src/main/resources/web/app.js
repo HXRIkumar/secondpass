@@ -566,9 +566,14 @@
       proposed ? [h('span', { class: 'arrow', 'aria-label': 'would become' }, '\u2192'), h('span', { class: 'new' }, proposed)] : null));
     if (!proposed) kids.push(h('p', { class: 'proof' }, 'No change is proposed.'));
     if (rp) {
+      const sent = plural(rp.history_replayed, 'invoice') + ' you have already sent';
       kids.push(h('p', { class: 'proof' }, 'Replayed: ', plural(rp.fixed, 'rejected invoice') + ' fixed, ' + rp.now_pass + ' of them now pass the official check, '
-        + plural(rp.new_findings, 'new finding') + '. Of the ' + plural(rp.history_replayed, 'invoice') + ' you have already sent that use this entry, '
-        + rp.history_changed + ' would change and ' + rp.history_reproduced + ' come out exactly as sent.'));
+        + plural(rp.new_findings, 'new finding') + '. '
+        + (rp.also_pass ? plural(rp.also_pass, 'more invoice') + ' that this entry left too broken to check rule by rule ' + (rp.also_pass === 1 ? 'passes' : 'pass') + ' with the change too. ' : '')
+        + (rp.history_replayed === 0 ? 'No invoice you have already sent uses this entry.'
+          : rp.history_changed === 0 && rp.history_reproduced === 0
+            ? 'None of the ' + sent + ' would change. None of them carries this value, so none confirms the new source either.'
+            : 'Of the ' + sent + ' that use this entry, ' + rp.history_changed + ' would change and ' + rp.history_reproduced + ' come out exactly as sent.')));
     }
     // With a replay shown, the engine's own decision repeats the same numbers, so it is left out.
     if (!rp) for (const d of g.decisions) kids.push(h('p', { class: 'proof' }, g.decisions.length > 1 ? plural(d.invoices, 'invoice') + ': ' : '', d.decision));
