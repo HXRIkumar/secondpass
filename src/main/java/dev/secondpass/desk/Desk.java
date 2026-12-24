@@ -14,6 +14,10 @@ import dev.secondpass.rules.Report;
 import dev.secondpass.rules.RulePack;
 import dev.secondpass.rules.Validator;
 import dev.secondpass.send.Outbox;
+import dev.secondpass.sourcefix.Batch;
+import dev.secondpass.sourcefix.BatchAnswer;
+import dev.secondpass.sourcefix.SourceFix;
+import dev.secondpass.store.Archive;
 import dev.secondpass.store.Blobs;
 import dev.secondpass.store.Canonical;
 import dev.secondpass.store.CaseLog;
@@ -22,6 +26,8 @@ import dev.secondpass.store.Event;
 import dev.secondpass.store.Stores;
 import dev.secondpass.store.TenantStore;
 import dev.secondpass.store.Verification;
+import dev.secondpass.tenant.Connector;
+import dev.secondpass.tenant.Evidence;
 import dev.secondpass.tenant.Tenant;
 
 import java.io.IOException;
@@ -72,7 +78,7 @@ public final class Desk implements AutoCloseable {
     public record Decision(boolean ok, String reason, Outbox.Row row) {}
 
     private record Room(String id, Network network, Tenant source, TenantStore store, CaseLog log, Outbox outbox,
-                        Blobs blobs, Memory memory) {}
+                        Blobs blobs, Archive archive, Memory memory) {}
 
     private final Path dataDir;
     private final Validator validator;
@@ -80,6 +86,10 @@ public final class Desk implements AutoCloseable {
     private final Arm arm;
     private final Map<String, Room> rooms = new ConcurrentHashMap<>();
     private final Map<String, ReentrantLock> locks = new ConcurrentHashMap<>();
+    private final Map<String, Causes> causes = new ConcurrentHashMap<>();
+
+    /** The engine's last answer for a company, and what it was given: the rejected invoices by hash and the archive's size. */
+    private record Causes(String input, BatchAnswer answer) {}
 
     /** @param llm may be null when the arm uses no model */
     public Desk(Path dataDir, Validator validator, Llm llm, Arm arm) {
@@ -93,8 +103,9 @@ public final class Desk implements AutoCloseable {
     public void register(String tenantId, Path sourceDir, Network network) throws IOException {
         TenantStore store = Stores.open(dataDir, tenantId);
         Memory memory = arm.memory() ? new Memory(Stores.file(dataDir, tenantId).getParent().resolve("memory")) : null;
+        Blobs blobs = new Blobs(store);
         Room room = new Room(tenantId, network, new Tenant(sourceDir), store, new CaseLog(store), new Outbox(store),
-                new Blobs(store), memory);
+                blobs, new Archive(store, blobs), memory);
         Room old = rooms.put(tenantId, room);
         if (old != null) old.store().close();
     }
@@ -267,6 +278,21 @@ public final class Desk implements AutoCloseable {
                 case Outbox.Refused r -> new Decision(false, "Refused: " + r.reason() + ".", r.live());
             };
         });
+    }
+
+    /**
+     * Keeps an invoice the company already sent, and that passes, in its own archive. Proposed changes at
+     * the source are replayed against these (see {@link #causes}). Adding the same invoice again changes nothing.
+     *
+     * @return true when it was not there before
+     */
+    public boolean archive(String tenantId, String id, byte[] xml) {
+        return room(tenantId).archive().add(id, xml);
+    }
+
+    /** How many sent invoices the company's archive holds. */
+    public int archived(String tenantId) {
+        return room(tenantId).archive().size();
     }
 
     /** Cases that have no proposed version for their latest answers, for example after a restart. */
@@ -531,6 +557,146 @@ public final class Desk implements AutoCloseable {
                 .forEach(e -> rules.addObject().put("rule", e.getKey()).put("invoices", e.getValue()));
         n.set("invoices", failing);
         return n;
+    }
+
+    /**
+     * One cause, many invoices: the company's rejected invoices that have not been sent yet are handed to
+     * the source-fix engine together with its archive of sent invoices, and what comes back is shown as
+     * groups, biggest first, each with the mistake at the source, the change the engine proposes and what
+     * replaying that change showed. Nothing is changed and no model is used: the company's own team changes
+     * its mapping or its records, this only shows the evidence.
+     *
+     * <p>A run takes seconds on a batch of forty, so its answer is kept until the rejected invoices or
+     * the archive change. The stage of each invoice is read fresh every time.
+     */
+    public ObjectNode causes(String tenantId) {
+        Room room = room(tenantId);
+        Network net = room.network();
+        Map<String, CaseState> rejected = new TreeMap<>();
+        for (String id : room.store().caseIds()) {
+            CaseState s = room.log().current(id);
+            if (s.opened() == null || s.sent() != null) continue;
+            JsonNode o = s.opened().body();
+            if (!o.path("rule_pack").asText().equals(net.pack()) || !o.path("rule_version").asText().equals(net.version())) continue;
+            if (s.latestFindings() == null || s.latestFindings().body().path("passes").asBoolean()) continue;
+            rejected.put(id, s);
+        }
+        int archived = room.archive().size();
+        ObjectNode n = JSON.createObjectNode();
+        n.put("tenant", tenantId);
+        n.put("rule_pack", net.pack());
+        n.put("rule_version", net.version());
+        n.put("rejected", rejected.size());
+        n.put("archived", archived);
+        ArrayNode groups = n.putArray("groups");
+        ArrayNode questions = n.putArray("questions");
+        if (rejected.size() < 2) {
+            n.put("ran", false);
+            return n;
+        }
+
+        StringBuilder input = new StringBuilder().append(archived);
+        rejected.forEach((id, s) -> input.append(' ').append(id).append('=').append(s.opened().body().path("source_sha256").asText()));
+        Causes known = causes.get(tenantId);
+        boolean cached = known != null && known.input().equals(input.toString());
+        if (!cached) {
+            List<Batch.Item> cases = new ArrayList<>();
+            rejected.forEach((id, s) -> {
+                InvoiceDoc doc = readable(room.blobs().get(s.opened().body().path("source_sha256").asText()));
+                if (doc != null) cases.add(new Batch.Item(id, doc));
+            });
+            List<Batch.Item> history = new ArrayList<>();
+            for (Archive.Item h : room.archive().all()) {
+                InvoiceDoc doc = readable(h.xml());
+                if (doc != null) history.add(new Batch.Item(h.id(), doc));
+            }
+            BatchAnswer answer = new SourceFix(validator).run(new Batch(tenantId, tenantId, net.pack(), net.version(), cases, history), room.source());
+            known = new Causes(input.toString(), answer);
+            causes.put(tenantId, known);
+        }
+        BatchAnswer a = known.answer();
+        n.put("ran", true);
+        n.put("cached", cached);
+        n.put("seconds", a.usage().seconds());
+
+        List<BatchAnswer.Group> order = new ArrayList<>(a.groups());
+        order.sort(Comparator.comparing((BatchAnswer.Group g) -> g.cause().kind().equals("unknown"))
+                .thenComparing(g -> -g.caseIds().size()));
+        for (BatchAnswer.Group g : order) {
+            BatchAnswer.Cause c = g.cause();
+            ObjectNode gn = groups.addObject();
+            gn.put("kind", c.kind());
+            gn.put("ref", c.ref());
+            gn.put("size", g.caseIds().size());
+            ArrayNode invoices = gn.putArray("invoices");
+            for (String id : g.caseIds()) {
+                CaseState s = rejected.get(id);
+                ObjectNode in = invoices.addObject().put("case_id", id);
+                in.put("invoice_id", s == null ? id : s.opened().body().path("invoice_id").asText());
+                in.put("stage", s == null ? "" : stage(s));
+            }
+            List<BatchAnswer.GroupExplain> why = a.explain().stream().filter(x -> x.cause().equals(c)).toList();
+            Map<String, Integer> found = new TreeMap<>();
+            why.forEach(x -> { if (x.fingerprint() != null) x.fingerprint().forEach((k, v) -> found.merge(k, v, Integer::sum)); });
+            ArrayNode findings = gn.putArray("findings");
+            found.entrySet().stream().sorted((x, y) -> y.getValue() - x.getValue()).forEach(f -> {
+                int at = f.getKey().indexOf('@');
+                findings.addObject().put("rule", f.getKey().substring(0, at)).put("location", f.getKey().substring(at + 1)).put("invoices", f.getValue());
+            });
+            ArrayNode decisions = gn.putArray("decisions");
+            for (BatchAnswer.GroupExplain x : why) {
+                ObjectNode d = decisions.addObject();
+                d.put("invoices", x.cases());
+                d.put("decision", x.decision());
+                d.set("notes", JSON.valueToTree(x.notes() == null ? List.of() : x.notes()));
+            }
+
+            if (c.kind().equals("mapping")) {
+                ObjectNode m = gn.putObject("mapping");
+                m.put("path", c.ref());
+                room.source().connector().fieldMap().stream().filter(e -> e.path().equals(c.ref())).findFirst()
+                        .ifPresent(e -> m.putObject("today").put("from", e.from()).put("via", e.via()));
+                Connector.MapEntry patch = a.fieldMapPatch().stream().filter(e -> e.path().equals(c.ref())).findFirst().orElse(null);
+                if (patch != null) {
+                    m.putObject("proposed").put("from", patch.from()).put("via", patch.via());
+                    why.stream().flatMap(x -> x.replayed() == null ? java.util.stream.Stream.empty() : x.replayed().stream())
+                            .filter(t -> java.util.Objects.equals(t.from(), patch.from()) && java.util.Objects.equals(t.via(), patch.via()))
+                            .findFirst().ifPresent(t -> gn.putObject("replay").put("fixed", t.fixed()).put("now_pass", t.nowPass())
+                                    .put("history_replayed", t.historyCovered()).put("history_changed", t.historyChanged())
+                                    .put("history_reproduced", t.historyWitnesses()).put("new_findings", t.newFindings()));
+                }
+            } else if (c.kind().equals("source_record")) {
+                int cut = c.ref().lastIndexOf(':');
+                String record = c.ref().substring(0, cut), field = c.ref().substring(cut + 1);
+                ObjectNode r = gn.putObject("record");
+                r.put("record", record);
+                r.put("field", field);
+                r.put("today", recordValue(room.source(), record, field));
+                a.recordPatches().stream().filter(p -> p.record().equals(record) && p.field().equals(field)).findFirst()
+                        .ifPresent(p -> r.put("proposed", p.value()));
+            }
+        }
+        for (BatchAnswer.Question q : a.questions()) {
+            ObjectNode qn = questions.addObject();
+            qn.put("kind", q.cause().kind());
+            qn.put("ref", q.cause().ref());
+            qn.put("question", q.question());
+            qn.set("options", JSON.valueToTree(q.options() == null ? List.of() : q.options()));
+        }
+        return n;
+    }
+
+    /** The value a company's record holds today, read from its own files; null when the record or field is not there. */
+    private static String recordValue(Tenant source, String record, String field) {
+        int cut = record.indexOf(':');
+        if (cut < 0) return null;
+        String type = record.substring(0, cut), key = record.substring(cut + 1);
+        Connector.RecordType t = source.connector().recordTypes().get(type);
+        if (t == null) return null;
+        for (JsonNode row : source.records(type)) {
+            if (key.equals(Evidence.read(row, t.key()))) return Evidence.read(row, field);
+        }
+        return null;
     }
 
     // ---- rules of the desk ----

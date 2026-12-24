@@ -26,7 +26,7 @@ public final class Main {
                       unit-tests <pack> <version> <dir> <out.json> run the publisher's unit tests under a folder
                       batch --batch <dir> --tenant <dir> --out <dir>
                                                              find the one cause behind a batch of rejections, prove the fix by replay
-                      serve --data <dir> [--port 8080] [--arm <name>] [--tenants <dir> --cases <dir>] [--per-company 40]
+                      serve --data <dir> [--port 8080] [--arm <name>] [--tenants <dir> --cases <dir>] [--per-company 40] [--batches <dir>]
                                                              run the case desk and its screens on this machine
                     """);
             System.exit(2);
@@ -90,6 +90,10 @@ public final class Main {
                 if (opt.containsKey("cases")) {
                     int n = app.seed(Path.of(opt.get("tenants")), Path.of(opt.get("cases")), Integer.parseInt(opt.getOrDefault("per-company", "40")));
                     System.err.println("Loaded " + n + " rejected invoices for " + app.desk().tenants().size() + " companies.");
+                }
+                if (opt.containsKey("batches")) {
+                    int n = app.seedBatches(Path.of(opt.get("tenants")), Path.of(opt.get("batches")));
+                    System.err.println("Loaded " + n + " rejected invoices from batches for " + app.desk().tenants().size() + " companies.");
                 }
                 app.resume();
                 dev.secondpass.web.Http http;

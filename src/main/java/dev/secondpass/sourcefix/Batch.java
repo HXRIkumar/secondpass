@@ -34,7 +34,7 @@ public record Batch(String batchId, String tenant, String pack, String version, 
     }
 
     /** A history entry may be an id, a file name or a path relative to the batch folder. */
-    private static Path historyFile(Path dir, String entry) {
+    public static Path historyFile(Path dir, String entry) {
         String file = entry.endsWith(".xml") ? entry : entry + ".xml";
         Path direct = dir.resolve(file);
         if (file.contains("/") && Files.exists(direct)) return direct;
