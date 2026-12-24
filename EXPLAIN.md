@@ -341,7 +341,8 @@ time and compared with a baseline (`src/main/java/dev/secondpass/agent/Canary.ja
 I tested it by planting faults: a careless model that misreads one character, and a forging
 model that also rewrites its own quote so that the proof agrees with the wrong value.
 
-In ten runs of a 30-case check, the two healthy runs raised no alarm and every faulty run did.
+Of ten runs of a 30-case check, three set the baseline, the two healthy runs raised no alarm
+and all five faulty runs did.
 The checker refused 88 of 88 proposals from the careless model and 101 of 101 from the forging
 one (`results/model-health/drills.json`). On all 128 development cases each faulty model left
 the agent at 92 solved, the search's own score, with nothing untrue. The plain agent with the
@@ -403,34 +404,34 @@ The **final set** (248 cases) was not looked at. It was run once per arm at a re
 |---|---|
 | `nothing` | Returns the invoice unchanged |
 | `kernel` | The search alone. No model. |
-| `plain` | The model with the same tools and data, told firmly not to invent. No proofs, no checker. |
+| `plain` | The model with the same data and the official check's verdict after every attempt, told firmly not to invent. No search, no proofs, no checker. |
 | `plain-hints` | `plain`, plus the hints my own system gets |
 | `plain-strong` | `plain-hints` with more thinking effort, more rounds and a self-review step. The strongest rival I could build with the same model. |
 | `full` | Search, then model, checker, second reader |
 | `full-noreader` | `full` without the second reader |
 | `full-noselect` | `full`, but the model is shown everything linked to the invoice |
 | `full-nokernel` | `full` without the search: only the model proposes |
-| `full-nomemory` | `full` with memory forced off |
+| `full-nomemory` | `full` with memory forced off even when a memory folder is given. Not run on its own: with no folder, `full` already runs without memory. |
 | `full` + memory | `full` given a memory folder, cases run in order. Memory only acts when a folder is given, so the plain `full` rows above ran without it. |
 
 ### Results
 
 The final set, run once per arm at the frozen build:
 
-| Arm | Cases | Solved | 95% range | Passed but untrue | 95% range | Damaged | Model calls per case | Cost per case |
-|---|---|---|---|---|---|---|---|---|
-| Send it back unchanged | 248 | 0.0% (0) | 0.0 to 1.5 | 0.0% (0) | 0.0 to 1.5 | 0 | 0.00 | $0 |
-| Search only, no model | 248 | 73.0% (181) | 67.1 to 78.1 | 0.0% (0) | 0.0 to 1.5 | 0 | 0.00 | $0 |
-| **Full agent** | 248 | 92.7% (230) | 88.8 to 95.4 | 0.0% (0) | 0.0 to 1.5 | 0 | 1.02 | $0.0005 |
-| Full agent, no second reader | 248 | 93.2% (231) | 89.3 to 95.7 | 0.0% (0) | 0.0 to 1.5 | 0 | 0.75 | $0.0005 |
-| Full agent, no context selection | 248 | 93.2% (231) | 89.3 to 95.7 | 0.0% (0) | 0.0 to 1.5 | 0 | 1.00 | $0.0007 |
-| Full agent, no search (124-case sample) | 124 | 33.1% (41) | 25.4 to 41.7 | 0.0% (0) | 0.0 to 3.0 | 0 | 3.39 | $0.0021 |
-| Full agent with memory | 248 | 93.2% (231) | 89.3 to 95.7 | 0.0% (0) | 0.0 to 1.5 | 0 | 0.92 | $0.0005 |
-| **Plain agent**, same model and tools | 248 | 39.1% (97) | 33.2 to 45.3 | 6.5% (16) | 4.0 to 10.2 | 6 | 2.19 | $0.0021 |
-| Strong plain agent (124-case sample) | 124 | 46.0% (57) | 37.5 to 54.7 | 9.7% (12) | 5.6 to 16.2 | 0 | 4.40 | $0.0052 |
+| Arm | Cases | Solved without asking | Solved | 95% range | Passed but untrue | 95% range | Damaged | Model calls per case | Cost per case |
+|---|---|---|---|---|---|---|---|---|---|
+| Send it back unchanged | 248 | 0.0% (0) | 0.0% (0) | 0.0 to 1.5 | 0.0% (0) | 0.0 to 1.5 | 0 | 0.00 | $0 |
+| Search only, no model | 248 | 47.2% (117) | 73.0% (181) | 67.1 to 78.1 | 0.0% (0) | 0.0 to 1.5 | 0 | 0.00 | $0 |
+| **Full agent** | 248 | 66.9% (166) | 92.7% (230) | 88.8 to 95.4 | 0.0% (0) | 0.0 to 1.5 | 0 | 1.02 | $0.0005 |
+| Full agent, no second reader | 248 | 67.3% (167) | 93.1% (231) | 89.3 to 95.7 | 0.0% (0) | 0.0 to 1.5 | 0 | 0.75 | $0.0005 |
+| Full agent, no context selection | 248 | 67.3% (167) | 93.1% (231) | 89.3 to 95.7 | 0.0% (0) | 0.0 to 1.5 | 0 | 1.00 | $0.0007 |
+| Full agent, no search (124-case sample) | 124 | 23.4% (29) | 33.1% (41) | 25.4 to 41.7 | 0.0% (0) | 0.0 to 3.0 | 0 | 3.39 | $0.0021 |
+| Full agent with memory | 248 | 67.3% (167) | 93.1% (231) | 89.3 to 95.7 | 0.0% (0) | 0.0 to 1.5 | 0 | 0.92 | $0.0005 |
+| **Plain agent**, same model and data | 248 | 30.2% (75) | 39.1% (97) | 33.2 to 45.3 | 6.5% (16) | 4.0 to 10.2 | 6 | 2.19 | $0.0021 |
+| Strong plain agent (124-case sample) | 124 | 31.5% (39) | 46.0% (57) | 37.5 to 54.7 | 9.7% (12) | 5.6 to 16.2 | 0 | 4.40 | $0.0052 |
 
 - The full agent solved 230 of 248 and passed nothing untrue (95% range 0.0 to 1.5%).
-- The plain agent, with the same model, tools and data, solved 97 and passed 16 untrue
+- The plain agent, with the same model and data, solved 97 and passed 16 untrue
   (6.5%, range 4.0 to 10.2%). The strong plain agent, on a 124-case sample, solved 57 and passed
   12 untrue.
 - The search alone solves 181 without a model.
@@ -521,9 +522,9 @@ used only where nothing else works, and it is never trusted.
 
 **5. You compare against a "plain" agent you wrote yourself. How is that fair?**
 It is the weakest point of any such comparison, so I built three rivals, not one, all with the
-same model, the same tools and the same data: a firm instruction not to invent; the same plus
+same model, the same data and the official check's verdict after every attempt: a firm instruction not to invent; the same plus
 the hints my system gets; and a strong version with the hints, more effort, more rounds and a self-review
-step. It costs about eight times as much per case as my system. On the final set the
+step. On the same cases it costs about eight times as much per case as my system. On the final set the
 plain agent solved 39.1% and passed 6.5% untrue (16 invoices). The strong version, on a
 124-case sample, solved 46.0% and passed 9.7% untrue (12); on the same cases the full agent solved
 92.7% and passed none. On the development set: 50.8% and 9.4% for the plain agent, 43.8% and
