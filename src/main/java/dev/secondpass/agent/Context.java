@@ -136,7 +136,9 @@ public final class Context {
         Set<String> wanted = wantedRecords(ev, doc, report, select);
         StringBuilder sb = new StringBuilder();
         for (Tenant.Doc d : ev.documents().values()) {
-            boolean about = d.about().entrySet().stream().anyMatch(a -> wanted.stream().anyMatch(w -> w.endsWith(":" + a.getValue())));
+            // A document counts when it is filed under a record in view, or under one that record names: the
+            // contract an invoice record points to states things about the invoice's own lines.
+            boolean about = wanted.stream().map(ev.records()::get).anyMatch(r -> r != null && !ev.filedUnder(d, r).isEmpty());
             if (select && !about) continue;
             sb.append("document ").append(d.id()).append("  type: ").append(d.type())
                     .append("  trust level: ").append(ev.connector().documentAuthority(d.type()))

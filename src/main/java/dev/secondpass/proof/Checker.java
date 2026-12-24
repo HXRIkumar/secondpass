@@ -362,9 +362,7 @@ public final class Checker {
         Evidence.Mapped m = mappedAt(op.path(), docType);
         if (m == null || m.ref() == null) return no("No record feeds this field, so the document cannot be tied to the right party.");
         Evidence.Rec rec = ev.records().get(m.ref());
-        boolean about = rec != null && d.about().entrySet().stream().anyMatch(a -> a.getValue().equals(rec.key())
-                && (a.getKey().equals(rec.type()) || a.getKey().equals(c.recordTypes().get(rec.type()).key())));
-        if (!about) return no("The document is not about " + m.ref() + ", which is where this field comes from.");
+        if (rec == null || ev.filedUnder(d, rec).isEmpty()) return no("The document is not about " + m.ref() + ", which is where this field comes from.");
         if (p.quote() == null || p.span() == null) return no("No quote given.");
         String text = squash(d.text()), quote = squash(p.quote()), span = squash(p.span());
         String stranger = stranger(op.path(), m, docType, d.text());

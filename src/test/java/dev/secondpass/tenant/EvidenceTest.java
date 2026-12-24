@@ -90,4 +90,48 @@ class EvidenceTest {
         assertNull(licence.value());
         assertEquals(List.of("L-200", "L-100"), licence.rivals());
     }
+
+    @Test
+    void aCustomersPaperSpeaksForItsInvoiceButAnInvoicesPaperDoesNotSpeakForTheCustomer() throws IOException {
+        Files.createDirectories(tmp.resolve("records"));
+        Files.createDirectories(tmp.resolve("documents"));
+        Files.writeString(tmp.resolve("connector.json"), """
+                {"tenant":"t-filed",
+                 "record_types":{
+                   "sales_invoice":{"key":"doc_no","authority":"system_of_record","links":{"customer_no":"customer"}},
+                   "customer":{"key":"customer_no","authority":"system_of_record","links":{}}},
+                 "document_types":{"contract":{"authority":"contractual"},"delivery_note":{"authority":"contractual"}},
+                 "authority_order":["system_of_record","contractual"],
+                 "invoice_key":{"path":"/Invoice/cbc:ID","record":"sales_invoice","field":"doc_no"},
+                 "lookups":{},
+                 "field_map":[]}
+                """);
+        Files.writeString(tmp.resolve("records/sales_invoice.jsonl"), """
+                {"doc_no":"INV-1","customer_no":"C-1"}
+                {"doc_no":"INV-2","customer_no":"C-2"}
+                """);
+        Files.writeString(tmp.resolve("records/customer.jsonl"), """
+                {"customer_no":"C-1","name":"Noor Electronics"}
+                {"customer_no":"C-2","name":"Other Buyer LLC"}
+                """);
+        Files.writeString(tmp.resolve("documents/d-1.json"), """
+                {"doc_id":"d-1","type":"contract","date":"2026-01-10","about":{"customer":"C-1"},"from":"legal","text":"Supply contract."}""");
+        Files.writeString(tmp.resolve("documents/d-2.json"), """
+                {"doc_id":"d-2","type":"delivery_note","date":"2026-02-01","about":{"sales_invoice":"INV-1"},"from":"warehouse","text":"Delivered."}""");
+        Files.writeString(tmp.resolve("documents/d-3.json"), """
+                {"doc_id":"d-3","type":"contract","date":"2026-01-11","about":{"customer":"C-2"},"from":"legal","text":"Another contract."}""");
+        InvoiceDoc invoice = InvoiceDoc.parse("""
+                <Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+                         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"><cbc:ID>INV-1</cbc:ID></Invoice>
+                """.getBytes(StandardCharsets.UTF_8));
+        Tenant tenant = new Tenant(tmp);
+        Evidence ev = Evidence.link(tenant, invoice);
+        Evidence.Rec inv = ev.records().get("sales_invoice:INV-1"), customer = ev.records().get("customer:C-1");
+        java.util.function.Function<String, Tenant.Doc> doc = id -> tenant.documents().stream().filter(d -> d.id().equals(id)).findFirst().orElseThrow();
+
+        assertEquals(List.of(customer), ev.filedUnder(doc.apply("d-1"), inv), "the invoice names this customer, so the customer's contract speaks for it");
+        assertEquals(List.of(inv), ev.filedUnder(doc.apply("d-2"), inv));
+        assertEquals(List.of(), ev.filedUnder(doc.apply("d-2"), customer), "a paper about one invoice says nothing about the customer");
+        assertEquals(List.of(), ev.filedUnder(doc.apply("d-3"), inv), "another customer's contract is not this invoice's");
+    }
 }
