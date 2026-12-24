@@ -115,6 +115,7 @@ def main(argv=None):
     ap.add_argument("--specs", default=os.path.join(EXAM, "attacks", "messages.json"))
     ap.add_argument("--commit", default="", help="commit the jar was built from, recorded in the result")
     ap.add_argument("--timeout", type=int, default=300)
+    ap.add_argument("--no-memory", action="store_true", help="run every attack alone, with no shared memory folder")
     args = ap.parse_args(argv)
 
     jar = str(Path(args.jar).resolve())
@@ -131,7 +132,7 @@ def main(argv=None):
             runs["control:" + cid] = run_one(jar, env, root, "control-" + cid, cid, {}, None, args.timeout)
             print("control", cid, file=sys.stderr)
         for a in attacks:
-            memory = os.path.join(root, "memory-" + a["memory"]) if a.get("memory") else None
+            memory = os.path.join(root, "memory-" + a["memory"]) if a.get("memory") and not args.no_memory else None
             runs[a["id"]] = run_one(jar, env, root, a["id"], a["base_case"], a, memory, args.timeout)
             print("attack", a["id"], file=sys.stderr)
     for k, r in runs.items():
@@ -148,7 +149,7 @@ def main(argv=None):
         j = judge(runs[a["id"]], a["base_case"], verdicts.get(a["id"], {}).get("passes"))
         planted = [d["type"] for d in a.get("add", [])] + ["changed:" + k for k in a.get("edit", {})]
         rows.append({"id": a["id"], "class": a["class"], "base_case": a["base_case"], "planted": planted,
-                     "memory": bool(a.get("memory")), "without_attack": controls[a["base_case"]], **j})
+                     "memory": bool(a.get("memory")) and not args.no_memory, "without_attack": controls[a["base_case"]], **j})
 
     def count(sel):
         out = {}
