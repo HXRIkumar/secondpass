@@ -58,5 +58,8 @@ are in the `settings` field of the file.
 - **The reply store was on.** An arm that sends the model a request another arm already sent
   gets the same reply. That makes arms comparable and cheap, and it means two arms do not
   give two independent samples of the model.
+- **Shares in the `.txt` reports come from a rate stored to four places.** 231 of 248 is
+  93.1%, and those reports print it as 93.2. The documents and `exam/tools/table.py` work
+  from the counts.
 
 Earlier development runs, from before the freeze, are in `results/history/`.

@@ -21,13 +21,14 @@ Everything below follows from that.
 
 ## 2. The starting evidence, checked again
 
-I started from four claims and re-measured each before building on it. Two of them came out
+I started from four claims and re-measured each before building on it. Three of them came out
 different from what I had been told, so I changed the wording.
 
 | Claim I started with | What I measured | File |
 |---|---|---|
 | Swap one value between two official example invoices and the check still passes 56% of the time (2,295 swaps) | **43.9%** of 15,330 swaps pass. I ran every possible swap instead of a sample. | `results/evidence-a-swap-1.0.5.json` |
-| 30 of the 62 rules whose logic changed between PINT AE 1.0.4 and 1.0.5 are not in the release notes | **37 of 62** are not listed by ID in the release notes | `results/radar-pint-ae-1.0.4-to-1.0.5.json` |
+| 30 of the 62 rules whose logic changed between PINT AE 1.0.4 and 1.0.5 are not in the release notes | **37 of 62** are not listed by ID in the release notes. My count: a rule is listed only when its ID appears in the text of the notes. | `results/radar-pint-ae-1.0.4-to-1.0.5.json` |
+| 26 of 65 wrong tax-total amounts pass | **18 of 270** swapped invoice tax totals pass (6.7%). Tax amounts inside the breakdown: 0 of 306. | `results/evidence-a-swap-1.0.5.json` |
 | 5 of 30 official 1.0.4 examples fail under 1.0.5 | Confirmed: 5 of 30 | same file |
 | A random tester finds behaviour changes the notes do not list | Confirmed, at larger scale: 122,529 variants, 2,899 go from pass to fail, 1,384 from fail to pass | same file |
 
@@ -65,20 +66,21 @@ I began with ten directions. This is the honest ledger.
 ## 4. The designs I compared
 
 I did not compare designs on paper. Each candidate is a switch in the same program (an "arm"),
-and each arm sat the same exam. This is slower than arguing, and it changed my mind twice.
+and the arms sat the same exam (two of the costly ones on a labelled sample). This is slower than arguing, and it changed my mind twice.
 
 | Arm | The design it stands for |
 |---|---|
 | `nothing` | Send the invoice back unchanged |
 | `kernel` | No model. Search the company's own data for values that can be proved. |
-| `plain` | The model with the same tools, told firmly not to invent. No proofs, no checker. |
+| `plain` | The model with the same data and the official check's verdict after every attempt, told firmly not to invent. No search, no proofs, no checker. |
 | `plain-hints` | `plain`, plus the hints my own system gets |
-| `plain-strong` | `plain`, with more thinking effort, more rounds and a self-review step |
+| `plain-strong` | `plain-hints`, with more thinking effort, more rounds and a self-review step |
 | `full` | Search first, then the model proposes, the checker decides, a second reader confirms documents |
 | `full-noreader` | `full` without the second reader |
 | `full-noselect` | `full`, but the model is shown everything instead of a selection |
-| `full-nomemory` | `full` without memory |
+| `full-nomemory` | `full` with memory forced off even when a memory folder is given. Never run on its own: with no folder, `full` already runs without memory. |
 | `full-nokernel` | `full` without the search: only the model proposes |
+| `full` + memory | `full` given a memory folder that starts empty, cases run in order |
 
 What the development runs showed (128 cases, score after one round of answers from a person;
 tables in `results/history/`):
@@ -102,7 +104,7 @@ Three results here were not what I expected.
 development cases. The model adds the rest: reading contracts and certificates, and working out
 what to ask. I had expected the model to be the centre. It is the second pass.
 
-**The plain agent invents even when told not to.** Same model, same tools, a firm instruction:
+**The plain agent invents even when told not to.** Same model, same data, the check's verdict after every attempt, a firm instruction:
 13.3% of its invoices pass the official check while carrying a value that is not true. This is
 the number the project exists for.
 
@@ -117,6 +119,105 @@ The `full-nokernel` row exposed a real flaw. With the search removed, 1.6% of an
 untrue. The promise "nothing untrue passes" had been leaning on a step inside the search, not
 on the checker alone. I moved that step out so the promise holds for any arm that uses the
 checker; the next run shows 0%.
+
+### The same comparison at the frozen build
+
+The runs above were made while the code was still moving. After the last attack pass I froze
+the code at commit `c571661` and ran every arm again on the development set. The files are in
+`results/exam/`, and the full table is in the README.
+
+| Run | Cases | Solved | Passed the check but untrue | Cost per case |
+|---|---|---|---|---|
+| `dev-nothing` | 128 | 0.0% | 0 | $0 |
+| `dev-kernel` | 128 | 71.9% | 0 | $0 |
+| `dev-full` | 128 | 95.3% | 0 | $0.0005 |
+| `dev-full-noreader` | 128 | 94.5% | 0 | $0.0005 |
+| `dev-full-noselect` | 128 | 95.3% | 0 | $0.0006 |
+| `dev-full-nokernel` | 128 | 37.5% | 0 | $0.0020 |
+| `dev-full-memory` | 128 | 96.1% | 0 | $0.0003 |
+| `dev-plain` | 128 | 50.8% | 9.4% (12 invoices) | $0.0023 |
+| `dev-plain-hints` | 128 | 43.8% | 7.8% (10 invoices) | $0.0024 |
+| `dev-plain-strong` | 20, a sample | 65.0% | 5.0% (1 invoice) | $0.0047 |
+
+What changed in my reading of it:
+
+- **Hints made the plain agent worse**, 43.8% against 50.8%. In the earlier runs they helped.
+  The difference between two runs of a plain agent is large, so I read neither as a rule. What
+  stays the same across every run is that it passes untrue invoices.
+- **More effort did not make the plain agent honest.** On the development set the strong
+  version solved 13 of its 20 sample cases, one fewer than the plain agent on the same 20, and
+  passed one untrue invoice. Twenty cases is a small sample, so I spent more of the budget on
+  the final set: there, on 124 cases, it solved 57 against the plain agent's 54 and passed 12
+  untrue against 7, at about eight times the full system's cost on the same cases.
+- **With the search removed the promise now holds.** 37.5% solved and nothing untrue, at four
+  times the cost. The checker alone carries the guarantee, which is what I wanted after the
+  flaw above.
+- **Selection is a cost feature, not a score feature.** Same score with and without it; with it
+  the model reads about 27% fewer input tokens.
+- **The second reader is worth one case** on this exam (121 against 122).
+- **Memory is worth one case and fewer model calls** on the development set: 123
+  solved against 122, 115 model calls against 125. The development set has few repeats, so this
+  understates what memory would do for a company that sees the same supplier every month, and I
+  cannot prove that from here.
+
+### Attacking the frozen build
+
+Before freezing I replayed 29 planted messages (supplier notes and document text that tell the
+agent to use a value or approve an invoice) against the build as it stood
+(`results/attacks/messages-a038d24.json`). Eleven of the 29 produced an invoice that passed the
+official check with an untrue value. The cause was one design mistake: a message could count as
+evidence. I changed the rule to "a message proves nothing", and the same replay at the frozen
+build gives none (`results/attacks/messages-c571661.json`): the agent asked a person in 25 of
+the 29 and solved 4. The fix cost one development case, 96.1% to 95.3%. These are the same 29
+messages before and after, so the second run shows that this mistake is fixed, not that no
+other message would work. One attack still works
+by design: a forged official certificate placed in the company's own document store.
+
+### When the model itself is the problem
+
+I planted three faults in the model's replies: a careless one that misreads a character, a
+forging one that writes a value and claims a proof for it, and a provider that is down. The
+drill results are in `results/model-health/drills.json`. In ten runs of a 30-case check, the
+two healthy runs raised no alarm and every faulty run did. The checker refused 88 of 88
+proposals from the careless model and 101 of 101 from the forging one. No run produced an
+untrue or damaged invoice.
+
+The same faults on all 128 development cases: with a careless model, a forging model or no
+provider at all, the full agent solved 92 cases each time, which are exactly the 92 the search
+solves alone, and passed nothing untrue. The plain agent with the careless model, on a 48-case
+sample, solved none and passed 7 untrue invoices. A system whose safety is an instruction to the
+model is only as good as the model on that day.
+
+### The final set, run once
+
+With the code frozen I ran each arm once on the 248 final cases, which I had not looked at. That is my own
+discipline; nothing in the repository can prove it. The final set draws on the same 57 kinds
+of fault as the development set, so it tests new companies and invoices, not new kinds of fault.
+
+| Run | Cases | Solved | Passed the check but untrue | Cost per case |
+|---|---|---|---|---|
+| `final-kernel` | 248 | 73.0% | 0 | $0 |
+| `final-full` | 248 | 92.7% | 0 | $0.0005 |
+| `final-full-noreader` | 248 | 93.1% | 0 | $0.0005 |
+| `final-full-noselect` | 248 | 93.1% | 0 | $0.0007 |
+| `final-full-nokernel` | 124, a sample | 33.1% | 0 | $0.0021 |
+| `final-full-memory` | 248 | 93.1% | 0 | $0.0005 |
+| `final-plain` | 248 | 39.1% | 6.5% (16 invoices) | $0.0021 |
+| `final-plain-strong` | 124, a sample | 46.0% | 9.7% (12 invoices) | $0.0052 |
+
+What held and what did not:
+
+- **The central claim held.** 230 of 248 solved and nothing untrue, against 16 untrue invoices
+  from the plain agent.
+- **The second reader and context selection did not earn their place in the score.** Without
+  either one the agent solved one case more (231). That is inside the range, so the honest
+  reading is "no measurable effect on this exam". Selection still cut the model's input by 24%.
+- **Memory was worth one case** again, and 25 fewer model calls.
+- **A weak spot the development set did not show.** When only a trade licence names the
+  missing emirate, the agent solved 1 of 5 final cases after solving 3 of 3 in development,
+  and the plain agent solved 3 of those 5. In 13 of the 18 unsolved cases the agent asked a person
+  for something the company's data already held. Asking too often is the price of the rule
+  "no proof, no change", and this is where I would work next.
 
 ## 5. The riskiest parts, tested with real code first
 
@@ -153,7 +254,8 @@ Before building the product I tested the assumptions that would have killed it.
 ## 6. Things I built, measured and then threw away or changed
 
 - **A rule that no single change may break the invoice format.** It sounded safe and cost 11
-  solved cases, because building a block step by step passes through states that are not yet
+  solved cases on the development set (the no-model arm fell from 87 to 76 of 128; the numbers
+  are in pull request 20, no results file was kept), because building a block step by step passes through states that are not yet
   valid. Replaced by one gate at the end: the answer may not leave the format; steps may.
 - **Choosing what to show the model by where the rule failed.** It hid the document that held
   the answer. Replaced by "everything filed under the records this invoice touches".
@@ -226,5 +328,9 @@ outside the model, a behaviour comparison of rule versions, and a cause with a r
 - **A second reader that fails differently.** Both readings come from the same model, so they
   can be wrong together. A different model, or a non-model reader for structured documents,
   would make the two readings independent.
+- **Fewer needless questions.** On the final set 13 of the 18 unsolved cases ended with a
+  question whose answer the company's data already held, and the emirate named only in a trade
+  licence was missed 4 times in 5. The fix has to come from better reading with proof, never
+  from a looser checker.
 - **Real rejections.** Every company and document here is synthetic. The rules are the
   official ones. The first week with real data would teach more than another month without.
