@@ -153,6 +153,7 @@ public final class Http implements AutoCloseable {
             }
         }
         if (p[2].equals("audit") && !post) return desk.audit(tenant);
+        if (p[2].equals("causes") && !post) return desk.causes(tenant);
         if (p[2].equals("forecast") && !post) {
             if (!q.containsKey("to")) {
                 ObjectNode n = JSON.createObjectNode();

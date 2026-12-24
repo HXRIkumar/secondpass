@@ -15,8 +15,11 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.function.Predicate;
 
 import static dev.secondpass.Fixture.TRN_PATH;
@@ -95,6 +98,45 @@ class HttpTest {
         assertEquals(403, call("POST", "/api/t/noor/cases/c-1/approve", acme, "{}").status());
         assertEquals(404, call("GET", "/api/t/acme/cases/c-1", acme, null).status(), "the same id in her own company is simply not there");
         assertEquals(0, call("GET", "/api/t/acme/cases", acme, null).json().path("cases").size());
+    }
+
+    @Test
+    void theCausesPageShowsOnlyTheSignedInCompanysInvoices() throws Exception {
+        Path source = Path.of("exam/batches/dev/3d4f4372d9");
+        assumeTrue(Files.exists(source), "dev batches not here");
+        Path batches = tmp.resolve("batches");
+        try (var files = Files.walk(source)) {
+            for (Path f : files.toList()) {
+                Path to = batches.resolve(source.getFileName().toString()).resolve(source.relativize(f).toString());
+                if (Files.isDirectory(f)) Files.createDirectories(to);
+                else Files.copy(f, to);
+            }
+        }
+        JsonNode b = JSON.readTree(source.resolve("batch.json").toFile());
+        String tenant = b.path("tenant").asText();
+        int opened = app.seedBatches(Path.of("exam/tenants"), batches);
+        assertEquals(b.path("case_ids").size(), opened);
+        assertEquals(opened, app.seedBatches(Path.of("exam/tenants"), batches), "loading the same folder again adds nothing");
+        assertEquals(opened, app.desk().list(tenant).size());
+        assertEquals(b.path("history").size(), app.desk().archived(tenant));
+
+        Set<String> mine = new HashSet<>();
+        b.path("case_ids").forEach(id -> mine.add(id.asText()));
+        String own = signIn(tenant, "Asha");
+        Reply r = call("GET", "/api/t/" + tenant + "/causes", own, null);
+        assertEquals(200, r.status());
+        assertTrue(r.json().path("groups").size() > 0, r.json().toString());
+        for (JsonNode g : r.json().path("groups")) {
+            for (JsonNode i : g.path("invoices")) assertTrue(mine.contains(i.path("case_id").asText()), i.toString());
+        }
+
+        String acme = signIn("acme", "Mallory");
+        assertEquals(403, call("GET", "/api/t/" + tenant + "/causes", acme, null).status());
+        Reply empty = call("GET", "/api/t/acme/causes", acme, null);
+        assertEquals(200, empty.status());
+        assertEquals(0, empty.json().path("rejected").asInt());
+        assertTrue(empty.json().path("groups").isArray() && empty.json().path("groups").isEmpty());
+        assertTrue(empty.json().path("questions").isArray());
     }
 
     @Test
