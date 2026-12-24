@@ -45,7 +45,14 @@ public final class Answers {
     /** Does the answer say this value for this field? */
     public static boolean says(String answer, String path, String value) {
         if (!statement(answer)) return Values.same(answer, value);
-        return value != null && candidates(answer, path).stream().anyMatch(t -> Values.same(t, value));
+        if (value == null) return false;
+        // A sentence that names two numbers of the same kind does not say which of them belongs in this field.
+        List<String> alike = candidates(answer, path).stream().filter(t -> shape(t).equals(shape(value.strip()))).toList();
+        return alike.size() == 1 && Values.same(alike.get(0), value);
+    }
+
+    private static String shape(String s) {
+        return s.replaceAll("[0-9]", "9").replaceAll("[A-Za-z]", "A");
     }
 
     /**

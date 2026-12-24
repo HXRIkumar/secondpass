@@ -66,15 +66,20 @@ public final class Evidence {
             ev.notes.add("No " + ik.record() + " record has " + ik.field() + " = " + number + ".");
             return ev;
         }
-        if (roots.size() > 1) ev.notes.add(roots.size() + " " + ik.record() + " records share the number " + number + "; the first is used.");
+        if (roots.stream().anyMatch(r -> !r.equals(roots.get(0)))) {
+            // Two different records under one number: which of them this invoice is cannot be read off the data.
+            ev.notes.add(roots.size() + " " + ik.record() + " records share the number " + number
+                    + " and differ, so none of them is used. A person has to say which one this invoice is.");
+            return ev;
+        }
         JsonNode root = roots.get(0);
         String rootKey = text(root.get(c.recordTypes().get(ik.record()).key()));
         Deque<Rec> queue = new ArrayDeque<>();
         Rec rootRec = new Rec(ik.record(), rootKey, root, c.recordAuthority(ik.record()));
         ev.records.put(rootRec.ref(), rootRec);
         queue.add(rootRec);
-        LocalDate date = ev.issueDate(invoice, rootRec);
-        if (date == null) ev.notes.add("The issue date could not be read, so dated record versions could not be chosen.");
+        List<LocalDate> dates = ev.issueDates(invoice, rootRec);
+        if (dates.isEmpty()) ev.notes.add("The issue date could not be read, so dated record versions could not be chosen.");
 
         while (!queue.isEmpty()) {
             Rec rec = queue.poll();
@@ -87,15 +92,22 @@ public final class Evidence {
                 if (targetType == null || pointer == null) continue;
                 List<JsonNode> hits = tenant.records(target).stream()
                         .filter(r -> pointer.equals(text(r.get(targetType.key())))).toList();
-                List<JsonNode> valid = hits.stream().filter(r -> date == null || validOn(r, date)).toList();
-                if (hits.size() > 1 && date == null) {
+                List<JsonNode> valid = hits.stream().filter(r -> dates.stream().allMatch(d -> validOn(r, d))).toList();
+                if (hits.size() > 1 && dates.isEmpty()) {
                     ev.notes.add(target + " " + pointer + " has " + hits.size() + " dated versions and the invoice date is unreadable.");
                 }
+                if (hits.stream().anyMatch(r -> !valid.contains(r) && dates.stream().anyMatch(d -> validOn(r, d)))) {
+                    // The invoice's own date may be the mistake. A version it picks and the record's date does not
+                    // is not evidence about this invoice.
+                    ev.notes.add("The invoice is dated " + dates.get(0) + " and its record " + dates.get(1) + ", and the two dates pick different versions of "
+                            + target + " " + pointer + ". None is used until the date is settled.");
+                    continue;
+                }
                 if (valid.isEmpty() && !hits.isEmpty()) {
-                    ev.notes.add("No version of " + target + " " + pointer + " is valid on " + date + ".");
+                    ev.notes.add("No version of " + target + " " + pointer + " is valid on " + dates.get(0) + ".");
                 }
                 if (valid.size() > 1) {
-                    ev.notes.add(valid.size() + " versions of " + target + " " + pointer + " are valid on " + date + ".");
+                    ev.notes.add(valid.size() + " versions of " + target + " " + pointer + " are valid on " + dates.get(0) + ".");
                 }
                 int n = 0;
                 for (JsonNode hit : valid) {
@@ -117,23 +129,27 @@ public final class Evidence {
         return ev;
     }
 
-    private LocalDate issueDate(InvoiceDoc invoice, Rec root) {
+    /** The date the invoice carries and the date the company's own record gives it: one date when they agree. */
+    private List<LocalDate> issueDates(InvoiceDoc invoice, Rec root) {
+        List<LocalDate> out = new ArrayList<>();
         String path = "/" + invoice.docType() + "/cbc:IssueDate[1]";
         try {
-            if (invoice.exists(path)) return LocalDate.parse(invoice.get(path).strip());
+            if (invoice.exists(path)) out.add(LocalDate.parse(invoice.get(path).strip()));
         } catch (RuntimeException ignored) {
-            // fall through to the tenant's own data
+            // the tenant's own data may still give it
         }
         for (Connector.MapEntry e : connector.fieldMap()) {
             if (!canonical(e.path(), invoice.docType()).equals(path)) continue;
             try {
                 String field = e.from().substring(e.from().indexOf('.') + 1);
-                return LocalDate.parse(Transforms.apply(e.via(), read(root.data(), field), connector.lookups()));
+                LocalDate kept = LocalDate.parse(Transforms.apply(e.via(), read(root.data(), field), connector.lookups()));
+                if (!out.contains(kept)) out.add(kept);
             } catch (RuntimeException ignored) {
-                return null;
+                // an unreadable record date leaves the invoice's own
             }
+            break;
         }
-        return null;
+        return out;
     }
 
     private static boolean validOn(JsonNode row, LocalDate date) {

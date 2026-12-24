@@ -22,9 +22,10 @@ public final class Values {
 
     private static final List<String> IDENTITY = List.of(
             "cac:PartyTaxScheme/cbc:CompanyID", "cac:PartyLegalEntity/cbc:CompanyID", "cbc:EndpointID",
-            "cac:PartyIdentification/cbc:ID", "cac:PayeeFinancialAccount/cbc:ID", "cac:FinancialInstitutionBranch/cbc:ID");
+            "cac:PartyIdentification/cbc:ID", "cac:PayeeFinancialAccount/cbc:ID", "cac:FinancialInstitutionBranch/cbc:ID",
+            "cac:PartyLegalEntity/cbc:RegistrationName", "cac:PartyName/cbc:Name");
 
-    /** Tax numbers, registration numbers, network addresses and bank accounts: values that say who someone is. */
+    /** Tax numbers, registration numbers, legal names, network addresses and bank accounts: values that say who someone is. */
     public static boolean identity(String path) {
         String g = dev.secondpass.doc.InvoiceDoc.generic(dev.secondpass.doc.InvoiceDoc.elementOf(path));
         return IDENTITY.stream().anyMatch(g::endsWith);
