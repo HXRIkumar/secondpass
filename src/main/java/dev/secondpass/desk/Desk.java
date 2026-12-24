@@ -515,6 +515,7 @@ public final class Desk implements AutoCloseable {
     /**
      * What a rule change would do to this company: every invoice that passes today is run under
      * {@code toVersion}, and the ones that would then be rejected are listed with the rules that reject them.
+     * That covers the corrected invoices on the desk and the invoices the company already sent.
      * Nothing is changed and no model is used.
      */
     public ObjectNode forecast(String tenantId, String toVersion) {
@@ -544,19 +545,36 @@ public final class Desk implements AutoCloseable {
             f.put("invoice_id", s.opened().body().path("invoice_id").asText());
             f.put("passes_under", s.opened().body().path("rule_version").asText());
             f.put("stage", stage(s));
-            f.set("rules", JSON.valueToTree(r.fatalRuleIds()));
-            ArrayNode findings = f.putArray("findings");
-            r.findings().stream().filter(x -> x.fatal()).forEach(x -> findings.addObject()
-                    .put("rule", x.ruleId()).put("location", x.location()).put("text", x.text()));
-            r.fatalRuleIds().forEach(rule -> byRule.merge(rule, 1, Integer::sum));
+            rejectedBy(f, r, byRule);
         }
-        n.put("passing_today", checked);
+        int sent = 0;
+        for (Archive.Item item : room.archive().all()) {
+            if (!validator.check(pack, room.network().version(), item.xml()).passes()) continue;
+            sent++;
+            Report r = validator.check(pack, toVersion, item.xml());
+            if (r.passes()) continue;
+            ObjectNode f = failing.addObject();
+            f.put("invoice_id", item.id());
+            f.put("passes_under", room.network().version());
+            f.put("stage", "sent_before");
+            rejectedBy(f, r, byRule);
+        }
+        n.put("passing_today", checked + sent);
+        n.put("already_sent", sent);
         n.put("would_be_rejected", failing.size());
         ArrayNode rules = n.putArray("by_rule");
         byRule.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue())
                 .forEach(e -> rules.addObject().put("rule", e.getKey()).put("invoices", e.getValue()));
         n.set("invoices", failing);
         return n;
+    }
+
+    private static void rejectedBy(ObjectNode f, Report r, Map<String, Integer> byRule) {
+        f.set("rules", JSON.valueToTree(r.fatalRuleIds()));
+        ArrayNode findings = f.putArray("findings");
+        r.findings().stream().filter(x -> x.fatal()).forEach(x -> findings.addObject()
+                .put("rule", x.ruleId()).put("location", x.location()).put("text", x.text()));
+        r.fatalRuleIds().forEach(rule -> byRule.merge(rule, 1, Integer::sum));
     }
 
     /**

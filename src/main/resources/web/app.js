@@ -137,7 +137,7 @@
     waiting: ['Being worked on', ''], needs_answer: ['Needs your answer', 'ask'], ready: ['Ready to approve', 'ask'],
     stuck: ['Stuck', 'bad'], approved: ['Approved, queued to send', ''], sent: ['Sent', ''],
     accepted: ['Accepted by the buyer', 'good'], rejected_by_buyer: ['Rejected by the buyer', 'bad'],
-    send_failed: ['Could not be sent', 'bad'],
+    send_failed: ['Could not be sent', 'bad'], sent_before: ['Already sent', ''],
   };
   const stageTag = (s) => h('span', { class: 'stage ' + ((STAGE[s] || [])[1] || '') }, (STAGE[s] || [s])[0]);
   const GROUPS = [
@@ -161,7 +161,7 @@
           h('a', { href, 'aria-current': id === page ? 'page' : null }, text))),
         h('div', { class: 'who' },
           h('span', { class: 'pack', title: 'The official rules this company is checked against' }, packName(me.rule_pack, me.rule_version)),
-          h('span', {}, h('strong', {}, me.name), ' · ', mono(me.tenant)),
+          h('span', {}, h('strong', {}, me.name), ' · ', me.label || mono(me.tenant)),
           h('button', { class: 'link', onclick: signOut }, 'Sign out'))),
     ];
     if (!sys.uses_model) {
@@ -195,7 +195,7 @@
     let problem = null;
     try { companies = (await api('/api/companies')).companies; } catch (e) { problem = e.message; }
     const select = h('select', { id: 'company', required: true },
-      companies.map((c) => h('option', { value: c.id }, c.id + '   ' + packName(c.rule_pack, c.rule_version))));
+      companies.map((c) => h('option', { value: c.id }, (c.label || c.id) + '   ' + packName(c.rule_pack, c.rule_version))));
     const name = h('input', { type: 'text', id: 'name', required: true, autocomplete: 'name', placeholder: 'Your name, as it will appear on approvals' });
     const err = h('p', { class: 'err', role: 'alert' }, problem || '');
     const form = h('form', { onsubmit: async (ev) => {
@@ -686,6 +686,7 @@
       else lede.append(h('em', {}, String(r.would_be_rejected)), ' of the ' + r.passing_today + ' invoices that pass today would be rejected under ' + packName(r.rule_pack, r.to_version) + '.');
       out.push(lede);
       out.push(h('p', { class: 'sub' }, 'Each invoice that passes ' + packName(r.rule_pack, f.in_force) + ' was run through the official ' + r.to_version + ' rule files, unchanged. '
+        + (r.already_sent ? 'That includes ' + plural(r.already_sent, 'invoice') + ' already sent. ' : '')
         + (r.mandatory_from ? 'Version ' + r.to_version + ' becomes mandatory on ' + r.mandatory_from + '.' : '')));
       if (f.other_versions.length > 1) {
         const sel = h('select', { id: 'to', onchange: () => { S.forecastTo = sel.value; show(); } },
@@ -705,7 +706,7 @@
       if (hit.length) {
         out.push(h('section', {},
           h('h2', { class: 'band' }, 'Invoices affected', h('span', { class: 'n' }, String(hit.length))),
-          h('ul', { class: 'rows' }, hit.map((i) => h('li', {}, h('a', { href: '#/case/' + i.case_id },
+          h('ul', { class: 'rows' }, hit.map((i) => h('li', {}, h(i.case_id ? 'a' : 'div', i.case_id ? { href: '#/case/' + i.case_id } : { class: 'row' },
             h('span', { class: 'inv' }, i.invoice_id || i.case_id),
             h('span', { class: 'rules' }, i.rules.join('  ')),
             h('span', { class: 'what' }, [...new Set(i.findings.map((x) => place(x.location)))].slice(0, 3).join('; ')),

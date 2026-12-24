@@ -175,6 +175,21 @@ class HttpTest {
     }
 
     @Test
+    void thePublishersOwnExamplesAreTriedAgainstTheNextVersion() throws Exception {
+        assumeTrue(Fixture.validator().packs().stream().anyMatch(p -> p.key().equals("peppol-bis3@3.1.0")), "second rule pack not downloaded");
+        int kept = app.seedExamples("peppol-bis3", "3.0.22");
+        assertTrue(kept > 0);
+        String room = "examples-peppol-bis3-3-0-22";
+        String cookie = signIn(room, "Asha");
+        JsonNode f = call("GET", "/api/t/" + room + "/forecast?to=3.1.0", cookie, null).json();
+        assertEquals(kept, f.path("passing_today").asInt());
+        assertEquals(kept, f.path("already_sent").asInt());
+        assertTrue(f.path("would_be_rejected").asInt() > 0, "the publisher's own examples do not all survive its next version");
+        assertEquals("sent_before", f.path("invoices").get(0).path("stage").asText());
+        assertEquals(403, call("GET", "/api/t/" + room + "/forecast", signIn("acme", "Asha"), null).status());
+    }
+
+    @Test
     void theServiceComesBackWithItsCompaniesAndUnfinishedCases() throws Exception {
         app.desk().open("noor", "c-1", Fixture.PACK, Fixture.VERSION, Fixture.brokenTrn().getBytes(), null);
         http.close();

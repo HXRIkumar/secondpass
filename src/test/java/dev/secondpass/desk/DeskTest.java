@@ -160,6 +160,15 @@ class DeskTest {
     }
 
     @Test
+    void aRuleChangeIsTriedOnInvoicesAlreadySent() {
+        desk.archive("noor", "h-1", Fixture.invoice().getBytes(StandardCharsets.UTF_8));
+        JsonNode f = desk.forecast("noor", desk.otherVersions("noor").getFirst());
+        assertEquals(1, f.path("passing_today").asInt());
+        assertEquals(1, f.path("already_sent").asInt());
+        assertEquals(0, desk.forecast("acme", desk.otherVersions("acme").getFirst()).path("passing_today").asInt());
+    }
+
+    @Test
     void aSentInvoiceIsKeptOnceAndOnlyInItsOwnCompany() {
         byte[] xml = Fixture.invoice().getBytes(StandardCharsets.UTF_8);
         assertTrue(desk.archive("noor", "h-1", xml));

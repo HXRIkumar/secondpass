@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import dev.secondpass.agent.Arm;
 import dev.secondpass.desk.Desk;
 import dev.secondpass.llm.Llm;
+import dev.secondpass.rules.RulePack;
 import dev.secondpass.rules.Validator;
 import dev.secondpass.send.BuyerFeed;
 import dev.secondpass.send.MockAccessPoint;
@@ -54,6 +55,7 @@ public final class App implements AutoCloseable {
     private final Set<String> busy = ConcurrentHashMap.newKeySet();
     private final Map<String, String> lastError = new ConcurrentHashMap<>();
     private final com.fasterxml.jackson.databind.node.ArrayNode companies = JSON.createArrayNode();
+    private final Map<String, String> labels = new ConcurrentHashMap<>();
     private volatile boolean stopping;
 
     /** @param llm null runs the desk without a model: only what the company's own data proves is changed */
@@ -74,9 +76,15 @@ public final class App implements AutoCloseable {
         Path file = settings.dataDir().resolve("companies.json");
         if (!Files.exists(file)) return;
         for (JsonNode c : JSON.readTree(file.toFile())) {
+            if (c.hasNonNull("label")) labels.put(c.path("id").asText(), c.path("label").asText());
             addCompany(c.path("id").asText(), Path.of(c.path("source").asText()),
                     new Desk.Network(c.path("rule_pack").asText(), c.path("rule_version").asText()));
         }
+    }
+
+    /** What a room is called on the sign-in page when its id alone would not say what it holds. */
+    public String label(String id) {
+        return labels.get(id);
     }
 
     /** Opens a company and starts sending for it. */
@@ -84,7 +92,7 @@ public final class App implements AutoCloseable {
         if (desk.tenants().contains(id)) return;
         desk.register(id, sourceDir, network);
         companies.addObject().put("id", id).put("source", sourceDir.toAbsolutePath().toString())
-                .put("rule_pack", network.pack()).put("rule_version", network.version());
+                .put("rule_pack", network.pack()).put("rule_version", network.version()).put("label", labels.get(id));
         Files.createDirectories(settings.dataDir());
         JSON.writerWithDefaultPrettyPrinter().writeValue(settings.dataDir().resolve("companies.json").toFile(), companies);
         MockAccessPoint point = points.computeIfAbsent(network.pack() + "@" + network.version(), k -> {
@@ -187,6 +195,42 @@ public final class App implements AutoCloseable {
             }
         }
         return n;
+    }
+
+    /**
+     * Opens a room that holds the example invoices a publisher ships with one version of its rules, as
+     * invoices already sent. It has no company behind it and no cases: it is there so the page of rule
+     * changes ahead can be tried on documents nobody here wrote. Only examples that pass their own version
+     * are kept. The files are read from the downloaded rule pack and stay in the data folder.
+     *
+     * @return how many examples the room holds
+     */
+    public int seedExamples(String pack, String version) throws IOException {
+        RulePack rules = validator.pack(pack, version);
+        String id = ("examples-" + pack + "-" + version).replace('.', '-');
+        Path source = settings.dataDir().resolve("examples").resolve(id);
+        Files.createDirectories(source);
+        ObjectNode connector = JSON.createObjectNode().put("tenant", id);
+        connector.putObject("record_types");
+        connector.putObject("document_types");
+        connector.putArray("authority_order");
+        connector.putObject("lookups");
+        connector.putArray("field_map");
+        JSON.writeValue(source.resolve("connector.json").toFile(), connector);
+        labels.put(id, "The publisher's own example invoices");
+        addCompany(id, source, new Desk.Network(pack, version));
+        for (String dir : new java.util.TreeSet<>(rules.examples().values())) {
+            Path folder = validator.root(rules).resolve(dir);
+            if (!Files.isDirectory(folder)) continue;
+            try (var files = Files.list(folder)) {
+                for (Path xml : files.filter(f -> f.toString().endsWith(".xml")).sorted().toList()) {
+                    byte[] bytes = Files.readAllBytes(xml);
+                    String name = xml.getFileName().toString();
+                    if (validator.check(pack, version, bytes).passes()) desk.archive(id, name.substring(0, name.length() - 4), bytes);
+                }
+            }
+        }
+        return desk.archived(id);
     }
 
     /** Hands a case to the agent in the background. Asking twice while it is being worked does nothing. */
