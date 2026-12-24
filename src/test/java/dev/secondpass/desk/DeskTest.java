@@ -100,6 +100,8 @@ class DeskTest {
         assertEquals(Fixture.BUYER_TRN, InvoiceDoc.parse(v.path("current_xml").asText().getBytes(StandardCharsets.UTF_8)).get(TRN_PATH));
 
         assertFalse(desk.approve("acme", "c-1", " ").ok(), "an approval needs a name");
+        assertThrows(Desk.Stale.class, () -> desk.approve("acme", "c-1", "Asha", 1), "Asha read version 1, version 2 is out now");
+        assertEquals(0, desk.outbox("acme").live());
         assertTrue(desk.approve("acme", "c-1", "Asha").ok());
         assertTrue(desk.approve("acme", "c-1", "Asha").ok());
         assertEquals(1, desk.outbox("acme").live(), "approving twice queues one invoice");

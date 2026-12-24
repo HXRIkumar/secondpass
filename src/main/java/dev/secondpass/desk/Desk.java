@@ -77,6 +77,13 @@ public final class Desk implements AutoCloseable {
     /** The answer to "may this go out?". */
     public record Decision(boolean ok, String reason, Outbox.Row row) {}
 
+    /** The person approved a version that is no longer the latest one: they have not seen what would go out. */
+    public static final class Stale extends RuntimeException {
+        Stale() {
+            super("This invoice changed after you opened it. Read it again before approving.");
+        }
+    }
+
     private record Room(String id, Network network, Tenant source, TenantStore store, CaseLog log, Outbox outbox,
                         Blobs blobs, Archive archive, Memory memory) {}
 
@@ -261,9 +268,19 @@ public final class Desk implements AutoCloseable {
      * queued for sending in the same transaction that records who approved it.
      */
     public Decision approve(String tenantId, String caseId, String by) {
+        return approve(tenantId, caseId, by, null);
+    }
+
+    /**
+     * As {@link #approve(String, String, String)}, for a person who read version {@code seenVersion}.
+     *
+     * @throws Stale when a newer version was written after they read it (null skips the check)
+     */
+    public Decision approve(String tenantId, String caseId, String by, Integer seenVersion) {
         Room room = room(tenantId);
         return locked(tenantId, caseId, () -> {
             CaseState s = state(room, caseId);
+            if (seenVersion != null && seenVersion != latestVersion(s)) throw new Stale();
             List<String> blockers = blockers(s);
             if (by == null || by.isBlank()) blockers.add("An approval needs the name of the person giving it.");
             if (!blockers.isEmpty()) return new Decision(false, String.join(" ", blockers), null);

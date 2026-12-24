@@ -200,7 +200,15 @@ class HttpTest {
         v = until(acme, "/api/t/acme/cases/c-9", n -> n.path("stage").asText().equals("ready"));
         assertEquals("Asha", v.path("questions").get(0).path("answered_by").asText());
 
-        assertTrue(call("POST", "/api/t/acme/cases/c-9/approve", acme, "{}").json().path("ok").asBoolean());
+        int latest = v.path("versions").size();
+        assertEquals(2, latest, "the answer made a second version");
+        // A page still showing version 1 cannot approve what it never showed.
+        Reply stale = call("POST", "/api/t/acme/cases/c-9/approve", acme, "{\"version_no\":1}");
+        assertEquals(409, stale.status());
+        assertEquals("This invoice changed after you opened it. Read it again before approving.", stale.json().path("error").asText());
+        assertEquals(400, call("POST", "/api/t/acme/cases/c-9/approve", acme, "{\"version_no\":\"2\"}").status());
+        assertTrue(call("POST", "/api/t/acme/cases/c-9/approve", acme, "{}").json().path("ok").asBoolean(), "without a version it still works");
+        assertTrue(call("POST", "/api/t/acme/cases/c-9/approve", acme, "{\"version_no\":" + latest + "}").json().path("ok").asBoolean());
         v = until(acme, "/api/t/acme/cases/c-9", n -> n.path("stage").asText().equals("accepted"));
         assertEquals("Asha", v.path("approval").path("by").asText());
         assertNotNull(v.path("delivery").path("receipt").asText(null));

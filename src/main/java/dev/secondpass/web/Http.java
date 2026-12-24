@@ -156,7 +156,15 @@ public final class Http implements AutoCloseable {
                 return JSON.createObjectNode().put("ok", true);
             }
             if (p.length == 5 && p[4].equals("approve") && post) {
-                Desk.Decision d = desk.approve(tenant, id, s.name());
+                // The page sends the version it showed; without it the latest version is approved.
+                JsonNode seen = body.path("version_no");
+                if (!seen.isMissingNode() && !seen.isNull() && !seen.isInt()) throw new IllegalArgumentException("version_no is a number.");
+                Desk.Decision d;
+                try {
+                    d = desk.approve(tenant, id, s.name(), seen.isInt() ? seen.asInt() : null);
+                } catch (Desk.Stale e) {
+                    throw new Refusal(409, e.getMessage());
+                }
                 return JSON.createObjectNode().put("ok", d.ok()).put("reason", d.reason());
             }
         }

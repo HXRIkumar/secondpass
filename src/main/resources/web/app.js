@@ -513,7 +513,7 @@
             const err = h('p', { class: 'err', role: 'alert' });
             res.append(h('div', {}, h('button', { class: 'btn primary', disabled: !v.can_approve, onclick: async (ev) => {
               ev.target.disabled = true;
-              try { const r = await api(base() + '/cases/' + v.case_id + '/approve', {}); if (!r.ok) S.flash = r.reason; show(); }
+              try { const r = await api(base() + '/cases/' + v.case_id + '/approve', { version_no: ver.version_no }); if (!r.ok) S.flash = r.reason; show(); }
               catch (e) { err.textContent = e.message; ev.target.disabled = false; }
             } }, 'Approve and send'), err));
           }
