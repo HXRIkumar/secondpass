@@ -27,6 +27,7 @@ import dev.secondpass.store.Stores;
 import dev.secondpass.store.TenantStore;
 import dev.secondpass.store.Verification;
 import dev.secondpass.tenant.Connector;
+import dev.secondpass.tenant.Evidence;
 import dev.secondpass.tenant.Tenant;
 
 import java.io.IOException;
@@ -693,7 +694,7 @@ public final class Desk implements AutoCloseable {
         Connector.RecordType t = source.connector().recordTypes().get(type);
         if (t == null) return null;
         for (JsonNode row : source.records(type)) {
-            if (key.equals(row.path(t.key()).asText(null))) return row.has(field) ? row.get(field).asText() : null;
+            if (key.equals(Evidence.read(row, t.key()))) return Evidence.read(row, field);
         }
         return null;
     }
