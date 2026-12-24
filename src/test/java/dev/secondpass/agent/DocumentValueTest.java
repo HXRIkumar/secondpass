@@ -91,6 +91,19 @@ class DocumentValueTest {
     }
 
     @Test
+    void aFewBadlyKeptRecordsDoNotChangeHowTheCompanyWritesACode() throws IOException {
+        Files.writeString(tmp.resolve("records/sales_invoice.jsonl"), """
+                {"doc_no":"AE-01TEST","customer_no":"C-1","lines":[{"hs_code":""}]}
+                {"doc_no":"AE-02","customer_no":"C-2","lines":[{"hs_code":"84713000"},{"hs_code":"85171200"}]}
+                {"doc_no":"AE-03","customer_no":"C-2","lines":[{"hs_code":"39269099"},{"hs_code":"73181500"}]}
+                {"doc_no":"AE-04","customer_no":"C-2","lines":[{"hs_code":"3926.90.99"},{"hs_code":"94054090"}]}
+                """);
+        Evidence kept = Evidence.link(new Tenant(tmp), invoice);
+        Op op = CaseRunner.written(kept, "Invoice", read(CODE, "Goods: Gypsum board, HS 5569.49.09", "5569.49.09"));
+        assertEquals("55694909", op.value(), "five records in six write digits only");
+    }
+
+    @Test
     void theCheckerRefusesTheDocumentsWordsWhereTheCompanyWritesACode() {
         assumeTrue(Fixture.available(), "official rule files not downloaded");
         Checker checker = new Checker(Fixture.validator(), Fixture.PACK, Fixture.VERSION, ev, Map.of(), null);

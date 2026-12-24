@@ -489,7 +489,7 @@ public final class CaseRunner {
     /**
      * Writes a value read from a document the way this company writes that field. The model points at the words;
      * how they are written on the invoice is the mapping's business: through the company's code table where the
-     * field has one, and in the form every other record gives the field (a commodity code without its dots).
+     * field has one, and in the form nearly every other record gives the field (a commodity code without its dots).
      */
     static Op written(Evidence ev, String docType, Op op) {
         Proof p = op.proof();
@@ -498,9 +498,14 @@ public final class CaseRunner {
         if (m == null || m.ref() == null) return op;
         String own = m.entry().via() == null ? "identity" : m.entry().via();
         List<String> tries = Transforms.name(own).equals("lookup") ? List.of(own) : List.of("nospace", "alnum");
+        // The form nearly all of the company's own values of this field share. A few odd ones are the dirt this
+        // desk exists to find, and must not stop a clean value being written the way the rest are.
+        Map<String, Integer> held = new LinkedHashMap<>();
+        List<String> peers = ev.peers(m.entry());
+        for (String peer : peers) held.merge(form(peer), 1, Integer::sum);
         Set<String> forms = new LinkedHashSet<>();
-        for (String peer : ev.peers(m.entry())) forms.add(form(peer));
-        if (tries.size() > 1 && (forms.size() != 1 || forms.contains(form(op.value())))) return op;
+        for (Map.Entry<String, Integer> h : held.entrySet()) if (h.getValue() * 5 >= peers.size() * 4) forms.add(h.getKey());
+        if (tries.size() > 1 && (forms.isEmpty() || forms.contains(form(op.value())))) return op;
         for (String via : tries) {
             try {
                 String value = Transforms.apply(via, p.span().replaceAll("\\s+", " ").strip(), ev.connector().lookups());
