@@ -75,8 +75,11 @@ public final class CaseRunner {
                 who.put(a.path("path").asText(), new String[]{text(a, "answered_by"), text(a, "answered_at")});
             }
         }
-        Memory memory = memoryRoot == null ? null : new Memory(memoryRoot.resolve(tenantDir.toAbsolutePath().normalize().getFileName().toString()));
-        Outcome o = solve(pack, version, xml, new Tenant(tenantDir), answers, new Session(memory, meta.path("case_id").asText(), who));
+        Tenant tenant = new Tenant(tenantDir);
+        // Keyed by the company's own id, never by the folder it was read from: two companies loaded from
+        // folders of the same name must not share what they taught.
+        Memory memory = memoryRoot == null ? null : new Memory(memoryRoot.resolve(tenantId(tenant)));
+        Outcome o = solve(pack, version, xml, tenant, answers, new Session(memory, meta.path("case_id").asText(), who));
 
         ObjectNode answer = JSON.createObjectNode();
         answer.put("case_id", meta.path("case_id").asText());
@@ -529,6 +532,12 @@ public final class CaseRunner {
 
     private static String form(String value) {
         return value.strip().replaceAll("\\p{L}", "A").replaceAll("\\p{Nd}", "9");
+    }
+
+    private static String tenantId(Tenant tenant) {
+        String id = tenant.connector().tenant();
+        if (id == null || !dev.secondpass.store.Stores.TENANT_ID.matcher(id).matches()) throw new IllegalArgumentException("Bad tenant id in connector.json.");
+        return id;
     }
 
     private static String text(JsonNode n, String field) {
