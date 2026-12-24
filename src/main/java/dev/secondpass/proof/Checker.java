@@ -370,8 +370,10 @@ public final class Checker {
         String authority = c.documentAuthority(d.type());
         if (authority == null) return no("Document type " + d.type() + " has no trust level.");
         if (c.rank(authority) == Integer.MAX_VALUE) return no("Trust level " + authority + " is not in the company's order of trust.");
-        if (Values.identity(op.path()) && authority.equals("correspondence")) {
-            return no("A message is never enough to change a value that says who someone is.");
+        if (authority.equals("correspondence")) {
+            // A message is what someone outside says. However ordinary it reads, nothing here can tell a true one
+            // from a planted one, so it can point a person at a value and never prove one.
+            return no("A message is what someone outside the company says. It proves nothing by itself, so a person has to confirm the value.");
         }
         String docType = op.path().substring(1, op.path().indexOf('/', 1));
         Evidence.Mapped m = mappedAt(op.path(), docType);
