@@ -85,6 +85,27 @@ public final class Context {
         return sb.isEmpty() ? "(no mapping entry feeds these values)\n" : sb.toString();
     }
 
+    /** The company's code tables that the mapping entries in scope read through. */
+    public static String tables(Evidence ev, InvoiceDoc doc, Report report, boolean select) {
+        Set<String> scopes = scopes(report);
+        boolean all = !select || rootLevel(scopes) || scopes.isEmpty();
+        Set<String> names = new LinkedHashSet<>();
+        for (Evidence.Mapped m : ev.mapped(doc.docType())) {
+            String via = m.entry().via();
+            if (via == null || !via.startsWith("lookup:")) continue;
+            if (all || scopes.stream().anyMatch(s -> m.path().startsWith(s + "/") || m.path().equals(s))) names.add(via.substring("lookup:".length()));
+        }
+        StringBuilder sb = new StringBuilder();
+        for (String name : names) {
+            Map<String, String> table = ev.connector().lookups().get(name);
+            if (table == null) continue;
+            sb.append("lookup:").append(name).append("  ");
+            table.forEach((word, code) -> sb.append('\'').append(word).append("' -> '").append(code).append("'  "));
+            sb.append('\n');
+        }
+        return sb.toString();
+    }
+
     /** Records behind the values in scope; all linked records when selection is off. */
     public static String records(Evidence ev, InvoiceDoc doc, Report report, boolean select) {
         Set<String> wanted = wantedRecords(ev, doc, report, select);

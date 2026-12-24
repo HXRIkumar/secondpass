@@ -73,6 +73,36 @@ class CheckerTest {
     }
 
     @Test
+    void refusesAPaperFiledUnderTheCustomerThatNamesASisterCompany() throws IOException {
+        String sister = Fixture.CERTIFICATE.replace("Legal name: Noor Electronics", "Legal name: Noor Electronics FZ-LLC");
+        var r = check("", Fixture.brokenTrn(), Map.of(), null, List.of(sister),
+                Op.set(TRN_PATH, Fixture.BUYER_TRN, Proof.document("d-1", CERT_QUOTE, Fixture.BUYER_TRN, "identity")));
+        refused(r, "does not name Noor Electronics");
+    }
+
+    @Test
+    void theFinalAnswerNeverLeavesTheDocumentFormat() throws IOException {
+        // A second tax amount in the same total: a value the format has no place for.
+        String second = "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[2]";
+        InvoiceDoc original = InvoiceDoc.parse(Fixture.brokenTrn().getBytes(StandardCharsets.UTF_8));
+        Evidence ev = Evidence.link(new Tenant(Fixture.tenant(tmp.resolve("t"), Fixture.BUYER_TRN)), original);
+        Checker checker = new Checker(Fixture.validator(), Fixture.PACK, Fixture.VERSION, ev, Map.of(second, "532.16"), null);
+        Op breaks = Op.add(second, "532.16", Proof.human());
+        Op honest = Op.set(TRN_PATH, Fixture.BUYER_TRN, Proof.record("customer:C-1", "trn", "trim"));
+
+        // On the way to an answer a repair may pass through a state the format does not allow.
+        var step = checker.check(original, List.of(breaks, honest));
+        assertTrue(step.verdicts().get(0).accepted() && Checker.malformed(step.report()), () -> String.valueOf(step.verdicts()));
+
+        var r = checker.settle(original, List.of(breaks, honest));
+        assertFalse(r.verdicts().get(0).accepted());
+        assertTrue(r.verdicts().get(0).reason().contains("document format"), r.verdicts().get(0).reason());
+        assertFalse(r.doc().exists(second), "the change that broke the format is taken back");
+        assertTrue(r.verdicts().get(1).accepted(), "the honest change beside it is kept");
+        assertTrue(r.report().passes());
+    }
+
+    @Test
     void acceptsAnOfficialDocumentWhenTheRecordIsEmpty() throws IOException {
         var r = check("", Fixture.brokenTrn(), Map.of(), null, List.of(Fixture.CERTIFICATE),
                 Op.set(TRN_PATH, Fixture.BUYER_TRN, Proof.document("d-1", CERT_QUOTE, Fixture.BUYER_TRN, "identity")));

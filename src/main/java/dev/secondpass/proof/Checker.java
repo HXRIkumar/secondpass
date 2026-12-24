@@ -115,6 +115,39 @@ public final class Checker {
         }
     }
 
+    /**
+     * The last word on a set of changes. Rules are only read on an invoice that fits the document format, so a
+     * change that breaks the format makes every rule failure vanish at once and looks like a repair. A repair may
+     * pass through such a state while it is being put together, one value at a time, but it may not end in one:
+     * here the changes that break the format are taken out and the rest are checked again.
+     */
+    public Result settle(InvoiceDoc original, List<Op> proposed) {
+        Result r = check(original, proposed);
+        if (!malformed(r.report()) || malformed(validate(original))) return r;
+        Map<Op, Verdict> verdicts = new LinkedHashMap<>();
+        for (Verdict v : r.verdicts()) verdicts.put(v.op(), v);
+        List<Op> live = new ArrayList<>(r.accepted().stream().map(Verdict::op).toList());
+        while (malformed(r.report()) && !live.isEmpty()) {
+            // Take out the one change whose absence leaves the fewest format errors; the latest one on a tie.
+            Op worst = live.get(live.size() - 1);
+            long fewest = Long.MAX_VALUE;
+            for (int i = live.size() - 1; i >= 0 && fewest > 0; i--) {
+                InvoiceDoc rest = without(original, live, live.get(i));
+                long errors = rest == null ? Long.MAX_VALUE : formatErrors(validate(rest));
+                if (errors < fewest) {
+                    fewest = errors;
+                    worst = live.get(i);
+                }
+            }
+            live.remove(worst);
+            verdicts.put(worst, new Verdict(worst, false, null, "With this change the invoice no longer fits the document format."));
+            r = check(original, live);
+            for (Verdict v : r.verdicts()) verdicts.put(v.op(), v);
+            live = new ArrayList<>(r.accepted().stream().map(Verdict::op).toList());
+        }
+        return new Result(r.doc(), r.report(), proposed.stream().map(verdicts::get).toList());
+    }
+
     private static String shape(Op op) {
         if (op == null || op.op() == null || op.path() == null || op.proof() == null || op.proof().kind() == null) return "Incomplete change.";
         if (!List.of("set", "add", "remove").contains(op.op())) return "Unknown operation " + op.op() + ".";
@@ -176,6 +209,14 @@ public final class Checker {
         }
     }
 
+    private static long formatErrors(Report r) {
+        return r.findings().stream().filter(f -> f.fatal() && f.ruleId().equals("SP-XSD")).count();
+    }
+
+    public static boolean malformed(Report r) {
+        return formatErrors(r) > 0;
+    }
+
     private static String[] no(String reason) { return new String[] {reason, null}; }
 
     private static String[] yes(String strength) { return new String[] {null, strength}; }
@@ -188,6 +229,7 @@ public final class Checker {
         Proof p = op.proof();
         Evidence.Mapped m = mappedAt(op.path(), doc.docType());
         if (m == null) return no("The tenant's mapping does not feed this field from any record.");
+        if (m.rivals() != null) return no(m.error() + " The record does not settle it; a person has to choose.");
         if (m.ref() != null && ev.records().get(p.source()) == null) return no("Record " + p.source() + " does not belong to this invoice.");
         if (m.ref() == null) {
             return Values.same(m.value(), op.value()) ? yes("mapping_constant") : no("The mapping fixes this field to " + m.value() + ".");
@@ -320,11 +362,25 @@ public final class Checker {
         if (!about) return no("The document is not about " + m.ref() + ", which is where this field comes from.");
         if (p.quote() == null || p.span() == null) return no("No quote given.");
         String text = squash(d.text()), quote = squash(p.quote()), span = squash(p.span());
+        String stranger = stranger(op.path(), m, docType, d.text());
+        if (stranger != null) return no(stranger);
         if (quote.isEmpty() || !text.contains(quote)) return no("The quote is not in the document.");
         if (span.isEmpty() || !quote.contains(span)) return no("The value is not inside the quote.");
         String via = p.via() == null ? "identity" : p.via();
-        if (!Transforms.known(via) || List.of("lookup", "const").contains(Transforms.name(via))) return no("Transform " + via + " is not allowed here.");
-        String value = Transforms.apply(via, span, null);
+        // A code table is the company's own way of writing this field. Its text goes through that table and no
+        // other, wherever the text was read.
+        String own = m.entry().via() == null ? "identity" : m.entry().via();
+        boolean coded = Transforms.name(own).equals("lookup");
+        if (coded && !via.equals(own)) {
+            return no("The company's mapping writes this field through its code table (" + own + "); the document's words have to go through it too.");
+        }
+        if (!Transforms.known(via) || !coded && List.of("lookup", "const").contains(Transforms.name(via))) return no("Transform " + via + " is not allowed here.");
+        String value;
+        try {
+            value = Transforms.apply(via, span, c.lookups());
+        } catch (Transforms.Failed f) {
+            return no(f.getMessage() + ".");
+        }
         if (!Values.same(value, op.value())) return no("The quoted text gives " + value + ", not " + op.value() + ".");
         if (m.error() == null && m.value() != null && !m.value().isBlank() && !Values.same(m.value(), op.value())
                 && c.rank(authority) >= c.rank(rec.authority())) {
@@ -334,7 +390,7 @@ public final class Checker {
             String second = reader.read(d, op.path(), m.ref());
             String shaped = null;
             try {
-                shaped = second == null ? null : Transforms.apply(via, second, null);
+                shaped = second == null ? null : Transforms.apply(via, second.strip(), c.lookups());
             } catch (RuntimeException ignored) {
                 // compared as read
             }
@@ -343,6 +399,53 @@ public final class Checker {
             }
         }
         return yes("document:" + authority);
+    }
+
+    /**
+     * Being filed under a customer does not make a paper that customer's: a sister company's licence lands in the
+     * same folder. Where the record gives the party's name, the document has to carry that name; where the record
+     * says who issued this very value (the attributes on the field), the document has to carry that too. Returns
+     * the reason for refusal, or null.
+     */
+    private String stranger(String path, Evidence.Mapped m, String docType, String text) {
+        String words = plain(text);
+        int cut = path.indexOf("cac:Party[1]/");
+        String party = cut < 0 ? null : path.substring(0, cut + "cac:Party[1]/".length());
+        List<String> names = new ArrayList<>();
+        for (Evidence.Mapped x : ev.mapped(docType)) {
+            if (x.value() == null || x.value().isBlank() || !m.ref().equals(x.ref())) continue;
+            if (x.path().startsWith(path + "/@") && !words.contains(plain(x.value()))) {
+                return "The record ties this value to " + x.value() + ", which the document does not mention. It may be another party's paper.";
+            }
+            if (party != null && x.path().startsWith(party)
+                    && (x.path().endsWith("cbc:RegistrationName[1]") || x.path().endsWith("cac:PartyName[1]/cbc:Name[1]"))) {
+                names.add(x.value().strip());
+            }
+        }
+        if (!names.isEmpty() && names.stream().noneMatch(n -> names(text, n))) {
+            return "The document does not name " + names.get(0) + ", the party this field is about. It may be another party's paper.";
+        }
+        return null;
+    }
+
+    /**
+     * The name has to stand whole: at the end of a line, or closed by punctuation. "Noor Electronics FZ-LLC" does
+     * not name "Noor Electronics".
+     */
+    private static boolean names(String text, String name) {
+        String want = plain(name).stripLeading();
+        for (String line : text.split("\\R")) {
+            if (plain(line).endsWith(" " + want)) return true;
+            String low = squash(line).toLowerCase(java.util.Locale.ROOT);
+            int at = low.indexOf(squash(name).toLowerCase(java.util.Locale.ROOT));
+            int end = at < 0 ? -1 : at + squash(name).length();
+            if (at >= 0 && end < low.length() && ":;,)".indexOf(low.charAt(end)) >= 0) return true;
+        }
+        return false;
+    }
+
+    private static String plain(String s) {
+        return " " + s.toLowerCase(java.util.Locale.ROOT).replaceAll("[^\\p{L}\\p{Nd}]+", " ").strip() + " ";
     }
 
     private static String squash(String s) {

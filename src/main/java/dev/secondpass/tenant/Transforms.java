@@ -23,7 +23,7 @@ public final class Transforms {
     public static boolean known(String via) {
         if (via == null) return false;
         return switch (name(via)) {
-            case "identity", "trim", "upper", "nospace" -> arg(via) == null;
+            case "identity", "trim", "upper", "nospace", "alnum" -> arg(via) == null;
             case "date", "decimal", "lookup", "const" -> arg(via) != null;
             default -> false;
         };
@@ -50,6 +50,7 @@ public final class Transforms {
             case "trim": return raw.strip();
             case "upper": return raw.toUpperCase(Locale.ROOT);
             case "nospace": return raw.replaceAll("[\\s\\u00A0-]", "");
+            case "alnum": return raw.replaceAll("[^\\p{L}\\p{Nd}]", "");
             case "date":
                 try {
                     DateTimeFormatter f = DateTimeFormatter.ofPattern(arg.replace("yyyy", "uuuu"), Locale.ENGLISH)

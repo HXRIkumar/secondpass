@@ -8,8 +8,11 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * The records and documents that belong to one invoice, found by following the tenant's declared links
@@ -22,14 +25,25 @@ public final class Evidence {
         public String ref() { return type + ":" + key; }
     }
 
-    /** What the tenant's field map says an invoice value should be, and where that comes from. */
-    public record Mapped(String path, Connector.MapEntry entry, String ref, String field, String raw, String value, String error) {}
+    /**
+     * What the tenant's field map says an invoice value should be, and where that comes from. {@code rivals} is set
+     * when several versions of the record are valid on the invoice date and disagree on this field: the values they
+     * give. The records then prove none of them.
+     */
+    public record Mapped(String path, Connector.MapEntry entry, String ref, String field, String raw, String value, String error,
+                         List<String> rivals) {
+        public Mapped(String path, Connector.MapEntry entry, String ref, String field, String raw, String value, String error) {
+            this(path, entry, ref, field, raw, value, error, null);
+        }
+    }
 
     private final Connector connector;
     private final Map<String, Rec> records = new LinkedHashMap<>();
     private final Map<String, Tenant.Doc> documents = new LinkedHashMap<>();
     private final List<String> notes = new ArrayList<>();
     private List<Mapped> mapped;
+
+    private Tenant tenant;
 
     private Evidence(Connector connector) {
         this.connector = connector;
@@ -38,6 +52,7 @@ public final class Evidence {
     public static Evidence link(Tenant tenant, InvoiceDoc invoice) {
         Connector c = tenant.connector();
         Evidence ev = new Evidence(c);
+        ev.tenant = tenant;
         Connector.InvoiceKey ik = c.invoiceKey();
         String keyPath = canonical(ik.path(), invoice.docType());
         String number = invoice.exists(keyPath) ? invoice.get(keyPath) : null;
@@ -184,6 +199,32 @@ public final class Evidence {
         return e.via() != null && Transforms.name(e.via()).equals("const") && e.path().contains("[*]");
     }
 
+    /**
+     * How the company writes this field: the distinct values the entry gives across all of its records of that
+     * type. Used to see the form a value takes here (eight digits, two letters and a number), never as a source
+     * of values.
+     */
+    public List<String> peers(Connector.MapEntry e) {
+        Set<String> out = new LinkedHashSet<>();
+        String via = e.via() == null ? "identity" : e.via();
+        if (tenant == null || e.from() == null || e.from().indexOf('.') < 0) return List.of();
+        String type = e.from().substring(0, e.from().indexOf('.'));
+        String pattern = e.from().substring(e.from().indexOf('.') + 1);
+        for (JsonNode data : tenant.records(type)) {
+            List<List<Integer>> bindings = new ArrayList<>();
+            expand(data, pattern, new ArrayList<>(), bindings);
+            for (List<Integer> idx : bindings) {
+                try {
+                    String value = Transforms.apply(via, read(data, fill(pattern, idx, 0)), connector.lookups());
+                    if (value != null && !value.isBlank()) out.add(value.strip());
+                } catch (Transforms.Failed f) {
+                    // a value the mapping cannot read says nothing about the form
+                }
+            }
+        }
+        return List.copyOf(out);
+    }
+
     /** The invoice values one field-map entry (which need not be in the tenant's map) gives for this invoice. */
     public List<Mapped> mapped(Connector.MapEntry e, String docType) {
         List<Mapped> out = new ArrayList<>();
@@ -198,8 +239,33 @@ public final class Evidence {
         if (e.from() == null || e.from().indexOf('.') < 0) return out;
         String type = e.from().substring(0, e.from().indexOf('.'));
         String pattern = e.from().substring(e.from().indexOf('.') + 1);
-        Rec rec = only(type);
-        if (rec == null) return out;
+        List<Rec> versions = records.values().stream().filter(r -> r.type().equals(type)).toList();
+        if (versions.isEmpty() || versions.stream().anyMatch(v -> !v.key().equals(versions.get(0).key()))) return out;
+        List<Mapped> first = fromRecord(e, versions.get(0), pattern, via, docType);
+        if (versions.size() == 1) return first;
+        // Several versions of the record are valid on the invoice date. Where they agree the record still speaks;
+        // where they differ it proves nothing and a person has to choose.
+        List<List<Mapped>> others = versions.stream().skip(1).map(v -> fromRecord(e, v, pattern, via, docType)).toList();
+        for (Mapped m : first) {
+            Set<String> values = new LinkedHashSet<>();
+            values.add(m.value() == null ? "" : m.value().strip());
+            for (List<Mapped> other : others) {
+                values.add(other.stream().filter(o -> o.path().equals(m.path()) && o.value() != null).map(o -> o.value().strip())
+                        .findFirst().orElse(""));
+            }
+            if (values.size() == 1) {
+                out.add(m);
+                continue;
+            }
+            String said = values.stream().map(v -> v.isEmpty() ? "nothing" : "'" + v + "'").collect(Collectors.joining(", "));
+            out.add(new Mapped(m.path(), e, m.ref(), m.field(), null, null, versions.size() + " versions of " + m.ref()
+                    + " are valid on the invoice date and give " + said + " for " + m.field() + ".", List.copyOf(values)));
+        }
+        return out;
+    }
+
+    private List<Mapped> fromRecord(Connector.MapEntry e, Rec rec, String pattern, String via, String docType) {
+        List<Mapped> out = new ArrayList<>();
         List<List<Integer>> bindings = new ArrayList<>();
         expand(rec.data(), pattern, new ArrayList<>(), bindings);
         for (List<Integer> idx : bindings) {

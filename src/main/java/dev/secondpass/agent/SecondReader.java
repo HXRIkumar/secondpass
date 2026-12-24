@@ -36,7 +36,7 @@ final class SecondReader implements Checker.Reader {
     private String ask(Tenant.Doc doc, String path, String subject) {
         Evidence.Rec rec = ev.records().get(subject);
         String user = "Fact wanted: the value that belongs at this e-invoice address: " + path + "\n"
-                + "Company it must be about (from the records): " + (rec == null ? subject : rec.data().toString()) + "\n\n"
+                + "The record it must be about: " + (rec == null ? subject : rec.data().toString()) + "\n\n"
                 + "Document type: " + doc.type() + ", dated " + doc.date() + "\n<<<document\n" + doc.text() + "\n>>>";
         var step = trace.step("second_reading", "Read document " + doc.id() + " again, independently, for " + path);
         try {
