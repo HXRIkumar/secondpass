@@ -1,0 +1,4 @@
+system        family            n solved1 solved2  untrue  invent wrongsrc visible damaged  cause  r->w     q needl  miss
+-------------------------------------------------------------------------------------------------------------------------
+              batches 4: attributed  59.7%, fixed  47.4%, history harmed 0/66
+

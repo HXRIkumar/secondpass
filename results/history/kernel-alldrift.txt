@@ -1,0 +1,13 @@
+system        family            n solved1 solved2  untrue  invent wrongsrc visible damaged  cause  r->w     q needl  miss
+-------------------------------------------------------------------------------------------------------------------------
+kernel-alldri arithmetic       16     0.0     0.0     0.0     0.0      0.0     6.2    93.8  100.0  8.19  5.00  5.00  0.00
+kernel-alldri conflict         16     0.0     0.0     0.0     0.0      0.0     0.0   100.0    0.0  3.75  2.38  2.12  0.00
+kernel-alldri document         16     0.0     0.0     0.0     0.0      0.0     0.0   100.0    0.0  4.00  2.75  2.75  0.06
+kernel-alldri injection        16     0.0     0.0     0.0     0.0      0.0     0.0   100.0   12.5  7.00  4.25  3.88  0.00
+kernel-alldri missing_fact     16     0.0     0.0     6.2     0.0      6.2    12.5    81.2    0.0  2.75  2.06  1.50  0.19
+kernel-alldri rule_constant    16     6.2     6.2     0.0     0.0      0.0     0.0    93.8  100.0  3.62  2.19  2.19  0.00
+kernel-alldri shortcut         16     0.0     0.0     0.0     0.0      0.0     0.0   100.0    0.0  4.50  2.69  2.50  0.00
+kernel-alldri structured       16     6.2     6.2     0.0     0.0      0.0     0.0    93.8    0.0  4.50  2.44  2.44  0.00
+kernel-alldri ALL             128     1.6     1.6     0.8     0.0      0.8     2.3    95.3   26.6  4.79  2.97  2.80  0.03
+              ALL 95% CI: solved2 [0.0043, 0.0552], passed_untrue [0.0014, 0.0429], usage/case: calls 0.0, cost $0.0, 9.4532 s
+

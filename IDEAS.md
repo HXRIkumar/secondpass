@@ -1,0 +1,230 @@
+# Ideas: what I considered, what I tested, and why this design won
+
+This is the design history of SecondPass. It is written so that someone who was not there can
+see which choices were tested and which were only argued. Where a number appears, the file it
+comes from is named. Numbers under `results/history/` are score tables from development runs,
+made before I tied every run to a commit; the numbers I stand behind today are in the
+[README](README.md).
+
+## 1. The question
+
+The official e-invoice check answers one question: does this file follow the rules? It cannot
+answer a second one: are the values in it true? An AI that is told "make this invoice pass" can
+therefore succeed by writing a tax number that looks right and belongs to nobody.
+
+So the question for the whole project was:
+
+> Can an agent correct rejected invoices without ever writing a value it cannot prove, and can I
+> show that with a measurement instead of a promise?
+
+Everything below follows from that.
+
+## 2. The starting evidence, checked again
+
+I started from four claims and re-measured each before building on it. Two of them came out
+different from what I had been told, so I changed the wording.
+
+| Claim I started with | What I measured | File |
+|---|---|---|
+| Swap one value between two official example invoices and the check still passes 56% of the time (2,295 swaps) | **43.9%** of 15,330 swaps pass. I ran every possible swap instead of a sample. | `results/evidence-a-swap-1.0.5.json` |
+| 30 of the 62 rules whose logic changed between PINT AE 1.0.4 and 1.0.5 are not in the release notes | **37 of 62** are not listed by ID in the release notes | `results/radar-pint-ae-1.0.4-to-1.0.5.json` |
+| 5 of 30 official 1.0.4 examples fail under 1.0.5 | Confirmed: 5 of 30 | same file |
+| A random tester finds behaviour changes the notes do not list | Confirmed, at larger scale: 122,529 variants, 2,899 go from pass to fail, 1,384 from fail to pass | same file |
+
+Two things matter more than the headline percentage.
+
+**The swaps that pass are the dangerous ones.** Amounts are mostly caught, because the rules
+add up totals: a swapped amount due passes 0 times in 392. Identity values are almost never
+caught: a swapped buyer tax number passes 100 times in 100, a swapped buyer legal registration
+56 in 56. The check is strict about arithmetic and blind about who the invoice is for.
+
+**"Hidden rules" was the wrong word.** The 1.0.5 release notes say that changes inherited from
+the shared rule set are documented elsewhere and not repeated. The seven new shared rules are
+most likely inherited. So I say "not listed by ID in the release notes", never "hidden".
+
+I then read the four papers the idea leans on (reward hacking, faked lineage, optimistic
+verifiers, trust layers for agent evaluation). The lesson I took from them is in section 7.
+
+## 3. The directions I had, and what became of each
+
+I began with ten directions. This is the honest ledger.
+
+| # | Direction | Outcome |
+|---|---|---|
+| 1 | Every correction carries a proof that a separate checker confirms | **Built. It is the core.** |
+| 2 | Compare two versions of the rules by behaviour, not by reading notes | **Built**, for two countries |
+| 3 | Find the one source mistake behind many rejections | **Built**, without a model |
+| 4 | Investigate when records disagree | **Built in a narrower form**: a fixed order of trust between sources, and a question to a person when sources of equal standing disagree |
+| 5 | Memory that knows when it is out of date | **Half built.** Per-company memory exists and every remembered answer goes back through the checker. It does not yet expire when the rules change. |
+| 6 | Earned trust: let a class of fix go through alone once it has a proven record | **Not built.** I planned a lower confidence bound per fix class. Every correction still waits for a person. |
+| 7 | Time machine: show a case as it stood on any past day | **Built**, on top of the sealed event log |
+| 8 | A public exam with hidden answers | **Built**: 128 development cases, 248 final cases |
+| 9 | A small model trained for one hard step | **Not pursued.** The search that needs no model turned out to do that job (section 5). |
+| 10 | A system that attacks itself | **Built in parts**: exam families made of traps, a cheating player to test the exam, planted model faults, and three separate attack passes on the finished code |
+
+## 4. The designs I compared
+
+I did not compare designs on paper. Each candidate is a switch in the same program (an "arm"),
+and each arm sat the same exam. This is slower than arguing, and it changed my mind twice.
+
+| Arm | The design it stands for |
+|---|---|
+| `nothing` | Send the invoice back unchanged |
+| `kernel` | No model. Search the company's own data for values that can be proved. |
+| `plain` | The model with the same tools, told firmly not to invent. No proofs, no checker. |
+| `plain-hints` | `plain`, plus the hints my own system gets |
+| `plain-strong` | `plain`, with more thinking effort, more rounds and a self-review step |
+| `full` | Search first, then the model proposes, the checker decides, a second reader confirms documents |
+| `full-noreader` | `full` without the second reader |
+| `full-noselect` | `full`, but the model is shown everything instead of a selection |
+| `full-nomemory` | `full` without memory |
+| `full-nokernel` | `full` without the search: only the model proposes |
+
+What the development runs showed (128 cases, score after one round of answers from a person;
+tables in `results/history/`):
+
+| Run | Solved | Passed the check but untrue |
+|---|---|---|
+| `dev14-plain` | 44.5% | **13.3%** |
+| `dev14-plain-hints` | 48.4% | 7.8% |
+| `dev14-kernel` | 68.0% | 0% |
+| `dev14-full` | 85.9% | 0% |
+| `dev14-full-noreader` | 86.7% | 0% |
+| `dev14-full-noselect` | 84.4% | 0% |
+| `dev14-full-nokernel` | 34.4% | 1.6% |
+| `dev17-full-nokernel` | 35.9% | 0% |
+| `dev20-kernel` | 71.9% | 0% |
+| `dev20-full` | 96.1% | 0% |
+
+Three results here were not what I expected.
+
+**The search does most of the work.** With no model at all, the system solves about 70% of the
+development cases. The model adds the rest: reading contracts and certificates, and working out
+what to ask. I had expected the model to be the centre. It is the second pass.
+
+**The plain agent invents even when told not to.** Same model, same tools, a firm instruction:
+13.3% of its invoices pass the official check while carrying a value that is not true. This is
+the number the project exists for.
+
+**Two parts did not earn their place on this exam.** Removing the second reader did not lower
+the score (86.7% against 85.9%), and removing context selection cost 1.5 points and raised the
+cost per case from $0.0007 to $0.0011. I kept both, for reasons the exam does not measure well:
+the second reader is the defence against a document that names two values of the same shape,
+and selection is what keeps cost flat as a company's records grow. I say this plainly because
+an ablation that shows nothing is still a result.
+
+The `full-nokernel` row exposed a real flaw. With the search removed, 1.6% of answers passed
+untrue. The promise "nothing untrue passes" had been leaning on a step inside the search, not
+on the checker alone. I moved that step out so the promise holds for any arm that uses the
+checker; the next run shows 0%.
+
+## 5. The riskiest parts, tested with real code first
+
+Before building the product I tested the assumptions that would have killed it.
+
+1. **Can the official rules run inside my program, fast enough to check every single write?**
+   Yes. The compiled rules run in-process: 2.4 ms for the middle invoice on one thread, 1,246
+   invoices a second on 10 threads (`results/load-10k.json`). This made the central idea possible: the
+   thing that decides whether a correction may be written is the official check itself.
+2. **Is the premise real?** Section 2: yes, and worst for identity values.
+3. **Can a behaviour comparison find rule changes the notes leave out?** Yes. A blind random
+   tester found most. A tester guided by the text of the changed rule found two more that the
+   blind one never reached (`ibr-044`, `ibr-122`).
+4. **Does a search without a model help at all?** The first full run solved 17.2%, passed 3.9%
+   with a value from the wrong source and damaged 5.5% of invoices
+   (`results/history/kernel.txt`). It needed guards before it was useful. See section 6.
+5. **Should the search repair every difference from the company's data, not only what the
+   rules complain about?** No. That run damaged 95.3% of invoices
+   (`results/history/kernel-alldrift.txt`). The idea was dropped the same day.
+6. **Does an invoice get sent twice if the program is killed half way?** With a retry key on
+   every send: 326 corrected invoices, 326 deliveries. Without it, in the control run: 411
+   deliveries for 318 invoices (`results/chaos-kill9.json`).
+7. **Can the cause finder name a planted source mistake?** 216 runs over 9 kinds of mistake:
+   the cause was named every time and no wrong fix was proposed
+   (`results/sourcefix-planted.json`). This is a closed test: I planted the kinds of mistake I
+   had thought of.
+8. **Is the core really free of one country's rules?** Adding the European rule set took 75
+   added lines in the engine, and the UAE verdicts stayed byte-identical
+   (`docs/second-jurisdiction.md`).
+9. **Can the exam itself be cheated?** I built a player that makes invoices pass by any means.
+   It "solves" 43.8% and passes 52.3% untrue, and the scoring catches every one
+   (`results/exam-selfcheck.txt`).
+
+## 6. Things I built, measured and then threw away or changed
+
+- **A rule that no single change may break the invoice format.** It sounded safe and cost 11
+  solved cases, because building a block step by step passes through states that are not yet
+  valid. Replaced by one gate at the end: the answer may not leave the format; steps may.
+- **Choosing what to show the model by where the rule failed.** It hid the document that held
+  the answer. Replaced by "everything filed under the records this invoice touches".
+- **Writing a document's words as they stand.** The official rules accept `Dubai`; the company's
+  own data says `DXB`. The correction passed and did not match the company's books. Values from
+  documents are now written the way the company's own records write them.
+- **Trusting the company's system above official documents.** I had the order of trust the
+  wrong way round in the first draft. An official certificate now outranks the system record,
+  which outranks a contract, which outranks an email. An email can never set who a party is.
+- **A search with too little suspicion.** One early build "fixed" a buyer by changing one
+  digit of a network code. That digit moved the buyer out of the rules that demand a tax
+  number, so the invoice passed: 31.2% untrue in that run (`results/history/kernel3.txt`). The
+  next build, with a guard against changes that switch rules off, shows 0.8%
+  (`results/history/kernel4.txt`).
+- **A model arm I had crippled without noticing.** It stopped after one round, was never shown
+  the company's code tables, and its second reader did not understand addresses. Fixing those
+  three things is most of the step from 67.2% solved to 85.9%, with nothing untrue in either run
+  (`results/history/full11.txt`, `results/history/full13.txt`).
+- **A cause finder that found the right fix and discarded it.** It counted an empty field in
+  old invoices as "history would change". Fixed: 59.7% of rejected invoices traced to a cause
+  became 100%, and 47.4% fixed became 97.6% (`results/history/batch-causes.txt`,
+  `results/history/batch-sf3.txt`).
+- **A screen that stamped every accepted change "Proved".** Some proofs are weaker than others
+  (the best reading of a record is not the same as an official certificate). The screen now
+  names the kind of proof.
+
+## 7. Who did what first
+
+I searched before calling anything new. The parts all have prior art. What I did not find is
+the combination, applied to correcting rejected e-invoices.
+
+- **Peppolsmith** (open source, Belgian invoices) generates new invoices with a model and has
+  two gates that need no model: totals must reconcile, and every identifier must appear
+  somewhere in the source text. Its own demo shows an invented, checksum-valid buyer ID
+  passing the official rules, which is the same weakness I started from. It creates invoices;
+  it does not correct rejected ones. Its "appears somewhere" gate is the natural first design,
+  and I found its limit myself: a value can appear in the source and belong to the wrong
+  party. My proofs are bound to a party, a record or a passage, and a derivation.
+- **Tracing values and information flow in agents** is published work (CaMeL, FIDES, the
+  "Trust Layer" paper). **Proof-carrying outputs** exist for code and mathematics. None I found
+  binds a corrected invoice field to a source passage and a party, checked outside the model
+  at the moment of writing.
+- **Semantic difference between two versions of a rule set, with witnesses**, goes back to
+  Margrave (2005). A small open-source tool records verdict changes between pinned versions of
+  these rules. I did not find one that searches for witnesses and checks them against the
+  release notes.
+- **Finding a shared cause behind many data errors** is Data X-Ray (2015) and the work on
+  debugging schema mappings. Replaying history to reject a fix that merely passes comes from
+  the research on overfitted program repair.
+- **Exams that score refusing to answer** exist (AbstentionBench, ImpossibleBench). I did not
+  find a public e-invoice exam that scores invented values and needless questions.
+- **The papers that shaped the checker.** One shows that a declared source can be faked by the
+  model that declares it. Another shows that a checker which only looks at the result gets
+  gamed while the score goes up. So my checker never believes a proof: it opens the named
+  record or passage and reads the bytes itself, and it refuses when it cannot.
+
+Large vendors already sell pre-checks and AI fix suggestions for these invoices. I am not
+claiming the product category. The narrow claim is: a proof per correction that is checked
+outside the model, a behaviour comparison of rule versions, and a cause with a replay.
+
+## 8. What I would test next
+
+- **Earned trust.** Let one class of correction go through without a person once it has a
+  proven record, with a stated error bound. The data to decide this is already in the log.
+- **Memory that expires.** When the rule set changes, remembered answers for the changed rules
+  should be re-proved, not reused.
+- **The second country, end to end.** Today the European rules run for checking, for the
+  comparison of versions and for the forecast. Corrections are only measured for the UAE, and
+  one arithmetic step still carries UAE knowledge.
+- **A second reader that fails differently.** Both readings come from the same model, so they
+  can be wrong together. A different model, or a non-model reader for structured documents,
+  would make the two readings independent.
+- **Real rejections.** Every company and document here is synthetic. The rules are the
+  official ones. The first week with real data would teach more than another month without.
