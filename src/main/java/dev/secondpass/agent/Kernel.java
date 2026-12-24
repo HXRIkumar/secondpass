@@ -119,7 +119,7 @@ public final class Kernel {
     /** Where the invoice differs from what the tenant's own data says. */
     private List<Op> drift(Search s, String docType) {
         List<Op> out = new ArrayList<>();
-        Set<String> blamed = implicated(s.r.report(), docType);
+        Set<String> blamed = implicated(s.r.doc(), s.r.report(), docType);
         InvoiceDoc doc = s.r.doc();
         for (Evidence.Mapped m : ev.mapped(docType)) {
             if (m.error() != null || taken(s.ops, m.path())) continue;
@@ -161,7 +161,7 @@ public final class Kernel {
     /** The mapped value is in the invoice and is rejected: is there exactly one other reading of the same record? */
     private List<Op> offMap(Search s, String docType, Map<String, String> mapping) {
         List<Op> out = new ArrayList<>();
-        for (Evidence.Mapped m : relevant(s.r.report(), docType)) {
+        for (Evidence.Mapped m : relevant(s.r.doc(), s.r.report(), docType)) {
             if (m.ref() == null || taken(s.ops, m.path())) continue;
             OffMap.Found found = checker.offMap(s.r.doc(), m.path());
             if (found.value() == null) continue;
@@ -363,8 +363,28 @@ public final class Kernel {
         return scope;
     }
 
+    private static final Pattern UPWARD = Pattern.compile("((?:\\.\\./)+)((?:c[ab]c:\\w+/)*c[ab]c:\\w+)");
+
+    /**
+     * A rule reported at one place can point at a field somewhere else by walking up and across ("the buyer's tax
+     * number", seen from an invoice line). Following that walk gives the field the rule is really about.
+     */
+    static boolean pointed(String path, String address, String test) {
+        if (test == null) return false;
+        Matcher m = UPWARD.matcher(test);
+        while (m.find()) {
+            String at = InvoiceDoc.elementOf(address);
+            int ups = m.group(1).length() / 3;
+            for (int i = 0; i < ups && at.lastIndexOf('/') > 0; i++) at = at.substring(0, at.lastIndexOf('/'));
+            String target = InvoiceDoc.generic(at + "/" + m.group(2)), generic = InvoiceDoc.generic(path);
+            if (generic.equals(target) || generic.startsWith(target + "/")) return true;
+        }
+        return false;
+    }
+
     static boolean concerns(String path, String address, String test) {
         if (path.equals(address) || InvoiceDoc.elementOf(path).equals(address)) return true;
+        if (pointed(path, address, test)) return true;
         String scope = scope(address, test);
         if (!path.startsWith(scope + "/")) return false;
         String last = path.substring(path.lastIndexOf('/') + 1).replaceAll("\\[\\d+]", "");
@@ -374,24 +394,70 @@ public final class Kernel {
         return names.contains(last) || names.contains(lastElement) && !path.contains("/@");
     }
 
+    /**
+     * A rule that names a block the invoice does not have at all (a credit note with no reference to the invoice
+     * it corrects) is about every field of that block, whatever the fields are called.
+     */
+    static boolean wants(InvoiceDoc doc, String path, String address, String test) {
+        String scope = scope(address, test);
+        if (!path.startsWith(scope + "/cac:")) return false;
+        Set<String> names = names(test), leaves = doc.leaves().keySet();
+        for (int end = path.indexOf('/', scope.length() + 1); end > 0; end = path.indexOf('/', end + 1)) {
+            String block = path.substring(0, end);
+            String step = InvoiceDoc.generic(block.substring(block.lastIndexOf('/') + 1));
+            if (!step.startsWith("cac:") || !names.contains(step)) return false;
+            if (leaves.stream().noneMatch(l -> l.startsWith(block + "/"))) return true;
+        }
+        return false;
+    }
+
     /** Mapped fields that a failure in this report is about. */
-    private List<Evidence.Mapped> relevant(Report report, String docType) {
+    private List<Evidence.Mapped> relevant(InvoiceDoc doc, Report report, String docType) {
         List<Evidence.Mapped> out = new ArrayList<>();
         for (Finding f : report.findings()) {
             if (!f.fatal()) continue;
             String address = Locations.address(f.location());
             if (address == null) continue;
             for (Evidence.Mapped m : ev.mapped(docType)) {
-                if (concerns(m.path(), address, f.test()) && !out.contains(m)) out.add(m);
+                if ((concerns(m.path(), address, f.test()) || wants(doc, m.path(), address, f.test())) && !out.contains(m)) out.add(m);
             }
         }
         return out;
     }
 
-    private Set<String> implicated(Report report, String docType) {
+    private Set<String> implicated(InvoiceDoc doc, Report report, String docType) {
         Set<String> out = new LinkedHashSet<>();
-        for (Evidence.Mapped m : relevant(report, docType)) out.add(m.path());
+        for (Evidence.Mapped m : relevant(doc, report, docType)) out.add(m.path());
         return out;
+    }
+
+    /**
+     * Fields of a block that a change started and did not finish. When a correction adds a block the invoice did
+     * not have, every field the company's mapping puts in that block belongs to the correction: half a reference
+     * passes the official check and is still not the truth.
+     */
+    public static List<String> unfinished(Evidence ev, InvoiceDoc original, InvoiceDoc doc, List<Op> ops) {
+        List<String> out = new ArrayList<>();
+        for (Op op : ops) {
+            String block = block(original, op);
+            if (block == null) continue;
+            for (Evidence.Mapped m : ev.mapped(doc.docType())) {
+                if (m.path().startsWith(block + "/") && !m.path().contains("/@") && !doc.exists(m.path()) && !out.contains(m.path())) out.add(m.path());
+            }
+        }
+        return out;
+    }
+
+    /** The block an added value starts: the outermost element above it that the original invoice had nothing under. Null when there is none. */
+    public static String block(InvoiceDoc original, Op op) {
+        if (!op.op().equals("add")) return null;
+        Set<String> had = original.leaves().keySet();
+        String element = InvoiceDoc.elementOf(op.path());
+        for (int i = element.indexOf('/', 1); i > 0; i = element.indexOf('/', i + 1)) {
+            String prefix = element.substring(0, i);
+            if (prefix.lastIndexOf('/') > 0 && had.stream().noneMatch(l -> l.startsWith(prefix + "/"))) return prefix;
+        }
+        return null;
     }
 
     /** Places where a rule's fixed value could go: existing values the test names, and named children that are absent. */
@@ -422,7 +488,7 @@ public final class Kernel {
             StringBuilder note = new StringBuilder();
             if (address != null) {
                 for (Evidence.Mapped m : ev.mapped(docType)) {
-                    if (!concerns(m.path(), address, f.test())) continue;
+                    if (!concerns(m.path(), address, f.test()) && !wants(r.doc(), m.path(), address, f.test())) continue;
                     fields.add(m.path());
                     if (m.ref() == null) continue;
                     if (m.error() != null) note.append(m.path()).append(": ").append(m.ref()).append('.').append(m.field())
@@ -438,11 +504,11 @@ public final class Kernel {
                 }
             }
             if (address != null) {
-                // The first field is the one a person is asked about: prefer the reported place itself over the
-                // wider part of the invoice the test reaches into, and a value that is missing over one that is there.
+                // The first field is the one a person is asked about: a field the test walks to comes first, then the
+                // reported place itself over the wider part of the invoice, and a value that is missing over one that is there.
                 String here = InvoiceDoc.elementOf(address);
-                fields.sort(Comparator.comparingInt((String p) -> (p.startsWith(here + "/") || p.equals(address) ? 0 : 2)
-                        + (r.doc().get(p) == null ? 0 : 1)));
+                fields.sort(Comparator.comparingInt((String p) -> (pointed(p, address, f.test()) ? -2
+                        : p.startsWith(here + "/") || p.equals(address) ? 0 : 2) + (r.doc().get(p) == null ? 0 : 1)));
             }
             out.add(new Open(f.ruleId(), address, f.text(), fields, note.toString().strip()));
         }

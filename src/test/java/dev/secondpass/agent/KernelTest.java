@@ -105,4 +105,43 @@ class KernelTest {
         assertEquals("14 Creek Road", k.checked().doc().get(address + "/cbc:StreetName[1]"), "the rules never look at the street, the record still decides it");
         assertEquals("Dubai", k.checked().doc().get(address + "/cbc:CityName[1]"));
     }
+
+    @Test
+    void aBlockACorrectionStartedIsNotDoneUntilEveryMappedFieldOfItIsThere() throws IOException {
+        String address = BUYER + "/cac:PostalAddress[1]";
+        InvoiceDoc original = InvoiceDoc.parse(Fixture.invoice().getBytes(StandardCharsets.UTF_8));
+        original.remove(address);
+        Path t = Fixture.tenant(tmp.resolve("t"), Fixture.BUYER_TRN);
+        String party = "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:";
+        Files.writeString(t.resolve("connector.json"), Files.readString(t.resolve("connector.json")).replace("\"field_map\":[", """
+                "field_map":[
+                  {"path":"%1$sCountrySubentity","from":"customer.emirate","via":"trim"},
+                  {"path":"%1$sStreetName","from":"customer.street","via":"trim"},""".formatted(party)));
+        Evidence ev = Evidence.link(new Tenant(t), original);
+
+        InvoiceDoc fixed = original.copy();
+        Op emirate = Op.add(address + "/cbc:CountrySubentity[1]", "DXB", Proof.human());
+        fixed.add(emirate.path(), "DXB", (parent, step, existing) -> null);
+        assertEquals(List.of(address + "/cbc:StreetName[1]"), Kernel.unfinished(ev, original, fixed, List.of(emirate)));
+
+        fixed.add(address + "/cbc:StreetName[1]", "14 Creek Road", (parent, step, existing) -> null);
+        assertEquals(List.of(), Kernel.unfinished(ev, original, fixed, List.of(emirate)));
+
+        InvoiceDoc had = InvoiceDoc.parse(Fixture.invoice().getBytes(StandardCharsets.UTF_8));
+        had.remove(address + "/cbc:StreetName[1]");
+        Op one = Op.add(address + "/cbc:CountrySubentity[1]", "DXB", Proof.human());
+        assertEquals(List.of(), Kernel.unfinished(Evidence.link(new Tenant(t), had), had, had, List.of(one)),
+                "a field added to a block the invoice already had starts nothing");
+    }
+
+    @Test
+    void aRuleReportedAtALineCanBeAboutTheBuyer() {
+        String line = "/Invoice/cac:InvoiceLine[3]/cac:Item[1]/cac:ClassifiedTaxCategory[1]";
+        String test = "exists(../../../cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID)";
+        assertTrue(Kernel.pointed(BUYER + "/cac:PartyTaxScheme[1]/cbc:CompanyID[1]", line, test));
+        assertTrue(Kernel.concerns(BUYER + "/cac:PartyTaxScheme[1]/cbc:CompanyID[1]", line, test));
+        assertFalse(Kernel.pointed("/Invoice/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]", line, test),
+                "the seller's number has the same name and is not what the rule walks to");
+        assertFalse(Kernel.pointed(BUYER + "/cac:PartyLegalEntity[1]/cbc:CompanyID[1]", line, test));
+    }
 }
