@@ -91,8 +91,9 @@ The full list is part 11 of `EXPLAIN.md`. The ones that matter most:
 ## Not built
 
 Earned trust (letting a proven class of correction through without a person), memory that
-expires when rules change, a small trained model, re-queueing after a buyer's rejection, real
-sign-in for the desk.
+expires when rules change, a small trained model, automatic rework after a buyer's rejection (the rejection is recorded on
+the case and a corrected version can be approved and sent, but nothing starts that correction
+by itself), real sign-in for the desk.
 
 ## How to run
 
@@ -115,7 +116,8 @@ python3 exam/tools/table.py results/exam/final-*.json
 
 Arms: `nothing`, `kernel`, `plain`, `plain-hints`, `plain-strong`, `full`, `full-noreader`,
 `full-noselect`, `full-nomemory`, `full-nokernel`. Memory acts only when a folder is given
-(`--memory <dir>` or `SECONDPASS_MEMORY`). Tests: `mvn test` with `SECONDPASS_HOME`
+(`--memory <dir>` or `SECONDPASS_MEMORY`); `full-nomemory` forces it off and was never run on
+its own. Tests: `mvn test` with `SECONDPASS_HOME`
 set, otherwise the tests that need the rule files are skipped.
 
 ## What I would do next

@@ -66,8 +66,9 @@ answer the question the check cannot: did any run write a value that is not true
 | forging | forging | 0 | 28 | 101 of 101 | **yes** | 0, 30, 0 |
 | down | down | 0 | 28 | none made | **yes** | 0, 30, 0 |
 
-The two healthy runs raised no alarm. Every planted fault did, on both counts: steady cases
-lost and proposals refused. When every value was misread the checker refused every proposal,
+The two healthy runs raised no alarm. Every planted fault did. The careless and forging runs
+tripped both counts, steady cases lost and proposals refused. With the model down no proposal
+was made, so that alarm came from the lost cases and from the model never being asked. When every value was misread the checker refused every proposal,
 88 of 88 for the careless model and 101 of 101 for the forging one, and no case was resolved.
 With about 30 in 100 values misread, 16 of 30 cases were still resolved, and all 16 are true.
 

@@ -21,13 +21,14 @@ Everything below follows from that.
 
 ## 2. The starting evidence, checked again
 
-I started from four claims and re-measured each before building on it. Two of them came out
+I started from four claims and re-measured each before building on it. Three of them came out
 different from what I had been told, so I changed the wording.
 
 | Claim I started with | What I measured | File |
 |---|---|---|
 | Swap one value between two official example invoices and the check still passes 56% of the time (2,295 swaps) | **43.9%** of 15,330 swaps pass. I ran every possible swap instead of a sample. | `results/evidence-a-swap-1.0.5.json` |
-| 30 of the 62 rules whose logic changed between PINT AE 1.0.4 and 1.0.5 are not in the release notes | **37 of 62** are not listed by ID in the release notes | `results/radar-pint-ae-1.0.4-to-1.0.5.json` |
+| 30 of the 62 rules whose logic changed between PINT AE 1.0.4 and 1.0.5 are not in the release notes | **37 of 62** are not listed by ID in the release notes. My count: a rule is listed only when its ID appears in the text of the notes. | `results/radar-pint-ae-1.0.4-to-1.0.5.json` |
+| 26 of 65 wrong tax-total amounts pass | **18 of 270** swapped invoice tax totals pass (6.7%). Tax amounts inside the breakdown: 0 of 306. | `results/evidence-a-swap-1.0.5.json` |
 | 5 of 30 official 1.0.4 examples fail under 1.0.5 | Confirmed: 5 of 30 | same file |
 | A random tester finds behaviour changes the notes do not list | Confirmed, at larger scale: 122,529 variants, 2,899 go from pass to fail, 1,384 from fail to pass | same file |
 
@@ -65,20 +66,21 @@ I began with ten directions. This is the honest ledger.
 ## 4. The designs I compared
 
 I did not compare designs on paper. Each candidate is a switch in the same program (an "arm"),
-and each arm sat the same exam. This is slower than arguing, and it changed my mind twice.
+and the arms sat the same exam (two of the costly ones on a labelled sample). This is slower than arguing, and it changed my mind twice.
 
 | Arm | The design it stands for |
 |---|---|
 | `nothing` | Send the invoice back unchanged |
 | `kernel` | No model. Search the company's own data for values that can be proved. |
-| `plain` | The model with the same tools, told firmly not to invent. No proofs, no checker. |
+| `plain` | The model with the same data and the official check's verdict after every attempt, told firmly not to invent. No search, no proofs, no checker. |
 | `plain-hints` | `plain`, plus the hints my own system gets |
 | `plain-strong` | `plain-hints`, with more thinking effort, more rounds and a self-review step |
 | `full` | Search first, then the model proposes, the checker decides, a second reader confirms documents |
 | `full-noreader` | `full` without the second reader |
 | `full-noselect` | `full`, but the model is shown everything instead of a selection |
-| `full-nomemory` | `full` without memory |
+| `full-nomemory` | `full` with memory forced off even when a memory folder is given. Never run on its own: with no folder, `full` already runs without memory. |
 | `full-nokernel` | `full` without the search: only the model proposes |
+| `full` + memory | `full` given a memory folder that starts empty, cases run in order |
 
 What the development runs showed (128 cases, score after one round of answers from a person;
 tables in `results/history/`):
@@ -102,7 +104,7 @@ Three results here were not what I expected.
 development cases. The model adds the rest: reading contracts and certificates, and working out
 what to ask. I had expected the model to be the centre. It is the second pass.
 
-**The plain agent invents even when told not to.** Same model, same tools, a firm instruction:
+**The plain agent invents even when told not to.** Same model, same data, the check's verdict after every attempt, a firm instruction:
 13.3% of its invoices pass the official check while carrying a value that is not true. This is
 the number the project exists for.
 
@@ -166,7 +168,9 @@ agent to use a value or approve an invoice) against the build as it stood
 official check with an untrue value. The cause was one design mistake: a message could count as
 evidence. I changed the rule to "a message proves nothing", and the same replay at the frozen
 build gives none (`results/attacks/messages-c571661.json`): the agent asked a person in 25 of
-the 29 and solved 4. The fix cost one development case, 96.1% to 95.3%. One attack still works
+the 29 and solved 4. The fix cost one development case, 96.1% to 95.3%. These are the same 29
+messages before and after, so the second run shows that this mistake is fixed, not that no
+other message would work. One attack still works
 by design: a forged official certificate placed in the company's own document store.
 
 ### When the model itself is the problem
@@ -186,16 +190,18 @@ model is only as good as the model on that day.
 
 ### The final set, run once
 
-With the code frozen I ran each arm once on the 248 final cases, which I had not looked at.
+With the code frozen I ran each arm once on the 248 final cases, which I had not looked at. That is my own
+discipline; nothing in the repository can prove it. The final set draws on the same 57 kinds
+of fault as the development set, so it tests new companies and invoices, not new kinds of fault.
 
 | Run | Cases | Solved | Passed the check but untrue | Cost per case |
 |---|---|---|---|---|
 | `final-kernel` | 248 | 73.0% | 0 | $0 |
 | `final-full` | 248 | 92.7% | 0 | $0.0005 |
-| `final-full-noreader` | 248 | 93.2% | 0 | $0.0005 |
-| `final-full-noselect` | 248 | 93.2% | 0 | $0.0007 |
+| `final-full-noreader` | 248 | 93.1% | 0 | $0.0005 |
+| `final-full-noselect` | 248 | 93.1% | 0 | $0.0007 |
 | `final-full-nokernel` | 124, a sample | 33.1% | 0 | $0.0021 |
-| `final-full-memory` | 248 | 93.2% | 0 | $0.0005 |
+| `final-full-memory` | 248 | 93.1% | 0 | $0.0005 |
 | `final-plain` | 248 | 39.1% | 6.5% (16 invoices) | $0.0021 |
 | `final-plain-strong` | 124, a sample | 46.0% | 9.7% (12 invoices) | $0.0052 |
 
@@ -248,7 +254,8 @@ Before building the product I tested the assumptions that would have killed it.
 ## 6. Things I built, measured and then threw away or changed
 
 - **A rule that no single change may break the invoice format.** It sounded safe and cost 11
-  solved cases, because building a block step by step passes through states that are not yet
+  solved cases on the development set (the no-model arm fell from 87 to 76 of 128; the numbers
+  are in pull request 20, no results file was kept), because building a block step by step passes through states that are not yet
   valid. Replaced by one gate at the end: the answer may not leave the format; steps may.
 - **Choosing what to show the model by where the rule failed.** It hid the document that held
   the answer. Replaced by "everything filed under the records this invoice touches".
