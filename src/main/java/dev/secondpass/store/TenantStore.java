@@ -6,7 +6,19 @@ import org.sqlite.SQLiteConfig;
 import org.sqlite.SQLiteConnection;
 import org.sqlite.SQLiteLimits;
 
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.nio.file.StandardOpenOption;
+import java.security.GeneralSecurityException;
+import java.security.MessageDigest;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -16,6 +28,7 @@ import java.sql.Statement;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.concurrent.locks.ReentrantLock;
 
@@ -23,6 +36,15 @@ import java.util.concurrent.locks.ReentrantLock;
  * One tenant's SQLite file: an append-only, hash-chained event log, plus whatever tables the
  * sending side keeps next to it (see {@link #write}). One handle holds one connection and can be
  * shared by threads; separate processes each open their own handle on the same file.
+ *
+ * <p>The chain alone cannot show that events were cut off the end, or that the whole log was
+ * rewritten with fresh hashes. So after every write that adds events, the new head (seq and hash) is
+ * also kept in a small witness file next to the database, {@code log.head}, and {@link #verify}
+ * checks the log against it. When {@code SECONDPASS_LOG_KEY} is set, the witness also carries an
+ * HMAC over tenant, seq and hash. Without a key, or with the key kept in the same folder, someone who
+ * can rewrite the whole data folder can rewrite the witness too; and deleting the witness only means
+ * there is nothing to compare with. The witness raises the bar; the key, kept elsewhere, is what makes
+ * it hold.
  */
 public final class TenantStore implements AutoCloseable {
     public static final String GENESIS = "0".repeat(64);
@@ -47,11 +69,20 @@ public final class TenantStore implements AutoCloseable {
     private final Clock clock;
     private final Connection conn;
     private final ReentrantLock lock = new ReentrantLock();
+    private final Path witness;
+    private final byte[] logKey;
 
     TenantStore(String tenantId, Path file, Clock clock) {
+        this(tenantId, file, clock, logKeyFromEnv());
+    }
+
+    /** @param logKey signs the head witness; null when no key is configured */
+    TenantStore(String tenantId, Path file, Clock clock, byte[] logKey) {
         this.tenantId = tenantId;
         this.file = file;
         this.clock = clock;
+        this.witness = file.resolveSibling("log.head");
+        this.logKey = logKey;
         try {
             this.conn = connect(file);
         } catch (SQLException e) {
@@ -140,6 +171,8 @@ public final class TenantStore implements AutoCloseable {
      * {@link #append}.
      */
     public final class Tx {
+        private Event last;
+
         private Tx() {}
 
         public Connection connection() {
@@ -151,22 +184,26 @@ public final class TenantStore implements AutoCloseable {
         }
 
         public Event append(String kind, String caseId, JsonNode body) throws SQLException {
-            return appendRow(kind, caseId, body);
+            last = appendRow(kind, caseId, body);
+            return last;
         }
     }
 
     /**
      * Runs {@code work} in one {@code BEGIN IMMEDIATE} transaction: the write lock is taken up front,
      * so two processes appending at once queue on the busy timeout instead of both reading the same
-     * head. Everything commits together or nothing does.
+     * head. Everything commits together or nothing does. When events were added, the head witness
+     * is written after the commit, never before, so it can lag the log after a crash but never lead it.
      */
     public <T> T write(Work<T> work) {
         lock.lock();
         try {
             exec("BEGIN IMMEDIATE");
             try {
-                T result = work.run(new Tx());
+                Tx tx = new Tx();
+                T result = work.run(tx);
                 exec("COMMIT");
+                if (tx.last != null) witness(tx.last);
                 return result;
             } catch (Throwable t) {
                 try {
@@ -181,6 +218,49 @@ public final class TenantStore implements AutoCloseable {
         } finally {
             lock.unlock();
         }
+    }
+
+    /**
+     * Replaces the witness with temp file and atomic move, so a reader sees the old head or the new
+     * one, never half of one. A failure here is reported but not thrown: the events are committed,
+     * and a witness that lags behind the log is still checked as far as it goes.
+     */
+    private void witness(Event head) {
+        ObjectNode n = Canonical.MAPPER.createObjectNode();
+        n.put("seq", head.seq());
+        n.put("hash", head.hash());
+        if (logKey != null) n.put("hmac", mac(head.seq(), head.hash()));
+        Path tmp = null;
+        try {
+            tmp = Files.createTempFile(witness.getParent(), "log.head.", ".tmp");
+            try (FileChannel ch = FileChannel.open(tmp, StandardOpenOption.WRITE)) {
+                ch.write(ByteBuffer.wrap(Canonical.json(n).getBytes(StandardCharsets.UTF_8)));
+                if (fullFsync()) ch.force(true);
+            }
+            Files.move(tmp, witness, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            System.err.println("Could not write the head witness of tenant " + tenantId + ": " + e);
+            try {
+                if (tmp != null) Files.deleteIfExists(tmp);
+            } catch (IOException ignored) {
+                // a stray temp file is harmless
+            }
+        }
+    }
+
+    private String mac(long seq, String hash) {
+        try {
+            Mac m = Mac.getInstance("HmacSHA256");
+            m.init(new SecretKeySpec(logKey, "HmacSHA256"));
+            return HexFormat.of().formatHex(m.doFinal((tenantId + "\n" + seq + "\n" + hash).getBytes(StandardCharsets.UTF_8)));
+        } catch (GeneralSecurityException e) {
+            throw new IllegalStateException("HmacSHA256 is part of every JDK", e);
+        }
+    }
+
+    private static byte[] logKeyFromEnv() {
+        String key = System.getenv("SECONDPASS_LOG_KEY");
+        return key == null || key.isEmpty() ? null : key.getBytes(StandardCharsets.UTF_8);
     }
 
     /** Appends one event in its own transaction. */
@@ -261,10 +341,24 @@ public final class TenantStore implements AutoCloseable {
 
     /**
      * Walks the whole chain in one read snapshot: every seq must follow the one before, every
-     * prev_hash must equal the hash before it, and every hash must match its row's content.
+     * prev_hash must equal the hash before it, and every hash must match its row's content. Then the
+     * log must reach the witnessed head and hold the witnessed hash at that seq; with a key, the
+     * witness must carry the right HMAC.
      */
     public Verification verify() {
         return locked(() -> {
+            // Read before the snapshot opens: a witness is only written after its commit, so the
+            // snapshot then holds at least every event the witness names.
+            JsonNode seen;
+            try {
+                seen = Canonical.parse(Files.readString(witness, StandardCharsets.UTF_8));
+            } catch (NoSuchFileException none) {
+                seen = null;
+            } catch (IOException | IllegalArgumentException bad) {
+                seen = Canonical.MAPPER.createObjectNode();
+            }
+            long wantSeq = seen == null ? 0 : seen.path("seq").asLong(-1);
+            String wantHash = seen == null ? GENESIS : seen.path("hash").asText("");
             exec("BEGIN");
             try (Statement s = conn.createStatement();
                  ResultSet r = s.executeQuery("SELECT * FROM events ORDER BY seq")) {
@@ -283,9 +377,25 @@ public final class TenantStore implements AutoCloseable {
                     }
                     String recomputed = hash(prev, seq, r.getString("at"), r.getString("kind"), r.getString("case_id"), body);
                     if (!recomputed.equals(r.getString("hash"))) return Verification.broken(checked, seq, "content does not match its hash");
+                    if (seq == wantSeq && !recomputed.equals(wantHash)) {
+                        return Verification.broken(checked, seq, "event " + seq + " is not the one written at that place");
+                    }
                     prev = r.getString("hash");
                     expected++;
                     checked++;
+                }
+                if (seen == null) return Verification.intact(checked);
+                if (wantSeq < 0 || wantHash.isEmpty()) return Verification.broken(checked, checked + 1, "the head witness is unreadable");
+                if (logKey != null) {
+                    byte[] expectedMac = mac(wantSeq, wantHash).getBytes(StandardCharsets.US_ASCII);
+                    byte[] givenMac = seen.path("hmac").asText("").getBytes(StandardCharsets.US_ASCII);
+                    if (!MessageDigest.isEqual(expectedMac, givenMac)) {
+                        return Verification.broken(checked, wantSeq, "the head witness is not signed with this log's key");
+                    }
+                }
+                // A witness behind the head is the gap a crash leaves between commit and witness; ahead is not.
+                if (wantSeq > checked) {
+                    return Verification.broken(checked, checked + 1, "the record ends at event " + checked + ", but " + wantSeq + " events were written");
                 }
                 return Verification.intact(checked);
             } finally {

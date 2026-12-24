@@ -10,11 +10,14 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /** One tenant's connector, records and documents, read from its folder. Nothing outside the folder is read. */
 public final class Tenant {
     private static final ObjectMapper JSON = new ObjectMapper();
+    // A record type names a file under records/, so it may not carry a path of its own.
+    private static final Pattern TYPE_NAME = Pattern.compile("[A-Za-z0-9_-]+");
 
     /** An attached document. {@code about} links it to record keys by record type. */
     public record Doc(String id, String type, String date, Map<String, String> about, String from, String text) {}
@@ -26,6 +29,10 @@ public final class Tenant {
     public Tenant(Path dir) throws IOException {
         connector = JSON.readValue(dir.resolve("connector.json").toFile(), Connector.class);
         for (String type : connector.recordTypes().keySet()) {
+            if (!TYPE_NAME.matcher(type).matches()) {
+                throw new IllegalArgumentException("record type \"" + type + "\" in " + dir.resolve("connector.json")
+                        + " must be letters, digits, dash or underscore");
+            }
             Path file = dir.resolve("records").resolve(type + ".jsonl");
             List<JsonNode> rows = new ArrayList<>();
             if (Files.exists(file)) {

@@ -68,6 +68,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .notice b { font-weight: 600; color: var(--brass); }
 .notice.past { background: #1A1608; border-bottom-color: var(--brass-dim); display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.notice.altered { background: #1E1012; border-top: 2px solid var(--oxide); border-bottom-color: #6B3A33; padding-top: 12px; padding-bottom: 12px; }
+.notice.altered b { color: var(--oxide); }
+.notice.altered .detail { display: block; margin-top: 4px; font: 12px var(--data); color: var(--slate); }
 
 main { max-width: 1180px; margin: 0 auto; padding: 40px 32px 96px; }
 footer.foot {

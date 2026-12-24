@@ -168,8 +168,55 @@ class SenderTest {
         Outbox.Row row = outbox.rows().getFirst();
         assertEquals(Outbox.DEAD, row.state());
         assertTrue(row.lastError().contains("gave up after 3"), row.lastError());
+        assertTrue(row.outcomeUnknown(), "no attempt got a clear answer");
         assertEquals(CaseLog.SEND_DEAD, store.read("c-1").getLast().kind());
         assertEquals(0, get("/deliveries").size());
+        assertInstanceOf(Outbox.Refused.class, outbox.approve("c-1", "INV-1", 2, xml("v2"), "dana", null),
+                "v1 may have arrived, so v2 must wait");
+    }
+
+    @Test
+    void aClearRefusalFromTheNetworkFreesTheInvoice() throws Exception {
+        var q = (Outbox.Queued) outbox.approve("c-1", "INV-1", 1, xml("v1"), "dana", null);
+        // The key is already taken at the access point by other bytes, so it answers 409.
+        HttpClient.newHttpClient().send(HttpRequest.newBuilder(ap.uri().resolve("/invoices")).header("Idempotency-Key", q.row().idemKey())
+                .header("X-Tenant", "acme").POST(HttpRequest.BodyPublishers.ofByteArray(xml("other"))).build(),
+                HttpResponse.BodyHandlers.ofString());
+        assertEquals(List.of(Sender.Result.DEAD), drive(sender(3, Duration.ofSeconds(5), true)));
+        Outbox.Row row = outbox.rows().getFirst();
+        assertTrue(row.lastError().startsWith("status 409"), row.lastError());
+        assertFalse(row.outcomeUnknown());
+        assertInstanceOf(Outbox.Queued.class, outbox.approve("c-1", "INV-1", 2, xml("v2"), "dana", null));
+    }
+
+    @Test
+    void contentChangedAfterApprovalIsNeverSent() throws Exception {
+        outbox.approve("c-1", "INV-1", 1, xml("v1"), "dana", null);
+        outbox.approve("c-2", "INV-2", 1, xml("v2"), "dana", null);
+        // Someone with the file swaps the queued bytes; on the second row they fix up the row's own hash too.
+        byte[] other = xml("pay someone else");
+        store.write(tx -> {
+            try (var p = tx.connection().prepareStatement("UPDATE outbox SET payload = ? WHERE case_id = 'c-1'")) {
+                p.setBytes(1, other);
+                p.executeUpdate();
+            }
+            try (var p = tx.connection().prepareStatement("UPDATE outbox SET payload = ?, payload_sha256 = ? WHERE case_id = 'c-2'")) {
+                p.setBytes(1, other);
+                p.setString(2, Canonical.sha256(other));
+                return p.executeUpdate();
+            }
+        });
+        Sender s = sender(3, Duration.ofSeconds(5), true);
+        assertEquals(List.of(Sender.Result.DEAD), drive(s));
+        assertEquals(List.of(Sender.Result.DEAD), drive(s));
+        assertEquals(0, get("/deliveries").size(), "nothing went out");
+        for (Outbox.Row row : outbox.rows()) {
+            assertEquals(Outbox.DEAD, row.state());
+            assertEquals("the queued content is not what was approved", row.lastError());
+            var last = store.read(row.caseId()).getLast();
+            assertEquals(CaseLog.SEND_DEAD, last.kind());
+            assertEquals("the queued content is not what was approved", last.body().get("error").asText());
+        }
     }
 
     @Test

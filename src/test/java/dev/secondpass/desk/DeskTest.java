@@ -14,6 +14,9 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
 import java.util.HashSet;
 import java.util.NoSuchElementException;
 import java.util.Set;
@@ -97,6 +100,8 @@ class DeskTest {
         assertEquals(Fixture.BUYER_TRN, InvoiceDoc.parse(v.path("current_xml").asText().getBytes(StandardCharsets.UTF_8)).get(TRN_PATH));
 
         assertFalse(desk.approve("acme", "c-1", " ").ok(), "an approval needs a name");
+        assertThrows(Desk.Stale.class, () -> desk.approve("acme", "c-1", "Asha", 1), "Asha read version 1, version 2 is out now");
+        assertEquals(0, desk.outbox("acme").live());
         assertTrue(desk.approve("acme", "c-1", "Asha").ok());
         assertTrue(desk.approve("acme", "c-1", "Asha").ok());
         assertEquals(1, desk.outbox("acme").live(), "approving twice queues one invoice");
@@ -136,6 +141,24 @@ class DeskTest {
         assertFalse(r.path("documents").get(0).path("now").path("passes").asBoolean());
         assertTrue(r.path("documents").get(1).path("now").path("passes").asBoolean());
         assertTrue(desk.audit("noor").path("ok").asBoolean());
+    }
+
+    @Test
+    void aCaseOnAnAlteredRecordSaysSo() throws Exception {
+        open("noor", "c-1");
+        desk.work("noor", "c-1");
+        assertTrue(desk.view("noor", "c-1", null).path("log_intact").asBoolean());
+        assertTrue(desk.view("noor", "c-1", null).path("log_broken_reason").isMissingNode());
+
+        // Someone with the file drops the guard and edits what the first event says.
+        Path file = desk.outbox("noor").store().file();
+        try (Connection raw = DriverManager.getConnection("jdbc:sqlite:" + file); Statement st = raw.createStatement()) {
+            st.execute("DROP TRIGGER events_no_update");
+            assertEquals(1, st.executeUpdate("UPDATE events SET body = json_set(body, '$.altered', 1) WHERE seq = 1"));
+        }
+        JsonNode v = desk.view("noor", "c-1", null);
+        assertFalse(v.path("log_intact").asBoolean());
+        assertTrue(v.path("log_broken_reason").asText().startsWith("event 1: "), v.path("log_broken_reason").asText());
     }
 
     @Test

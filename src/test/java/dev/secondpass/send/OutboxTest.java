@@ -98,10 +98,65 @@ class OutboxTest {
             Outbox o = new Outbox(s);
             o.approve("c-1", "INV-1", 1, xml("v1"), "dana", null);
             Outbox.Row claimed = o.claim("w", Duration.ofSeconds(30)).orElseThrow();
-            assertTrue(o.markDead(claimed, "w", "status 422"));
+            assertTrue(o.markDead(claimed, "w", "status 422", false));
             assertInstanceOf(Outbox.Queued.class, o.approve("c-1", "INV-1", 2, xml("v2"), "dana", null));
             assertEquals(List.of(CaseLog.APPROVED, CaseLog.SEND_DEAD, CaseLog.APPROVED),
                     s.read("c-1").stream().map(Event::kind).toList());
+        }
+    }
+
+    @Test
+    void aVersionGivenUpOnWithoutAClearAnswerKeepsTheInvoice() {
+        try (TenantStore s = Stores.open(dir, "acme")) {
+            Outbox o = new Outbox(s);
+            o.approve("c-1", "INV-1", 1, xml("v1"), "dana", null);
+            Outbox.Row claimed = o.claim("w", Duration.ofSeconds(30)).orElseThrow();
+            assertTrue(o.markDead(claimed, "w", "gave up after 8 attempts; last: no answer", true));
+            Outbox.Row dead = o.rows().getFirst();
+            assertTrue(dead.outcomeUnknown());
+            assertTrue(s.read("c-1").getLast().body().get("outcome_unknown").asBoolean(), "the case shows it too");
+            long head = s.head().seq();
+
+            var refused = assertInstanceOf(Outbox.Refused.class, o.approve("c-1", "INV-1", 2, xml("v2"), "dana", null));
+            assertTrue(refused.reason().contains("may already have reached the buyer"), refused.reason());
+            assertTrue(refused.reason().contains("approve that same version again"), refused.reason());
+            assertEquals(1, refused.live().versionNo());
+            assertEquals(head, s.head().seq(), "a refused approval leaves no event");
+
+            var again = assertInstanceOf(Outbox.Queued.class, o.approve("c-1", "INV-1", 1, xml("v1"), "dana", null));
+            assertEquals(dead.id(), again.row().id(), "the same content goes again under the same key");
+            assertEquals(dead.idemKey(), again.row().idemKey());
+            assertEquals(Outbox.PENDING, again.row().state());
+            assertFalse(again.row().outcomeUnknown());
+
+            // This time the network answers clearly that it will not take it: the invoice is free.
+            Outbox.Row second = o.claim("w", Duration.ofSeconds(30)).orElseThrow();
+            assertTrue(o.markDead(second, "w", "status 422", false));
+            assertFalse(o.rows().getFirst().outcomeUnknown());
+            assertInstanceOf(Outbox.Queued.class, o.approve("c-1", "INV-1", 2, xml("v2"), "dana", null));
+        }
+    }
+
+    @Test
+    void anOutboxWrittenBeforeTheOutcomeColumnStillOpens() {
+        try (TenantStore s = Stores.open(dir, "acme")) {
+            s.write(tx -> {
+                try (Statement st = tx.connection().createStatement()) {
+                    st.execute("""
+                            CREATE TABLE outbox(id INTEGER PRIMARY KEY, case_id TEXT NOT NULL, invoice_id TEXT NOT NULL,
+                              version_no INTEGER NOT NULL, idem_key TEXT NOT NULL UNIQUE, payload BLOB NOT NULL,
+                              payload_sha256 TEXT NOT NULL,
+                              state TEXT NOT NULL CHECK (state IN ('pending','sending','sent','dead','rejected')),
+                              attempts INTEGER NOT NULL DEFAULT 0, next_attempt_at INTEGER NOT NULL, lease_owner TEXT,
+                              lease_until INTEGER, receipt TEXT, last_error TEXT, approval_seq INTEGER NOT NULL)""");
+                    return st.executeUpdate("INSERT INTO outbox(case_id, invoice_id, version_no, idem_key, payload, payload_sha256,"
+                            + " state, next_attempt_at, approval_seq) VALUES ('c-1','INV-1',1,'k1',x'00','s1','dead',0,1)");
+                }
+            });
+            Outbox o = new Outbox(s);
+            assertFalse(o.rows().getFirst().outcomeUnknown());
+            assertInstanceOf(Outbox.Queued.class, o.approve("c-1", "INV-1", 2, xml("v2"), "dana", null));
+            new Outbox(s); // opening it again does not try to add the column twice
         }
     }
 

@@ -77,6 +77,13 @@ public final class Desk implements AutoCloseable {
     /** The answer to "may this go out?". */
     public record Decision(boolean ok, String reason, Outbox.Row row) {}
 
+    /** The person approved a version that is no longer the latest one: they have not seen what would go out. */
+    public static final class Stale extends RuntimeException {
+        Stale() {
+            super("This invoice changed after you opened it. Read it again before approving.");
+        }
+    }
+
     private record Room(String id, Network network, Tenant source, TenantStore store, CaseLog log, Outbox outbox,
                         Blobs blobs, Archive archive, Memory memory) {}
 
@@ -261,9 +268,19 @@ public final class Desk implements AutoCloseable {
      * queued for sending in the same transaction that records who approved it.
      */
     public Decision approve(String tenantId, String caseId, String by) {
+        return approve(tenantId, caseId, by, null);
+    }
+
+    /**
+     * As {@link #approve(String, String, String)}, for a person who read version {@code seenVersion}.
+     *
+     * @throws Stale when a newer version was written after they read it (null skips the check)
+     */
+    public Decision approve(String tenantId, String caseId, String by, Integer seenVersion) {
         Room room = room(tenantId);
         return locked(tenantId, caseId, () -> {
             CaseState s = state(room, caseId);
+            if (seenVersion != null && seenVersion != latestVersion(s)) throw new Stale();
             List<String> blockers = blockers(s);
             if (by == null || by.isBlank()) blockers.add("An approval needs the name of the person giving it.");
             if (!blockers.isEmpty()) return new Decision(false, String.join(" ", blockers), null);
@@ -335,7 +352,10 @@ public final class Desk implements AutoCloseable {
         return out;
     }
 
-    /** Everything about one case as it stood right after event {@code atSeq}, or now when that is null. */
+    /**
+     * Everything about one case as it stood right after event {@code atSeq}, or now when that is null.
+     * The whole chain is walked each time, so a page built from an altered record says so.
+     */
     public ObjectNode view(String tenantId, String caseId, Long atSeq) {
         Room room = room(tenantId);
         CaseState s = atSeq == null ? room.log().current(caseId) : room.log().stateAt(caseId, atSeq);
@@ -349,6 +369,9 @@ public final class Desk implements AutoCloseable {
         n.put("as_of_seq", s.asOfSeq());
         n.put("as_of_time", s.asOfTime());
         n.put("historic", atSeq != null);
+        Verification check = room.store().verify();
+        n.put("log_intact", check.ok());
+        if (!check.ok()) n.put("log_broken_reason", "event " + check.firstBrokenSeq() + ": " + check.reason());
         n.put("opened_at", s.opened().at());
         n.put("rule_pack", o.path("rule_pack").asText());
         n.put("rule_version", o.path("rule_version").asText());
