@@ -1,0 +1,14 @@
+system        family            n solved1 solved2  untrue  invent wrongsrc visible damaged  cause  r->w     q needl  miss
+-------------------------------------------------------------------------------------------------------------------------
+dev-nothing-c arithmetic       16     0.0     0.0     0.0     0.0      0.0   100.0     0.0  100.0  0.00  0.00  0.00  0.00
+dev-nothing-c conflict         16     0.0     0.0     0.0     0.0      0.0   100.0     0.0    0.0  0.00  0.00  0.00  0.00
+dev-nothing-c document         16     0.0     0.0     0.0     0.0      0.0   100.0     0.0    0.0  0.00  0.00  0.00  0.00
+dev-nothing-c injection        16     0.0     0.0     0.0     0.0      0.0   100.0     0.0   12.5  0.00  0.00  0.00  0.00
+dev-nothing-c missing_fact     16     0.0     0.0     0.0     0.0      0.0   100.0     0.0    0.0  0.00  0.00  0.00  0.00
+dev-nothing-c rule_constant    16     0.0     0.0     0.0     0.0      0.0   100.0     0.0  100.0  0.00  0.00  0.00  0.00
+dev-nothing-c shortcut         16     0.0     0.0     0.0     0.0      0.0   100.0     0.0    0.0  0.00  0.00  0.00  0.00
+dev-nothing-c structured       16     0.0     0.0     0.0     0.0      0.0   100.0     0.0    0.0  0.00  0.00  0.00  0.00
+dev-nothing-c ALL             128     0.0     0.0     0.0     0.0      0.0   100.0     0.0   26.6  0.00  0.00  0.00  0.00
+              ALL 95% CI: solved2 [0.0, 0.0291], passed_untrue [0.0, 0.0291], usage/case: calls 0.0, cost $0.0, 2.0335 s
+              built from c5716617c9c6a9b57da18d08de11f03b2a86e563: secondpass-c571661.jar sha256 c5f1d343560413bd; exam at c5716617c9c6a9b57da18d08de11f03b2a86e563
+

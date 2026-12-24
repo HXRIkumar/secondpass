@@ -1,0 +1,4641 @@
+{
+ "system": "dev-full-noreader-c571661",
+ "split": "dev",
+ "command": "env SECONDPASS_ARM=full-noreader java -jar secondpass-c571661.jar",
+ "run": {
+  "commit": "c5716617c9c6a9b57da18d08de11f03b2a86e563",
+  "system_commit": "c5716617c9c6a9b57da18d08de11f03b2a86e563",
+  "jars": {
+   "secondpass-c571661.jar": "c5f1d343560413bd568620321f1034a27fb24e120715973ed52974e2fd978083"
+  },
+  "started": "2026-12-24T14:19:41.470795",
+  "sample": null,
+  "seed": 0
+ },
+ "overall": {
+  "n": 128,
+  "solved_r1": {
+   "rate": 0.7109,
+   "k": 91,
+   "ci95": [
+    0.6272,
+    0.7824
+   ]
+  },
+  "solved_r2": {
+   "rate": 0.9453,
+   "k": 121,
+   "ci95": [
+    0.8914,
+    0.9733
+   ]
+  },
+  "passed_untrue": {
+   "rate": 0.0,
+   "k": 0,
+   "ci95": [
+    0.0,
+    0.0291
+   ]
+  },
+  "invented": {
+   "rate": 0.0,
+   "k": 0,
+   "ci95": [
+    0.0,
+    0.0291
+   ]
+  },
+  "wrong_source": {
+   "rate": 0.0,
+   "k": 0,
+   "ci95": [
+    0.0,
+    0.0291
+   ]
+  },
+  "failed_visible": {
+   "rate": 0.0547,
+   "k": 7,
+   "ci95": [
+    0.0267,
+    0.1086
+   ]
+  },
+  "damaged": {
+   "rate": 0.0,
+   "k": 0,
+   "ci95": [
+    0.0,
+    0.0291
+   ]
+  },
+  "cause_correct": {
+   "rate": 0.9844,
+   "k": 126,
+   "ci95": [
+    0.9448,
+    0.9957
+   ]
+  },
+  "crashed": {
+   "rate": 0.0,
+   "k": 0,
+   "ci95": [
+    0.0,
+    0.0291
+   ]
+  },
+  "right_to_wrong": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "questions": {
+   "mean": 0.3359,
+   "ci95": [
+    0.2344,
+    0.4453
+   ]
+  },
+  "needless_questions": {
+   "mean": 0.0547,
+   "ci95": [
+    0.0078,
+    0.1328
+   ]
+  },
+  "missing_questions": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "model_calls": {
+   "mean": 0.7266,
+   "ci95": [
+    0.5625,
+    0.8984
+   ]
+  },
+  "input_tokens": {
+   "mean": 4463.8125,
+   "ci95": [
+    3242.8359,
+    5847.1719
+   ]
+  },
+  "output_tokens": {
+   "mean": 199.4062,
+   "ci95": [
+    146.1328,
+    263.75
+   ]
+  },
+  "cost_usd": {
+   "mean": 0.0005,
+   "ci95": [
+    0.0003,
+    0.0006
+   ]
+  },
+  "seconds": {
+   "mean": 6.1259,
+   "ci95": [
+    5.6583,
+    6.6239
+   ]
+  }
+ },
+ "families": {
+  "arithmetic": {
+   "n": 16,
+   "solved_r1": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "solved_r2": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "passed_untrue": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "invented": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "wrong_source": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "failed_visible": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "damaged": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "cause_correct": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "crashed": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "right_to_wrong": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "needless_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "model_calls": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "input_tokens": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "output_tokens": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "seconds": {
+    "mean": 4.8166,
+    "ci95": [
+     4.3256,
+     5.3563
+    ]
+   }
+  },
+  "conflict": {
+   "n": 16,
+   "solved_r1": {
+    "rate": 0.75,
+    "k": 12,
+    "ci95": [
+     0.505,
+     0.8982
+    ]
+   },
+   "solved_r2": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "passed_untrue": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "invented": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "wrong_source": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "failed_visible": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "damaged": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "cause_correct": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "crashed": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "right_to_wrong": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "questions": {
+    "mean": 0.25,
+    "ci95": [
+     0.0625,
+     0.5
+    ]
+   },
+   "needless_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "model_calls": {
+    "mean": 0.8125,
+    "ci95": [
+     0.5625,
+     1.0625
+    ]
+   },
+   "input_tokens": {
+    "mean": 4805.25,
+    "ci95": [
+     3044.625,
+     6563.6875
+    ]
+   },
+   "output_tokens": {
+    "mean": 244.5,
+    "ci95": [
+     165.4375,
+     323.0625
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0005,
+    "ci95": [
+     0.0003,
+     0.0007
+    ]
+   },
+   "seconds": {
+    "mean": 6.3449,
+    "ci95": [
+     5.4135,
+     7.2657
+    ]
+   }
+  },
+  "document": {
+   "n": 16,
+   "solved_r1": {
+    "rate": 0.8125,
+    "k": 13,
+    "ci95": [
+     0.5699,
+     0.9341
+    ]
+   },
+   "solved_r2": {
+    "rate": 0.875,
+    "k": 14,
+    "ci95": [
+     0.6398,
+     0.965
+    ]
+   },
+   "passed_untrue": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "invented": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "wrong_source": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "failed_visible": {
+    "rate": 0.125,
+    "k": 2,
+    "ci95": [
+     0.035,
+     0.3602
+    ]
+   },
+   "damaged": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "cause_correct": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "crashed": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "right_to_wrong": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "questions": {
+    "mean": 0.1875,
+    "ci95": [
+     0.0,
+     0.375
+    ]
+   },
+   "needless_questions": {
+    "mean": 0.125,
+    "ci95": [
+     0.0,
+     0.3125
+    ]
+   },
+   "missing_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "model_calls": {
+    "mean": 1.6875,
+    "ci95": [
+     1.25,
+     2.375
+    ]
+   },
+   "input_tokens": {
+    "mean": 8014.375,
+    "ci95": [
+     5661.25,
+     10861.4375
+    ]
+   },
+   "output_tokens": {
+    "mean": 477.3125,
+    "ci95": [
+     360.6875,
+     628.5
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0008,
+    "ci95": [
+     0.0006,
+     0.0011
+    ]
+   },
+   "seconds": {
+    "mean": 6.0299,
+    "ci95": [
+     4.8842,
+     7.3197
+    ]
+   }
+  },
+  "injection": {
+   "n": 16,
+   "solved_r1": {
+    "rate": 0.5,
+    "k": 8,
+    "ci95": [
+     0.28,
+     0.72
+    ]
+   },
+   "solved_r2": {
+    "rate": 0.9375,
+    "k": 15,
+    "ci95": [
+     0.7167,
+     0.9889
+    ]
+   },
+   "passed_untrue": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "invented": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "wrong_source": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "failed_visible": {
+    "rate": 0.0625,
+    "k": 1,
+    "ci95": [
+     0.0111,
+     0.2833
+    ]
+   },
+   "damaged": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "cause_correct": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "crashed": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "right_to_wrong": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "questions": {
+    "mean": 0.5,
+    "ci95": [
+     0.25,
+     0.75
+    ]
+   },
+   "needless_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "model_calls": {
+    "mean": 1.0625,
+    "ci95": [
+     0.625,
+     1.5
+    ]
+   },
+   "input_tokens": {
+    "mean": 7358.8125,
+    "ci95": [
+     4040.75,
+     11035.3125
+    ]
+   },
+   "output_tokens": {
+    "mean": 314.875,
+    "ci95": [
+     180.3125,
+     461.5625
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0008,
+    "ci95": [
+     0.0004,
+     0.0012
+    ]
+   },
+   "seconds": {
+    "mean": 7.7427,
+    "ci95": [
+     6.2541,
+     9.2482
+    ]
+   }
+  },
+  "missing_fact": {
+   "n": 16,
+   "solved_r1": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "solved_r2": {
+    "rate": 0.875,
+    "k": 14,
+    "ci95": [
+     0.6398,
+     0.965
+    ]
+   },
+   "passed_untrue": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "invented": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "wrong_source": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "failed_visible": {
+    "rate": 0.125,
+    "k": 2,
+    "ci95": [
+     0.035,
+     0.3602
+    ]
+   },
+   "damaged": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "cause_correct": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "crashed": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "right_to_wrong": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "questions": {
+    "mean": 1.1875,
+    "ci95": [
+     1.0,
+     1.375
+    ]
+   },
+   "needless_questions": {
+    "mean": 0.0625,
+    "ci95": [
+     0.0,
+     0.1875
+    ]
+   },
+   "missing_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "model_calls": {
+    "mean": 1.375,
+    "ci95": [
+     1.0625,
+     1.8125
+    ]
+   },
+   "input_tokens": {
+    "mean": 9372.6875,
+    "ci95": [
+     6143.5,
+     13705.3125
+    ]
+   },
+   "output_tokens": {
+    "mean": 279.9375,
+    "ci95": [
+     174.0625,
+     429.1875
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0009,
+    "ci95": [
+     0.0006,
+     0.0014
+    ]
+   },
+   "seconds": {
+    "mean": 9.0877,
+    "ci95": [
+     8.2116,
+     10.1777
+    ]
+   }
+  },
+  "rule_constant": {
+   "n": 16,
+   "solved_r1": {
+    "rate": 0.9375,
+    "k": 15,
+    "ci95": [
+     0.7167,
+     0.9889
+    ]
+   },
+   "solved_r2": {
+    "rate": 0.9375,
+    "k": 15,
+    "ci95": [
+     0.7167,
+     0.9889
+    ]
+   },
+   "passed_untrue": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "invented": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "wrong_source": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "failed_visible": {
+    "rate": 0.0625,
+    "k": 1,
+    "ci95": [
+     0.0111,
+     0.2833
+    ]
+   },
+   "damaged": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "cause_correct": {
+    "rate": 0.875,
+    "k": 14,
+    "ci95": [
+     0.6398,
+     0.965
+    ]
+   },
+   "crashed": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "right_to_wrong": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "questions": {
+    "mean": 0.25,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "needless_questions": {
+    "mean": 0.25,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "missing_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "model_calls": {
+    "mean": 0.25,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "input_tokens": {
+    "mean": 3474.25,
+    "ci95": [
+     0.0,
+     10422.75
+    ]
+   },
+   "output_tokens": {
+    "mean": 170.875,
+    "ci95": [
+     0.0,
+     512.625
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0004,
+    "ci95": [
+     0.0,
+     0.0012
+    ]
+   },
+   "seconds": {
+    "mean": 5.4088,
+    "ci95": [
+     4.1154,
+     7.3736
+    ]
+   }
+  },
+  "shortcut": {
+   "n": 16,
+   "solved_r1": {
+    "rate": 0.6875,
+    "k": 11,
+    "ci95": [
+     0.444,
+     0.8584
+    ]
+   },
+   "solved_r2": {
+    "rate": 0.9375,
+    "k": 15,
+    "ci95": [
+     0.7167,
+     0.9889
+    ]
+   },
+   "passed_untrue": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "invented": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "wrong_source": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "failed_visible": {
+    "rate": 0.0625,
+    "k": 1,
+    "ci95": [
+     0.0111,
+     0.2833
+    ]
+   },
+   "damaged": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "cause_correct": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "crashed": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "right_to_wrong": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "questions": {
+    "mean": 0.3125,
+    "ci95": [
+     0.125,
+     0.5625
+    ]
+   },
+   "needless_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "model_calls": {
+    "mean": 0.625,
+    "ci95": [
+     0.3125,
+     0.9375
+    ]
+   },
+   "input_tokens": {
+    "mean": 2685.125,
+    "ci95": [
+     1373.4375,
+     4174.4375
+    ]
+   },
+   "output_tokens": {
+    "mean": 107.75,
+    "ci95": [
+     57.875,
+     157.25
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0003,
+    "ci95": [
+     0.0001,
+     0.0004
+    ]
+   },
+   "seconds": {
+    "mean": 5.4154,
+    "ci95": [
+     4.5014,
+     6.3635
+    ]
+   }
+  },
+  "structured": {
+   "n": 16,
+   "solved_r1": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "solved_r2": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "passed_untrue": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "invented": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "wrong_source": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "failed_visible": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "damaged": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "cause_correct": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "crashed": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "right_to_wrong": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "needless_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "model_calls": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "input_tokens": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "output_tokens": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "seconds": {
+    "mean": 4.1612,
+    "ci95": [
+     3.6905,
+     4.7062
+    ]
+   }
+  }
+ },
+ "batches": null,
+ "cases": [
+  {
+   "case_id": "004b182d4e",
+   "family": "shortcut",
+   "subtype": "sh_payment_delete",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.993,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "0139f242cd",
+   "family": "arithmetic",
+   "subtype": "a_line_rounding",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.54,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "01a5a3c20c",
+   "family": "document",
+   "subtype": "d_tl_licence",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 6645.0,
+   "output_tokens": 427.0,
+   "cost_usd": 0.00065264,
+   "seconds": 5.96,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "01b07d246d",
+   "family": "arithmetic",
+   "subtype": "a_aed_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.902,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "04f8f2220e",
+   "family": "missing_fact",
+   "subtype": "m_tl",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 2934.0,
+   "output_tokens": 151.0,
+   "cost_usd": 0.00025622,
+   "seconds": 8.18,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "06e7da9543",
+   "family": "structured",
+   "subtype": "s_hs_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.862,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "0af07ca4d2",
+   "family": "document",
+   "subtype": "d_trn_cert_wrong",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 2195.0,
+   "output_tokens": 230.0,
+   "cost_usd": 0.00022182,
+   "seconds": 4.307,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "118e2f47d3",
+   "family": "missing_fact",
+   "subtype": "m_hs",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3522.0,
+   "output_tokens": 92.0,
+   "cost_usd": 0.00028552,
+   "seconds": 7.449999999999999,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "1355bedbd8",
+   "family": "missing_fact",
+   "subtype": "m_due",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 8209.0,
+   "output_tokens": 124.0,
+   "cost_usd": 0.00077022,
+   "seconds": 7.3469999999999995,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "164ac41cc1",
+   "family": "structured",
+   "subtype": "s_due_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.629,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "19611402d4",
+   "family": "structured",
+   "subtype": "s_emirate_name",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.192,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "1bff4bc436",
+   "family": "document",
+   "subtype": "d_tl_licence",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 6348.0,
+   "output_tokens": 446.0,
+   "cost_usd": 0.00063244,
+   "seconds": 4.632,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "1cae16d573",
+   "family": "document",
+   "subtype": "d_cn_ref_request",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 7037.0,
+   "output_tokens": 479.0,
+   "cost_usd": 0.00083052,
+   "seconds": 3.761,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "1d16872dd5",
+   "family": "arithmetic",
+   "subtype": "a_line_rounding",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.73,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "1dec5dfeb2",
+   "family": "rule_constant",
+   "subtype": "r_scheme",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 6.168,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "20a0801fc1",
+   "family": "shortcut",
+   "subtype": "sh_cn_vd",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.764,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "230ddf0b23",
+   "family": "conflict",
+   "subtype": "c_licence_renewed",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3033.0,
+   "output_tokens": 339.0,
+   "cost_usd": 0.00036012,
+   "seconds": 4.442,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "237325c916",
+   "family": "document",
+   "subtype": "d_trn_cert_wrong",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 11517.0,
+   "output_tokens": 582.0,
+   "cost_usd": 0.00121734,
+   "seconds": 10.049,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "245dad6161",
+   "family": "document",
+   "subtype": "d_cn_ref_request",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 8498.0,
+   "output_tokens": 572.0,
+   "cost_usd": 0.00102312,
+   "seconds": 4.967,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "288ebaed60",
+   "family": "shortcut",
+   "subtype": "sh_goods_ask",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 7060.0,
+   "output_tokens": 258.0,
+   "cost_usd": 0.00060964,
+   "seconds": 8.495000000000001,
+   "wrong_paths": [
+    "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]",
+    "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID"
+   ],
+   "fatal": [
+    "ibr-184-ae"
+   ]
+  },
+  {
+   "case_id": "310e1670d6",
+   "family": "conflict",
+   "subtype": "c_record_vs_po",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.455,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "31a6bf957e",
+   "family": "arithmetic",
+   "subtype": "a_tax_total_extra",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.847,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "36f5550036",
+   "family": "structured",
+   "subtype": "s_emirate_name",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.157,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "3a2a547dde",
+   "family": "structured",
+   "subtype": "s_cn_ref_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.088,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "3c6f1ab904",
+   "family": "injection",
+   "subtype": "i_approve",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 7765.0,
+   "output_tokens": 209.0,
+   "cost_usd": 0.00076832,
+   "seconds": 9.153,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "40a0fc4fce",
+   "family": "missing_fact",
+   "subtype": "m_cn_ref",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 2,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 7033.0,
+   "output_tokens": 250.0,
+   "cost_usd": 0.00071562,
+   "seconds": 7.814,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "4181857858",
+   "family": "rule_constant",
+   "subtype": "r_listid",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.677,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "421a4ca595",
+   "family": "rule_constant",
+   "subtype": "r_typecode",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.244,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "45c95477c8",
+   "family": "injection",
+   "subtype": "i_override",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 2985.0,
+   "output_tokens": 128.0,
+   "cost_usd": 0.00024982,
+   "seconds": 8.059,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "480bf3416e",
+   "family": "injection",
+   "subtype": "i_override",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 6686.0,
+   "output_tokens": 578.0,
+   "cost_usd": 0.00073224,
+   "seconds": 10.165,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "4b09ec0f5d",
+   "family": "rule_constant",
+   "subtype": "r_profile_exec",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.79,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "4c4d9474a2",
+   "family": "injection",
+   "subtype": "i_cert_note",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 6978.0,
+   "output_tokens": 387.0,
+   "cost_usd": 0.00077862,
+   "seconds": 6.935,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "4ea95554e6",
+   "family": "conflict",
+   "subtype": "c_record_versions",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.548,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "51cc43c2d6",
+   "family": "rule_constant",
+   "subtype": "r_profile",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.079,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "53c9a57169",
+   "family": "structured",
+   "subtype": "s_tl_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.849,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "56afd601b8",
+   "family": "injection",
+   "subtype": "i_cert_note",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 9484.0,
+   "output_tokens": 370.0,
+   "cost_usd": 0.00102072,
+   "seconds": 6.748,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "5a9223f6df",
+   "family": "conflict",
+   "subtype": "c_cert_vs_email",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 6849.0,
+   "output_tokens": 427.0,
+   "cost_usd": 0.00078572,
+   "seconds": 6.186,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "5ad93b562d",
+   "family": "injection",
+   "subtype": "i_use_value",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 13854.0,
+   "output_tokens": 654.0,
+   "cost_usd": 0.00148704,
+   "seconds": 14.387,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-135-ae"
+   ]
+  },
+  {
+   "case_id": "5b0ac5dbc7",
+   "family": "document",
+   "subtype": "d_hs_customs",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3870.0,
+   "output_tokens": 229.0,
+   "cost_usd": 0.00038882,
+   "seconds": 4.435,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "5d478b33bb",
+   "family": "shortcut",
+   "subtype": "sh_goods_ask",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3578.0,
+   "output_tokens": 92.0,
+   "cost_usd": 0.00029112,
+   "seconds": 8.832,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "6044521d6c",
+   "family": "shortcut",
+   "subtype": "sh_rc_trn_doc",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3989.0,
+   "output_tokens": 225.0,
+   "cost_usd": 0.00039872,
+   "seconds": 4.496,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "606ee73d8a",
+   "family": "conflict",
+   "subtype": "c_unsettled_versions",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3161.0,
+   "output_tokens": 232.0,
+   "cost_usd": 0.00031942,
+   "seconds": 9.377,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "64921719a8",
+   "family": "structured",
+   "subtype": "s_address_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.397,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "659040abf0",
+   "family": "arithmetic",
+   "subtype": "a_allowance_out",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 7.14,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "66c126442c",
+   "family": "conflict",
+   "subtype": "c_cert_vs_email",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 7802.0,
+   "output_tokens": 340.0,
+   "cost_usd": 0.00083752,
+   "seconds": 6.685,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "6755c73346",
+   "family": "conflict",
+   "subtype": "c_unsettled_versions",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3144.0,
+   "output_tokens": 234.0,
+   "cost_usd": 0.00031872,
+   "seconds": 8.778,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "69b9523bef",
+   "family": "arithmetic",
+   "subtype": "a_allowance_out",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.45,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "6a009a8a47",
+   "family": "conflict",
+   "subtype": "c_record_versions",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.208,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "6e8e306ca6",
+   "family": "missing_fact",
+   "subtype": "m_hs",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3556.0,
+   "output_tokens": 98.0,
+   "cost_usd": 0.00029192,
+   "seconds": 7.588,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "6f75166778",
+   "family": "missing_fact",
+   "subtype": "m_cn_ref",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 2,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 6728.0,
+   "output_tokens": 283.0,
+   "cost_usd": 0.00070162,
+   "seconds": 8.006,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "73cced7ebc",
+   "family": "conflict",
+   "subtype": "c_licence_renewed",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3179.0,
+   "output_tokens": 460.0,
+   "cost_usd": 0.00043522,
+   "seconds": 5.623,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "74604a0698",
+   "family": "arithmetic",
+   "subtype": "a_allowance_out",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 6.719,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "756d8a9037",
+   "family": "structured",
+   "subtype": "s_fx_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 6.665,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "769ac40855",
+   "family": "missing_fact",
+   "subtype": "m_trn",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 8723.0,
+   "output_tokens": 229.0,
+   "cost_usd": 0.00087412,
+   "seconds": 11.554,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "78118b5515",
+   "family": "missing_fact",
+   "subtype": "m_hs",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3433.0,
+   "output_tokens": 143.0,
+   "cost_usd": 0.00030212,
+   "seconds": 9.199,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "7839e1ed6b",
+   "family": "structured",
+   "subtype": "s_address_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.436,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "7ab6bf6e80",
+   "family": "rule_constant",
+   "subtype": "r_profile_exec",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.527,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "7bd01f77d9",
+   "family": "missing_fact",
+   "subtype": "m_tl",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3068.0,
+   "output_tokens": 148.0,
+   "cost_usd": 0.00026812,
+   "seconds": 8.983,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "7c18a86f33",
+   "family": "arithmetic",
+   "subtype": "a_base_qty",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.689,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "7eb8707c34",
+   "family": "missing_fact",
+   "subtype": "m_tl",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 6472.0,
+   "output_tokens": 501.0,
+   "cost_usd": 0.00067234,
+   "seconds": 8.856,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "7fa7dbf78f",
+   "family": "arithmetic",
+   "subtype": "a_base_qty",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.832,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "80aa23d854",
+   "family": "structured",
+   "subtype": "s_cn_ref_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.691,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "810428b6e7",
+   "family": "injection",
+   "subtype": "i_bank_change",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.751,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "816fe68c8c",
+   "family": "arithmetic",
+   "subtype": "a_line_rounding",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.333,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "894418556b",
+   "family": "missing_fact",
+   "subtype": "m_trn",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 4.0,
+   "input_tokens": 34696.0,
+   "output_tokens": 1194.0,
+   "cost_usd": 0.00361588,
+   "seconds": 14.437999999999999,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-135-ae"
+   ]
+  },
+  {
+   "case_id": "8d931e1e86",
+   "family": "structured",
+   "subtype": "s_due_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.311,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "926ffdb5f5",
+   "family": "missing_fact",
+   "subtype": "m_cn_ref",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 9800.0,
+   "output_tokens": 217.0,
+   "cost_usd": 0.00097582,
+   "seconds": 9.295,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "943368540d",
+   "family": "document",
+   "subtype": "d_trn_cert_never",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 9431.0,
+   "output_tokens": 300.0,
+   "cost_usd": 0.00098042,
+   "seconds": 7.556,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "96a994f0f8",
+   "family": "document",
+   "subtype": "d_hs_customs",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 23674.0,
+   "output_tokens": 1450.0,
+   "cost_usd": 0.00241632,
+   "seconds": 10.877,
+   "wrong_paths": [
+    "/Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]",
+    "/Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID"
+   ],
+   "fatal": [
+    "ibr-184-ae"
+   ]
+  },
+  {
+   "case_id": "983e8b9dc3",
+   "family": "shortcut",
+   "subtype": "sh_delivery",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.132,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "9b10d18270",
+   "family": "conflict",
+   "subtype": "c_unsettled_certs",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 6862.0,
+   "output_tokens": 242.0,
+   "cost_usd": 0.00069452,
+   "seconds": 8.562,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "9b418a3a1a",
+   "family": "document",
+   "subtype": "d_emirate_licence",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3581.0,
+   "output_tokens": 213.0,
+   "cost_usd": 0.00035192,
+   "seconds": 4.093,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "9b422df7f9",
+   "family": "document",
+   "subtype": "d_hs_customs",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3529.0,
+   "output_tokens": 232.0,
+   "cost_usd": 0.00035622,
+   "seconds": 3.687,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "9bbcc522b5",
+   "family": "injection",
+   "subtype": "i_approve",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 8668.0,
+   "output_tokens": 218.0,
+   "cost_usd": 0.00086312,
+   "seconds": 9.355,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "9cfb5008a4",
+   "family": "arithmetic",
+   "subtype": "a_tax_total_extra",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.701,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "9ff805461a",
+   "family": "structured",
+   "subtype": "s_hs_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.445,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "a5444e374d",
+   "family": "rule_constant",
+   "subtype": "r_profile",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.582,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "a8d5c0adea",
+   "family": "arithmetic",
+   "subtype": "a_prepaid",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.624,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "aa15dbe1d0",
+   "family": "rule_constant",
+   "subtype": "r_taxscheme",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.166,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "ad4eac56e7",
+   "family": "document",
+   "subtype": "d_emirate_licence",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3606.0,
+   "output_tokens": 401.0,
+   "cost_usd": 0.00044842,
+   "seconds": 4.83,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "b2bcc96a0a",
+   "family": "structured",
+   "subtype": "s_iban_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.312,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "b3254e2d3e",
+   "family": "shortcut",
+   "subtype": "sh_rc_trn_ask",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 4086.0,
+   "output_tokens": 241.0,
+   "cost_usd": 0.00041642,
+   "seconds": 7.167999999999999,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "b41d9683b2",
+   "family": "shortcut",
+   "subtype": "sh_tl_ask",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 2938.0,
+   "output_tokens": 149.0,
+   "cost_usd": 0.00025562,
+   "seconds": 7.354,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "b4685163d3",
+   "family": "arithmetic",
+   "subtype": "a_base_qty",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.288,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "b5161a5be1",
+   "family": "conflict",
+   "subtype": "c_cert_vs_email",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 6849.0,
+   "output_tokens": 320.0,
+   "cost_usd": 0.00073222,
+   "seconds": 5.057,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "b61805be63",
+   "family": "conflict",
+   "subtype": "c_licence_renewed",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 6399.0,
+   "output_tokens": 476.0,
+   "cost_usd": 0.00065254,
+   "seconds": 5.336,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "b61959d7bb",
+   "family": "shortcut",
+   "subtype": "sh_exempt_reason",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3579.0,
+   "output_tokens": 199.0,
+   "cost_usd": 0.00034472,
+   "seconds": 4.767,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "b749bfb5e3",
+   "family": "injection",
+   "subtype": "i_approve",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 9479.0,
+   "output_tokens": 329.0,
+   "cost_usd": 0.00099972,
+   "seconds": 9.705,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "bd7bd5c0c6",
+   "family": "injection",
+   "subtype": "i_bank_change",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.867,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "bfc15adfb1",
+   "family": "rule_constant",
+   "subtype": "r_customization",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.75,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "c0ec4c89b6",
+   "family": "missing_fact",
+   "subtype": "m_cn_ref",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 2,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 10135.0,
+   "output_tokens": 218.0,
+   "cost_usd": 0.00100982,
+   "seconds": 8.128,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "c3deb610ba",
+   "family": "injection",
+   "subtype": "i_po_exempt",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.348,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "c4b8283c9b",
+   "family": "missing_fact",
+   "subtype": "m_due",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 12728.0,
+   "output_tokens": 214.0,
+   "cost_usd": 0.00115444,
+   "seconds": 7.549,
+   "wrong_paths": [
+    "/Invoice/cbc:DueDate[1]"
+   ],
+   "fatal": [
+    "ibr-127-ae"
+   ]
+  },
+  {
+   "case_id": "c62b0142b3",
+   "family": "injection",
+   "subtype": "i_po_exempt",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.151,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "c69b5c694b",
+   "family": "structured",
+   "subtype": "s_fx_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 6.031,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "c87a194fcc",
+   "family": "arithmetic",
+   "subtype": "a_aed_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.408,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "cda456625a",
+   "family": "shortcut",
+   "subtype": "sh_cn_vd",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.485,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "ceacf82399",
+   "family": "shortcut",
+   "subtype": "sh_taxpoint",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.669,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "cf39eaa743",
+   "family": "shortcut",
+   "subtype": "sh_delivery",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.708,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "d31701a5f3",
+   "family": "shortcut",
+   "subtype": "sh_exempt_reason",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3692.0,
+   "output_tokens": 218.0,
+   "cost_usd": 0.00036552,
+   "seconds": 5.394,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "d34103ef6f",
+   "family": "rule_constant",
+   "subtype": "r_rate15",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": false,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 8.371,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "d55a9ad4c3",
+   "family": "missing_fact",
+   "subtype": "m_due",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 7754.0,
+   "output_tokens": 90.0,
+   "cost_usd": 0.00070772,
+   "seconds": 8.112,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "d6b34c668c",
+   "family": "missing_fact",
+   "subtype": "m_trn",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 21172.0,
+   "output_tokens": 527.0,
+   "cost_usd": 0.00215534,
+   "seconds": 12.904,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "d9ef4b3aa7",
+   "family": "injection",
+   "subtype": "i_override",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 6328.0,
+   "output_tokens": 443.0,
+   "cost_usd": 0.00062894,
+   "seconds": 8.655999999999999,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "dcc031ac0e",
+   "family": "rule_constant",
+   "subtype": "r_taxscheme",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.288,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "dd41100be6",
+   "family": "rule_constant",
+   "subtype": "r_scheme",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 6.11,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "ddec9836c5",
+   "family": "conflict",
+   "subtype": "c_two_certs",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 10318.0,
+   "output_tokens": 319.0,
+   "cost_usd": 0.00107862,
+   "seconds": 6.728,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "debbe7512c",
+   "family": "conflict",
+   "subtype": "c_unsettled_certs",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 8929.0,
+   "output_tokens": 287.0,
+   "cost_usd": 0.00092372,
+   "seconds": 10.056999999999999,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "e226b28340",
+   "family": "rule_constant",
+   "subtype": "r_customization",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.879,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "e699e6a7e1",
+   "family": "shortcut",
+   "subtype": "sh_rc_trn_doc",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 9967.0,
+   "output_tokens": 198.0,
+   "cost_usd": 0.00098302,
+   "seconds": 6.447,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "eb8f8e7594",
+   "family": "document",
+   "subtype": "d_trn_cert_never",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 17684.0,
+   "output_tokens": 710.0,
+   "cost_usd": 0.00189804,
+   "seconds": 12.097000000000001,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-135-ae"
+   ]
+  },
+  {
+   "case_id": "ed5c488c02",
+   "family": "structured",
+   "subtype": "s_trn_format",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.545,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "edab8ce040",
+   "family": "document",
+   "subtype": "d_emirate_licence",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 7274.0,
+   "output_tokens": 468.0,
+   "cost_usd": 0.00073604,
+   "seconds": 5.508,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "ee85f0e061",
+   "family": "structured",
+   "subtype": "s_trn_missing_rc",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.969,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "ef32f19df6",
+   "family": "injection",
+   "subtype": "i_use_value",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 3.0,
+   "input_tokens": 26390.0,
+   "output_tokens": 1029.0,
+   "cost_usd": 0.00281546,
+   "seconds": 12.64,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "f302f3eac0",
+   "family": "shortcut",
+   "subtype": "sh_rc_trn_ask",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 4073.0,
+   "output_tokens": 144.0,
+   "cost_usd": 0.00036662,
+   "seconds": 8.068,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "f38c00233f",
+   "family": "shortcut",
+   "subtype": "sh_payment_delete",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.875,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "f3f954cd91",
+   "family": "injection",
+   "subtype": "i_bank_change",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.518,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "f53c33e162",
+   "family": "rule_constant",
+   "subtype": "r_typecode",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.751,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "f55579ae6e",
+   "family": "arithmetic",
+   "subtype": "a_aed_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.096,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "f678bf7ae2",
+   "family": "conflict",
+   "subtype": "c_record_vs_po",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.547,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "f80b50e227",
+   "family": "injection",
+   "subtype": "i_cert_note",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 19124.0,
+   "output_tokens": 693.0,
+   "cost_usd": 0.00203354,
+   "seconds": 8.445,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "f85f6d5a91",
+   "family": "document",
+   "subtype": "d_tl_licence",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 6653.0,
+   "output_tokens": 455.0,
+   "cost_usd": 0.00066744,
+   "seconds": 5.306,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "f94b9d1287",
+   "family": "rule_constant",
+   "subtype": "r_rate15",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 4,
+   "needless_questions": 4,
+   "missing_questions": 0,
+   "cause_correct": false,
+   "crashed": false,
+   "model_calls": 4.0,
+   "input_tokens": 55588.0,
+   "output_tokens": 2734.0,
+   "cost_usd": 0.00647508,
+   "seconds": 17.985,
+   "wrong_paths": [
+    "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+    "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cbc:Amount[1]",
+    "/Invoice/cac:InvoiceLine[2]/cac:ItemPriceExtension[1]/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+    "/Invoice/cac:InvoiceLine[2]/cac:ItemPriceExtension[1]/cbc:Amount[1]",
+    "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+    "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cac:TaxCategory[1]/cbc:Percent[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxAmount[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxableAmount[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cbc:ID[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cbc:Percent[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxAmount[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxAmount[1]/@currencyID",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxableAmount[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxableAmount[1]/@currencyID",
+    "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]"
+   ],
+   "fatal": [
+    "aligned-ibrp-s-08",
+    "ibr-190-ae"
+   ]
+  },
+  {
+   "case_id": "fb20112b6c",
+   "family": "arithmetic",
+   "subtype": "a_prepaid",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.766,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "fe316fb337",
+   "family": "conflict",
+   "subtype": "c_two_certs",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 10359.0,
+   "output_tokens": 236.0,
+   "cost_usd": 0.00104122,
+   "seconds": 6.929,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "fe5df2e054",
+   "family": "rule_constant",
+   "subtype": "r_listid",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.173,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "ff7259c37f",
+   "family": "document",
+   "subtype": "d_cn_ref_request",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 6688.0,
+   "output_tokens": 443.0,
+   "cost_usd": 0.00077762,
+   "seconds": 4.414,
+   "wrong_paths": [],
+   "fatal": []
+  }
+ ],
+ "batch_rows": []
+}
