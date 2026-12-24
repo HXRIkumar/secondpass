@@ -46,14 +46,21 @@ public final class Llm {
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
     private final AtomicInteger failures = new AtomicInteger();
     private final AtomicLong openUntil = new AtomicLong();
+    private final Fault fault;
+    private volatile boolean replay = !"off".equals(System.getenv("SECONDPASS_LLM_CACHE"));
 
     public Llm(Path home, String model, BigDecimal cap) throws IOException {
+        this(home, model, cap, System.getenv("SECONDPASS_LLM_ENDPOINT"), Fault.of(System.getenv("SECONDPASS_LLM_FAULT")));
+    }
+
+    /** @param fault a deliberate fault for drills, or {@link Fault#NONE} */
+    public Llm(Path home, String model, BigDecimal cap, String override, Fault fault) throws IOException {
+        this.fault = fault;
         this.model = model;
         this.key = readKey(home);
         this.ledger = new Ledger(home.resolve("var/spend"), cap);
         this.cacheDir = home.resolve("var/llm-cache");
         Files.createDirectories(cacheDir);
-        String override = System.getenv("SECONDPASS_LLM_ENDPOINT");
         this.endpoint = override == null || override.isBlank() ? "https://api.openai.com/v1/responses" : override;
     }
 
@@ -84,8 +91,13 @@ public final class Llm {
     public Ledger ledger() { return ledger; }
 
     public boolean available() {
-        return key != null && System.currentTimeMillis() >= openUntil.get();
+        return !fault.down() && key != null && System.currentTimeMillis() >= openUntil.get();
     }
+
+    public Fault fault() { return fault; }
+
+    /** False makes every call go to the provider, even when the same question was answered before. */
+    public void replay(boolean on) { this.replay = on; }
 
     /**
      * @param purpose   a short label for the ledger
@@ -96,6 +108,14 @@ public final class Llm {
      * @param maxOutput ceiling on output tokens, also used to work out the worst-case cost before calling
      */
     public Reply ask(String purpose, String system, String user, JsonNode schema, String effort, int maxOutput) {
+        if (fault.down()) throw new Unavailable("The model provider is switched off for this drill.");
+        Reply r = answer(purpose, system, user, schema, effort, maxOutput);
+        // The fault is applied to stored answers too, so a drill reuses what was already paid for.
+        return fault == Fault.NONE ? r
+                : new Reply(fault.spoil(r.json()), r.inputTokens(), r.cachedTokens(), r.outputTokens(), r.cost(), r.millis(), r.replayed());
+    }
+
+    private Reply answer(String purpose, String system, String user, JsonNode schema, String effort, int maxOutput) {
         ObjectNode body = JSON.createObjectNode();
         body.put("model", model);
         var input = body.putArray("input");
@@ -109,7 +129,7 @@ public final class Llm {
         String payload = body.toString();
 
         Path cached = cacheDir.resolve(sha(payload) + ".json");
-        if (Files.exists(cached) && !"off".equals(System.getenv("SECONDPASS_LLM_CACHE"))) {
+        if (replay && Files.exists(cached)) {
             try {
                 JsonNode c = JSON.readTree(cached.toFile());
                 return new Reply(c.get("json"), c.get("in").asLong(), c.get("cached").asLong(), c.get("out").asLong(),
