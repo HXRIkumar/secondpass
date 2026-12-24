@@ -219,7 +219,7 @@ public final class CaseRunner {
                     + (arm.hints() ? "\nWHAT A SEARCH OF THE RECORDS FOUND ABOUT THE REMAINING FAILURES\n" + Context.hints(open) : "")
                     + feedback;
             var step = trace.step("propose", "Asked the model for provable corrections of the remaining failures (round " + round + ").");
-            step.put("saw_chars", user.length());
+            step.put("saw_chars", user.length()).put("saw", user);
             Llm.Reply reply;
             try {
                 reply = llm.ask("propose", Prompts.PROOF, user, Prompts.proofAnswer(), effort, 4000);
@@ -229,6 +229,7 @@ public final class CaseRunner {
             }
             trace.spent(step, reply);
             last = reply.json();
+            step.set("answered", last);
             List<Op> proposed = new ArrayList<>();
             for (JsonNode c : last.path("changes")) {
                 String path = Evidence.canonical(c.path("path").asText(), original.docType());
@@ -414,7 +415,7 @@ public final class CaseRunner {
             String user = caseText(ev, doc, report, answers, arm.select())
                     + (arm.hints() && round == 1 ? "\nWHAT A SEARCH OF THE RECORDS FOUND ABOUT THE FAILURES\n" + Context.hints(hints) : "") + feedback;
             var step = trace.step("propose", "Asked the model to correct the invoice (round " + round + ").");
-            step.put("saw_chars", user.length());
+            step.put("saw_chars", user.length()).put("saw", user);
             Llm.Reply reply;
             try {
                 reply = llm.ask("plain", Prompts.PLAIN, user, Prompts.plainAnswer(), effort, 4000);

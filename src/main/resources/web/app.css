@@ -212,6 +212,11 @@ table.steps td.n, table.steps th.n { font-family: var(--data); text-align: right
 table.steps td.i { font-family: var(--data); color: var(--slate-2); width: 28px; }
 table.steps .detail { color: var(--slate); font-size: 12.5px; margin-top: 3px; overflow-wrap: anywhere; }
 
+details.shown { margin-top: 6px; }
+details.shown summary { cursor: pointer; color: var(--slate); font-size: 12.5px; }
+details.shown summary:hover { color: var(--paper); }
+details.shown p { color: var(--slate); font-size: 12.5px; margin: 6px 0 0; }
+details.shown pre { font: 11.5px/1.55 var(--data); color: var(--slate); background: var(--navy); border: 1px solid var(--line); border-radius: 6px; padding: 14px; overflow: auto; max-height: 420px; margin: 8px 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
 details.file { margin-top: 44px; border-top: 1px solid var(--line); }
 details.file + details.file { margin-top: 0; }
 details.file summary { cursor: pointer; padding: 14px 0; color: var(--slate); font-size: 13px; }

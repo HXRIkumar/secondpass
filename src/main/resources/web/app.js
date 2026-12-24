@@ -413,6 +413,15 @@
     return bits.join(' · ');
   }
 
+  /* What the model was given at this step and what it answered. The text it was given quotes the official rules. */
+  function stepShown(s) {
+    if (!s.saw) return null;
+    const out = [h('details', { class: 'shown' }, h('summary', {}, 'What the model was shown (' + s.saw.length.toLocaleString('en') + ' characters)'),
+      S.wording ? h('pre', {}, s.saw) : h('p', {}, 'This text quotes the official rules. Turn rule wording on at the foot of the page to read it.'))];
+    if (s.answered) out.push(h('details', { class: 'shown' }, h('summary', {}, 'What it answered'), h('pre', {}, JSON.stringify(s.answered, null, 2))));
+    return out;
+  }
+
   function recheckBox(v) {
     const r = S.recheck[v.case_id];
     const box = h('div', { class: 'recheck' });
@@ -530,7 +539,7 @@
               h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', {}, 'Step'), h('th', { class: 'n' }, 'Time'), h('th', { class: 'n' }, 'Cost'))),
               h('tbody', {}, steps.map((s) => h('tr', {},
                 h('td', { class: 'i' }, (v.versions.length > 1 ? s.version_no + '.' : '') + s.step),
-                h('td', {}, s.did, stepDetail(s) ? h('div', { class: 'detail' }, stepDetail(s)) : null),
+                h('td', {}, s.did, stepDetail(s) ? h('div', { class: 'detail' }, stepDetail(s)) : null, stepShown(s)),
                 h('td', { class: 'n' }, (s.at_ms || 0) + ' ms'),
                 h('td', { class: 'n' }, s.spent_usd ? '$' + Number(s.spent_usd).toFixed(4) : '\u2013')))))));
         }
