@@ -328,6 +328,7 @@ def score_run(run_dir):
         fams[r["family"]].append(r)
     brows = [score_batch(run_dir, split, bid) for bid in meta.get("batches") or []]
     return {"system": meta["system"], "split": split, "command": meta.get("command"),
+            "run": {k: meta.get(k) for k in ("commit", "system_commit", "jars", "started", "sample", "seed")},
             "overall": summarise(rows) if rows else None,
             "families": {f: summarise(rs) for f, rs in sorted(fams.items())},
             "batches": summarise_batches(brows) if brows else None,
@@ -365,6 +366,11 @@ def table(results):
         if b:
             lines.append(f"{'':<14}batches {b['batches']}: attributed {pct(b['attributed']['rate'])}%, fixed "
                          f"{pct(b['fixed']['rate'])}%, history harmed {b['history_harmed']}/{b['history']}")
+        r = res.get("run") or {}
+        if r.get("system_commit") or r.get("jars"):
+            built = ", ".join(f"{n} sha256 {h[:16]}" for n, h in sorted((r.get("jars") or {}).items()))
+            lines.append(f"{'':<14}built from {r.get('system_commit') or 'an unrecorded commit'}: {built or 'no jar named'};"
+                         f" exam at {r.get('commit')}")
         lines.append("")
     return "\n".join(lines)
 

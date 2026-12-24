@@ -15,6 +15,7 @@ Results go to exam/runs/<name>/ (ignored by git).
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import random
@@ -79,6 +80,16 @@ def commit():
         return head + ("+local-changes" if dirty else "") if head else None
     except OSError:
         return None
+
+
+def jars(cmd):
+    """The sha256 of every jar the command names, so a result can be tied to the exact build that produced it."""
+    out = {}
+    for word in shlex.split(cmd):
+        if word.endswith(".jar") and os.path.isfile(word):
+            with open(word, "rb") as f:
+                out[os.path.basename(word)] = hashlib.sha256(f.read()).hexdigest()
+    return out
 
 
 def system_env():
@@ -178,7 +189,8 @@ def run_batch(cmd, split, bid, run_dir, timeout):
     return bid
 
 
-def run(split, name, cmd, sample=None, seed=0, timeout=300, jobs=4, what="all", out_root=None, quiet=False):
+def run(split, name, cmd, sample=None, seed=0, timeout=300, jobs=4, what="all", out_root=None, quiet=False,
+        system_commit=None):
     if split == "final":
         import generate
         if not generate.final_hash_ok():
@@ -193,6 +205,7 @@ def run(split, name, cmd, sample=None, seed=0, timeout=300, jobs=4, what="all", 
     write_json(os.path.join(run_dir, "meta.json"), {"system": name, "split": split, "command": cmd,
                                                     "sample": sample, "seed": seed, "cases": cases,
                                                     "batches": batches, "commit": commit(),
+                                                    "system_commit": system_commit, "jars": jars(cmd),
                                                     "started": dt.datetime.now().isoformat()})
     done = 0
     with ThreadPoolExecutor(max_workers=max(1, jobs)) as ex:
@@ -217,8 +230,9 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--what", choices=["all", "cases", "batches"], default="all")
     ap.add_argument("--no-score", action="store_true")
+    ap.add_argument("--system-commit", help="the commit the system under test was built from")
     a = ap.parse_args(argv)
-    run_dir = run(a.split, a.name, a.cmd, a.sample, a.seed, a.timeout, a.jobs, a.what)
+    run_dir = run(a.split, a.name, a.cmd, a.sample, a.seed, a.timeout, a.jobs, a.what, system_commit=a.system_commit)
     if not a.no_score:
         score.main(["--run", run_dir])
 
