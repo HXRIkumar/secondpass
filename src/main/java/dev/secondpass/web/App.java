@@ -10,6 +10,7 @@ import dev.secondpass.rules.Validator;
 import dev.secondpass.send.BuyerFeed;
 import dev.secondpass.send.MockAccessPoint;
 import dev.secondpass.send.Sender;
+import dev.secondpass.sourcefix.Batch;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -151,6 +152,38 @@ public final class App implements AutoCloseable {
             for (Seed s : e.getValue().stream().limit(perCompany).toList()) {
                 desk.open(s.tenant(), s.id(), s.pack(), s.version(), Files.readAllBytes(s.xml()), s.asOf());
                 n++;
+            }
+        }
+        return n;
+    }
+
+    /**
+     * Loads batches from folders laid out like {@code exam/batches}: {@code <batch>/batch.json},
+     * {@code cases/<case>/{case.json, invoice.xml}} and {@code history/<id>.xml}. Each batch's company is
+     * added on the batch's rule pack version, its cases are opened, and its history invoices (already sent,
+     * passing) go into that company's own archive. Loading the same folders again adds nothing.
+     *
+     * @return how many cases were opened or already there
+     */
+    public int seedBatches(Path tenantsDir, Path batchesDir) throws IOException {
+        int n = 0;
+        try (var dirs = Files.list(batchesDir)) {
+            for (Path dir : dirs.filter(d -> Files.exists(d.resolve("batch.json"))).sorted().toList()) {
+                JsonNode b = JSON.readTree(dir.resolve("batch.json").toFile());
+                String tenant = b.path("tenant").asText();
+                addCompany(tenant, tenantsDir.resolve(tenant), new Desk.Network(b.path("pack").asText(), b.path("version").asText()));
+                for (JsonNode id : b.path("case_ids")) {
+                    Path caseDir = dir.resolve("cases").resolve(id.asText());
+                    JsonNode c = JSON.readTree(caseDir.resolve("case.json").toFile());
+                    desk.open(tenant, id.asText(), c.path("pack").asText(), c.path("version").asText(),
+                            Files.readAllBytes(caseDir.resolve("invoice.xml")), c.path("as_of").asText(null));
+                    n++;
+                }
+                for (JsonNode h : b.path("history")) {
+                    Path xml = Batch.historyFile(dir, h.asText());
+                    String name = xml.getFileName().toString();
+                    desk.archive(tenant, name.substring(0, name.length() - 4), Files.readAllBytes(xml));
+                }
             }
         }
         return n;
