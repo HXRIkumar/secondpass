@@ -71,6 +71,16 @@ final class Prompts {
             write one: add a question.
             """;
 
+    static final String REVIEW = COMMON + """
+
+            You are checking edits that an earlier pass made to this invoice. You are shown the case as it was before
+            the edits, then the edits. For each edit, look in the case for what supports exactly that value: a record
+            field, the words of a document, a person's answer, a calculation from the invoice's own numbers, or the
+            failing rule naming the only value it accepts. keep is "yes" only when you found it, and source says where
+            in a few words. keep is "no" when the value is not in the data, comes from a source the rules above do
+            not allow for it, or belongs to another party. Answer for every edit, by its number.
+            """;
+
     static final String READER = """
             You read one business document and report one fact from it. The fact is named by an e-invoice address,
             whose steps are English words: .../cac:PartyLegalEntity[1]/cbc:CompanyID[1] is the party's registration
@@ -96,6 +106,11 @@ final class Prompts {
 
     static ObjectNode plainAnswer() {
         return answer(Schemas.object("op", Schemas.oneOf("set", "add", "remove"), "path", Schemas.string(), "value", Schemas.nullable()));
+    }
+
+    static ObjectNode reviewAnswer() {
+        return Schemas.object("edits", Schemas.array(Schemas.object(
+                "number", Schemas.string(), "keep", Schemas.oneOf("yes", "no"), "source", Schemas.nullable())));
     }
 
     private static ObjectNode answer(ObjectNode op) {

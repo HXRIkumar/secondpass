@@ -31,7 +31,7 @@ import java.util.Set;
 /** Runs one rejected invoice through one arm and writes the answer and the step-by-step trace. */
 public final class CaseRunner {
     private static final ObjectMapper JSON = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
-    private static final int PROOF_ROUNDS = 3, PLAIN_ROUNDS = 3;
+    private static final int PROOF_ROUNDS = 3, PLAIN_ROUNDS = 3, STRONG_ROUNDS = 6;
 
     private final Validator validator;
     private final Llm llm;
@@ -75,8 +75,11 @@ public final class CaseRunner {
                 who.put(a.path("path").asText(), new String[]{text(a, "answered_by"), text(a, "answered_at")});
             }
         }
-        Memory memory = memoryRoot == null ? null : new Memory(memoryRoot.resolve(tenantDir.toAbsolutePath().normalize().getFileName().toString()));
-        Outcome o = solve(pack, version, xml, new Tenant(tenantDir), answers, new Session(memory, meta.path("case_id").asText(), who));
+        Tenant tenant = new Tenant(tenantDir);
+        // Keyed by the company's own id, never by the folder it was read from: two companies loaded from
+        // folders of the same name must not share what they taught.
+        Memory memory = memoryRoot == null ? null : new Memory(memoryRoot.resolve(tenantId(tenant)));
+        Outcome o = solve(pack, version, xml, tenant, answers, new Session(memory, meta.path("case_id").asText(), who));
 
         ObjectNode answer = JSON.createObjectNode();
         answer.put("case_id", meta.path("case_id").asText());
@@ -411,7 +414,10 @@ public final class CaseRunner {
         if (!online) trace.step("model_unavailable", "The model could not be reached, so the invoice was left as it was.");
         List<Kernel.Open> hints = List.of();
         if (arm.hints()) hints = new Kernel(new Checker(validator, pack, version, ev, answers, null), ev, false, false).run(original, List.of()).open();
-        for (int round = 1; round <= PLAIN_ROUNDS && online && !report.passes(); round++) {
+        int rounds = arm.strong() ? STRONG_ROUNDS : PLAIN_ROUNDS;
+        String effort = arm.strong() ? "medium" : this.effort;
+        String before = arm.strong() ? caseText(ev, doc, report, answers, arm.select()) : null;
+        for (int round = 1; round <= rounds && online && !report.passes(); round++) {
             String user = caseText(ev, doc, report, answers, arm.select())
                     + (arm.hints() && round == 1 ? "\nWHAT A SEARCH OF THE RECORDS FOUND ABOUT THE FAILURES\n" + Context.hints(hints) : "") + feedback;
             var step = trace.step("propose", "Asked the model to correct the invoice (round " + round + ").");
@@ -452,9 +458,59 @@ public final class CaseRunner {
             if (n == 0 && fb.isEmpty()) break;
             feedback = "\nYOUR EARLIER EDITS WERE APPLIED; THE FAILURES ABOVE ARE WHAT IS LEFT.\n" + fb;
         }
+        if (arm.strong() && online && !applied.isEmpty()) {
+            List<Checker.Verdict> kept = review(before, applied, effort, trace);
+            if (kept.size() < applied.size()) {
+                for (Checker.Verdict v : applied) {
+                    if (!kept.contains(v) && questions.stream().noneMatch(q -> q[0].equals(v.op().path()))) {
+                        questions.add(new String[]{v.op().path(), "The data does not show a value for this. What is the correct value?"});
+                    }
+                }
+                doc = original.copy();
+                for (Checker.Verdict v : kept) {
+                    Op o = v.op();
+                    if (o.op().equals("remove")) doc.remove(o.path());
+                    else if (doc.exists(o.path())) doc.set(o.path(), o.value().strip());
+                    else doc.add(o.path(), o.value().strip(), validator.schema(validator.pack(pack, version)));
+                }
+                applied = kept;
+                report = validator.validate(pack, version, doc);
+            }
+        }
         trace.step("finish", report.passes() ? "Every official rule now passes." : "Some failures remain.")
                 .put("passes", report.passes()).put("questions", questions.size());
         return new Outcome(doc, report, applied, questions, kind, ref, trace);
+    }
+
+    /** The model looks at its own edits once more and says which ones the data supports. Nothing re-checks its word. */
+    private List<Checker.Verdict> review(String before, List<Checker.Verdict> applied, String effort, Trace trace) {
+        StringBuilder user = new StringBuilder(before).append("\nEDITS MADE TO THE INVOICE\n");
+        for (int i = 0; i < applied.size(); i++) {
+            Op o = applied.get(i).op();
+            user.append(i + 1).append(". ").append(o.op()).append(' ').append(o.path()).append(o.value() == null ? "" : " = " + o.value()).append('\n');
+        }
+        var step = trace.step("review", "Asked the model to check its own edits against the data.");
+        step.put("saw_chars", user.length()).put("saw", user.toString());
+        Llm.Reply reply;
+        try {
+            reply = llm.ask("review", Prompts.REVIEW, user.toString(), Prompts.reviewAnswer(), effort, 4000);
+        } catch (RuntimeException e) {
+            step.put("failed", e.getMessage());
+            return applied;
+        }
+        trace.spent(step, reply);
+        List<Checker.Verdict> kept = new ArrayList<>(applied);
+        for (JsonNode e : reply.json().path("edits")) {
+            if (!e.path("keep").asText().equals("no")) continue;
+            try {
+                int i = Integer.parseInt(e.path("number").asText().strip()) - 1;
+                if (i >= 0 && i < applied.size()) kept.remove(applied.get(i));
+            } catch (NumberFormatException ignored) {
+                // an edit the review did not name stays
+            }
+        }
+        step.put("kept", kept.size()).put("withdrawn", applied.size() - kept.size());
+        return kept;
     }
 
     // ---------------------------------------------------------------- shared
@@ -529,6 +585,12 @@ public final class CaseRunner {
 
     private static String form(String value) {
         return value.strip().replaceAll("\\p{L}", "A").replaceAll("\\p{Nd}", "9");
+    }
+
+    private static String tenantId(Tenant tenant) {
+        String id = tenant.connector().tenant();
+        if (id == null || !dev.secondpass.store.Stores.TENANT_ID.matcher(id).matches()) throw new IllegalArgumentException("Bad tenant id in connector.json.");
+        return id;
     }
 
     private static String text(JsonNode n, String field) {

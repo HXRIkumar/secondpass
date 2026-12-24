@@ -31,7 +31,14 @@ class MemoryTest {
     }
 
     private JsonNode run(String arm, String tenantName, String caseId, Path answers, String... docs) throws IOException {
-        Path tenant = Fixture.tenant(tmp.resolve(tenantName), "", docs);
+        return runIn(arm, tmp.resolve(tenantName), tenantName, caseId, answers, docs);
+    }
+
+    /** The company's id is what its connector says, whatever the folder it is loaded from is called. */
+    private JsonNode runIn(String arm, Path folder, String tenantId, String caseId, Path answers, String... docs) throws IOException {
+        Path tenant = Fixture.tenant(folder, "", docs);
+        Path connector = tenant.resolve("connector.json");
+        Files.writeString(connector, Files.readString(connector).replace("\"tenant\":\"t-fix\"", "\"tenant\":\"" + tenantId + "\""));
         Path cas = Fixture.caseDir(tmp.resolve(caseId), caseId, Fixture.brokenTrn());
         return new CaseRunner(Fixture.validator(), null, Arm.of(arm), tmp.resolve("memory")).run(cas, tenant, tmp.resolve("out-" + caseId), answers);
     }
@@ -61,6 +68,15 @@ class MemoryTest {
         JsonNode other = run("full", "globex", "c-2", null);
         assertFalse(other.path("passes").asBoolean());
         assertEquals(1, other.path("questions").size());
+    }
+
+    @Test
+    void twoCompaniesLoadedFromFoldersOfTheSameNameShareNothing() throws IOException {
+        runIn("full", tmp.resolve("a").resolve("tenant"), "acme", "c-1", answer());
+        JsonNode other = runIn("full", tmp.resolve("b").resolve("tenant"), "globex", "c-2", null);
+        assertFalse(other.path("passes").asBoolean());
+        assertEquals(1, other.path("questions").size());
+        assertTrue(runIn("full", tmp.resolve("c").resolve("tenant"), "acme", "c-3", null).path("passes").asBoolean());
     }
 
     @Test
