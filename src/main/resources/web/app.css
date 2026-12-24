@@ -256,13 +256,26 @@ details.file pre { font: 11.5px/1.55 var(--data); color: var(--slate); backgroun
 .explain { margin-top: 28px; max-width: 46em; color: var(--slate); font-size: 14px; }
 .explain p + p { margin-top: 10px; }
 
+/* one cause, many invoices */
+.cause .entry { grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+.cause .proof + .proof { margin-top: 8px; }
+.cause details { margin-top: 12px; }
+.cause details summary { cursor: pointer; }
+.cause details li { padding: 3px 0 3px 14px; max-width: 46em; }
+.cause .query { margin-top: 16px; padding: 14px 18px; }
+.cause .query .q { margin: 0; }
+.cause .query li { padding-top: 4px; }
+.cause .rows li:last-child { border-bottom: 0; }
+.loose { margin-top: 18px; }
+.loose .proof { margin-bottom: 6px; }
+
 .busy { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--brass); margin-right: 8px; vertical-align: 1px; animation: pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .busy { animation: none; } .stamp { transform: none; } }
 
 @media (max-width: 920px) {
   .mast { padding: 0 18px; gap: 14px; height: auto; min-height: 56px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
-  .mast nav { order: 3; flex-basis: 100%; }
+  .mast nav { order: 3; flex-basis: 100%; flex-wrap: wrap; }
   .who .pack { display: none; }
   main { padding: 28px 18px 72px; }
   .notice { padding: 9px 18px; }
