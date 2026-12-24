@@ -73,6 +73,14 @@ class CheckerTest {
     }
 
     @Test
+    void refusesAPaperFiledUnderTheCustomerThatNamesASisterCompany() throws IOException {
+        String sister = Fixture.CERTIFICATE.replace("Legal name: Noor Electronics", "Legal name: Noor Electronics FZ-LLC");
+        var r = check("", Fixture.brokenTrn(), Map.of(), null, List.of(sister),
+                Op.set(TRN_PATH, Fixture.BUYER_TRN, Proof.document("d-1", CERT_QUOTE, Fixture.BUYER_TRN, "identity")));
+        refused(r, "does not name Noor Electronics");
+    }
+
+    @Test
     void acceptsAnOfficialDocumentWhenTheRecordIsEmpty() throws IOException {
         var r = check("", Fixture.brokenTrn(), Map.of(), null, List.of(Fixture.CERTIFICATE),
                 Op.set(TRN_PATH, Fixture.BUYER_TRN, Proof.document("d-1", CERT_QUOTE, Fixture.BUYER_TRN, "identity")));

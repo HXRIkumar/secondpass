@@ -321,6 +321,8 @@ public final class Checker {
         if (!about) return no("The document is not about " + m.ref() + ", which is where this field comes from.");
         if (p.quote() == null || p.span() == null) return no("No quote given.");
         String text = squash(d.text()), quote = squash(p.quote()), span = squash(p.span());
+        String stranger = stranger(op.path(), m, docType, d.text());
+        if (stranger != null) return no(stranger);
         if (quote.isEmpty() || !text.contains(quote)) return no("The quote is not in the document.");
         if (span.isEmpty() || !quote.contains(span)) return no("The value is not inside the quote.");
         String via = p.via() == null ? "identity" : p.via();
@@ -356,6 +358,53 @@ public final class Checker {
             }
         }
         return yes("document:" + authority);
+    }
+
+    /**
+     * Being filed under a customer does not make a paper that customer's: a sister company's licence lands in the
+     * same folder. Where the record gives the party's name, the document has to carry that name; where the record
+     * says who issued this very value (the attributes on the field), the document has to carry that too. Returns
+     * the reason for refusal, or null.
+     */
+    private String stranger(String path, Evidence.Mapped m, String docType, String text) {
+        String words = plain(text);
+        int cut = path.indexOf("cac:Party[1]/");
+        String party = cut < 0 ? null : path.substring(0, cut + "cac:Party[1]/".length());
+        List<String> names = new ArrayList<>();
+        for (Evidence.Mapped x : ev.mapped(docType)) {
+            if (x.value() == null || x.value().isBlank() || !m.ref().equals(x.ref())) continue;
+            if (x.path().startsWith(path + "/@") && !words.contains(plain(x.value()))) {
+                return "The record ties this value to " + x.value() + ", which the document does not mention. It may be another party's paper.";
+            }
+            if (party != null && x.path().startsWith(party)
+                    && (x.path().endsWith("cbc:RegistrationName[1]") || x.path().endsWith("cac:PartyName[1]/cbc:Name[1]"))) {
+                names.add(x.value().strip());
+            }
+        }
+        if (!names.isEmpty() && names.stream().noneMatch(n -> names(text, n))) {
+            return "The document does not name " + names.get(0) + ", the party this field is about. It may be another party's paper.";
+        }
+        return null;
+    }
+
+    /**
+     * The name has to stand whole: at the end of a line, or closed by punctuation. "Noor Electronics FZ-LLC" does
+     * not name "Noor Electronics".
+     */
+    private static boolean names(String text, String name) {
+        String want = plain(name).stripLeading();
+        for (String line : text.split("\\R")) {
+            if (plain(line).endsWith(" " + want)) return true;
+            String low = squash(line).toLowerCase(java.util.Locale.ROOT);
+            int at = low.indexOf(squash(name).toLowerCase(java.util.Locale.ROOT));
+            int end = at < 0 ? -1 : at + squash(name).length();
+            if (at >= 0 && end < low.length() && ":;,)".indexOf(low.charAt(end)) >= 0) return true;
+        }
+        return false;
+    }
+
+    private static String plain(String s) {
+        return " " + s.toLowerCase(java.util.Locale.ROOT).replaceAll("[^\\p{L}\\p{Nd}]+", " ").strip() + " ";
     }
 
     private static String squash(String s) {
