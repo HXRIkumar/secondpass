@@ -43,6 +43,7 @@ final class Arithmetic {
 
     private final Map<String, String> work, before;
     private final Set<String> fixed = new LinkedHashSet<>();
+    private final Set<String> proven = new LinkedHashSet<>();
     private final List<Op> out = new ArrayList<>();
     private final Checker checker;
     private final List<Finding> failing;
@@ -53,7 +54,10 @@ final class Arithmetic {
         this.before = new LinkedHashMap<>(original.leaves());
         this.checker = checker;
         this.failing = failing;
-        for (Op o : taken) fixed.add(o.path());
+        for (Op o : taken) {
+            fixed.add(o.path());
+            if (List.of("record", "document", "human").contains(o.proof().kind())) proven.add(o.path());
+        }
         for (Evidence.Mapped m : ev.mapped(doc.docType())) if (m.ref() != null) fixed.add(m.path());
     }
 
@@ -70,6 +74,20 @@ final class Arithmetic {
         Arithmetic a = new Arithmetic(ev, original, doc, taken, checker, failing);
         a.run("/" + doc.docType(), doc.docType().equals("CreditNote"));
         return a.blocked ? List.of() : List.copyOf(a.out);
+    }
+
+    /**
+     * What the tax breakdown has to say again once a line's category has been corrected. This is no part of the
+     * calculation and no rule has to fail for it: it holds whoever proposed the correction.
+     */
+    static List<Op> restated(Evidence ev, InvoiceDoc original, InvoiceDoc doc, List<Op> taken) {
+        Arithmetic a = new Arithmetic(ev, original, doc, taken, null, List.of());
+        String root = "/" + doc.docType();
+        List<String> lines = a.each(root, doc.docType().equals("CreditNote") ? "cac:CreditNoteLine" : "cac:InvoiceLine");
+        for (String total : a.each(root, "cac:TaxTotal")) {
+            for (String s : a.each(total, "cac:TaxSubtotal")) a.restate(s + "/cac:TaxCategory[1]", lines);
+        }
+        return List.copyOf(a.out);
     }
 
     private record Group(String category, BigDecimal percent) {
@@ -203,6 +221,29 @@ final class Arithmetic {
         add(ref + "/cbc:ID[1]", ids.iterator().next(), Proof.example());
         add(ref + "/cbc:DocumentTypeCode[1]", AED_TOTAL, Proof.rule(wants.ruleId()));
         add(ref + "/cbc:DocumentDescription[1]", eval(total, work, ref), Proof.compute(total));
+    }
+
+    /**
+     * The breakdown says again what the lines of its category say about the category. Where every line of the
+     * category states the same reason for an exemption and one of them came to state it through a proven change,
+     * the breakdown follows.
+     */
+    private void restate(String category, List<String> lines) {
+        Group g = group(work, category);
+        if (g == null) return;
+        List<String> of = lines.stream().map(l -> l + "/cac:Item[1]/cac:ClassifiedTaxCategory[1]")
+                .filter(c -> g.holds(text(c + "/cbc:ID[1]"), num(c + "/cbc:Percent[1]"))).toList();
+        for (String leaf : List.of("/cbc:TaxExemptionReasonCode[1]", "/cbc:TaxExemptionReason[1]")) {
+            String value = of.isEmpty() ? null : text(of.get(0) + leaf);
+            if (value == null || value.isEmpty() || of.stream().anyMatch(c -> !value.equals(text(c + leaf)))) continue;
+            if (of.stream().noneMatch(c -> proven.contains(c + leaf)) || value.equals(text(category + leaf))) continue;
+            if (!work.containsKey(category + leaf)) {
+                add(category + leaf, value, Proof.breakdown());
+            } else if (!fixed.contains(category + leaf)) {
+                work.put(category + leaf, value);
+                out.add(Op.set(category + leaf, value, Proof.breakdown()));
+            }
+        }
     }
 
     /** A value the invoice does not have yet. */

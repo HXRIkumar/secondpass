@@ -13,6 +13,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
  * <li>human: a person answered the question for this field</li>
  * <li>unbacked: (remove only) the tenant's own source for this field is empty</li>
  * <li>example: (add only) the format needs a value, no rule looks at it, and the publisher's examples all write this one</li>
+ * <li>breakdown: a value of a tax breakdown's category that every line of that category states</li>
  * </ul>
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -23,5 +24,6 @@ public record Proof(String kind, String source, String field, String quote, Stri
     public static Proof rule(String ruleId) { return new Proof("rule", null, null, null, null, null, null, ruleId); }
     public static Proof human() { return new Proof("human", null, null, null, null, null, null, null); }
     public static Proof example() { return new Proof("example", null, null, null, null, null, null, null); }
+    public static Proof breakdown() { return new Proof("breakdown", null, null, null, null, null, null, null); }
     public static Proof unbacked() { return new Proof("unbacked", null, null, null, null, null, null, null); }
 }

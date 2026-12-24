@@ -107,9 +107,12 @@ public final class Kernel {
         }
         // The rules stop complaining as soon as the one value they test is right. The rest of the same small group
         // (the street and city beside a corrected emirate) comes from the same record and is no less wrong. This
-        // is not part of the search: it holds whoever proposed the correction.
+        // is not part of the search: it holds whoever proposed the correction. So does the tax breakdown, which
+        // says again what the corrected line says about its category.
         for (int pass = 0; pass < 2 && s.passes() && !s.ops.isEmpty(); pass++) {
-            if (!s.propose(drift(s, docType))) break;
+            boolean moved = s.propose(drift(s, docType));
+            if (s.passes()) moved |= s.propose(Arithmetic.restated(ev, original, s.r.doc(), s.ops));
+            if (!moved) break;
         }
         List<Open> open = open(s.r, docType);
         List<String> asked = !search ? List.of() : open.stream().filter(o -> !o.fields().isEmpty()).map(o -> o.fields().get(0)).toList();

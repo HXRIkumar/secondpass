@@ -322,6 +322,7 @@
       return ['Rule ', mono(p.rule), ' accepts only this value.'];
     }
     if (p.kind === 'example') return ['No official rule fixes this value. Every example invoice from the rule publisher writes the same one here.'];
+    if (p.kind === 'breakdown') return ['Every line in this tax category states this value. The tax breakdown repeats it.'];
     if (p.kind === 'human') return ['Given by a person in answer to a question on this case.'];
     return ['No proof was given for this value.'];
   }
@@ -330,7 +331,7 @@
   function stamp(c) {
     if (!c.accepted) return h('div', { class: 'stamp no' }, 'Refused', h('small', {}, 'not written'));
     const kind = (c.proof || {}).kind, s = String(c.strength || '');
-    const by = { record: 'your record', document: 'document', compute: 'arithmetic', rule: 'official rule', human: 'a person', example: 'published examples' }[kind] || kind;
+    const by = { record: 'your record', document: 'document', compute: 'arithmetic', rule: 'official rule', human: 'a person', example: 'published examples', breakdown: 'the invoice\u2019s lines' }[kind] || kind;
     const reading = READINGS.some((r) => s.startsWith(r));
     return h('div', { class: 'stamp' + (reading ? ' reading' : '') }, kind === 'human' ? 'Answered' : reading ? 'Best reading' : 'Proved', h('small', {}, by));
   }

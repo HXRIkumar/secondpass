@@ -206,6 +206,7 @@ public final class Checker {
                 case "rule" -> rule(op, original, doc, report, live);
                 case "human" -> human(op);
                 case "example" -> example(op, original, doc, report, live);
+                case "breakdown" -> breakdown(op, doc, live);
                 case "unbacked" -> unbacked(op, original, doc, report, live);
                 default -> no("Unknown kind of proof: " + p.kind() + ".");
             };
@@ -859,6 +860,40 @@ public final class Checker {
         String value = written.iterator().next();
         if (!Values.same(value, op.value())) return no("The publisher's examples write " + value + " here.");
         return yes("pack_example");
+    }
+
+    private static final Pattern BREAKDOWN = Pattern.compile("(/\\w+)/cac:TaxTotal\\[\\d+]/cac:TaxSubtotal\\[\\d+]/cac:TaxCategory\\[1]/(cbc:\\w+\\[1])");
+    private static final Pattern LINE_CATEGORY = Pattern.compile("(/\\w+/cac:\\w+Line\\[\\d+]/cac:Item\\[1]/cac:ClassifiedTaxCategory\\[1])/cbc:ID\\[1]");
+
+    /**
+     * The tax breakdown says again, per category and rate, what the lines of that category say. A value in a
+     * breakdown's category follows its lines when every line of that category and rate states this value and at
+     * least one of them came to state it through a change that stands on its own. What identifies the category,
+     * its code and its rate, never moves this way, and neither does a value the company's own data feeds.
+     */
+    private String[] breakdown(Op op, InvoiceDoc doc, List<Op> live) {
+        Matcher at = BREAKDOWN.matcher(op.path());
+        if (op.op().equals("remove") || !at.matches()) return no("Only a value of a tax breakdown's category can follow the lines.");
+        String leaf = "/" + at.group(2), category = op.path().substring(0, op.path().length() - leaf.length());
+        if (leaf.equals("/cbc:ID[1]") || leaf.equals("/cbc:Percent[1]")) return no("The category's code and rate say which lines it sums. They do not follow from them.");
+        Evidence.Mapped m = mappedAt(op.path(), doc.docType());
+        if (m != null && m.ref() != null) return no("The company's own data feeds this field.");
+        String id = doc.get(category + "/cbc:ID[1]");
+        BigDecimal percent = Values.decimal(doc.get(category + "/cbc:Percent[1]"));
+        if (id == null || id.isBlank()) return no("The breakdown does not say which category it is.");
+        List<String> lines = new ArrayList<>();
+        for (String path : doc.leaves().keySet()) {
+            Matcher line = LINE_CATEGORY.matcher(path);
+            if (!line.matches() || !Values.same(doc.get(path), id)) continue;
+            BigDecimal p = Values.decimal(doc.get(line.group(1) + "/cbc:Percent[1]"));
+            if (percent == null ? p == null : p != null && p.compareTo(percent) == 0) lines.add(line.group(1) + leaf);
+        }
+        if (lines.isEmpty()) return no("No line of the invoice is in this category.");
+        for (String line : lines) {
+            if (!Values.same(doc.get(line), op.value())) return no("Not every line of this category states " + op.value() + ".");
+        }
+        boolean proven = live.stream().anyMatch(o -> o != op && !o.op().equals("remove") && standsAlone(o) && lines.contains(o.path()));
+        return proven ? yes("breakdown") : no("No line of this category came to state this value through a proven change.");
     }
 
     /**
