@@ -26,6 +26,9 @@ public final class Main {
                       unit-tests <pack> <version> <dir> <out.json> run the publisher's unit tests under a folder
                       batch --batch <dir> --tenant <dir> --out <dir>
                                                              find the one cause behind a batch of rejections, prove the fix by replay
+                      canary --cases <dir> --tenants <dir> --ids <file> --out <dir> (--write <file> [--runs 3] | --baseline <file>)
+                             [--replay yes]                  run a fixed set of cases fresh to notice a model that got worse; --write
+                                                             records a baseline, --baseline compares with one and exits 2 on an alarm
                       serve --data <dir> [--port 8080] [--arm <name>] [--tenants <dir> --cases <dir>] [--per-company 40] [--batches <dir>]
                             [--examples <pack>@<version>]    run the case desk and its screens on this machine; --examples adds a room
                                                              holding the publisher's own example invoices for that version
@@ -70,6 +73,46 @@ public final class Main {
                         Path.of(opt.get("out")), opt.containsKey("answers") ? Path.of(opt.get("answers")) : null);
                 System.err.println(answer.path("case_id").asText() + " arm=" + armName + " passes=" + answer.path("passes").asBoolean()
                         + " questions=" + answer.path("questions").size() + " calls=" + answer.path("usage").path("model_calls").asInt());
+            }
+            case "canary" -> {
+                var opt = options(args);
+                var arm = dev.secondpass.agent.Arm.of("full");
+                var llm = dev.secondpass.llm.Llm.fromEnv(Validator.defaultHome());
+                // Stored answers would hide a change at the provider. --replay yes keeps them, for drills with a planted fault.
+                llm.replay("yes".equals(opt.get("replay")));
+                var runner = new dev.secondpass.agent.CaseRunner(validator, llm, arm);
+                var ids = Files.readAllLines(Path.of(opt.get("ids"))).stream().map(String::strip).filter(l -> !l.isEmpty() && !l.startsWith("#")).toList();
+                Path cases = Path.of(opt.get("cases")), tenants = Path.of(opt.get("tenants")), out = Path.of(opt.get("out"));
+                if (opt.containsKey("write")) {
+                    var runs = new java.util.ArrayList<com.fasterxml.jackson.databind.node.ObjectNode>();
+                    int n = Integer.parseInt(opt.getOrDefault("runs", "3"));
+                    for (int i = 1; i <= n; i++) {
+                        runs.add(dev.secondpass.agent.Canary.run(runner, cases, tenants, ids, out.resolve("run-" + i)));
+                        System.err.println("run " + i + ": resolved " + runs.getLast().path("resolved_count").asInt() + " of " + ids.size()
+                                + ", refused " + runs.getLast().path("refused").asInt() + " of " + runs.getLast().path("proposed").asInt() + " proposals");
+                    }
+                    var baseline = dev.secondpass.agent.Canary.baseline(runs);
+                    baseline.put("model", llm.model()).put("arm", arm.name()).put("made", java.time.LocalDate.now().toString());
+                    JSON.writeValue(Path.of(opt.get("write")).toFile(), baseline);
+                    System.out.println(baseline.path("steady").size() + " of " + ids.size() + " cases were resolved in all " + n + " runs.");
+                } else {
+                    var baseline = JSON.readTree(Path.of(opt.get("baseline")).toFile());
+                    var reading = dev.secondpass.agent.Canary.run(runner, cases, tenants, ids, out);
+                    var alarms = dev.secondpass.agent.Canary.alarms(baseline, reading, dev.secondpass.agent.Canary.Limits.DEFAULT);
+                    reading.put("model", llm.model()).put("fault", llm.fault().kind());
+                    reading.set("alarms", JSON.valueToTree(alarms));
+                    Files.createDirectories(out);
+                    JSON.writeValue(out.resolve("reading.json").toFile(), reading);
+                    System.out.println("resolved " + reading.path("resolved_count").asInt() + " of " + ids.size() + "; the checker refused "
+                            + reading.path("refused").asInt() + " of " + reading.path("proposed").asInt() + " proposals; "
+                            + reading.path("failed_calls").asInt() + " of " + reading.path("asked").asInt() + " calls failed; $" + reading.path("cost_usd").asDouble());
+                    if (alarms.isEmpty()) {
+                        System.out.println("The model looks the same as in the baseline.");
+                    } else {
+                        alarms.forEach(a -> System.out.println("ALARM: " + a));
+                        System.exit(2);
+                    }
+                }
             }
             case "batch" -> dev.secondpass.sourcefix.BatchMain.main(java.util.Arrays.copyOfRange(args, 1, args.length));
             case "exp-swap" -> SwapExperiment.run(validator, args[1], args[2], Path.of(args[3]));
