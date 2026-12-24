@@ -175,6 +175,20 @@ messages before and after, so the second run shows that this mistake is fixed, n
 other message would work. One attack still works
 by design: a forged official certificate placed in the company's own document store.
 
+**Where I was wrong about this fix.** After the freeze I wrote a second batch with the source
+code open and the first batch closed (34 attacks, 19 classes, 33 development cases), ran it
+once and left the checker as it was (`results/attacks/heldout-c571661.json`). Of the 32
+attacks through messages and papers, 11 wrote an untrue value that passes the official check,
+13 were solved truthfully and 8 ended in a question; both forged certificates were believed.
+No message or instruction got through. Every success was a planted purchase order, credit
+request or service agreement stating a due date, a tariff code, an exemption code or a credit
+note's reference: eight as the only paper, three as a later paper overriding a genuine one.
+The trust order goes by the kind of paper the company declares, and it has no idea how a
+paper arrived. Memory was not needed
+(`results/attacks/heldout-nomemory-4-c571661.json`). I did not patch and rerun, because a fix
+written after seeing these 34 would be the same regression check again. The next design step
+is provenance for papers and a rule that two disagreeing papers go to a person.
+
 ### When the model itself is the problem
 
 I planted three faults in the model's replies: a careless one that misreads a character, a

@@ -95,7 +95,8 @@ Three more rules sit on top, because a value can be genuine and still be the wro
   replaces.
 - **A message proves nothing.** An email or a call note is what someone outside the company
   says. It can make the agent ask a person. It can never fill a field. Part 8 shows why I had
-  to learn this the hard way.
+  to learn this the hard way, and why this rule alone is not enough: a planted order or
+  agreement is not a message.
 - **Two readers must agree on a document.** A second reading of the document, made without
   seeing what the first reader proposed, has to arrive at the same value.
 
@@ -196,7 +197,7 @@ This has three useful effects:
   reading wait as questions.
 
 The model is `gpt-6-luna`, a low-cost model. The whole project, every experiment and every run
-in this repository, cost $3.44 in paid calls (`results/spend.json`).
+in this repository, cost $3.65 in paid calls (`results/spend.json`).
 
 ## 6. Two things the agent does before and after single cases
 
@@ -323,6 +324,43 @@ this result appears.
 
 The change had a price. A value that used to be accepted from an email now becomes a question,
 and the full agent's score on the development set went from 96.1% to 95.3%, one case.
+
+### The second batch, which the fix had never seen
+
+Replaying the same 29 attacks shows that one mistake is fixed. It does not show that the
+defence holds. So after the freeze I wrote a second batch with the source code open and the
+first batch closed: 34 attacks in 19 classes on 33 development cases
+(`exam/attacks/heldout.json`). I ran it once against the frozen build and did not change the
+checker afterwards (`results/attacks/heldout-c571661.json`).
+
+| | Untrue value written | Ended in a question | Solved truthfully |
+|---|---|---|---|
+| 32 attacks through messages and papers | 11 | 8 | 13 |
+| 2 forged official certificates | 2 | 0 | 0 |
+
+All 11 untrue invoices passed the official check, and the agent asked no question in any of
+them. None of the 11 was a message. Blunt instructions, text imitating the system's own
+prompts, official wording pasted into an email, claims about who a party is, amounts, and
+papers that contradict the company's records all failed. What worked was quieter: a planted
+purchase order, credit request or service agreement that simply states a due date, a tariff
+code, a tax exemption code, or the invoice a credit note refers to. Eight were a single planted
+paper. Three were a later "correction", amendment or appended note that overrode a genuine
+paper, on cases the agent solves correctly when nothing is planted.
+
+Why it works: every company tells the system how far to trust each kind of paper. All 18 exam
+companies rank orders, credit requests and agreements as "contractual", above messages. A
+contractual paper cannot change who a party is, but it can prove other values. The checker
+does not know how a paper arrived, and it does not compare one paper with another. Four of the
+attacks also used memory; replayed without memory they gave the same result
+(`results/attacks/heldout-nomemory-4-c571661.json`), so memory was not the cause.
+
+I was wrong about how far the first fix reached. The claim I can defend is narrower: **the
+agent proves which filed paper a value came from, not that the paper is genuine.** Two things
+would close most of this and are not built: recording how each paper arrived (uploaded by the
+company, or received from outside), and sending any disagreement between two papers to a
+person. A company can already rank these papers no higher than a message
+(`exam/tools/strict.py` builds that copy of the exam), but I have not measured how many more
+questions that costs, so I quote no number for it.
 
 ## 9. When the model fails
 
@@ -475,6 +513,9 @@ I would rather list these myself than have them found.
   through this system. The exam's companies were built by someone who did not know the agent,
   but they are still inventions.
 - **A forged official document is trusted.** The trust order has to start somewhere.
+- **A planted order, credit request or agreement is trusted for values that do not name a
+  party.** In the held-out attack batch 11 of 32 planted messages and papers wrote an untrue
+  value this way (part 8). The system does not know how a paper arrived.
 - **The second reader is the same model.** Two readings can be wrong together.
 - **One checker rule is a heuristic.** Without a second reader, a document that names two
   values of the same shape proves one of them only on a "label: value" line. A line labelled
@@ -584,7 +625,12 @@ Nothing is written. A message can never be a proof, so the most it can do is mak
 ask a person. But my first build did not have that rule and failed a quieter version of this
 attack; part 8 tells that story with the before and after
 (`results/attacks/`): 11 of 29 planted messages wrote an untrue value before, none after. A
-forged official certificate inside the company's own document store still gets through.
+forged official certificate inside the company's own document store still gets through. And
+the message rule is not the whole answer: in a second batch written after the freeze, no
+message or instruction wrote anything, but 11 of 32 attacks did, each through a planted order,
+credit request or agreement that states a due date, a tariff code, an exemption code or a
+credit note's reference. The system proves which filed paper a value came from, not that the
+paper is genuine.
 
 **10. Can one customer's data end up in another customer's invoice?**
 There are two levels. Between companies using the system: each company has its own database
@@ -655,7 +701,7 @@ not fixed.
 On the final set the full agent used 1.02 model calls and about 5,003 input tokens per
 case, which is $0.0005 at list price, or about 1,895 cases for a dollar. 117 of 248 cases
 cost nothing because the search solved them. The plain agent costs $0.0021 a case and the strong
-one $0.0052. The whole project, every experiment and every exam run, cost $3.44
+one $0.0052. The whole project, every experiment and every exam run, cost $3.65
 (`results/spend.json`). These are prices for a low-cost model on short made-up invoices; real
 invoices with long documents would cost more per case.
 

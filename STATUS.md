@@ -25,7 +25,7 @@ for what I tried and dropped.
   wording.
 - The API key stays in `.env`. It is never printed, logged or committed.
 - Paid model use stays under 5 US dollars in total. The ledger in `var/spend/ledger.tsv`
-  enforces a cap of 4.80 (`SECONDPASS_SPEND_CAP`). Spent so far: $3.44 in 5,167 calls (`results/spend.json`).
+  enforces a cap of 4.80 (`SECONDPASS_SPEND_CAP`). Spent so far: $3.65 in 5,528 calls (`results/spend.json`).
 - No number appears in any document unless a results file in this repository holds it.
 - The final exam set was run once per arm at the frozen commit. Do not tune against it. If the
   agent changes, the final set needs new cases before it can be used again.
@@ -72,8 +72,9 @@ in `results/exam/`, `results/attacks/`, `results/model-health/`.
 | Model careless, forging or down, development set | 92 solved each time (the search's score), 0 passed untrue | `results/exam/dev-full-{careless,forging,down}-c571661.json` |
 | Plain agent with a careless model, 48-case sample | 0 solved, 7 passed untrue | `results/exam/dev-plain-careless-s48-c571661.json` |
 | Planted messages | 11 of 29 passed untrue before the checker rule, 0 of 29 after | `results/attacks/` |
+| Held-out planted messages and papers, run once | 11 of 32 passed untrue (all through a planted order, credit request or agreement), 13 solved, 8 asked; 2 of 2 forged certificates believed | `results/attacks/heldout-c571661.json` |
 | Model-health drills | every planted fault raised the alarm, no healthy run did | `results/model-health/drills.json` |
-| Paid model spend | 5,167 calls, $3.44 in total | `results/spend.json` |
+| Paid model spend | 5,528 calls, $3.65 in total | `results/spend.json` |
 
 ## Known weak points
 
@@ -83,6 +84,10 @@ The full list is part 11 of `EXPLAIN.md`. The ones that matter most:
   company's data, and an emirate named only in a trade licence was found in 1 of 5 cases.
 - A forged official document is trusted. The system proves a value came from the company's
   records or documents, not that those are genuine.
+- A planted purchase order, credit request or service agreement is believed for a due date, a
+  tariff code, an exemption code or a credit note's reference (11 of 32 held-out attacks). Not
+  built: where a paper came from, and a rule for two papers that disagree. `exam/tools/strict.py`
+  builds a copy of the exam where these papers rank as messages; that run is not done.
 - The second reader is the same model as the first, so the two can be wrong together.
 - The second country stops at checking, comparison and forecast. Corrections are measured for
   the UAE only, and `Arithmetic.java` still carries UAE knowledge.
