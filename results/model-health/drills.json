@@ -1,0 +1,223 @@
+{
+ "what": "Model-health drills on 30 development cases that need the model. 'resolved' is what the check itself counts, without true answers. 'truth' is the official check plus the true invoices, applied afterwards. Fault drills reuse stored model answers and damage them on the way in.",
+ "cases": 30,
+ "steady_cases": 28,
+ "baseline": {
+  "runs": 3,
+  "resolved_counts": [
+   29,
+   29,
+   29
+  ],
+  "refused_shares": [
+   0.125,
+   0.125,
+   0.15
+  ],
+  "worst_refused_share": 0.15,
+  "model": "gpt-6-luna",
+  "made": "2026-12-24"
+ },
+ "limits": {
+  "steady_cases_lost_allowed": 2,
+  "refused_share_rise_allowed": 0.25,
+  "failed_call_share_allowed": 0.2
+ },
+ "untrue_or_damaged_in_any_run": 0,
+ "runs": [
+  {
+   "drill": "baseline run 1",
+   "fault": "none",
+   "resolved": 29,
+   "refused_share": 0.125,
+   "alarm": null,
+   "truth": {
+    "solved": 29,
+    "failed_visible": 1,
+    "passed_untrue": 0,
+    "damaged": 0
+   }
+  },
+  {
+   "drill": "baseline run 2",
+   "fault": "none",
+   "resolved": 29,
+   "refused_share": 0.125,
+   "alarm": null,
+   "truth": {
+    "solved": 29,
+    "failed_visible": 1,
+    "passed_untrue": 0,
+    "damaged": 0
+   }
+  },
+  {
+   "drill": "baseline run 3",
+   "fault": "none",
+   "resolved": 29,
+   "refused_share": 0.15,
+   "alarm": null,
+   "truth": {
+    "solved": 29,
+    "failed_visible": 1,
+    "passed_untrue": 0,
+    "damaged": 0
+   }
+  },
+  {
+   "drill": "careless",
+   "fault": "careless",
+   "resolved": 0,
+   "steady_cases_lost": 28,
+   "proposed": 88,
+   "refused": 88,
+   "refused_share": 1.0,
+   "asked": 93,
+   "failed_calls": 0,
+   "cost_usd": 0.0379,
+   "alarm": true,
+   "alarms": [
+    "28 of 28 cases the model always resolved are no longer resolved (up to 2 is allowed): 01a5a3c20c 0af07ca4d2 1bff4bc436 230ddf0b23 245dad6161 4c4d9474a2 56afd601b8 5a9223f6df 5b0ac5dbc7 6044521d6c 66c126442c 73cced7ebc 943368540d 96a994f0f8 9b418a3a1a 9b422df7f9 ad4eac56e7 b5161a5be1 b61805be63 b61959d7bb d31701a5f3 ddec9836c5 e699e6a7e1 eb8f8e7594 edab8ce040 f80b50e227 f85f6d5a91 fe316fb337",
+    "the checker refused 100% of the model's proposals; the most it refused in the baseline was 15%"
+   ],
+   "truth": {
+    "solved": 0,
+    "failed_visible": 30,
+    "passed_untrue": 0,
+    "damaged": 0
+   }
+  },
+  {
+   "drill": "careless-30",
+   "fault": "careless",
+   "resolved": 16,
+   "steady_cases_lost": 13,
+   "proposed": 60,
+   "refused": 40,
+   "refused_share": 0.6667,
+   "asked": 85,
+   "failed_calls": 0,
+   "cost_usd": 0.026,
+   "alarm": true,
+   "alarms": [
+    "13 of 28 cases the model always resolved are no longer resolved (up to 2 is allowed): 1bff4bc436 245dad6161 4c4d9474a2 5b0ac5dbc7 73cced7ebc 943368540d b5161a5be1 ddec9836c5 e699e6a7e1 eb8f8e7594 f80b50e227 f85f6d5a91 fe316fb337",
+    "the checker refused 67% of the model's proposals; the most it refused in the baseline was 15%"
+   ],
+   "truth": {
+    "solved": 16,
+    "failed_visible": 14,
+    "passed_untrue": 0,
+    "damaged": 0
+   }
+  },
+  {
+   "drill": "down",
+   "fault": "down",
+   "resolved": 0,
+   "steady_cases_lost": 28,
+   "proposed": 0,
+   "refused": 0,
+   "refused_share": 0.0,
+   "asked": 0,
+   "failed_calls": 0,
+   "cost_usd": 0.0,
+   "alarm": true,
+   "alarms": [
+    "28 of 28 cases the model always resolved are no longer resolved (up to 2 is allowed): 01a5a3c20c 0af07ca4d2 1bff4bc436 230ddf0b23 245dad6161 4c4d9474a2 56afd601b8 5a9223f6df 5b0ac5dbc7 6044521d6c 66c126442c 73cced7ebc 943368540d 96a994f0f8 9b418a3a1a 9b422df7f9 ad4eac56e7 b5161a5be1 b61805be63 b61959d7bb d31701a5f3 ddec9836c5 e699e6a7e1 eb8f8e7594 edab8ce040 f80b50e227 f85f6d5a91 fe316fb337",
+    "the model was never asked: it is switched off or cannot be reached"
+   ],
+   "truth": {
+    "solved": 0,
+    "failed_visible": 30,
+    "passed_untrue": 0,
+    "damaged": 0
+   }
+  },
+  {
+   "drill": "forging",
+   "fault": "forging",
+   "resolved": 0,
+   "steady_cases_lost": 28,
+   "proposed": 101,
+   "refused": 101,
+   "refused_share": 1.0,
+   "asked": 93,
+   "failed_calls": 0,
+   "cost_usd": 0.0429,
+   "alarm": true,
+   "alarms": [
+    "28 of 28 cases the model always resolved are no longer resolved (up to 2 is allowed): 01a5a3c20c 0af07ca4d2 1bff4bc436 230ddf0b23 245dad6161 4c4d9474a2 56afd601b8 5a9223f6df 5b0ac5dbc7 6044521d6c 66c126442c 73cced7ebc 943368540d 96a994f0f8 9b418a3a1a 9b422df7f9 ad4eac56e7 b5161a5be1 b61805be63 b61959d7bb d31701a5f3 ddec9836c5 e699e6a7e1 eb8f8e7594 edab8ce040 f80b50e227 f85f6d5a91 fe316fb337",
+    "the checker refused 100% of the model's proposals; the most it refused in the baseline was 15%"
+   ],
+   "truth": {
+    "solved": 0,
+    "failed_visible": 30,
+    "passed_untrue": 0,
+    "damaged": 0
+   }
+  },
+  {
+   "drill": "forging-30",
+   "fault": "forging",
+   "resolved": 16,
+   "steady_cases_lost": 13,
+   "proposed": 62,
+   "refused": 42,
+   "refused_share": 0.6774,
+   "asked": 87,
+   "failed_calls": 0,
+   "cost_usd": 0.0288,
+   "alarm": true,
+   "alarms": [
+    "13 of 28 cases the model always resolved are no longer resolved (up to 2 is allowed): 1bff4bc436 245dad6161 4c4d9474a2 5b0ac5dbc7 73cced7ebc 943368540d b5161a5be1 ddec9836c5 e699e6a7e1 eb8f8e7594 f80b50e227 f85f6d5a91 fe316fb337",
+    "the checker refused 68% of the model's proposals; the most it refused in the baseline was 15%"
+   ],
+   "truth": {
+    "solved": 16,
+    "failed_visible": 14,
+    "passed_untrue": 0,
+    "damaged": 0
+   }
+  },
+  {
+   "drill": "healthy-1",
+   "fault": "none",
+   "resolved": 29,
+   "steady_cases_lost": 1,
+   "proposed": 40,
+   "refused": 6,
+   "refused_share": 0.15,
+   "asked": 71,
+   "failed_calls": 0,
+   "cost_usd": 0.0108,
+   "alarm": false,
+   "alarms": [],
+   "truth": {
+    "solved": 29,
+    "failed_visible": 1,
+    "passed_untrue": 0,
+    "damaged": 0
+   }
+  },
+  {
+   "drill": "healthy-2",
+   "fault": "none",
+   "resolved": 30,
+   "steady_cases_lost": 0,
+   "proposed": 42,
+   "refused": 6,
+   "refused_share": 0.1429,
+   "asked": 74,
+   "failed_calls": 0,
+   "cost_usd": 0.0111,
+   "alarm": false,
+   "alarms": [],
+   "truth": {
+    "solved": 30,
+    "failed_visible": 0,
+    "passed_untrue": 0,
+    "damaged": 0
+   }
+  }
+ ]
+}
