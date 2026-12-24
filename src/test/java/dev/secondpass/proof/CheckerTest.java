@@ -124,6 +124,17 @@ class CheckerTest {
     }
 
     @Test
+    void readsASentenceAnswerAndNeverPastesIt() throws IOException {
+        String sentence = "Their tax registration number is " + Fixture.BUYER_TRN + ".";
+        var pasted = check("", Fixture.brokenTrn(), Map.of(TRN_PATH, sentence), null, List.of(), Op.set(TRN_PATH, sentence, Proof.human()));
+        refused(pasted, "sentence");
+        var read = check("", Fixture.brokenTrn(), Map.of(TRN_PATH, sentence), null, List.of(), Op.set(TRN_PATH, Fixture.BUYER_TRN, Proof.human()));
+        assertTrue(read.verdicts().get(0).accepted());
+        assertEquals("human_read", read.verdicts().get(0).strength(), "weaker than a plain answer, and shown as such");
+        assertTrue(read.report().passes());
+    }
+
+    @Test
     void recomputesArithmeticItself() throws IOException {
         String xml = Fixture.invoice().replace("<cbc:TaxAmount currencyID=\"AED\">532.16</cbc:TaxAmount>", "<cbc:TaxAmount currencyID=\"AED\">533.16</cbc:TaxAmount>");
         String subtotal = "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxAmount[1]";
