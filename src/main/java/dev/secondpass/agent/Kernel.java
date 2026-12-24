@@ -92,9 +92,7 @@ public final class Kernel {
         String docType = original.docType();
         Search s = new Search(original, new ArrayList<>(given));
         Map<String, String> mapping = new LinkedHashMap<>();
-        if (!search) return new Result(s.r, s.ops, open(s.r, docType), causes(ev, docType, s.r, mapping, List.of()));
-
-        for (int sweep = 0; sweep < 2 && !s.passes(); sweep++) {
+        for (int sweep = 0; search && sweep < 2 && !s.passes(); sweep++) {
             for (int round = 0; round < ROUNDS && !s.passes(); round++) {
                 boolean moved = s.propose(drift(s, docType));
                 if (!s.passes()) moved |= s.propose(offMap(s, docType, mapping));
@@ -108,12 +106,13 @@ public final class Kernel {
                     s.r.report().findings().stream().filter(Finding::fatal).toList()))) break;
         }
         // The rules stop complaining as soon as the one value they test is right. The rest of the same small group
-        // (the street and city beside a corrected emirate) comes from the same record and is no less wrong.
+        // (the street and city beside a corrected emirate) comes from the same record and is no less wrong. This
+        // is not part of the search: it holds whoever proposed the correction.
         for (int pass = 0; pass < 2 && s.passes() && !s.ops.isEmpty(); pass++) {
             if (!s.propose(drift(s, docType))) break;
         }
         List<Open> open = open(s.r, docType);
-        List<String> asked = open.stream().filter(o -> !o.fields().isEmpty()).map(o -> o.fields().get(0)).toList();
+        List<String> asked = !search ? List.of() : open.stream().filter(o -> !o.fields().isEmpty()).map(o -> o.fields().get(0)).toList();
         return new Result(s.r, s.ops, open, causes(ev, docType, s.r, mapping, asked));
     }
 
