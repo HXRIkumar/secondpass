@@ -31,12 +31,15 @@ import java.util.regex.Pattern;
  * the screen. What is real is what the session then allows. Every request under {@code /api/t/<company>/}
  * is refused unless the session belongs to that company, the person's name on an answer or an approval is
  * taken from the session and never from the request, and a request that changes anything must be JSON
- * sent from this site's own pages.
+ * sent from this site's own pages. Every request must also name this machine as its host: a page on
+ * another site can point its own name at 127.0.0.1 (DNS rebinding), and then its Origin and Host agree
+ * with each other, so the Origin check alone would let it in.
  */
 public final class Http implements AutoCloseable {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Pattern ID = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._-]{0,79}");
     private static final int MAX_BODY = 2_000_000;
+    private static final Pattern LOCAL_HOST = Pattern.compile("(localhost|127\\.0\\.0\\.1|\\[::1\\])(:[0-9]{1,5})?");
     private static final Map<String, String> STATIC = Map.of(
             "/", "index.html", "/index.html", "index.html", "/app.js", "app.js", "/app.css", "app.css", "/mark.svg", "mark.svg");
 
@@ -75,6 +78,10 @@ public final class Http implements AutoCloseable {
         try (ex) {
             String path = ex.getRequestURI().getPath();
             try {
+                String host = ex.getRequestHeaders().getFirst("Host");
+                if (host == null || !LOCAL_HOST.matcher(host).matches()) {
+                    throw new Refusal(421, "This desk only answers to localhost or 127.0.0.1.");
+                }
                 if (!path.startsWith("/api/")) {
                     serveFile(ex, path);
                     return;

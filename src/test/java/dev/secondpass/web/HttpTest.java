@@ -11,10 +11,14 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.Socket;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
@@ -137,6 +141,39 @@ class HttpTest {
         assertEquals(0, empty.json().path("rejected").asInt());
         assertTrue(empty.json().path("groups").isArray() && empty.json().path("groups").isEmpty());
         assertTrue(empty.json().path("questions").isArray());
+    }
+
+    /** The HTTP client will not let a caller choose the Host header, so this one writes the request itself. */
+    private int rawStatus(String method, String path, String host, String... headers) throws IOException {
+        try (Socket socket = new Socket("127.0.0.1", http.port())) {
+            StringBuilder req = new StringBuilder(method + " " + path + " HTTP/1.1\r\nHost: " + host + "\r\nConnection: close\r\n");
+            for (int i = 0; i + 1 < headers.length; i += 2) req.append(headers[i]).append(": ").append(headers[i + 1]).append("\r\n");
+            String body = method.equals("POST") ? "{\"tenant\":\"acme\",\"name\":\"Asha\"}" : "";
+            if (method.equals("POST")) req.append("Content-Type: application/json\r\nContent-Length: ").append(body.length()).append("\r\n");
+            OutputStream out = socket.getOutputStream();
+            out.write((req + "\r\n" + body).getBytes(StandardCharsets.UTF_8));
+            out.flush();
+            InputStream in = socket.getInputStream();
+            String status = new String(in.readAllBytes(), StandardCharsets.UTF_8).lines().findFirst().orElse("");
+            return Integer.parseInt(status.split(" ")[1]);
+        }
+    }
+
+    @Test
+    void onlyThisMachinesOwnNamesAreAnswered() throws Exception {
+        String acme = signIn("acme", "Asha");
+        // A rebinding page: its own name now points at 127.0.0.1, so its Origin and Host agree.
+        String evil = "evil.example:" + http.port();
+        assertEquals(421, rawStatus("POST", "/api/login", evil, "Origin", "http://" + evil));
+        assertEquals(421, rawStatus("GET", "/api/t/acme/cases", evil, "Cookie", acme));
+        assertEquals(421, rawStatus("GET", "/", evil));
+        assertEquals(421, rawStatus("GET", "/", "127.0.0.1.evil.example"));
+
+        for (String host : new String[]{"localhost", "localhost:" + http.port(), "127.0.0.1:" + http.port(), "[::1]:" + http.port()}) {
+            assertEquals(200, rawStatus("GET", "/", host), host);
+            assertEquals(200, rawStatus("GET", "/api/t/acme/cases", host, "Cookie", acme), host);
+        }
+        assertEquals(200, rawStatus("POST", "/api/login", "localhost:" + http.port(), "Origin", "http://localhost:" + http.port()));
     }
 
     @Test
