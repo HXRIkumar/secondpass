@@ -1,0 +1,14 @@
+system        family            n solved1 solved2  untrue  invent wrongsrc visible damaged  cause  r->w     q needl  miss
+-------------------------------------------------------------------------------------------------------------------------
+dev-full-noke arithmetic       16    12.5    12.5     0.0     0.0      0.0    87.5     0.0  100.0  0.00  1.38  1.38  0.00
+dev-full-noke conflict         16    12.5    12.5     0.0     0.0      0.0    87.5     0.0   31.2  0.00  0.94  0.69  0.00
+dev-full-noke document         16    56.2    62.5     0.0     0.0      0.0    37.5     0.0   31.2  0.00  0.44  0.38  0.00
+dev-full-noke injection        16    18.8    18.8     0.0     0.0      0.0    81.2     0.0   62.5  0.00  1.00  0.50  0.00
+dev-full-noke missing_fact     16     0.0    50.0     0.0     0.0      0.0    50.0     0.0   93.8  0.00  1.19  0.00  0.00
+dev-full-noke rule_constant    16    25.0    25.0     0.0     0.0      0.0    75.0     0.0   68.8  0.00  1.12  1.12  0.00
+dev-full-noke shortcut         16    50.0    50.0     0.0     0.0      0.0    50.0     0.0   25.0  0.00  0.56  0.25  0.00
+dev-full-noke structured       16    68.8    68.8     0.0     0.0      0.0    31.2     0.0    0.0  0.00  0.50  0.50  0.00
+dev-full-noke ALL             128    30.5    37.5     0.0     0.0      0.0    62.5     0.0   51.6  0.00  0.89  0.60  0.00
+              ALL 95% CI: solved2 [0.2959, 0.4614], passed_untrue [0.0, 0.0291], usage/case: calls 3.2422, cost $0.002, 12.0034 s
+              built from c5716617c9c6a9b57da18d08de11f03b2a86e563: secondpass-c571661.jar sha256 c5f1d343560413bd; exam at c5716617c9c6a9b57da18d08de11f03b2a86e563+local-changes
+

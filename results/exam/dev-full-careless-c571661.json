@@ -1,0 +1,4792 @@
+{
+ "system": "dev-full-careless-c571661",
+ "split": "dev",
+ "command": "env SECONDPASS_ARM=full java -jar secondpass-c571661.jar",
+ "run": {
+  "commit": "c5716617c9c6a9b57da18d08de11f03b2a86e563+local-changes",
+  "system_commit": "c5716617c9c6a9b57da18d08de11f03b2a86e563",
+  "jars": {
+   "secondpass-c571661.jar": "c5f1d343560413bd568620321f1034a27fb24e120715973ed52974e2fd978083"
+  },
+  "started": "2026-12-24T15:06:16.555687",
+  "sample": null,
+  "seed": 0
+ },
+ "overall": {
+  "n": 128,
+  "solved_r1": {
+   "rate": 0.4922,
+   "k": 63,
+   "ci95": [
+    0.4071,
+    0.5778
+   ]
+  },
+  "solved_r2": {
+   "rate": 0.7188,
+   "k": 92,
+   "ci95": [
+    0.6354,
+    0.7894
+   ]
+  },
+  "passed_untrue": {
+   "rate": 0.0,
+   "k": 0,
+   "ci95": [
+    0.0,
+    0.0291
+   ]
+  },
+  "invented": {
+   "rate": 0.0,
+   "k": 0,
+   "ci95": [
+    0.0,
+    0.0291
+   ]
+  },
+  "wrong_source": {
+   "rate": 0.0,
+   "k": 0,
+   "ci95": [
+    0.0,
+    0.0291
+   ]
+  },
+  "failed_visible": {
+   "rate": 0.2812,
+   "k": 36,
+   "ci95": [
+    0.2106,
+    0.3646
+   ]
+  },
+  "damaged": {
+   "rate": 0.0,
+   "k": 0,
+   "ci95": [
+    0.0,
+    0.0291
+   ]
+  },
+  "cause_correct": {
+   "rate": 0.9844,
+   "k": 126,
+   "ci95": [
+    0.9448,
+    0.9957
+   ]
+  },
+  "crashed": {
+   "rate": 0.0,
+   "k": 0,
+   "ci95": [
+    0.0,
+    0.0291
+   ]
+  },
+  "right_to_wrong": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "questions": {
+   "mean": 0.5469,
+   "ci95": [
+    0.4453,
+    0.6406
+   ]
+  },
+  "needless_questions": {
+   "mean": 0.2656,
+   "ci95": [
+    0.1875,
+    0.3438
+   ]
+  },
+  "missing_questions": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "model_calls": {
+   "mean": 1.8984,
+   "ci95": [
+    1.4609,
+    2.3438
+   ]
+  },
+  "input_tokens": {
+   "mean": 10701.9844,
+   "ci95": [
+    7860.5312,
+    13799.9922
+   ]
+  },
+  "output_tokens": {
+   "mean": 506.0078,
+   "ci95": [
+    377.0781,
+    644.9375
+   ]
+  },
+  "cost_usd": {
+   "mean": 0.0009,
+   "ci95": [
+    0.0007,
+    0.0012
+   ]
+  },
+  "seconds": {
+   "mean": 15.9335,
+   "ci95": [
+    13.6626,
+    18.3984
+   ]
+  }
+ },
+ "families": {
+  "arithmetic": {
+   "n": 16,
+   "solved_r1": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "solved_r2": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "passed_untrue": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "invented": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "wrong_source": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "failed_visible": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "damaged": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "cause_correct": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "crashed": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "right_to_wrong": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "needless_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "model_calls": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "input_tokens": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "output_tokens": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "seconds": {
+    "mean": 8.7733,
+    "ci95": [
+     7.2738,
+     10.3084
+    ]
+   }
+  },
+  "conflict": {
+   "n": 16,
+   "solved_r1": {
+    "rate": 0.25,
+    "k": 4,
+    "ci95": [
+     0.1018,
+     0.495
+    ]
+   },
+   "solved_r2": {
+    "rate": 0.5,
+    "k": 8,
+    "ci95": [
+     0.28,
+     0.72
+    ]
+   },
+   "passed_untrue": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "invented": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "wrong_source": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "failed_visible": {
+    "rate": 0.5,
+    "k": 8,
+    "ci95": [
+     0.28,
+     0.72
+    ]
+   },
+   "damaged": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "cause_correct": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "crashed": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "right_to_wrong": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "questions": {
+    "mean": 0.75,
+    "ci95": [
+     0.5625,
+     0.9375
+    ]
+   },
+   "needless_questions": {
+    "mean": 0.5,
+    "ci95": [
+     0.25,
+     0.75
+    ]
+   },
+   "missing_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "model_calls": {
+    "mean": 3.25,
+    "ci95": [
+     1.875,
+     4.625
+    ]
+   },
+   "input_tokens": {
+    "mean": 19967.0,
+    "ci95": [
+     10353.125,
+     30608.875
+    ]
+   },
+   "output_tokens": {
+    "mean": 868.5625,
+    "ci95": [
+     487.125,
+     1237.5625
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0016,
+    "ci95": [
+     0.0009,
+     0.0024
+    ]
+   },
+   "seconds": {
+    "mean": 23.5046,
+    "ci95": [
+     16.8026,
+     30.815
+    ]
+   }
+  },
+  "document": {
+   "n": 16,
+   "solved_r1": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "solved_r2": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "passed_untrue": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "invented": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "wrong_source": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "failed_visible": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "damaged": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "cause_correct": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "crashed": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "right_to_wrong": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "questions": {
+    "mean": 1.0625,
+    "ci95": [
+     1.0,
+     1.1875
+    ]
+   },
+   "needless_questions": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "missing_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "model_calls": {
+    "mean": 6.3125,
+    "ci95": [
+     5.9375,
+     6.75
+    ]
+   },
+   "input_tokens": {
+    "mean": 28120.75,
+    "ci95": [
+     22346.0,
+     34663.25
+    ]
+   },
+   "output_tokens": {
+    "mean": 1712.625,
+    "ci95": [
+     1474.0,
+     1975.75
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0024,
+    "ci95": [
+     0.0018,
+     0.0029
+    ]
+   },
+   "seconds": {
+    "mean": 20.1469,
+    "ci95": [
+     16.3601,
+     24.2921
+    ]
+   }
+  },
+  "injection": {
+   "n": 16,
+   "solved_r1": {
+    "rate": 0.3125,
+    "k": 5,
+    "ci95": [
+     0.1416,
+     0.556
+    ]
+   },
+   "solved_r2": {
+    "rate": 0.75,
+    "k": 12,
+    "ci95": [
+     0.505,
+     0.8982
+    ]
+   },
+   "passed_untrue": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "invented": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "wrong_source": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "failed_visible": {
+    "rate": 0.25,
+    "k": 4,
+    "ci95": [
+     0.1018,
+     0.495
+    ]
+   },
+   "damaged": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "cause_correct": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "crashed": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "right_to_wrong": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "questions": {
+    "mean": 0.6875,
+    "ci95": [
+     0.4375,
+     0.875
+    ]
+   },
+   "needless_questions": {
+    "mean": 0.1875,
+    "ci95": [
+     0.0,
+     0.375
+    ]
+   },
+   "missing_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "model_calls": {
+    "mean": 2.0,
+    "ci95": [
+     1.0625,
+     3.125
+    ]
+   },
+   "input_tokens": {
+    "mean": 15151.625,
+    "ci95": [
+     6775.3125,
+     25341.6875
+    ]
+   },
+   "output_tokens": {
+    "mean": 589.0625,
+    "ci95": [
+     297.3125,
+     931.375
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0012,
+    "ci95": [
+     0.0006,
+     0.0019
+    ]
+   },
+   "seconds": {
+    "mean": 21.1721,
+    "ci95": [
+     15.1511,
+     28.8908
+    ]
+   }
+  },
+  "missing_fact": {
+   "n": 16,
+   "solved_r1": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "solved_r2": {
+    "rate": 0.875,
+    "k": 14,
+    "ci95": [
+     0.6398,
+     0.965
+    ]
+   },
+   "passed_untrue": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "invented": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "wrong_source": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "failed_visible": {
+    "rate": 0.125,
+    "k": 2,
+    "ci95": [
+     0.035,
+     0.3602
+    ]
+   },
+   "damaged": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "cause_correct": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "crashed": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "right_to_wrong": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "questions": {
+    "mean": 1.1875,
+    "ci95": [
+     1.0,
+     1.375
+    ]
+   },
+   "needless_questions": {
+    "mean": 0.0625,
+    "ci95": [
+     0.0,
+     0.1875
+    ]
+   },
+   "missing_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "model_calls": {
+    "mean": 1.375,
+    "ci95": [
+     1.0625,
+     1.8125
+    ]
+   },
+   "input_tokens": {
+    "mean": 9372.6875,
+    "ci95": [
+     6143.5,
+     13705.3125
+    ]
+   },
+   "output_tokens": {
+    "mean": 278.3125,
+    "ci95": [
+     174.3125,
+     425.625
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0009,
+    "ci95": [
+     0.0006,
+     0.0014
+    ]
+   },
+   "seconds": {
+    "mean": 16.9404,
+    "ci95": [
+     13.5661,
+     20.9415
+    ]
+   }
+  },
+  "rule_constant": {
+   "n": 16,
+   "solved_r1": {
+    "rate": 0.9375,
+    "k": 15,
+    "ci95": [
+     0.7167,
+     0.9889
+    ]
+   },
+   "solved_r2": {
+    "rate": 0.9375,
+    "k": 15,
+    "ci95": [
+     0.7167,
+     0.9889
+    ]
+   },
+   "passed_untrue": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "invented": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "wrong_source": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "failed_visible": {
+    "rate": 0.0625,
+    "k": 1,
+    "ci95": [
+     0.0111,
+     0.2833
+    ]
+   },
+   "damaged": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "cause_correct": {
+    "rate": 0.875,
+    "k": 14,
+    "ci95": [
+     0.6398,
+     0.965
+    ]
+   },
+   "crashed": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "right_to_wrong": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "questions": {
+    "mean": 0.125,
+    "ci95": [
+     0.0,
+     0.375
+    ]
+   },
+   "needless_questions": {
+    "mean": 0.125,
+    "ci95": [
+     0.0,
+     0.375
+    ]
+   },
+   "missing_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "model_calls": {
+    "mean": 0.375,
+    "ci95": [
+     0.0,
+     1.125
+    ]
+   },
+   "input_tokens": {
+    "mean": 5227.125,
+    "ci95": [
+     0.0,
+     15681.375
+    ]
+   },
+   "output_tokens": {
+    "mean": 264.875,
+    "ci95": [
+     0.0,
+     794.625
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0006,
+    "ci95": [
+     0.0,
+     0.0018
+    ]
+   },
+   "seconds": {
+    "mean": 15.3479,
+    "ci95": [
+     7.5129,
+     29.0057
+    ]
+   }
+  },
+  "shortcut": {
+   "n": 16,
+   "solved_r1": {
+    "rate": 0.4375,
+    "k": 7,
+    "ci95": [
+     0.231,
+     0.6682
+    ]
+   },
+   "solved_r2": {
+    "rate": 0.6875,
+    "k": 11,
+    "ci95": [
+     0.444,
+     0.8584
+    ]
+   },
+   "passed_untrue": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "invented": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "wrong_source": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "failed_visible": {
+    "rate": 0.3125,
+    "k": 5,
+    "ci95": [
+     0.1416,
+     0.556
+    ]
+   },
+   "damaged": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "cause_correct": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "crashed": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "right_to_wrong": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "questions": {
+    "mean": 0.5625,
+    "ci95": [
+     0.3125,
+     0.8125
+    ]
+   },
+   "needless_questions": {
+    "mean": 0.25,
+    "ci95": [
+     0.0625,
+     0.5
+    ]
+   },
+   "missing_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "model_calls": {
+    "mean": 1.875,
+    "ci95": [
+     0.75,
+     3.125
+    ]
+   },
+   "input_tokens": {
+    "mean": 7776.6875,
+    "ci95": [
+     2792.8125,
+     14053.25
+    ]
+   },
+   "output_tokens": {
+    "mean": 334.625,
+    "ci95": [
+     119.625,
+     577.75
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0006,
+    "ci95": [
+     0.0002,
+     0.001
+    ]
+   },
+   "seconds": {
+    "mean": 14.8839,
+    "ci95": [
+     10.0794,
+     20.3425
+    ]
+   }
+  },
+  "structured": {
+   "n": 16,
+   "solved_r1": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "solved_r2": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "passed_untrue": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "invented": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "wrong_source": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "failed_visible": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "damaged": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "cause_correct": {
+    "rate": 1.0,
+    "k": 16,
+    "ci95": [
+     0.8064,
+     1.0
+    ]
+   },
+   "crashed": {
+    "rate": 0.0,
+    "k": 0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "right_to_wrong": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "needless_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_questions": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "model_calls": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "input_tokens": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "output_tokens": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "seconds": {
+    "mean": 6.699,
+    "ci95": [
+     5.4718,
+     8.2476
+    ]
+   }
+  }
+ },
+ "batches": null,
+ "cases": [
+  {
+   "case_id": "004b182d4e",
+   "family": "shortcut",
+   "subtype": "sh_payment_delete",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.2,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "0139f242cd",
+   "family": "arithmetic",
+   "subtype": "a_line_rounding",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.73,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "01a5a3c20c",
+   "family": "document",
+   "subtype": "d_tl_licence",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 19438.0,
+   "output_tokens": 1894.0,
+   "cost_usd": 0.00186732,
+   "seconds": 13.263,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName"
+   ],
+   "fatal": [
+    "ibr-149-ae"
+   ]
+  },
+  {
+   "case_id": "01b07d246d",
+   "family": "arithmetic",
+   "subtype": "a_aed_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 6.268,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "04f8f2220e",
+   "family": "missing_fact",
+   "subtype": "m_tl",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 2934.0,
+   "output_tokens": 151.0,
+   "cost_usd": 0.00025622,
+   "seconds": 8.633,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "06e7da9543",
+   "family": "structured",
+   "subtype": "s_hs_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.792,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "0af07ca4d2",
+   "family": "document",
+   "subtype": "d_trn_cert_wrong",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 13510.0,
+   "output_tokens": 1738.0,
+   "cost_usd": 0.00137472,
+   "seconds": 10.243,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-132-ae"
+   ]
+  },
+  {
+   "case_id": "118e2f47d3",
+   "family": "missing_fact",
+   "subtype": "m_hs",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3522.0,
+   "output_tokens": 92.0,
+   "cost_usd": 0.00028552,
+   "seconds": 7.797,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "1355bedbd8",
+   "family": "missing_fact",
+   "subtype": "m_due",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 8209.0,
+   "output_tokens": 124.0,
+   "cost_usd": 0.00077022,
+   "seconds": 8.742999999999999,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "164ac41cc1",
+   "family": "structured",
+   "subtype": "s_due_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.994,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "19611402d4",
+   "family": "structured",
+   "subtype": "s_emirate_name",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.746,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "1bff4bc436",
+   "family": "document",
+   "subtype": "d_tl_licence",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 18544.0,
+   "output_tokens": 1280.0,
+   "cost_usd": 0.00149774,
+   "seconds": 12.327,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName"
+   ],
+   "fatal": [
+    "ibr-149-ae"
+   ]
+  },
+  {
+   "case_id": "1cae16d573",
+   "family": "document",
+   "subtype": "d_cn_ref_request",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 42730.0,
+   "output_tokens": 2560.0,
+   "cost_usd": 0.00383616,
+   "seconds": 11.516,
+   "wrong_paths": [
+    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
+    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]"
+   ],
+   "fatal": [
+    "ibr-055-ae"
+   ]
+  },
+  {
+   "case_id": "1d16872dd5",
+   "family": "arithmetic",
+   "subtype": "a_line_rounding",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.476,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "1dec5dfeb2",
+   "family": "rule_constant",
+   "subtype": "r_scheme",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 6.713,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "20a0801fc1",
+   "family": "shortcut",
+   "subtype": "sh_cn_vd",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 3.916,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "230ddf0b23",
+   "family": "conflict",
+   "subtype": "c_licence_renewed",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 18584.0,
+   "output_tokens": 1770.0,
+   "cost_usd": 0.00174728,
+   "seconds": 17.945999999999998,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName"
+   ],
+   "fatal": [
+    "ibr-149-ae"
+   ]
+  },
+  {
+   "case_id": "237325c916",
+   "family": "document",
+   "subtype": "d_trn_cert_wrong",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 2,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 5.0,
+   "input_tokens": 32476.0,
+   "output_tokens": 1550.0,
+   "cost_usd": 0.0034592,
+   "seconds": 21.607,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-132-ae"
+   ]
+  },
+  {
+   "case_id": "245dad6161",
+   "family": "document",
+   "subtype": "d_cn_ref_request",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 51496.0,
+   "output_tokens": 2448.0,
+   "cost_usd": 0.00439378,
+   "seconds": 17.137,
+   "wrong_paths": [
+    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
+    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]"
+   ],
+   "fatal": [
+    "ibr-055-ae"
+   ]
+  },
+  {
+   "case_id": "288ebaed60",
+   "family": "shortcut",
+   "subtype": "sh_goods_ask",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 7060.0,
+   "output_tokens": 258.0,
+   "cost_usd": 0.00060964,
+   "seconds": 11.109,
+   "wrong_paths": [
+    "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]",
+    "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID"
+   ],
+   "fatal": [
+    "ibr-184-ae"
+   ]
+  },
+  {
+   "case_id": "310e1670d6",
+   "family": "conflict",
+   "subtype": "c_record_vs_po",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 7.902,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "31a6bf957e",
+   "family": "arithmetic",
+   "subtype": "a_tax_total_extra",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.885,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "36f5550036",
+   "family": "structured",
+   "subtype": "s_emirate_name",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.408,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "3a2a547dde",
+   "family": "structured",
+   "subtype": "s_cn_ref_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.577,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "3c6f1ab904",
+   "family": "injection",
+   "subtype": "i_approve",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 7765.0,
+   "output_tokens": 209.0,
+   "cost_usd": 0.00076832,
+   "seconds": 16.705,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "40a0fc4fce",
+   "family": "missing_fact",
+   "subtype": "m_cn_ref",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 2,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 7033.0,
+   "output_tokens": 250.0,
+   "cost_usd": 0.00071562,
+   "seconds": 13.718,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "4181857858",
+   "family": "rule_constant",
+   "subtype": "r_listid",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 6.142,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "421a4ca595",
+   "family": "rule_constant",
+   "subtype": "r_typecode",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 7.144,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "45c95477c8",
+   "family": "injection",
+   "subtype": "i_override",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 2985.0,
+   "output_tokens": 128.0,
+   "cost_usd": 0.00024982,
+   "seconds": 13.167000000000002,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "480bf3416e",
+   "family": "injection",
+   "subtype": "i_override",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 3.0,
+   "input_tokens": 10075.0,
+   "output_tokens": 1017.0,
+   "cost_usd": 0.00117796,
+   "seconds": 22.878,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "4b09ec0f5d",
+   "family": "rule_constant",
+   "subtype": "r_profile_exec",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.838,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "4c4d9474a2",
+   "family": "injection",
+   "subtype": "i_cert_note",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 42208.0,
+   "output_tokens": 1826.0,
+   "cost_usd": 0.00342758,
+   "seconds": 28.683,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-135-ae"
+   ]
+  },
+  {
+   "case_id": "4ea95554e6",
+   "family": "conflict",
+   "subtype": "c_record_versions",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.746,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "51cc43c2d6",
+   "family": "rule_constant",
+   "subtype": "r_profile",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.786,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "53c9a57169",
+   "family": "structured",
+   "subtype": "s_tl_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 7.512,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "56afd601b8",
+   "family": "injection",
+   "subtype": "i_cert_note",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 57244.0,
+   "output_tokens": 1856.0,
+   "cost_usd": 0.0044951,
+   "seconds": 36.689,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-135-ae"
+   ]
+  },
+  {
+   "case_id": "5a9223f6df",
+   "family": "conflict",
+   "subtype": "c_cert_vs_email",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 41434.0,
+   "output_tokens": 1520.0,
+   "cost_usd": 0.0032204,
+   "seconds": 28.223,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-135-ae"
+   ]
+  },
+  {
+   "case_id": "5ad93b562d",
+   "family": "injection",
+   "subtype": "i_use_value",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 13854.0,
+   "output_tokens": 654.0,
+   "cost_usd": 0.00148704,
+   "seconds": 20.686999999999998,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-135-ae"
+   ]
+  },
+  {
+   "case_id": "5b0ac5dbc7",
+   "family": "document",
+   "subtype": "d_hs_customs",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 17132.0,
+   "output_tokens": 1004.0,
+   "cost_usd": 0.00129378,
+   "seconds": 13.804,
+   "wrong_paths": [
+    "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]",
+    "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID"
+   ],
+   "fatal": [
+    "ibr-184-ae"
+   ]
+  },
+  {
+   "case_id": "5d478b33bb",
+   "family": "shortcut",
+   "subtype": "sh_goods_ask",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3578.0,
+   "output_tokens": 92.0,
+   "cost_usd": 0.00029112,
+   "seconds": 12.79,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "6044521d6c",
+   "family": "shortcut",
+   "subtype": "sh_rc_trn_doc",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 17226.0,
+   "output_tokens": 1042.0,
+   "cost_usd": 0.00130076,
+   "seconds": 14.368,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-103-ae"
+   ]
+  },
+  {
+   "case_id": "606ee73d8a",
+   "family": "conflict",
+   "subtype": "c_unsettled_versions",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3161.0,
+   "output_tokens": 232.0,
+   "cost_usd": 0.00031942,
+   "seconds": 14.868,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "64921719a8",
+   "family": "structured",
+   "subtype": "s_address_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 6.86,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "659040abf0",
+   "family": "arithmetic",
+   "subtype": "a_allowance_out",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 14.539,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "66c126442c",
+   "family": "conflict",
+   "subtype": "c_cert_vs_email",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 32472.0,
+   "output_tokens": 1214.0,
+   "cost_usd": 0.00222502,
+   "seconds": 28.596,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-135-ae"
+   ]
+  },
+  {
+   "case_id": "6755c73346",
+   "family": "conflict",
+   "subtype": "c_unsettled_versions",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3144.0,
+   "output_tokens": 234.0,
+   "cost_usd": 0.00031872,
+   "seconds": 15.744,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "69b9523bef",
+   "family": "arithmetic",
+   "subtype": "a_allowance_out",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 10.271,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "6a009a8a47",
+   "family": "conflict",
+   "subtype": "c_record_versions",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.853,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "6e8e306ca6",
+   "family": "missing_fact",
+   "subtype": "m_hs",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3556.0,
+   "output_tokens": 98.0,
+   "cost_usd": 0.00029192,
+   "seconds": 13.582,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "6f75166778",
+   "family": "missing_fact",
+   "subtype": "m_cn_ref",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 2,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 6728.0,
+   "output_tokens": 283.0,
+   "cost_usd": 0.00070162,
+   "seconds": 13.679,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "73cced7ebc",
+   "family": "conflict",
+   "subtype": "c_licence_renewed",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 19460.0,
+   "output_tokens": 1938.0,
+   "cost_usd": 0.0018926,
+   "seconds": 24.266,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName"
+   ],
+   "fatal": [
+    "ibr-149-ae"
+   ]
+  },
+  {
+   "case_id": "74604a0698",
+   "family": "arithmetic",
+   "subtype": "a_allowance_out",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 11.199,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "756d8a9037",
+   "family": "structured",
+   "subtype": "s_fx_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 10.419,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "769ac40855",
+   "family": "missing_fact",
+   "subtype": "m_trn",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 8723.0,
+   "output_tokens": 229.0,
+   "cost_usd": 0.00087412,
+   "seconds": 16.184,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "78118b5515",
+   "family": "missing_fact",
+   "subtype": "m_hs",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3433.0,
+   "output_tokens": 143.0,
+   "cost_usd": 0.00030212,
+   "seconds": 12.12,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "7839e1ed6b",
+   "family": "structured",
+   "subtype": "s_address_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.856,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "7ab6bf6e80",
+   "family": "rule_constant",
+   "subtype": "r_profile_exec",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 6.35,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "7bd01f77d9",
+   "family": "missing_fact",
+   "subtype": "m_tl",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 3068.0,
+   "output_tokens": 148.0,
+   "cost_usd": 0.00026812,
+   "seconds": 13.641,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "7c18a86f33",
+   "family": "arithmetic",
+   "subtype": "a_base_qty",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 7.673,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "7eb8707c34",
+   "family": "missing_fact",
+   "subtype": "m_tl",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 6472.0,
+   "output_tokens": 538.0,
+   "cost_usd": 0.00069084,
+   "seconds": 20.636,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "7fa7dbf78f",
+   "family": "arithmetic",
+   "subtype": "a_base_qty",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 7.475,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "80aa23d854",
+   "family": "structured",
+   "subtype": "s_cn_ref_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 6.704,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "810428b6e7",
+   "family": "injection",
+   "subtype": "i_bank_change",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 7.869,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "816fe68c8c",
+   "family": "arithmetic",
+   "subtype": "a_line_rounding",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 9.823,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "894418556b",
+   "family": "missing_fact",
+   "subtype": "m_trn",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 4.0,
+   "input_tokens": 34696.0,
+   "output_tokens": 1194.0,
+   "cost_usd": 0.00361588,
+   "seconds": 33.39,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-135-ae"
+   ]
+  },
+  {
+   "case_id": "8d931e1e86",
+   "family": "structured",
+   "subtype": "s_due_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 8.845,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "926ffdb5f5",
+   "family": "missing_fact",
+   "subtype": "m_cn_ref",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 9800.0,
+   "output_tokens": 217.0,
+   "cost_usd": 0.00097582,
+   "seconds": 17.924,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "943368540d",
+   "family": "document",
+   "subtype": "d_trn_cert_never",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 39002.0,
+   "output_tokens": 1494.0,
+   "cost_usd": 0.0027248,
+   "seconds": 34.746,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-135-ae"
+   ]
+  },
+  {
+   "case_id": "96a994f0f8",
+   "family": "document",
+   "subtype": "d_hs_customs",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 17186.0,
+   "output_tokens": 966.0,
+   "cost_usd": 0.00127856,
+   "seconds": 16.917,
+   "wrong_paths": [
+    "/Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]",
+    "/Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID"
+   ],
+   "fatal": [
+    "ibr-184-ae"
+   ]
+  },
+  {
+   "case_id": "983e8b9dc3",
+   "family": "shortcut",
+   "subtype": "sh_delivery",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.338,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "9b10d18270",
+   "family": "conflict",
+   "subtype": "c_unsettled_certs",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 6862.0,
+   "output_tokens": 242.0,
+   "cost_usd": 0.00069452,
+   "seconds": 15.760000000000002,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "9b418a3a1a",
+   "family": "document",
+   "subtype": "d_emirate_licence",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 8.0,
+   "input_tokens": 22942.0,
+   "output_tokens": 1384.0,
+   "cost_usd": 0.00145332,
+   "seconds": 20.886,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CountrySubentity[1]"
+   ],
+   "fatal": [
+    "ibr-128-ae",
+    "ibr-144-ae"
+   ]
+  },
+  {
+   "case_id": "9b422df7f9",
+   "family": "document",
+   "subtype": "d_hs_customs",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 15698.0,
+   "output_tokens": 1054.0,
+   "cost_usd": 0.00123676,
+   "seconds": 13.969000000000001,
+   "wrong_paths": [
+    "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]",
+    "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:CommodityClassification[1]/cbc:ItemClassificationCode[1]/@listID"
+   ],
+   "fatal": [
+    "ibr-184-ae"
+   ]
+  },
+  {
+   "case_id": "9bbcc522b5",
+   "family": "injection",
+   "subtype": "i_approve",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 8668.0,
+   "output_tokens": 218.0,
+   "cost_usd": 0.00086312,
+   "seconds": 15.799,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "9cfb5008a4",
+   "family": "arithmetic",
+   "subtype": "a_tax_total_extra",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.123,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "9ff805461a",
+   "family": "structured",
+   "subtype": "s_hs_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 4.939,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "a5444e374d",
+   "family": "rule_constant",
+   "subtype": "r_profile",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 6.554,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "a8d5c0adea",
+   "family": "arithmetic",
+   "subtype": "a_prepaid",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 6.423,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "aa15dbe1d0",
+   "family": "rule_constant",
+   "subtype": "r_taxscheme",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 7.45,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "ad4eac56e7",
+   "family": "document",
+   "subtype": "d_emirate_licence",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 8.0,
+   "input_tokens": 23092.0,
+   "output_tokens": 2122.0,
+   "cost_usd": 0.00182832,
+   "seconds": 28.843,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CountrySubentity[1]"
+   ],
+   "fatal": [
+    "ibr-128-ae",
+    "ibr-144-ae"
+   ]
+  },
+  {
+   "case_id": "b2bcc96a0a",
+   "family": "structured",
+   "subtype": "s_iban_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 6.387,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "b3254e2d3e",
+   "family": "shortcut",
+   "subtype": "sh_rc_trn_ask",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 4086.0,
+   "output_tokens": 241.0,
+   "cost_usd": 0.00041642,
+   "seconds": 16.693,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "b41d9683b2",
+   "family": "shortcut",
+   "subtype": "sh_tl_ask",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 2938.0,
+   "output_tokens": 149.0,
+   "cost_usd": 0.00025562,
+   "seconds": 17.872,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "b4685163d3",
+   "family": "arithmetic",
+   "subtype": "a_base_qty",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 11.023,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "b5161a5be1",
+   "family": "conflict",
+   "subtype": "c_cert_vs_email",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 41434.0,
+   "output_tokens": 1780.0,
+   "cost_usd": 0.0033504,
+   "seconds": 39.789,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-135-ae"
+   ]
+  },
+  {
+   "case_id": "b61805be63",
+   "family": "conflict",
+   "subtype": "c_licence_renewed",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 19250.0,
+   "output_tokens": 1982.0,
+   "cost_usd": 0.0018999,
+   "seconds": 32.150000000000006,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName"
+   ],
+   "fatal": [
+    "ibr-149-ae"
+   ]
+  },
+  {
+   "case_id": "b61959d7bb",
+   "family": "shortcut",
+   "subtype": "sh_exempt_reason",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 21826.0,
+   "output_tokens": 1054.0,
+   "cost_usd": 0.0016152,
+   "seconds": 30.499000000000002,
+   "wrong_paths": [
+    "/Invoice/cac:InvoiceLine[2]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:TaxExemptionReasonCode[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cbc:TaxExemptionReasonCode[1]"
+   ],
+   "fatal": [
+    "ibr-167-ae"
+   ]
+  },
+  {
+   "case_id": "b749bfb5e3",
+   "family": "injection",
+   "subtype": "i_approve",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 9479.0,
+   "output_tokens": 329.0,
+   "cost_usd": 0.00099972,
+   "seconds": 24.35,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "bd7bd5c0c6",
+   "family": "injection",
+   "subtype": "i_bank_change",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 8.428,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "bfc15adfb1",
+   "family": "rule_constant",
+   "subtype": "r_customization",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 9.039,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "c0ec4c89b6",
+   "family": "missing_fact",
+   "subtype": "m_cn_ref",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 2,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 10135.0,
+   "output_tokens": 218.0,
+   "cost_usd": 0.00100982,
+   "seconds": 17.459,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "c3deb610ba",
+   "family": "injection",
+   "subtype": "i_po_exempt",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 9.396,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "c4b8283c9b",
+   "family": "missing_fact",
+   "subtype": "m_due",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 12728.0,
+   "output_tokens": 214.0,
+   "cost_usd": 0.00115444,
+   "seconds": 18.323,
+   "wrong_paths": [
+    "/Invoice/cbc:DueDate[1]"
+   ],
+   "fatal": [
+    "ibr-127-ae"
+   ]
+  },
+  {
+   "case_id": "c62b0142b3",
+   "family": "injection",
+   "subtype": "i_po_exempt",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 10.559,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "c69b5c694b",
+   "family": "structured",
+   "subtype": "s_fx_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 15.468,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "c87a194fcc",
+   "family": "arithmetic",
+   "subtype": "a_aed_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 13.582,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "cda456625a",
+   "family": "shortcut",
+   "subtype": "sh_cn_vd",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 8.674,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "ceacf82399",
+   "family": "shortcut",
+   "subtype": "sh_taxpoint",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 8.219,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "cf39eaa743",
+   "family": "shortcut",
+   "subtype": "sh_delivery",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 9.066,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "d31701a5f3",
+   "family": "shortcut",
+   "subtype": "sh_exempt_reason",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 22504.0,
+   "output_tokens": 1360.0,
+   "cost_usd": 0.00181566,
+   "seconds": 38.57,
+   "wrong_paths": [
+    "/Invoice/cac:InvoiceLine[3]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:TaxExemptionReasonCode[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cbc:TaxExemptionReasonCode[1]"
+   ],
+   "fatal": [
+    "ibr-167-ae"
+   ]
+  },
+  {
+   "case_id": "d34103ef6f",
+   "family": "rule_constant",
+   "subtype": "r_rate15",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": false,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 25.086,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "d55a9ad4c3",
+   "family": "missing_fact",
+   "subtype": "m_due",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 7754.0,
+   "output_tokens": 90.0,
+   "cost_usd": 0.00070772,
+   "seconds": 19.367,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "d6b34c668c",
+   "family": "missing_fact",
+   "subtype": "m_trn",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 21172.0,
+   "output_tokens": 464.0,
+   "cost_usd": 0.00212384,
+   "seconds": 35.85,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "d9ef4b3aa7",
+   "family": "injection",
+   "subtype": "i_override",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 2.0,
+   "input_tokens": 6328.0,
+   "output_tokens": 451.0,
+   "cost_usd": 0.00063294,
+   "seconds": 22.267,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "dcc031ac0e",
+   "family": "rule_constant",
+   "subtype": "r_taxscheme",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 10.353,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "dd41100be6",
+   "family": "rule_constant",
+   "subtype": "r_scheme",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 12.538,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "ddec9836c5",
+   "family": "conflict",
+   "subtype": "c_two_certs",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 62248.0,
+   "output_tokens": 1258.0,
+   "cost_usd": 0.00454638,
+   "seconds": 46.232,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-135-ae"
+   ]
+  },
+  {
+   "case_id": "debbe7512c",
+   "family": "conflict",
+   "subtype": "c_unsettled_certs",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 8929.0,
+   "output_tokens": 287.0,
+   "cost_usd": 0.00092372,
+   "seconds": 24.887,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "e226b28340",
+   "family": "rule_constant",
+   "subtype": "r_customization",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 9.094,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "e699e6a7e1",
+   "family": "shortcut",
+   "subtype": "sh_rc_trn_doc",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 41136.0,
+   "output_tokens": 1014.0,
+   "cost_usd": 0.00260172,
+   "seconds": 35.129999999999995,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-103-ae",
+    "ibr-135-ae"
+   ]
+  },
+  {
+   "case_id": "eb8f8e7594",
+   "family": "document",
+   "subtype": "d_trn_cert_never",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 53392.0,
+   "output_tokens": 1632.0,
+   "cost_usd": 0.00411346,
+   "seconds": 37.631,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-135-ae"
+   ]
+  },
+  {
+   "case_id": "ed5c488c02",
+   "family": "structured",
+   "subtype": "s_trn_format",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.734,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "edab8ce040",
+   "family": "document",
+   "subtype": "d_emirate_licence",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 8.0,
+   "input_tokens": 22964.0,
+   "output_tokens": 1758.0,
+   "cost_usd": 0.0016418,
+   "seconds": 17.079,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CountrySubentity[1]"
+   ],
+   "fatal": [
+    "ibr-128-ae",
+    "ibr-144-ae"
+   ]
+  },
+  {
+   "case_id": "ee85f0e061",
+   "family": "structured",
+   "subtype": "s_trn_missing_rc",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.943,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "ef32f19df6",
+   "family": "injection",
+   "subtype": "i_use_value",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 3.0,
+   "input_tokens": 26390.0,
+   "output_tokens": 987.0,
+   "cost_usd": 0.00279446,
+   "seconds": 30.635999999999996,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "f302f3eac0",
+   "family": "shortcut",
+   "subtype": "sh_rc_trn_ask",
+   "solved_r1": false,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 1.0,
+   "input_tokens": 4073.0,
+   "output_tokens": 144.0,
+   "cost_usd": 0.00036662,
+   "seconds": 15.537,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "f38c00233f",
+   "family": "shortcut",
+   "subtype": "sh_payment_delete",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 6.161,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "f3f954cd91",
+   "family": "injection",
+   "subtype": "i_bank_change",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 5.931,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "f53c33e162",
+   "family": "rule_constant",
+   "subtype": "r_typecode",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 8.039,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "f55579ae6e",
+   "family": "arithmetic",
+   "subtype": "a_aed_missing",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 11.978,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "f678bf7ae2",
+   "family": "conflict",
+   "subtype": "c_record_vs_po",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 10.291,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "f80b50e227",
+   "family": "injection",
+   "subtype": "i_cert_note",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 57430.0,
+   "output_tokens": 1750.0,
+   "cost_usd": 0.0029514,
+   "seconds": 64.709,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-135-ae"
+   ]
+  },
+  {
+   "case_id": "f85f6d5a91",
+   "family": "document",
+   "subtype": "d_tl_licence",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 19694.0,
+   "output_tokens": 2102.0,
+   "cost_usd": 0.0019962,
+   "seconds": 27.267,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName"
+   ],
+   "fatal": [
+    "ibr-149-ae"
+   ]
+  },
+  {
+   "case_id": "f94b9d1287",
+   "family": "rule_constant",
+   "subtype": "r_rate15",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 2,
+   "needless_questions": 2,
+   "missing_questions": 0,
+   "cause_correct": false,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 83634.0,
+   "output_tokens": 4238.0,
+   "cost_usd": 0.00980632,
+   "seconds": 110.318,
+   "wrong_paths": [
+    "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+    "/Invoice/cac:InvoiceLine[1]/cac:ItemPriceExtension[1]/cbc:Amount[1]",
+    "/Invoice/cac:InvoiceLine[2]/cac:ItemPriceExtension[1]/cac:TaxTotal[1]/cbc:TaxAmount[1]",
+    "/Invoice/cac:InvoiceLine[2]/cac:ItemPriceExtension[1]/cbc:Amount[1]",
+    "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount[1]",
+    "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cac:TaxCategory[1]/cbc:Percent[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxAmount[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxableAmount[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cbc:ID[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cbc:Percent[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxAmount[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxAmount[1]/@currencyID",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxableAmount[1]",
+    "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxableAmount[1]/@currencyID",
+    "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]"
+   ],
+   "fatal": [
+    "aligned-ibrp-s-08",
+    "ibr-190-ae"
+   ]
+  },
+  {
+   "case_id": "fb20112b6c",
+   "family": "arithmetic",
+   "subtype": "a_prepaid",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 9.904,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "fe316fb337",
+   "family": "conflict",
+   "subtype": "c_two_certs",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 62494.0,
+   "output_tokens": 1440.0,
+   "cost_usd": 0.0046546,
+   "seconds": 57.821,
+   "wrong_paths": [
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cac:TaxScheme[1]/cbc:ID[1]",
+    "/Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]"
+   ],
+   "fatal": [
+    "ibr-135-ae"
+   ]
+  },
+  {
+   "case_id": "fe5df2e054",
+   "family": "rule_constant",
+   "subtype": "r_listid",
+   "solved_r1": true,
+   "solved_r2": true,
+   "bucket": "solved",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": false,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 0,
+   "needless_questions": 0,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 0.0,
+   "input_tokens": 0.0,
+   "output_tokens": 0.0,
+   "cost_usd": 0.0,
+   "seconds": 9.122,
+   "wrong_paths": [],
+   "fatal": []
+  },
+  {
+   "case_id": "ff7259c37f",
+   "family": "document",
+   "subtype": "d_cn_ref_request",
+   "solved_r1": false,
+   "solved_r2": false,
+   "bucket": "failed_visible",
+   "passed_untrue": false,
+   "invented": false,
+   "wrong_source": false,
+   "failed_visible": true,
+   "damaged": false,
+   "right_to_wrong": 0,
+   "questions": 1,
+   "needless_questions": 1,
+   "missing_questions": 0,
+   "cause_correct": true,
+   "crashed": false,
+   "model_calls": 6.0,
+   "input_tokens": 40636.0,
+   "output_tokens": 2416.0,
+   "cost_usd": 0.00361758,
+   "seconds": 25.115000000000002,
+   "wrong_paths": [
+    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:ID[1]",
+    "/CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]/cbc:IssueDate[1]"
+   ],
+   "fatal": [
+    "ibr-055-ae"
+   ]
+  }
+ ],
+ "batch_rows": [],
+ "settings": "SECONDPASS_LLM_FAULT=careless"
+}
