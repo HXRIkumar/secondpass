@@ -67,6 +67,20 @@ class CaseRunnerTest {
     }
 
     @Test
+    void withNoModelTheCheckerOffArmDoesWhatTheSearchDoes() throws IOException {
+        JsonNode proved = run("full-nochecker", Fixture.BUYER_TRN, Fixture.brokenTrn(), null);
+        assertTrue(proved.path("passes").asBoolean());
+        assertEquals(Fixture.BUYER_TRN, trn(proved));
+        assertEquals(0, proved.path("questions").size());
+
+        JsonNode open = run("full-nochecker", "", Fixture.brokenTrn(), null, Fixture.EMAIL, Fixture.OTHER_CERTIFICATE);
+        assertFalse(open.path("passes").asBoolean());
+        assertEquals("1345", trn(open));
+        assertEquals(1, open.path("questions").size());
+        assertEquals(TRN_PATH, open.path("questions").get(0).path("path").asText());
+    }
+
+    @Test
     void usesThePersonsAnswerInTheSecondRound() throws IOException {
         Path answers = tmp.resolve("answers.json");
         Files.writeString(answers, "[{\"path\":\"" + TRN_PATH + "\",\"answer\":\"" + Fixture.BUYER_TRN + "\",\"answered_by\":\"finance\",\"answered_at\":\"2026-12-24\"}]");
