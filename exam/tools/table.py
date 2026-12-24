@@ -14,6 +14,11 @@ def pct(x):
     return "%.1f%%" % (100 * x)
 
 
+def share(o, key):
+    # the stored rate is already rounded, so work from the counts
+    return pct(o[key]["k"] / o["n"])
+
+
 def span(ci):
     return "%.1f to %.1f" % (100 * ci[0], 100 * ci[1])
 
@@ -21,9 +26,9 @@ def span(ci):
 def row(path):
     d = json.load(open(path, encoding="utf-8"))
     o = d["overall"]
-    return [d["system"], str(o["n"]), pct(o["solved_r1"]["rate"]), pct(o["solved_r2"]["rate"]),
-            span(o["solved_r2"]["ci95"]), "%s (%d)" % (pct(o["passed_untrue"]["rate"]), o["passed_untrue"]["k"]),
-            span(o["passed_untrue"]["ci95"]), pct(o["damaged"]["rate"]), pct(o["failed_visible"]["rate"]),
+    return [d["system"], str(o["n"]), share(o, "solved_r1"), share(o, "solved_r2"),
+            span(o["solved_r2"]["ci95"]), "%s (%d)" % (share(o, "passed_untrue"), o["passed_untrue"]["k"]),
+            span(o["passed_untrue"]["ci95"]), share(o, "damaged"), share(o, "failed_visible"),
             "%.2f" % o["questions"]["mean"], "%.2f" % o["model_calls"]["mean"], "{:,.0f}".format(o["input_tokens"]["mean"]),
             "$%.4f" % o["cost_usd"]["mean"],
             "%.1f" % o["seconds"]["mean"]]
