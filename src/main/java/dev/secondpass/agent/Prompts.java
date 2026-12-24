@@ -52,10 +52,13 @@ final class Prompts {
               round(/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxableAmount[1] * 0.05, 2) or
               sum(/Invoice/cac:InvoiceLine[*]/cbc:LineExtensionAmount[1]). Numbers only.
             - "rule": the failing rule itself names the only value it accepts. rule = the rule id.
-            - "human": a person's answer for exactly this address is given in the case.
+            - "human": a person's answer for this address, or for the block it sits in, is given in the case. When the
+              answer is a sentence, the value is the one word of it that states this field, never the sentence.
             - "unbacked": only for op "remove": the mapping feeds this value and the record field behind it is empty.
             Fill the fields your proof kind needs and set the others to null. op is "set" for an existing value, "add"
             for a missing one, "remove" to delete. If you cannot prove a value, do not propose it: add a question.
+            When you add a block the invoice did not have (for example the reference to an earlier invoice), give
+            every field of that block that the same source states, each as its own change with its own proof.
             """;
 
     static final String PLAIN = COMMON + """

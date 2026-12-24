@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import dev.secondpass.doc.InvoiceDoc;
 import dev.secondpass.llm.Llm;
+import dev.secondpass.proof.Answers;
 import dev.secondpass.proof.Checker;
 import dev.secondpass.proof.Op;
 import dev.secondpass.proof.Proof;
@@ -149,7 +150,23 @@ public final class CaseRunner {
         List<Op> given = new ArrayList<>();
         for (Map.Entry<String, String> a : answers.entrySet()) {
             String path = Evidence.canonical(a.getKey(), original.docType());
-            given.add(original.exists(path) ? Op.set(path, a.getValue(), Proof.human()) : Op.add(path, a.getValue(), Proof.human()));
+            if (!Answers.statement(a.getValue())) {
+                given.add(original.exists(path) ? Op.set(path, a.getValue(), Proof.human()) : Op.add(path, a.getValue(), Proof.human()));
+                continue;
+            }
+            // A sentence is read, never pasted: each field of the block it was asked about gets the one word of
+            // the sentence that can be its value, and a field the sentence does not settle is left alone.
+            Set<String> fields = new LinkedHashSet<>();
+            if (path.substring(path.lastIndexOf('/') + 1).matches("(cbc:|@).*")) fields.add(path);
+            for (Evidence.Mapped m : ev.mapped(original.docType())) {
+                if (Answers.sameBlock(path, m.path()) && !m.path().contains("/@") && !original.exists(m.path())) fields.add(m.path());
+            }
+            for (String field : fields) {
+                String value = Answers.read(a.getValue(), field);
+                if (value != null && given.stream().noneMatch(g -> g.path().equals(field))) {
+                    given.add(original.exists(field) ? Op.set(field, value, Proof.human()) : Op.add(field, value, Proof.human()));
+                }
+            }
         }
         Kernel kernel = new Kernel(checker, ev, arm.kernel(), "all".equals(System.getenv("SECONDPASS_DRIFT")));
         Kernel.Result k = kernel.run(original, given);
@@ -187,9 +204,13 @@ public final class CaseRunner {
         if (arm.model() && !online && !r.report().passes()) {
             trace.step("model_unavailable", "The model could not be reached, so only corrections found without it were made.");
         }
-        for (int round = 1; round <= PROOF_ROUNDS && online && !r.report().passes(); round++) {
+        List<String> unfinished = Kernel.unfinished(ev, original, r.doc(), ops);
+        for (int round = 1; round <= PROOF_ROUNDS && online && !(r.report().passes() && unfinished.isEmpty()); round++) {
             String user = caseText(ev, r.doc(), r.report(), answers, arm.select())
                     + "\nCHANGES ALREADY MADE AND VERIFIED (do not repeat them)\n" + changesText(ops)
+                    + (unfinished.isEmpty() ? "" : "\nFIELDS STILL MISSING FROM A BLOCK THAT A VERIFIED CHANGE STARTED (the company's mapping puts them in the"
+                    + " same block; give each with a proof, from the same source if it states it, or ask a person)\n"
+                    + String.join("\n", unfinished) + "\n")
                     + (arm.hints() ? "\nWHAT A SEARCH OF THE RECORDS FOUND ABOUT THE REMAINING FAILURES\n" + Context.hints(open) : "")
                     + feedback;
             var step = trace.step("propose", "Asked the model for provable corrections of the remaining failures (round " + round + ").");
@@ -231,8 +252,22 @@ public final class CaseRunner {
             describe(cs.putArray("verdicts"), r.verdicts().stream().filter(v -> proposed.contains(v.op())).toList());
             ops = new ArrayList<>(r.accepted().stream().map(Checker.Verdict::op).toList());
             open = new Kernel(checker, ev, false, false).run(original, ops).open();
+            unfinished = Kernel.unfinished(ev, original, r.doc(), ops);
             feedback = refused == 0 ? "" : fb.toString();
-            if (refused == 0) break;
+            if (refused == 0 && unfinished.isEmpty()) break;
+        }
+
+        // A block is written whole or not at all: half of one can pass the official check and still be untrue.
+        List<Op> held = new ArrayList<>();
+        for (Op o : ops) {
+            String block = Kernel.block(original, o);
+            if (block != null && unfinished.stream().anyMatch(u -> u.startsWith(block + "/"))) held.add(o);
+        }
+        if (!held.isEmpty()) {
+            ops.removeAll(held);
+            r = checker.check(original, ops);
+            trace.step("hold", "Held back " + held.size() + " proven value(s): the block they start is not complete, and the official"
+                    + " rules would not notice the gap.").put("failures_left", r.report().fatalRuleIds().size());
         }
 
         List<String[]> questions = new ArrayList<>();
@@ -256,6 +291,11 @@ public final class CaseRunner {
                         + " " + o.note() + " The company's data does not prove a value. What is the correct value for "
                         + path.substring(path.lastIndexOf(':') + 1).replaceAll("\\[\\d+]", "") + "?"});
             }
+        }
+        for (String path : unfinished) {
+            if (answers.containsKey(path) || questions.stream().anyMatch(q -> q[0].equals(path) || Answers.sameBlock(q[0], path))) continue;
+            questions.add(new String[]{path, "A correction added part of a block the invoice did not have, and the company's data does not give the rest."
+                    + " What is the correct value for " + path.substring(path.lastIndexOf(':') + 1).replaceAll("\\[\\d+]", "") + "?"});
         }
         String kind = "unknown", ref = null;
         if (!k.causes().isEmpty()) {
@@ -281,7 +321,9 @@ public final class CaseRunner {
                 }
             }
         }
-        var fin = trace.step("finish", r.report().passes() ? "Every official rule now passes, and every change carries a proof the checker accepted."
+        var fin = trace.step("finish", r.report().passes() && !questions.isEmpty() ? "Every official rule now passes, but the company's mapping expects"
+                + " a block that could not be completed. " + questions.size() + " question(s) go to a person."
+                : r.report().passes() ? "Every official rule now passes, and every change carries a proof the checker accepted."
                 : "Some failures remain. Nothing unproven was written; " + questions.size() + " question(s) go to a person.");
         fin.put("passes", r.report().passes()).put("questions", questions.size()).put("validations", checker.validations());
 
@@ -291,6 +333,9 @@ public final class CaseRunner {
             Op op = v.op();
             String proofKind = op.proof() == null ? "" : op.proof().kind();
             boolean current = r.verdicts().contains(v);
+            if (held.contains(op)) {
+                v = new Checker.Verdict(op, false, null, "Proven, but held back until the rest of its block is known.");
+            }
             if (v.accepted() && proofKind.equals("human") && recalled.containsKey(op.path())) {
                 v = new Checker.Verdict(op, true, "human:remembered", null);
             } else if (v.accepted() && fromRecipe.contains(op)) {

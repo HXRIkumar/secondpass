@@ -566,10 +566,13 @@ public final class Checker {
     }
 
     private String[] human(Op op) {
-        String answer = answers.get(op.path());
+        String answer = Answers.covering(answers, op.path());
         if (answer == null) return no("Nobody has answered a question about this field.");
-        if (!Values.same(answer, op.value())) return no("The person answered " + answer.strip() + ".");
-        return yes("human");
+        if (!Answers.says(answer, op.path(), op.value())) {
+            return no(Answers.statement(answer) ? "The person's answer is a sentence, and it does not give this value for this field: " + answer.strip()
+                    : "The person answered " + answer.strip() + ".");
+        }
+        return yes(Answers.statement(answer) ? "human_read" : "human");
     }
 
     private String[] unbacked(Op op, InvoiceDoc original, InvoiceDoc doc, Report report, List<Op> live) {
