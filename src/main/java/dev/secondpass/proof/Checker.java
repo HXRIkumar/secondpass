@@ -188,6 +188,7 @@ public final class Checker {
         Proof p = op.proof();
         Evidence.Mapped m = mappedAt(op.path(), doc.docType());
         if (m == null) return no("The tenant's mapping does not feed this field from any record.");
+        if (m.rivals() != null) return no(m.error() + " The record does not settle it; a person has to choose.");
         if (m.ref() != null && ev.records().get(p.source()) == null) return no("Record " + p.source() + " does not belong to this invoice.");
         if (m.ref() == null) {
             return Values.same(m.value(), op.value()) ? yes("mapping_constant") : no("The mapping fixes this field to " + m.value() + ".");
@@ -323,8 +324,20 @@ public final class Checker {
         if (quote.isEmpty() || !text.contains(quote)) return no("The quote is not in the document.");
         if (span.isEmpty() || !quote.contains(span)) return no("The value is not inside the quote.");
         String via = p.via() == null ? "identity" : p.via();
-        if (!Transforms.known(via) || List.of("lookup", "const").contains(Transforms.name(via))) return no("Transform " + via + " is not allowed here.");
-        String value = Transforms.apply(via, span, null);
+        // A code table is the company's own way of writing this field. Its text goes through that table and no
+        // other, wherever the text was read.
+        String own = m.entry().via() == null ? "identity" : m.entry().via();
+        boolean coded = Transforms.name(own).equals("lookup");
+        if (coded && !via.equals(own)) {
+            return no("The company's mapping writes this field through its code table (" + own + "); the document's words have to go through it too.");
+        }
+        if (!Transforms.known(via) || !coded && List.of("lookup", "const").contains(Transforms.name(via))) return no("Transform " + via + " is not allowed here.");
+        String value;
+        try {
+            value = Transforms.apply(via, span, c.lookups());
+        } catch (Transforms.Failed f) {
+            return no(f.getMessage() + ".");
+        }
         if (!Values.same(value, op.value())) return no("The quoted text gives " + value + ", not " + op.value() + ".");
         if (m.error() == null && m.value() != null && !m.value().isBlank() && !Values.same(m.value(), op.value())
                 && c.rank(authority) >= c.rank(rec.authority())) {
@@ -334,7 +347,7 @@ public final class Checker {
             String second = reader.read(d, op.path(), m.ref());
             String shaped = null;
             try {
-                shaped = second == null ? null : Transforms.apply(via, second, null);
+                shaped = second == null ? null : Transforms.apply(via, second.strip(), c.lookups());
             } catch (RuntimeException ignored) {
                 // compared as read
             }

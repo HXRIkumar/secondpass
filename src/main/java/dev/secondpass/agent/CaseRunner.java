@@ -14,6 +14,7 @@ import dev.secondpass.proof.Proof;
 import dev.secondpass.rules.Report;
 import dev.secondpass.rules.Validator;
 import dev.secondpass.tenant.Evidence;
+import dev.secondpass.tenant.Transforms;
 import dev.secondpass.tenant.Tenant;
 
 import java.io.IOException;
@@ -196,7 +197,11 @@ public final class CaseRunner {
                 ms.put("failures_left", Checker.fatal(r.report()).size());
                 describe(ms.putArray("verdicts"), r.verdicts().stream().filter(v -> fromRecipe.contains(v.op())).toList());
                 ops = new ArrayList<>(r.accepted().stream().map(Checker.Verdict::op).toList());
-                open = new Kernel(checker, ev, false, false).run(original, ops).open();
+                Kernel.Result done = kernel.run(original, ops);
+                for (Checker.Verdict v : done.checked().verdicts()) all.put(v.op(), v);
+                ops = new ArrayList<>(done.ops());
+                r = done.checked();
+                open = done.open();
             }
         }
         JsonNode last = null;
@@ -230,7 +235,7 @@ public final class CaseRunner {
                 if (ops.stream().anyMatch(o -> o.path().equals(path))) continue;
                 Proof p = new Proof(c.path("kind").asText(), text(c, "source"), text(c, "field"), text(c, "quote"), text(c, "span"),
                         text(c, "via"), text(c, "expr"), text(c, "rule"));
-                proposed.add(new Op(c.path("op").asText(), path, text(c, "value"), p));
+                proposed.add(written(ev, original.docType(), new Op(c.path("op").asText(), path, text(c, "value"), p)));
             }
             step.put("proposed", proposed.size());
             if (proposed.isEmpty()) break;
@@ -251,7 +256,19 @@ public final class CaseRunner {
             cs.put("accepted", proposed.size() - refused).put("refused", refused).put("failures_left", Checker.fatal(r.report()).size());
             describe(cs.putArray("verdicts"), r.verdicts().stream().filter(v -> proposed.contains(v.op())).toList());
             ops = new ArrayList<>(r.accepted().stream().map(Checker.Verdict::op).toList());
-            open = new Kernel(checker, ev, false, false).run(original, ops).open();
+            // A value the model proved can unlock what the records already hold: the code beside it, the totals
+            // that depend on it. The search runs again on top of it.
+            Kernel.Result done = kernel.run(original, ops);
+            if (done.ops().size() > ops.size()) {
+                List<Op> before = ops;
+                var ds = trace.step("complete", "Searched the company's own data again on top of the newly proven values.");
+                ds.put("failures_left", Checker.fatal(done.checked().report()).size());
+                describe(ds.putArray("changes"), done.checked().accepted().stream().filter(v -> !before.contains(v.op())).toList());
+            }
+            for (Checker.Verdict v : done.checked().verdicts()) all.put(v.op(), v);
+            ops = new ArrayList<>(done.ops());
+            r = done.checked();
+            open = done.open();
             unfinished = Kernel.unfinished(ev, original, r.doc(), ops);
             feedback = refused == 0 ? "" : fb.toString();
             if (refused == 0 && unfinished.isEmpty()) break;
@@ -446,6 +463,38 @@ public final class CaseRunner {
                     .put("proof", v.op().proof() == null ? null : v.op().proof().kind())
                     .put("accepted", v.accepted()).put("strength", v.strength()).put("reason", v.reason());
         }
+    }
+
+    /**
+     * Writes a value read from a document the way this company writes that field. The model points at the words;
+     * how they are written on the invoice is the mapping's business: through the company's code table where the
+     * field has one, and in the form every other record gives the field (a commodity code without its dots).
+     */
+    static Op written(Evidence ev, String docType, Op op) {
+        Proof p = op.proof();
+        if (!"document".equals(p.kind()) || p.span() == null || op.value() == null) return op;
+        Evidence.Mapped m = ev.mapped(docType).stream().filter(x -> x.path().equals(op.path())).findFirst().orElse(null);
+        if (m == null || m.ref() == null) return op;
+        String own = m.entry().via() == null ? "identity" : m.entry().via();
+        List<String> tries = Transforms.name(own).equals("lookup") ? List.of(own) : List.of("nospace", "alnum");
+        Set<String> forms = new LinkedHashSet<>();
+        for (String peer : ev.peers(m.entry())) forms.add(form(peer));
+        if (tries.size() > 1 && (forms.size() != 1 || forms.contains(form(op.value())))) return op;
+        for (String via : tries) {
+            try {
+                String value = Transforms.apply(via, p.span().replaceAll("\\s+", " ").strip(), ev.connector().lookups());
+                if (tries.size() == 1 || forms.contains(form(value))) {
+                    return new Op(op.op(), op.path(), value, new Proof(p.kind(), p.source(), p.field(), p.quote(), p.span(), via, p.expr(), p.rule()));
+                }
+            } catch (Transforms.Failed f) {
+                // left as proposed; the checker says why it cannot be written
+            }
+        }
+        return op;
+    }
+
+    private static String form(String value) {
+        return value.strip().replaceAll("\\p{L}", "A").replaceAll("\\p{Nd}", "9");
     }
 
     private static String text(JsonNode n, String field) {
