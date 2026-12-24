@@ -1,0 +1,1561 @@
+{
+  "pack" : "pint-ae",
+  "before" : "1.0.4",
+  "after" : "1.0.5",
+  "rule_counts" : {
+    "CreditNote 1.0.4" : 302,
+    "CreditNote 1.0.5" : 308,
+    "Invoice 1.0.4" : 302,
+    "Invoice 1.0.5" : 308
+  },
+  "release_notes_checked" : true,
+  "examples" : 49,
+  "seconds" : 75.5,
+  "pairs_per_example" : 600,
+  "seed" : 20261224,
+  "arms" : {
+    "blind" : {
+      "any_rule_differs" : 7126,
+      "fail_to_pass" : 875,
+      "not_well_shaped_skipped" : 11648,
+      "pass_to_fail" : 1659,
+      "well_shaped_variants" : 52367
+    },
+    "example" : {
+      "any_rule_differs" : 7,
+      "fail_to_pass" : 2,
+      "not_well_shaped_skipped" : 0,
+      "pass_to_fail" : 5,
+      "well_shaped_variants" : 49
+    },
+    "guided" : {
+      "any_rule_differs" : 5091,
+      "fail_to_pass" : 310,
+      "not_well_shaped_skipped" : 20311,
+      "pass_to_fail" : 784,
+      "well_shaped_variants" : 36962
+    },
+    "guided_pair" : {
+      "any_rule_differs" : 3930,
+      "fail_to_pass" : 118,
+      "not_well_shaped_skipped" : 10754,
+      "pass_to_fail" : 263,
+      "well_shaped_variants" : 16752
+    },
+    "pair" : {
+      "any_rule_differs" : 3291,
+      "fail_to_pass" : 79,
+      "not_well_shaped_skipped" : 12967,
+      "pass_to_fail" : 188,
+      "well_shaped_variants" : 16399
+    }
+  },
+  "summary" : {
+    "ADDED" : {
+      "rules" : 8,
+      "not_in_release_notes_by_id" : [ "ibr-sr-64", "ibr-sr-65", "ibr-sr-66", "ibr-sr-67", "ibr-sr-68", "ibr-sr-69", "ibr-sr-70" ],
+      "behaviour_difference_found" : 5,
+      "found_only_with_guidance" : [ ]
+    },
+    "REMOVED" : {
+      "rules" : 2,
+      "not_in_release_notes_by_id" : [ "ibr-056" ],
+      "behaviour_difference_found" : 1,
+      "found_only_with_guidance" : [ ]
+    },
+    "LOGIC" : {
+      "rules" : 62,
+      "not_in_release_notes_by_id" : [ "ibr-006", "ibr-007", "ibr-017", "ibr-018", "ibr-044", "ibr-073", "ibr-082", "ibr-085", "ibr-086", "ibr-089", "ibr-091", "ibr-105", "ibr-106", "ibr-113", "ibr-121", "ibr-122", "ibr-123", "ibr-124", "ibr-125", "ibr-126", "ibr-cl-03", "ibr-cl-10", "ibr-cl-11", "ibr-cl-21", "ibr-cl-25", "ibr-cl-26", "ibr-co-10", "ibr-co-11", "ibr-co-12", "ibr-co-13", "ibr-co-14", "ibr-co-15", "ibr-co-16", "ibr-sr-19", "ibr-sr-23", "ibr-sr-57", "ibr-sr-58" ],
+      "behaviour_difference_found" : 30,
+      "found_only_with_guidance" : [ "ibr-044", "ibr-122" ]
+    },
+    "SEVERITY" : {
+      "rules" : 0,
+      "not_in_release_notes_by_id" : [ ],
+      "behaviour_difference_found" : 0,
+      "found_only_with_guidance" : [ ]
+    },
+    "MESSAGE" : {
+      "rules" : 25,
+      "not_in_release_notes_by_id" : [ "aligned-ibrp-o-08", "aligned-ibrp-s-10", "ibr-081", "ibr-120" ],
+      "behaviour_difference_found" : 1,
+      "found_only_with_guidance" : [ ]
+    },
+    "NONE" : {
+      "rules" : 5,
+      "not_in_release_notes_by_id" : [ "SP-ENGINE", "ibr-055", "ibr-079", "ibr-co-20", "ibr-sr-07" ],
+      "behaviour_difference_found" : 5,
+      "found_only_with_guidance" : [ "ibr-co-20" ]
+    }
+  },
+  "rules" : [ {
+    "id" : "SP-ENGINE",
+    "source_change" : "NONE",
+    "doc_types" : [ ],
+    "in_release_notes" : false,
+    "behaviour" : "both",
+    "variants_stricter" : 7,
+    "variants_looser" : 476,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Disclosed agent billing tax credit note.xml",
+      "edits" : [ "remove /CreditNote/cac:CreditNoteLine[1]/cbc:LineExtensionAmount[1]" ],
+      "fatalBefore" : [ "aligned-ibrp-s-08", "ibr-024", "ibr-147-ae", "ibr-co-10" ],
+      "fatalAfter" : [ "SP-ENGINE", "ibr-024", "ibr-co-10" ]
+    },
+    "witness_looser" : {
+      "example" : "1.0.4/Buyer-PAS-identifier.xml",
+      "edits" : [ "remove /Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxableAmount[1]" ],
+      "fatalBefore" : [ "SP-ENGINE" ],
+      "fatalAfter" : [ "aligned-ibrp-045", "aligned-ibrp-s-08", "aligned-ibrp-s-09" ]
+    }
+  }, {
+    "id" : "aligned-ibrp-ae-06",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "both",
+    "variants_stricter" : 2176,
+    "variants_looser" : 2186,
+    "found_by" : [ "blind", "example", "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Doc-level-allowance-AE-category.xml",
+      "edits" : [ ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "aligned-ibrp-ae-06" ]
+    },
+    "witness_looser" : {
+      "example" : "1.0.5/Doc-level-allowance-AE-category.xml",
+      "edits" : [ ],
+      "fatalBefore" : [ "aligned-ibrp-ae-06" ],
+      "fatalAfter" : [ ]
+    }
+  }, {
+    "id" : "aligned-ibrp-ae-07",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "both",
+    "variants_stricter" : 2122,
+    "variants_looser" : 2183,
+    "found_by" : [ "blind", "example", "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Doc-level-charge-AE-category.xml",
+      "edits" : [ ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "aligned-ibrp-ae-07" ]
+    },
+    "witness_looser" : {
+      "example" : "1.0.5/Doc-level-charge-AE-category.xml",
+      "edits" : [ ],
+      "fatalBefore" : [ "aligned-ibrp-ae-07" ],
+      "fatalAfter" : [ ]
+    }
+  }, {
+    "id" : "aligned-ibrp-o-08",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "aligned-ibrp-s-08",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "aligned-ibrp-s-10",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-005-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-006",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-006-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-007",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-010-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-012-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-017",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 31,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Commercial invoice.xml",
+      "edits" : [ "set /Invoice/cac:PayeeParty[1]/cac:PartyName[1]/cbc:Name[1] = \"\"" ],
+      "fatalBefore" : [ "ibr-079" ],
+      "fatalAfter" : [ "ibr-017", "ibr-079" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-018",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-044",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 1,
+    "found_by" : [ "guided_pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "1.0.4/Doc-level-charge-Z-category.xml",
+      "edits" : [ "remove /Invoice/cac:AllowanceCharge[1]/cbc:AllowanceChargeReason[1]", "remove /Invoice/cac:AllowanceCharge[1]/cbc:AllowanceChargeReasonCode[1]" ],
+      "fatalBefore" : [ "ibr-038", "ibr-044" ],
+      "fatalAfter" : [ "ibr-038" ]
+    }
+  }, {
+    "id" : "ibr-055",
+    "source_change" : "NONE",
+    "doc_types" : [ ],
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 15,
+    "found_by" : [ "blind", "pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "1.0.4/Disclosed agent billing tax credit note.xml",
+      "edits" : [ "remove /CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]" ],
+      "fatalBefore" : [ "ibr-055", "ibr-sr-07" ],
+      "fatalAfter" : [ "ibr-079" ]
+    }
+  }, {
+    "id" : "ibr-055-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-056",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 12,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "1.0.4/Standard.invoice.-.Extensive.xml",
+      "edits" : [ "remove /Invoice/cac:TaxRepresentativeParty[1]/cac:PartyTaxScheme[1]" ],
+      "fatalBefore" : [ "ibr-056" ],
+      "fatalAfter" : [ ]
+    }
+  }, {
+    "id" : "ibr-073",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-079",
+    "source_change" : "NONE",
+    "doc_types" : [ ],
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 566,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Buyer-PAS-identifier.xml",
+      "edits" : [ "remove /Invoice/cac:PaymentTerms[1]/cbc:Note[1]" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-079" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-081",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-082",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-085",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-086",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-089",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-091",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-101-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 5,
+    "found_by" : [ "blind", "pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "1.0.4/Standard.tax.invoice.-.predefined.endpoint.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyName" ],
+      "fatalBefore" : [ "ibr-101-ae" ],
+      "fatalAfter" : [ ]
+    }
+  }, {
+    "id" : "ibr-102-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-104-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-105",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-106",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-111-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-113",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-116-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-119-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-120",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 6,
+    "found_by" : [ "blind", "guided", "guided_pair", "pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "1.0.4/Exports.xml",
+      "edits" : [ "set /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cbc:EndpointID[1] = \" \"" ],
+      "fatalBefore" : [ "ibr-120" ],
+      "fatalAfter" : [ "ibr-079" ]
+    }
+  }, {
+    "id" : "ibr-121",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-122",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 1,
+    "found_by" : [ "guided_pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "1.0.5/Standard tax invoice.xml",
+      "edits" : [ "set /Invoice/cac:LegalMonetaryTotal[1]/cbc:ChargeTotalAmount[1] = \"419.441\"", "set /Invoice/cac:LegalMonetaryTotal[1]/cbc:ChargeTotalAmount[1]/@currencyID = \"IQD\"" ],
+      "fatalBefore" : [ "ibr-122", "ibr-126", "ibr-co-12" ],
+      "fatalAfter" : [ "ibr-126", "ibr-co-12" ]
+    }
+  }, {
+    "id" : "ibr-122-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "stricter",
+    "variants_stricter" : 37,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Doc-level-allowance-Z-category.xml",
+      "edits" : [ "set /Invoice/cbc:InvoiceTypeCode[1] = \"480\"" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-122-ae" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-123",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-123-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "both",
+    "variants_stricter" : 289,
+    "variants_looser" : 42,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Buyer-PAS-identifier.xml",
+      "edits" : [ "repeat /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-123-ae" ]
+    },
+    "witness_looser" : {
+      "example" : "1.0.4/Commercial invoice.xml",
+      "edits" : [ "repeat /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]" ],
+      "fatalBefore" : [ "ibr-123-ae" ],
+      "fatalAfter" : [ ]
+    }
+  }, {
+    "id" : "ibr-124",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "both",
+    "variants_stricter" : 8,
+    "variants_looser" : 2,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Disclosed agent billing tax credit note.xml",
+      "edits" : [ "set /CreditNote/cac:TaxTotal[1]/cbc:TaxAmount[1] = \"532.161\"" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-124", "ibr-co-14" ]
+    },
+    "witness_looser" : {
+      "example" : "1.0.4/Exports.-.predefined.endpoint.xml",
+      "edits" : [ "set /Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1] = \"0.001\"", "set /Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1]/@currencyID = \"JOD\"" ],
+      "fatalBefore" : [ "ibr-084", "ibr-124", "ibr-co-14", "ibr-co-15" ],
+      "fatalAfter" : [ "ibr-084", "ibr-co-14", "ibr-co-15", "ibr-sr-65" ]
+    }
+  }, {
+    "id" : "ibr-125",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 1,
+    "found_by" : [ "pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "1.0.4/Doc-level-allowance-AE-category.xml",
+      "edits" : [ "set /Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]/@currencyID = \"OMR\"", "set /Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1] = \"900.001\"" ],
+      "fatalBefore" : [ "ibr-125", "ibr-126", "ibr-co-15", "ibr-co-16" ],
+      "fatalAfter" : [ "aligned-ibrp-ae-06", "ibr-126", "ibr-co-15", "ibr-co-16" ]
+    }
+  }, {
+    "id" : "ibr-126",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 88,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Margin scheme.xml",
+      "edits" : [ "set /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:PerUnitAmount[1]/@currencyID = \"BHD\"" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-126" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-127-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-128-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "stricter",
+    "variants_stricter" : 484,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Buyer-PAS-identifier.xml",
+      "edits" : [ "set /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PostalAddress[1]/cbc:CountrySubentity[1] = \"WA\"" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-128-ae" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-131-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 206,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "1.0.4/Deemed.supply.-.predefined.endpoint.xml",
+      "edits" : [ "set /Invoice/cac:AllowanceCharge[1]/cbc:Amount[1] = \"14.001\"" ],
+      "fatalBefore" : [ "ibr-131-ae" ],
+      "fatalAfter" : [ ]
+    }
+  }, {
+    "id" : "ibr-132-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "stricter",
+    "variants_stricter" : 204,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Disclosed agent billing tax credit note.xml",
+      "edits" : [ "set /CreditNote/cac:SellerSupplierParty[1]/cac:Party[1]/cac:PartyIdentification[1]/cbc:ID[1] = \" SEPA \"" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-132-ae" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-135-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-141-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-143-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-144-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-145-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "stricter",
+    "variants_stricter" : 203,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Buyer-PAS-identifier.xml",
+      "edits" : [ "remove /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "aligned-ibrp-s-01", "aligned-ibrp-s-08", "ibr-sr-58" ],
+      "fatalAfter" : [ "aligned-ibrp-s-01", "aligned-ibrp-s-08", "ibr-145-ae", "ibr-sr-58" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-146-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 188,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "1.0.4/Continuous.supplies.xml",
+      "edits" : [ "set /Invoice/cac:AllowanceCharge[1]/cbc:Amount[1] = \"75.001\"" ],
+      "fatalBefore" : [ "ibr-146-ae" ],
+      "fatalAfter" : [ ]
+    }
+  }, {
+    "id" : "ibr-147-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 411,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "1.0.4/Continuous.supplies.xml",
+      "edits" : [ "set /Invoice/cac:InvoiceLine[2]/cbc:InvoicedQuantity[1] = \"1455.01\"" ],
+      "fatalBefore" : [ "ibr-147-ae" ],
+      "fatalAfter" : [ ]
+    }
+  }, {
+    "id" : "ibr-148-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-149-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "both",
+    "variants_stricter" : 39,
+    "variants_looser" : 86,
+    "found_by" : [ "blind", "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Margin scheme.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-149-ae" ]
+    },
+    "witness_looser" : {
+      "example" : "1.0.5/Exports.-.predefined.endpoint.xml",
+      "edits" : [ "set /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cbc:EndpointID[1] = \", concat(\"" ],
+      "fatalBefore" : [ "ibr-149-ae" ],
+      "fatalAfter" : [ ]
+    }
+  }, {
+    "id" : "ibr-152-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-153-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-154-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-159-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-160-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-168-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "both",
+    "variants_stricter" : 2104,
+    "variants_looser" : 1,
+    "found_by" : [ "blind", "example", "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Doc-level-allowance-E-category.xml",
+      "edits" : [ ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-168-ae" ]
+    },
+    "witness_looser" : {
+      "example" : "1.0.5/Doc-level-allowance-E-category.xml",
+      "edits" : [ "remove /Invoice/cac:AllowanceCharge[1]/cbc:AllowanceChargeReasonCode[1]" ],
+      "fatalBefore" : [ "ibr-168-ae" ],
+      "fatalAfter" : [ ]
+    }
+  }, {
+    "id" : "ibr-169-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "both",
+    "variants_stricter" : 2079,
+    "variants_looser" : 2,
+    "found_by" : [ "blind", "example", "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Doc-level-charge-E-category.xml",
+      "edits" : [ ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-169-ae" ]
+    },
+    "witness_looser" : {
+      "example" : "1.0.5/Doc-level-charge-E-category.xml",
+      "edits" : [ "remove /Invoice/cac:AllowanceCharge[1]/cbc:AllowanceChargeReasonCode[1]" ],
+      "fatalBefore" : [ "ibr-169-ae" ],
+      "fatalAfter" : [ ]
+    }
+  }, {
+    "id" : "ibr-173-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-175-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-177-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "stricter",
+    "variants_stricter" : 374,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Commercial invoice.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-177-ae" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-178-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-180-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 7,
+    "found_by" : [ "blind", "pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "1.0.4/Exports.-.predefined.endpoint.xml",
+      "edits" : [ "remove /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID" ],
+      "fatalBefore" : [ "ibr-180-ae" ],
+      "fatalAfter" : [ ]
+    }
+  }, {
+    "id" : "ibr-183-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "stricter",
+    "variants_stricter" : 42,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Exports.-.predefined.endpoint.xml",
+      "edits" : [ "set /Invoice/cac:AccountingCustomerParty[1]/cac:Party[1]/cbc:EndpointID[1] = \"112345679000003\"" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-183-ae" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-185-ae",
+    "source_change" : "REMOVED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : null,
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-186-ae",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-191-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-194-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-196-ae",
+    "source_change" : "MESSAGE",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-198-ae",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : true,
+    "behaviour" : "stricter",
+    "variants_stricter" : 21,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "example", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Volume-discount-credit-note.xml",
+      "edits" : [ ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-198-ae" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-cl-03",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 50,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Margin scheme.xml",
+      "edits" : [ "set /Invoice/cac:InvoiceLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:PerUnitAmount[1]/@currencyID = \" \"" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-126", "ibr-cl-03" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-cl-10",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-cl-11",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-cl-21",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-cl-25",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-cl-26",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-co-10",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 27,
+    "variants_looser" : 0,
+    "found_by" : [ "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Disclosed.agent.billing.xml",
+      "edits" : [ "set /Invoice/cac:LegalMonetaryTotal[1]/cbc:LineExtensionAmount[1]/@currencyID = \" BHD IQD JOD KWD LYD OMR TND \"" ],
+      "fatalBefore" : [ "ibr-126", "ibr-cl-03" ],
+      "fatalAfter" : [ "ibr-126", "ibr-cl-03", "ibr-co-10" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-co-11",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-co-12",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-co-13",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-co-14",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 360,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Disclosed agent billing tax credit note.xml",
+      "edits" : [ "repeat /CreditNote/cac:TaxTotal[1]/cac:TaxSubtotal[1]" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-co-14" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-co-15",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "both",
+    "variants_stricter" : 1,
+    "variants_looser" : 7,
+    "found_by" : [ "blind", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Deemed.supply.-.predefined.endpoint.xml",
+      "edits" : [ "set /Invoice/cac:TaxTotal[1]/cbc:TaxAmount[1] = \"13.301\"", "set /Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount[1]/@currencyID = \" CLF UYW \"" ],
+      "fatalBefore" : [ "ibr-124", "ibr-126", "ibr-cl-03", "ibr-co-14" ],
+      "fatalAfter" : [ "ibr-124", "ibr-126", "ibr-cl-03", "ibr-co-14", "ibr-co-15" ]
+    },
+    "witness_looser" : {
+      "example" : "1.0.4/Exports.-.predefined.endpoint.xml",
+      "edits" : [ "set /Invoice/cbc:DocumentCurrencyCode[1] = \"AED\"" ],
+      "fatalBefore" : [ "ibr-077", "ibr-126", "ibr-co-15" ],
+      "fatalAfter" : [ "ibr-077", "ibr-126" ]
+    }
+  }, {
+    "id" : "ibr-co-16",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-co-20",
+    "source_change" : "NONE",
+    "doc_types" : [ ],
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 1,
+    "found_by" : [ "guided_pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "1.0.4/Standard tax credit Note.xml",
+      "edits" : [ "remove /CreditNote/cac:CreditNoteLine[1]/cac:InvoicePeriod[1]/cbc:EndDate[1]", "remove /CreditNote/cac:CreditNoteLine[1]/cac:InvoicePeriod[1]/cbc:StartDate[1]" ],
+      "fatalBefore" : [ "ibr-co-20" ],
+      "fatalAfter" : [ "ibr-079" ]
+    }
+  }, {
+    "id" : "ibr-sr-07",
+    "source_change" : "NONE",
+    "doc_types" : [ ],
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 15,
+    "found_by" : [ "blind", "pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "1.0.4/Disclosed agent billing tax credit note.xml",
+      "edits" : [ "remove /CreditNote/cac:BillingReference[1]/cac:InvoiceDocumentReference[1]" ],
+      "fatalBefore" : [ "ibr-055", "ibr-sr-07" ],
+      "fatalAfter" : [ "ibr-079" ]
+    }
+  }, {
+    "id" : "ibr-sr-19",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-sr-23",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 7,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Standard.invoice.-.Extensive.xml",
+      "edits" : [ "repeat /Invoice/cac:TaxRepresentativeParty[1]/cac:PartyTaxScheme[1]" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-sr-23", "ibr-sr-64" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-sr-57",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "looser",
+    "variants_stricter" : 0,
+    "variants_looser" : 7,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : null,
+    "witness_looser" : {
+      "example" : "1.0.4/Standard.invoice.-.Extensive.xml",
+      "edits" : [ "remove /Invoice/cac:TaxRepresentativeParty[1]/cac:PartyTaxScheme[1]/cbc:CompanyID[1]" ],
+      "fatalBefore" : [ "ibr-056", "ibr-sr-57" ],
+      "fatalAfter" : [ ]
+    }
+  }, {
+    "id" : "ibr-sr-58",
+    "source_change" : "LOGIC",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : "fatal",
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 21,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Disclosed agent billing tax credit note.xml",
+      "edits" : [ "remove /CreditNote/cac:CreditNoteLine[1]/cac:Item[1]/cac:ClassifiedTaxCategory[1]/cbc:ID[1]" ],
+      "fatalBefore" : [ "aligned-ibrp-s-08" ],
+      "fatalAfter" : [ "aligned-ibrp-s-08", "ibr-145-ae", "ibr-sr-58" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-sr-64",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 7,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Standard.invoice.-.Extensive.xml",
+      "edits" : [ "repeat /Invoice/cac:TaxRepresentativeParty[1]/cac:PartyTaxScheme[1]" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-sr-23", "ibr-sr-64" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-sr-65",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 3145,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Buyer-PAS-identifier.xml",
+      "edits" : [ "repeat /Invoice/cac:TaxTotal[1]" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-sr-65" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-sr-66",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 13,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Exports.-.predefined.endpoint.xml",
+      "edits" : [ "repeat /Invoice/cac:TaxTotal[2]" ],
+      "fatalBefore" : [ ],
+      "fatalAfter" : [ "ibr-sr-66" ]
+    },
+    "witness_looser" : null
+  }, {
+    "id" : "ibr-sr-67",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-sr-68",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-sr-69",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "no difference found"
+  }, {
+    "id" : "ibr-sr-70",
+    "source_change" : "ADDED",
+    "doc_types" : [ "Invoice", "CreditNote" ],
+    "flag_before" : null,
+    "flag_after" : "fatal",
+    "in_release_notes" : false,
+    "behaviour" : "stricter",
+    "variants_stricter" : 340,
+    "variants_looser" : 0,
+    "found_by" : [ "blind", "guided", "guided_pair", "pair" ],
+    "witness_stricter" : {
+      "example" : "1.0.4/Buyer-PAS-identifier.xml",
+      "edits" : [ "repeat /Invoice/cac:AccountingSupplierParty[1]/cac:Party[1]/cac:PartyTaxScheme[1]" ],
+      "fatalBefore" : [ "aligned-ibrp-sr-12", "ibr-178-ae" ],
+      "fatalAfter" : [ "aligned-ibrp-sr-12", "ibr-178-ae", "ibr-sr-70" ]
+    },
+    "witness_looser" : null
+  } ],
+  "example_verdicts" : {
+    "1.0.4/Buyer-PAS-identifier.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Commercial invoice.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Continuous.supplies.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Deemed.supply.-.predefined.endpoint.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Disclosed agent billing tax credit note.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Disclosed.agent.billing.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Doc-level-allowance-AE-category.xml" : {
+      "fatal_1.0.5" : [ "aligned-ibrp-ae-06" ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Doc-level-allowance-E-category.xml" : {
+      "fatal_1.0.5" : [ "ibr-168-ae" ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Doc-level-allowance-O-category.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Doc-level-allowance-Z-category.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Doc-level-charge-AE-category.xml" : {
+      "fatal_1.0.5" : [ "aligned-ibrp-ae-07" ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Doc-level-charge-E-category.xml" : {
+      "fatal_1.0.5" : [ "ibr-169-ae" ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Doc-level-charge-O-category.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Doc-level-charge-Z-category.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Exports.-.predefined.endpoint.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Exports.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Margin scheme.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Seller-PAS-identifier.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Seller-TIN-identifier.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Standard invoice Mandatory fields.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Standard tax credit Note.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Standard tax invoice.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Standard.invoice.-.Extensive.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Standard.tax.invoice.-.predefined.endpoint.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Summary tax invoice.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Supply involving free trade zone.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Supply through e-commerce.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Supply under Reverse charge mechanism.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Volume-discount-credit-note.xml" : {
+      "fatal_1.0.5" : [ "ibr-198-ae" ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.4/Zero rated supplies.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.5/Continuous.supplies.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.5/Deemed.supply.-.predefined.endpoint.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.5/Disclosed agent billing tax credit note.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.5/Doc-level-allowance-AE-category.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ "aligned-ibrp-ae-06" ]
+    },
+    "1.0.5/Doc-level-allowance-E-category.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.5/Doc-level-charge-AE-category.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ "aligned-ibrp-ae-07" ]
+    },
+    "1.0.5/Doc-level-charge-E-category.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.5/Exports.-.predefined.endpoint.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.5/Exports.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.5/Seller-TRN-and-TIN-identifiers.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.5/Standard tax credit Note.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.5/Standard tax invoice.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.5/Standard.invoice.-.Extensive.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.5/Standard.tax.invoice.-.predefined.endpoint.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.5/Summary tax invoice.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.5/Supply involving free trade zone.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.5/Supply through e-commerce.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.5/Supply under Reverse charge mechanism.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    },
+    "1.0.5/Volume-discount-credit-note.xml" : {
+      "fatal_1.0.5" : [ ],
+      "fatal_1.0.4" : [ ]
+    }
+  }
+}
