@@ -47,8 +47,8 @@ final class SecondReader implements Checker.Reader {
             Llm.Reply r = llm.ask("reader", Prompts.READER, user, Prompts.readerAnswer(), effort, 600);
             trace.spent(step, r);
             String value = r.json().path("value").isNull() ? null : r.json().path("value").asText();
-            boolean other = r.json().path("about_this_company").asText().equals("no");
-            step.put("found", other ? "document is about another company" : String.valueOf(value));
+            boolean other = r.json().path("other_party").asText().equals("yes");
+            step.put("found", other ? "the document states it about another party" : String.valueOf(value));
             return other ? null : value;
         } catch (RuntimeException e) {
             step.put("failed", e.getMessage());
