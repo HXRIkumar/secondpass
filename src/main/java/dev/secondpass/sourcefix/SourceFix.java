@@ -130,7 +130,30 @@ public final class SourceFix {
             proposals.addAll(analyseEntry(run, e, group, order));
             order += 10;
         }
-        return assemble(batch, rejected, proposals, start);
+        return assemble(batch, rejected, adoptUntraced(run, rejected, proposals), start);
+    }
+
+    /**
+     * A rejected invoice whose findings point at no field-map entry (the document format broke, so no rule was
+     * read) has the cause of a patch already decided on, when that patch alone makes it pass.
+     */
+    private List<Proposal> adoptUntraced(Run run, List<Rejected> rejected, List<Proposal> proposals) {
+        Set<String> traced = new HashSet<>();
+        for (Proposal p : proposals) traced.addAll(p.caseIds());
+        List<Proposal> out = new ArrayList<>();
+        for (Proposal p : proposals) {
+            if (p.patch() == null) { out.add(p); continue; }
+            List<String> ids = new ArrayList<>(p.caseIds());
+            for (Rejected r : rejected) {
+                if (traced.contains(r.id())) continue;
+                List<Mapped> values = r.ev().mapped(p.patch(), r.doc().docType());
+                if (values.isEmpty() || values.stream().anyMatch(m -> m.error() != null)) continue;
+                InvoiceDoc d = write(r.doc(), values, run.order);
+                if (d != null && validator.validate(run.pack, run.version, d).passes()) { ids.add(r.id()); traced.add(r.id()); }
+            }
+            out.add(ids.size() == p.caseIds().size() ? p : new Proposal(p.priority(), p.order(), p.cause(), ids, p.explain(), p.question(), p.patch(), p.recordPatch()));
+        }
+        return out;
     }
 
     private Rejected analyse(Run run, Batch.Item item) {
@@ -189,31 +212,14 @@ public final class SourceFix {
 
     // ---- one suspected entry ----
 
+    /** A different source field that no sent invoice confirms is proposed only when it repairs invoices of at least this many records. */
+    private static final int SEVERAL_RECORDS = 3;
+
     private List<Proposal> analyseEntry(Run run, MapEntry e, List<Rejected> group, int order) {
         List<Proposal> out = new ArrayList<>();
         Cause entryCause = new Cause("mapping", e.path());
 
-        // A lookup table without the key: the contract cannot patch a lookup, so this is named, not searched.
-        Map<String, List<String>> missingKeys = new TreeMap<>();
-        List<Rejected> rest = new ArrayList<>();
-        for (Rejected r : group) {
-            Optional<Mapped> miss = r.current(e).stream()
-                    .filter(m -> m.error() != null && m.error().startsWith("Lookup table")).findFirst();
-            if (miss.isPresent()) missingKeys.computeIfAbsent(miss.get().raw(), k -> new ArrayList<>()).add(r.id());
-            else rest.add(r);
-        }
-        if (!missingKeys.isEmpty()) {
-            List<String> ids = missingKeys.values().stream().flatMap(List::stream).toList();
-            String table = Transforms.arg(Candidates.via(e));
-            String keys = missingKeys.keySet().stream().map(k -> "'" + k + "'").collect(Collectors.joining(", "));
-            String decision = "Lookup table " + table + " has no entry for " + keys + ". The entry cannot work for these records."
-                    + " The batch answer has no way to patch a lookup table, so no patch is returned; the key has to be added to the connector.";
-            List<Option> options = missingKeys.entrySet().stream()
-                    .map(k -> new Option(e.from(), e.via(), null, null, "missing key '" + k.getKey() + "' (" + k.getValue().size() + " invoices)")).toList();
-            out.add(new Proposal(1, order, entryCause, ids,
-                    explain(entryCause, ids.size(), group, e, 0, Map.of(), List.of(), decision, List.of(), List.of()),
-                    new Question(entryCause, "Which code should lookup table " + table + " give for " + keys + "?", options), null, null));
-        }
+        List<Rejected> rest = group;
         if (rest.isEmpty()) return out;
 
         if (e.from() == null || Transforms.name(Candidates.via(e)).equals("const")) {
@@ -244,7 +250,12 @@ public final class SourceFix {
                 List<String> ids = ordered(clean, claimed);
                 boolean sameSource = best.c.entry().from().equals(e.from());
                 if (survivors.size() > 1) notes.add(survivors.size() + " surviving candidates write identical values on every invoice; the smallest change was kept.");
-                if (sameSource || best.witnesses > 0) {
+                boolean onlyField = best.fixed == clean.size() && sources.size() >= SEVERAL_RECORDS;
+                if (!sameSource && best.witnesses == 0 && onlyField) {
+                    notes.add("No sent invoice carries this field, so none confirms the new source. It is proposed because it is the only field in the "
+                            + "company's records that repairs all " + clean.size() + " rejected invoices, across " + sources.size() + " different records.");
+                }
+                if (sameSource || best.witnesses > 0 || onlyField) {
                     String decision = "Patched. " + describe(best.c.entry()) + " fixes " + best.fixed + " of " + clean.size()
                             + " rejected invoices, changes none of the " + best.covered + " history invoices it reaches"
                             + (best.witnesses > 0 ? " and reproduces " + best.witnesses + " of them exactly" : "") + ".";
@@ -267,8 +278,39 @@ public final class SourceFix {
             }
         }
 
-        List<Rejected> residual = rest.stream().filter(r -> !claimed.contains(r.id())).toList();
+        List<Rejected> unclaimed = rest.stream().filter(r -> !claimed.contains(r.id())).toList();
+        List<Rejected> residual = new ArrayList<>();
+        out.addAll(missingKeys(e, unclaimed, residual, order));
         if (!residual.isEmpty()) out.addAll(residual(run, e, residual, s, sources.size(), order));
+        return out;
+    }
+
+    /**
+     * A lookup table without the key, where no other entry over the company's own data repairs the group: the
+     * table is named and the code is asked for. A code is never made up.
+     */
+    private List<Proposal> missingKeys(MapEntry e, List<Rejected> group, List<Rejected> rest, int order) {
+        List<Proposal> out = new ArrayList<>();
+        Cause entryCause = new Cause("mapping", e.path());
+        Map<String, List<String>> missingKeys = new TreeMap<>();
+        for (Rejected r : group) {
+            Optional<Mapped> miss = r.current(e).stream()
+                    .filter(m -> m.error() != null && m.error().startsWith("Lookup table")).findFirst();
+            if (miss.isPresent()) missingKeys.computeIfAbsent(miss.get().raw(), k -> new ArrayList<>()).add(r.id());
+            else rest.add(r);
+        }
+        if (!missingKeys.isEmpty()) {
+            List<String> ids = missingKeys.values().stream().flatMap(List::stream).toList();
+            String table = Transforms.arg(Candidates.via(e));
+            String keys = missingKeys.keySet().stream().map(k -> "'" + k + "'").collect(Collectors.joining(", "));
+            String decision = "Lookup table " + table + " has no entry for " + keys + ", and no other table or field in the company's data repairs these invoices."
+                    + " A code is not made up: the key has to be added to the table.";
+            List<Option> options = missingKeys.entrySet().stream()
+                    .map(k -> new Option(e.from(), e.via(), null, null, "missing key '" + k.getKey() + "' (" + k.getValue().size() + " invoices)")).toList();
+            out.add(new Proposal(1, order, entryCause, ids,
+                    explain(entryCause, ids.size(), group, e, 0, Map.of(), List.of(), decision, List.of(), List.of()),
+                    new Question(entryCause, "Which code should lookup table " + table + " give for " + keys + "?", options), null, null));
+        }
         return out;
     }
 
@@ -562,7 +604,8 @@ public final class SourceFix {
             Set<String> paths = new LinkedHashSet<>();
             for (Mapped m : p.ev().mapped(e, docType)) paths.add(m.path());
             Map<String, String> wrote = new LinkedHashMap<>();
-            for (Mapped m : vals) { paths.add(m.path()); wrote.put(m.path(), m.value()); }
+            // An empty source field writes nothing, so a sent invoice without the element is left as it is.
+            for (Mapped m : vals) { paths.add(m.path()); wrote.put(m.path(), m.value() == null || m.value().isBlank() ? null : m.value()); }
             if (paths.isEmpty()) continue;
             t.covered++;
             boolean differs = false, present = false;
@@ -607,8 +650,8 @@ public final class SourceFix {
         InvoiceDoc d = doc.copy();
         try {
             for (Mapped m : values) {
-                if (m.value() == null) {
-                    if (d.exists(m.path())) d.remove(m.path());
+                if (m.value() == null || m.value().isBlank()) {   // an empty source writes nothing: the element is left out
+                    if (d.exists(m.path())) d.removeWithEmptyParents(m.path());
                 } else if (d.exists(m.path())) {
                     d.set(m.path(), m.value());
                 } else {
