@@ -153,7 +153,7 @@
 
   function frame(page, body, extra) {
     const me = S.me, sys = me.system || {};
-    const nav = [['desk', '#/', 'Desk'], ['ahead', '#/ahead', 'Rule changes ahead'], ['record', '#/record', 'Record']];
+    const nav = [['desk', '#/', 'Desk'], ['causes', '#/causes', 'Causes'], ['ahead', '#/ahead', 'Rule changes ahead'], ['record', '#/record', 'Record']];
     const kids = [
       h('header', { class: 'mast' },
         h('a', { class: 'brand', href: '#/' }, h('img', { src: '/mark.svg', alt: '' }), h('span', {}, 'SecondPass')),
@@ -544,6 +544,94 @@
     };
   }
 
+  /* ---------- one cause, many invoices ---------- */
+
+  // How an entry of the field map reads today or would read: the company field it takes and how it is changed.
+  const mapping = (e) => e ? e.from + (e.via && e.via !== 'identity' ? '  via ' + e.via : '') : null;
+  const sameCause = (a, b) => a.kind === b.kind && a.ref === b.ref;
+
+  function causeBlock(g, questions) {
+    const kids = [], m = g.mapping, r = g.record, rp = g.replay;
+    if (m) {
+      kids.push(h('div', { class: 'field' }, 'Your field map fills ' + place(m.path) + ' wrongly'),
+        h('div', { class: 'path' }, tidyPath(m.path)));
+    } else {
+      kids.push(h('div', { class: 'field' }, 'Your record ', mono(r.record), ' holds a ' + r.field + ' that the official rules reject'),
+        h('div', { class: 'path' }, r.record + ' \u00b7 ' + r.field));
+    }
+    if (g.findings.length) kids.push(h('p', { class: 'proof' }, rejectedBy(g)));
+    const today = m ? mapping(m.today) : r.today, proposed = m ? mapping(m.proposed) : r.proposed;
+    kids.push(h('div', { class: 'values' },
+      today === null || today === undefined ? h('span', { class: 'old none' }, m ? 'no entry' : 'not found in your records') : h('span', { class: proposed ? 'old' : 'new' }, today),
+      proposed ? [h('span', { class: 'arrow', 'aria-label': 'would become' }, '\u2192'), h('span', { class: 'new' }, proposed)] : null));
+    if (!proposed) kids.push(h('p', { class: 'proof' }, 'No change is proposed.'));
+    if (rp) {
+      kids.push(h('p', { class: 'proof' }, 'Replayed: ', plural(rp.fixed, 'rejected invoice') + ' fixed, ' + rp.now_pass + ' of them now pass the official check, '
+        + plural(rp.new_findings, 'new finding') + '. Of the ' + plural(rp.history_replayed, 'invoice') + ' you have already sent that use this entry, '
+        + rp.history_changed + ' would change and ' + rp.history_reproduced + ' come out exactly as sent.'));
+    }
+    // With a replay shown, the engine's own decision repeats the same numbers, so it is left out.
+    if (!rp) for (const d of g.decisions) kids.push(h('p', { class: 'proof' }, g.decisions.length > 1 ? plural(d.invoices, 'invoice') + ': ' : '', d.decision));
+    const notes = g.decisions.flatMap((d) => d.notes || []);
+    if (notes.length) kids.push(h('details', { class: 'small quiet' }, h('summary', {}, 'How this was worked out'), h('ul', {}, notes.map((x) => h('li', {}, x)))));
+    for (const q of questions.filter((x) => sameCause(x, g))) {
+      kids.push(h('div', { class: 'query' }, h('p', { class: 'q' }, q.question),
+        q.options.length ? h('ul', { class: 'small quiet' }, q.options.map((o) => h('li', {}, o.note || mapping(o) || ''))) : null));
+    }
+    return h('section', { class: 'slip cause' },
+      h('div', { class: 'slip-head' }, h('span', {}, m ? 'Field map' : 'Record'), h('span', {}, plural(g.size, 'invoice'))),
+      h('div', { class: 'entry' }, h('div', {}, kids)),
+      invoiceRows(g.invoices));
+  }
+  function rejectedBy(g) {
+    if (!g.findings.length) return '';
+    return ['Fails ', g.findings.map((f, i) => [i ? ', ' : '', mono(rule(f.rule)),
+      f.location && f.location !== '?' ? ' at ' + place(f.location) : '']), '.'];
+  }
+  function invoiceRows(list) {
+    return h('ul', { class: 'rows' }, list.map((i) => h('li', {}, h('a', { href: '#/case/' + encodeURIComponent(i.case_id) },
+      h('span', { class: 'inv' }, i.invoice_id || i.case_id),
+      h('span', { class: 'rules' }, i.case_id),
+      h('span', { class: 'what' }, stageTag(i.stage)),
+      h('span', { class: 'when' }, '')))));
+  }
+
+  const causes = {
+    id: 'causes',
+    load: () => api(base() + '/causes'),
+    poll: () => false,
+    draw(v) {
+      const known = v.groups.filter((g) => g.kind !== 'unknown'), unknown = v.groups.filter((g) => g.kind === 'unknown');
+      const shared = known.filter((g) => g.size > 1), single = known.filter((g) => g.size === 1);
+      const sharedInv = shared.reduce((n, g) => n + g.size, 0);
+      if (v.rejected < 2 || !shared.length) {
+        return frame('causes', [h('h1', { class: 'lede' }, v.rejected < 2
+          ? 'Fewer than two invoices are waiting, so there is nothing to compare yet.'
+          : 'None of the ' + v.rejected + ' rejected invoices share a mistake at the source.')]);
+      }
+      const out = [
+        h('h1', { class: 'lede' }, h('em', {}, String(v.rejected)), ' rejected invoices. ', h('em', {}, String(sharedInv)), ' of them come from ',
+          h('em', {}, String(shared.length)), shared.length === 1 ? ' mistake at the source.' : ' mistakes at the source.'),
+        h('p', { class: 'sub' }, 'Each rejected invoice that has not been sent was traced back through your field map and your records, and each proposed change was replayed on the rejected invoices and on the '
+          + plural(v.archived, 'invoice') + ' you have already sent. Nothing here is changed by SecondPass: your own team changes the mapping or the record, and this page shows the evidence.'),
+      ];
+      out.push(h('h2', { class: 'band' }, 'Shared by several invoices', h('span', { class: 'n' }, String(shared.length)), h('span', { class: 'why' }, 'Biggest first.')));
+      shared.forEach((g) => out.push(causeBlock(g, v.questions)));
+      if (single.length) {
+        out.push(h('h2', { class: 'band' }, 'Behind one invoice each', h('span', { class: 'n' }, String(single.length)), h('span', { class: 'why' }, 'Still a mistake at the source, in one record.')));
+        single.forEach((g) => out.push(causeBlock(g, v.questions)));
+      }
+      const loose = unknown.reduce((n, g) => n + g.size, 0);
+      if (loose) {
+        out.push(h('h2', { class: 'band' }, 'Needs work one invoice at a time', h('span', { class: 'n' }, String(loose)), h('span', { class: 'why' }, 'No shared cause was found.')));
+        unknown.forEach((g) => out.push(h('section', { class: 'loose' },
+          h('p', { class: 'proof' }, rejectedBy(g), ' ', g.decisions.length ? g.decisions.map((d) => d.decision).join(' ') : g.ref),
+          invoiceRows(g.invoices))));
+      }
+      return frame('causes', out);
+    },
+  };
+
   /* ---------- rule changes ahead ---------- */
 
   const ahead = {
@@ -632,6 +720,7 @@
     const parts = p.split('/').filter(Boolean);
     const q = new URLSearchParams(qs || '');
     if (parts[0] === 'case' && parts[1]) return casePage(decodeURIComponent(parts[1]), q.get('at'));
+    if (parts[0] === 'causes') return causes;
     if (parts[0] === 'ahead') return ahead;
     if (parts[0] === 'record') return record;
     return desk;
