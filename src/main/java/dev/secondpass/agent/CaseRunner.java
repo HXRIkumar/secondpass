@@ -274,6 +274,21 @@ public final class CaseRunner {
             if (refused == 0 && unfinished.isEmpty()) break;
         }
 
+        // The answer may not leave the document format, whatever states the repair passed through on the way.
+        if (Checker.malformed(r.report())) {
+            r = checker.settle(original, ops);
+            List<Checker.Verdict> broke = r.verdicts().stream().filter(v -> !v.accepted()).toList();
+            if (!broke.isEmpty()) {
+                for (Checker.Verdict v : broke) all.put(v.op(), v);
+                ops = new ArrayList<>(r.accepted().stream().map(Checker.Verdict::op).toList());
+                unfinished = Kernel.unfinished(ev, original, r.doc(), ops);
+                var gs = trace.step("format", "Took back " + broke.size() + " change(s): with them the invoice no longer fits the document"
+                        + " format, and the official rules are not read on such an invoice.");
+                gs.put("failures_left", Checker.fatal(r.report()).size());
+                describe(gs.putArray("changes"), broke);
+            }
+        }
+
         // A block is written whole or not at all: half of one can pass the official check and still be untrue.
         List<Op> held = new ArrayList<>();
         for (Op o : ops) {

@@ -115,6 +115,39 @@ public final class Checker {
         }
     }
 
+    /**
+     * The last word on a set of changes. Rules are only read on an invoice that fits the document format, so a
+     * change that breaks the format makes every rule failure vanish at once and looks like a repair. A repair may
+     * pass through such a state while it is being put together, one value at a time, but it may not end in one:
+     * here the changes that break the format are taken out and the rest are checked again.
+     */
+    public Result settle(InvoiceDoc original, List<Op> proposed) {
+        Result r = check(original, proposed);
+        if (!malformed(r.report()) || malformed(validate(original))) return r;
+        Map<Op, Verdict> verdicts = new LinkedHashMap<>();
+        for (Verdict v : r.verdicts()) verdicts.put(v.op(), v);
+        List<Op> live = new ArrayList<>(r.accepted().stream().map(Verdict::op).toList());
+        while (malformed(r.report()) && !live.isEmpty()) {
+            // Take out the one change whose absence leaves the fewest format errors; the latest one on a tie.
+            Op worst = live.get(live.size() - 1);
+            long fewest = Long.MAX_VALUE;
+            for (int i = live.size() - 1; i >= 0 && fewest > 0; i--) {
+                InvoiceDoc rest = without(original, live, live.get(i));
+                long errors = rest == null ? Long.MAX_VALUE : formatErrors(validate(rest));
+                if (errors < fewest) {
+                    fewest = errors;
+                    worst = live.get(i);
+                }
+            }
+            live.remove(worst);
+            verdicts.put(worst, new Verdict(worst, false, null, "With this change the invoice no longer fits the document format."));
+            r = check(original, live);
+            for (Verdict v : r.verdicts()) verdicts.put(v.op(), v);
+            live = new ArrayList<>(r.accepted().stream().map(Verdict::op).toList());
+        }
+        return new Result(r.doc(), r.report(), proposed.stream().map(verdicts::get).toList());
+    }
+
     private static String shape(Op op) {
         if (op == null || op.op() == null || op.path() == null || op.proof() == null || op.proof().kind() == null) return "Incomplete change.";
         if (!List.of("set", "add", "remove").contains(op.op())) return "Unknown operation " + op.op() + ".";
@@ -174,6 +207,14 @@ public final class Checker {
         } catch (RuntimeException e) {
             return no("The proof could not be checked: " + e.getMessage());
         }
+    }
+
+    private static long formatErrors(Report r) {
+        return r.findings().stream().filter(f -> f.fatal() && f.ruleId().equals("SP-XSD")).count();
+    }
+
+    public static boolean malformed(Report r) {
+        return formatErrors(r) > 0;
     }
 
     private static String[] no(String reason) { return new String[] {reason, null}; }
