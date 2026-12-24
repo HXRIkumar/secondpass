@@ -31,7 +31,8 @@
         "trn-creditnote/schematron/PINT-jurisdiction-aligned-rules.sch"
       ]
     },
-    "xsd": "vendor/ubl-2.1/unpacked/xsd"
+    "xsd": "vendor/ubl-2.1/unpacked/xsd",
+    "redistributable": false
   },
   {
     "id": "pint-ae",
@@ -72,7 +73,8 @@
       "sectionStart": "Version 1.0.5",
       "sectionEnd": "Version 1.0.4"
     },
-    "xsd": "vendor/ubl-2.1/unpacked/xsd"
+    "xsd": "vendor/ubl-2.1/unpacked/xsd",
+    "redistributable": false
   },
   {
     "id": "peppol-bis3",
