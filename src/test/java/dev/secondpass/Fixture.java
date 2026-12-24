@@ -66,6 +66,17 @@ public final class Fixture {
         return invoice().replace(BUYER_TRN, "1345");
     }
 
+    /**
+     * The example with the buyer's tax block removed, at a network address the rules do not exempt. The official
+     * check rejects it, and accepts it again as soon as the buyer's network code is changed by one digit.
+     */
+    public static String buyerWithoutTaxNumber() {
+        String xml = invoice().replace(">1345678901<", ">2345678901<");
+        int from = xml.indexOf("<cac:PartyTaxScheme>", xml.indexOf("<cac:AccountingCustomerParty>"));
+        int to = xml.indexOf("</cac:PartyTaxScheme>", from) + "</cac:PartyTaxScheme>".length();
+        return xml.substring(0, from) + xml.substring(to);
+    }
+
     /** Writes a tenant folder: the buyer's tax number as given in the customer record, plus the given documents. */
     public static Path tenant(Path dir, String customerTrn, String... documents) {
         try {
