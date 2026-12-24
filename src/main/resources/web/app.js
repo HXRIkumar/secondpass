@@ -531,16 +531,18 @@
 
         // how it got here
         const steps = v.versions.flatMap((x) => x.steps || []);
+        // Each step records the clock when it finished, so its own time is the gap to the step before it.
+        const took = steps.map((s, i) => Math.max(0, (s.at_ms || 0) - (i > 0 && s.step > 1 ? steps[i - 1].at_ms || 0 : 0)));
         if (steps.length) {
           main.push(h('section', {},
             h('h2', { class: 'band' }, 'How it got here', h('span', { class: 'n' }, String(steps.length)),
               h('span', { class: 'why' }, 'Every step, what it cost and how long it took')),
             h('table', { class: 'steps' },
               h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', {}, 'Step'), h('th', { class: 'n' }, 'Time'), h('th', { class: 'n' }, 'Cost'))),
-              h('tbody', {}, steps.map((s) => h('tr', {},
+              h('tbody', {}, steps.map((s, i) => h('tr', {},
                 h('td', { class: 'i' }, (v.versions.length > 1 ? s.version_no + '.' : '') + s.step),
                 h('td', {}, s.did, stepDetail(s) ? h('div', { class: 'detail' }, stepDetail(s)) : null, stepShown(s)),
-                h('td', { class: 'n' }, (s.at_ms || 0) + ' ms'),
+                h('td', { class: 'n' }, took[i] + ' ms'),
                 h('td', { class: 'n' }, s.spent_usd ? '$' + Number(s.spent_usd).toFixed(4) : '\u2013')))))));
         }
 
