@@ -2,6 +2,8 @@ package dev.secondpass.send;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import dev.secondpass.store.Canonical;
+import dev.secondpass.store.CaseLog;
+import dev.secondpass.store.Event;
 import dev.secondpass.store.Stores;
 import dev.secondpass.store.TenantStore;
 
@@ -65,6 +67,9 @@ public final class Sender {
         Optional<Outbox.Row> claimed = outbox.claim(worker, options.lease());
         if (claimed.isEmpty()) return Result.IDLE;
         Outbox.Row row = claimed.get();
+        if (!asApproved(row)) {
+            return outbox.markDead(row, worker, "the queued content is not what was approved") ? Result.DEAD : Result.LEASE_LOST;
+        }
         HttpRequest.Builder req = HttpRequest.newBuilder(options.accessPoint().resolve("/invoices"))
                 .timeout(options.requestTimeout())
                 .header("Content-Type", "application/xml")
@@ -96,6 +101,23 @@ public final class Sender {
         // 409 (key reused for other content), 422 (fails the network's rules) and other 4xx will not
         // get better by trying again.
         return outbox.markDead(row, worker, "status " + status + ": " + resp.body()) ? Result.DEAD : Result.LEASE_LOST;
+    }
+
+    /**
+     * The payload sits in the outbox table, which is not part of the hash chain, so it is checked here,
+     * at the last moment: its bytes must hash to the row's own hash, and that hash and key must be the
+     * ones written in the chained {@code approved} event the row points at.
+     */
+    private boolean asApproved(Outbox.Row row) {
+        String sha = Canonical.sha256(row.payload());
+        if (!sha.equals(row.payloadSha256())) return false;
+        List<Event> at = outbox.store().readFrom(row.approvalSeq() - 1, 1);
+        if (at.isEmpty()) return false;
+        Event approval = at.getFirst();
+        return approval.seq() == row.approvalSeq() && approval.kind().equals(CaseLog.APPROVED)
+                && approval.caseId().equals(row.caseId())
+                && sha.equals(approval.body().path("payload_sha256").asText())
+                && row.idemKey().equals(approval.body().path("idem_key").asText());
     }
 
     private Result retryOrDie(Outbox.Row row, String worker, String error) {

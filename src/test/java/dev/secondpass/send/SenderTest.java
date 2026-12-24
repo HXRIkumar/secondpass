@@ -173,6 +173,36 @@ class SenderTest {
     }
 
     @Test
+    void contentChangedAfterApprovalIsNeverSent() throws Exception {
+        outbox.approve("c-1", "INV-1", 1, xml("v1"), "dana", null);
+        outbox.approve("c-2", "INV-2", 1, xml("v2"), "dana", null);
+        // Someone with the file swaps the queued bytes; on the second row they fix up the row's own hash too.
+        byte[] other = xml("pay someone else");
+        store.write(tx -> {
+            try (var p = tx.connection().prepareStatement("UPDATE outbox SET payload = ? WHERE case_id = 'c-1'")) {
+                p.setBytes(1, other);
+                p.executeUpdate();
+            }
+            try (var p = tx.connection().prepareStatement("UPDATE outbox SET payload = ?, payload_sha256 = ? WHERE case_id = 'c-2'")) {
+                p.setBytes(1, other);
+                p.setString(2, Canonical.sha256(other));
+                return p.executeUpdate();
+            }
+        });
+        Sender s = sender(3, Duration.ofSeconds(5), true);
+        assertEquals(List.of(Sender.Result.DEAD), drive(s));
+        assertEquals(List.of(Sender.Result.DEAD), drive(s));
+        assertEquals(0, get("/deliveries").size(), "nothing went out");
+        for (Outbox.Row row : outbox.rows()) {
+            assertEquals(Outbox.DEAD, row.state());
+            assertEquals("the queued content is not what was approved", row.lastError());
+            var last = store.read(row.caseId()).getLast();
+            assertEquals(CaseLog.SEND_DEAD, last.kind());
+            assertEquals("the queued content is not what was approved", last.body().get("error").asText());
+        }
+    }
+
+    @Test
     void theBuyerSidesRejectionLandsOnTheCaseOnce() throws Exception {
         ap.close();
         ap = MockAccessPoint.start(new MockAccessPoint.Options(0, dir.resolve("ap2/ap.db"), null, "pint-ae", "1.0.5",
