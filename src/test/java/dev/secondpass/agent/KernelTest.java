@@ -134,6 +134,14 @@ class KernelTest {
         assertEquals("DXB", k.checked().doc().get(address + "/cbc:CountrySubentity[1]"));
         assertEquals("14 Creek Road", k.checked().doc().get(address + "/cbc:StreetName[1]"), "the rules never look at the street, the record still decides it");
         assertEquals("Dubai", k.checked().doc().get(address + "/cbc:CityName[1]"));
+
+        // The same holds with the search switched off, when someone else proposed the one correction the rules ask for.
+        Op emirate = Op.set(address + "/cbc:CountrySubentity[1]", "DXB", Proof.record("customer:C-1", "emirate", "trim"));
+        Kernel.Result alone = new Kernel(checker, ev, false, false).run(original, List.of(emirate));
+        assertTrue(alone.checked().report().passes());
+        assertEquals("14 Creek Road", alone.checked().doc().get(address + "/cbc:StreetName[1]"));
+        assertEquals("Dubai", alone.checked().doc().get(address + "/cbc:CityName[1]"));
+        assertTrue(new Kernel(checker, ev, false, false).run(original, List.of()).ops().isEmpty(), "with nothing proposed, nothing is changed");
     }
 
     @Test
