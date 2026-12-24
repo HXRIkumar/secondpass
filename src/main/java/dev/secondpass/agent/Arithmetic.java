@@ -1,10 +1,12 @@
 package dev.secondpass.agent;
 
 import dev.secondpass.doc.InvoiceDoc;
+import dev.secondpass.proof.Checker;
 import dev.secondpass.proof.Expr;
 import dev.secondpass.proof.Op;
 import dev.secondpass.proof.Proof;
 import dev.secondpass.proof.Values;
+import dev.secondpass.rules.Finding;
 import dev.secondpass.tenant.Evidence;
 
 import java.math.BigDecimal;
@@ -24,7 +26,9 @@ import java.util.Set;
  * category the taxable amount and its tax, rounded once; the tax total; the amount with tax; the amount due after
  * prepaid and rounding. Where an exchange rate is given, the tax total and the total with tax in the tax currency
  * follow from the document amounts, and so do the per-line amounts an invoice carries next to the line, but those
- * only where the original invoice already computed them by the same formula.
+ * only where the original invoice already computed them by the same formula. An invoice that came without a rate
+ * computed them as if the rate were one. Where a rule that fails asks for the tax total or the total with tax in the
+ * tax currency and the invoice has none, they are added.
  *
  * <p>Inputs are never written: quantities, prices, percentages of the lines, allowance and charge amounts, prepaid
  * and rounding amounts, the rate, and anything the tenant's records feed. A derived value that a record feeds, or
@@ -40,18 +44,30 @@ final class Arithmetic {
     private final Map<String, String> work, before;
     private final Set<String> fixed = new LinkedHashSet<>();
     private final List<Op> out = new ArrayList<>();
+    private final Checker checker;
+    private final List<Finding> failing;
     private boolean blocked;
 
-    private Arithmetic(Evidence ev, InvoiceDoc original, InvoiceDoc doc, List<Op> taken) {
+    private Arithmetic(Evidence ev, InvoiceDoc original, InvoiceDoc doc, List<Op> taken, Checker checker, List<Finding> failing) {
         this.work = new LinkedHashMap<>(doc.leaves());
-        this.before = original.leaves();
+        this.before = new LinkedHashMap<>(original.leaves());
+        this.checker = checker;
+        this.failing = failing;
         for (Op o : taken) fixed.add(o.path());
         for (Evidence.Mapped m : ev.mapped(doc.docType())) if (m.ref() != null) fixed.add(m.path());
     }
 
     /** The changes that make the calculation consistent, each with the formula that proves it; empty when there are none or it cannot be done. */
     static List<Op> derive(Evidence ev, InvoiceDoc original, InvoiceDoc doc, List<Op> taken) {
-        Arithmetic a = new Arithmetic(ev, original, doc, taken);
+        return derive(ev, original, doc, taken, null, List.of());
+    }
+
+    /**
+     * @param checker  where the publisher's examples are read; null adds nothing new to the invoice
+     * @param failing  the rules that fail on the invoice as it stands
+     */
+    static List<Op> derive(Evidence ev, InvoiceDoc original, InvoiceDoc doc, List<Op> taken, Checker checker, List<Finding> failing) {
+        Arithmetic a = new Arithmetic(ev, original, doc, taken, checker, failing);
         a.run("/" + doc.docType(), doc.docType().equals("CreditNote"));
         return a.blocked ? List.of() : List.copyOf(a.out);
     }
@@ -68,6 +84,8 @@ final class Arithmetic {
         String dcc = work.get(root + "/cbc:DocumentCurrencyCode[1]"), tcc = work.get(root + "/cbc:TaxCurrencyCode[1]");
         String rate = root + "/cac:TaxExchangeRate[1]/cbc:CalculationRate[1]";
         boolean foreign = tcc != null && !tcc.equals(dcc) && num(rate) != null;
+        // An invoice that came without a rate stated its tax-currency amounts as if the rate were one.
+        if (foreign && Values.decimal(before.get(rate)) == null) before.put(rate, "1");
 
         // Lines.
         List<String> lines = each(root, lineStep);
@@ -153,12 +171,46 @@ final class Arithmetic {
 
         // The same totals in the tax currency.
         if (!foreign) return;
-        if (other != null) node(other + "/cbc:TaxAmount[1]", "round(" + taxTotal + " * " + rate + ", 2)", NONE, true);
-        for (String ref : each(root, "cac:AdditionalDocumentReference")) {
-            if (AED_TOTAL.equals(text(ref + "/cbc:DocumentTypeCode[1]")) && num(inclusive) != null) {
-                node(ref + "/cbc:DocumentDescription[1]", "round(" + inclusive + " * " + rate + ", 2)", NONE, true);
+        String converted = "round(" + taxTotal + " * " + rate + ", 2)";
+        if (other != null) {
+            node(other + "/cbc:TaxAmount[1]", converted, NONE, true);
+        } else if (num(taxTotal) != null) {
+            // A rule that fails asks for an amount in the tax currency: the tax total, said again in that currency.
+            Finding wants = failing.stream().filter(f -> f.test() != null && f.test().contains("@currencyID")
+                    && Checker.literals(f.test()).contains(tcc.strip())).findFirst().orElse(null);
+            String amount = root + "/cac:TaxTotal[" + (each(root, "cac:TaxTotal").size() + 1) + "]/cbc:TaxAmount[1]";
+            if (wants != null) {
+                add(amount, eval(converted, work, amount), Proof.compute(converted));
+                add(amount + "/@currencyID", tcc.strip(), Proof.rule(wants.ruleId()));
             }
         }
+        boolean stated = false;
+        List<String> references = each(root, "cac:AdditionalDocumentReference");
+        for (String ref : references) {
+            if (!AED_TOTAL.equals(text(ref + "/cbc:DocumentTypeCode[1]"))) continue;
+            stated = true;
+            if (num(inclusive) != null) node(ref + "/cbc:DocumentDescription[1]", "round(" + inclusive + " * " + rate + ", 2)", NONE, true);
+        }
+        Finding wants = failing.stream().filter(f -> f.test() != null && f.test().contains(AED_TOTAL)).findFirst().orElse(null);
+        if (stated || wants == null || checker == null || num(inclusive) == null) return;
+        // The total with tax in the tax currency travels in a reference of its own kind. The rule names the kind
+        // and the total follows from the rate. The reference's own identifier is fixed by no rule: it is the one
+        // the publisher's examples write, when they all write the same.
+        String ref = root + "/cac:AdditionalDocumentReference[" + (references.size() + 1) + "]";
+        String total = "round(" + inclusive + " * " + rate + ", 2)";
+        Set<String> ids = checker.written(ref + "/cbc:ID[1]", Map.of("/cbc:DocumentTypeCode[1]", AED_TOTAL));
+        if (ids == null || ids.size() != 1) return;
+        add(ref + "/cbc:ID[1]", ids.iterator().next(), Proof.example());
+        add(ref + "/cbc:DocumentTypeCode[1]", AED_TOTAL, Proof.rule(wants.ruleId()));
+        add(ref + "/cbc:DocumentDescription[1]", eval(total, work, ref), Proof.compute(total));
+    }
+
+    /** A value the invoice does not have yet. */
+    private void add(String path, Object value, Proof proof) {
+        if (blocked || value == null || work.containsKey(path)) return;
+        String text = value instanceof BigDecimal d ? d.toPlainString() : value.toString();
+        work.put(path, text);
+        out.add(Op.add(path, text, proof));
     }
 
     /** The line's own charges and allowances as "+ a - b", or null when one of them cannot be read. */

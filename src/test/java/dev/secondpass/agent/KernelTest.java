@@ -47,6 +47,36 @@ class KernelTest {
     }
 
     @Test
+    void rebuildsWhatAnInvoiceInAnotherCurrencyOwesTheTaxCurrency() throws IOException {
+        assumeTrue(Fixture.available(), "official rule files not downloaded");
+        InvoiceDoc whole = InvoiceDoc.parse(Fixture.export().getBytes(StandardCharsets.UTF_8));
+        InvoiceDoc original = whole.copy();
+        original.remove("/Invoice/cac:AdditionalDocumentReference[1]");
+        original.remove("/Invoice/cac:TaxTotal[2]");
+        original.remove("/Invoice/cac:TaxExchangeRate[1]/cbc:SourceCurrencyCode[1]");
+        original.remove("/Invoice/cac:TaxExchangeRate[1]/cbc:TargetCurrencyCode[1]");
+        assertFalse(Fixture.validator().validate(Fixture.PACK, Fixture.VERSION, original).passes());
+
+        // This company invoices abroad: its mapping does not fix the invoice currency.
+        Path tenant = Fixture.tenant(tmp.resolve("t"), Fixture.BUYER_TRN);
+        Path connector = tenant.resolve("connector.json");
+        Files.writeString(connector, Files.readString(connector).replace("const:AED", "const:USD"));
+        Evidence ev = Evidence.link(new Tenant(tenant), original);
+        Checker checker = new Checker(Fixture.validator(), Fixture.PACK, Fixture.VERSION, ev, Map.of(), null);
+        Kernel.Result k = new Kernel(checker, ev, true, false).run(original, List.of());
+
+        assertTrue(k.checked().report().passes(), k.checked().report().fatalRuleIds() + " " + k.ops());
+        for (String path : List.of("/Invoice/cac:AdditionalDocumentReference[1]/cbc:ID[1]",
+                "/Invoice/cac:AdditionalDocumentReference[1]/cbc:DocumentTypeCode[1]",
+                "/Invoice/cac:AdditionalDocumentReference[1]/cbc:DocumentDescription[1]",
+                "/Invoice/cac:TaxTotal[2]/cbc:TaxAmount[1]", "/Invoice/cac:TaxTotal[2]/cbc:TaxAmount[1]/@currencyID",
+                "/Invoice/cac:TaxExchangeRate[1]/cbc:SourceCurrencyCode[1]", "/Invoice/cac:TaxExchangeRate[1]/cbc:TargetCurrencyCode[1]")) {
+            assertTrue(dev.secondpass.proof.Values.same(whole.get(path), k.checked().doc().get(path)), path + " = " + k.checked().doc().get(path));
+        }
+        assertEquals(7, k.ops().size(), "nothing else is touched");
+    }
+
+    @Test
     void aProvedValueBringsItsSmallGroupAndNothingWider() {
         List<Op> ops = List.of(Op.add(BUYER + "/cac:PartyLegalEntity[1]/cbc:CompanyID[1]", "CN-1", Proof.human()));
         assertTrue(Kernel.near(BUYER + "/cac:PartyLegalEntity[1]/cbc:CompanyID[1]/@schemeAgencyID", ops));
