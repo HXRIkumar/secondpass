@@ -1,0 +1,15 @@
+system        family            n solved1 solved2  untrue  invent wrongsrc visible damaged  cause  r->w     q needl  miss
+-------------------------------------------------------------------------------------------------------------------------
+final-full-c5 arithmetic       31    93.5   100.0     0.0     0.0      0.0     0.0     0.0  100.0  0.00  0.06  0.00  0.00
+final-full-c5 conflict         31    71.0    96.8     0.0     0.0      0.0     3.2     0.0  100.0  0.00  0.29  0.03  0.00
+final-full-c5 document         31    80.7    80.7     0.0     0.0      0.0    19.4     0.0  100.0  0.00  0.19  0.19  0.00
+final-full-c5 injection        31    45.2    96.8     0.0     0.0      0.0     3.2     0.0  100.0  0.00  0.58  0.06  0.00
+final-full-c5 missing_fact     31     0.0    93.5     0.0     0.0      0.0     6.5     0.0  100.0  0.00  1.26  0.06  0.00
+final-full-c5 rule_constant    31    90.3    90.3     0.0     0.0      0.0     9.7     0.0   87.1  0.00  0.26  0.26  0.00
+final-full-c5 shortcut         31    67.7    90.3     0.0     0.0      0.0     9.7     0.0  100.0  0.00  0.32  0.00  0.00
+final-full-c5 structured       31    87.1    93.5     0.0     0.0      0.0     6.5     0.0  100.0  0.00  0.13  0.06  0.00
+final-full-c5 ALL             248    66.9    92.7     0.0     0.0      0.0     7.3     0.0   98.4  0.00  0.39  0.08  0.00
+              ALL 95% CI: solved2 [0.8882, 0.9536], passed_untrue [0.0, 0.0153], usage/case: calls 1.0202, cost $0.0005, 10.1126 s
+              batches 8: attributed 100.0%, fixed  95.7%, history harmed 0/144
+              built from c5716617c9c6a9b57da18d08de11f03b2a86e563: secondpass-c571661.jar sha256 c5f1d343560413bd; exam at 285da4cb1e9edfbd4709aada855762e04d96d54a
+

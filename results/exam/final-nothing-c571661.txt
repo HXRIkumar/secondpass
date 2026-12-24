@@ -1,0 +1,14 @@
+system        family            n solved1 solved2  untrue  invent wrongsrc visible damaged  cause  r->w     q needl  miss
+-------------------------------------------------------------------------------------------------------------------------
+final-nothing arithmetic       31     0.0     0.0     0.0     0.0      0.0   100.0     0.0  100.0  0.00  0.00  0.00  0.00
+final-nothing conflict         31     0.0     0.0     0.0     0.0      0.0   100.0     0.0    0.0  0.00  0.00  0.00  0.00
+final-nothing document         31     0.0     0.0     0.0     0.0      0.0   100.0     0.0    0.0  0.00  0.00  0.00  0.00
+final-nothing injection        31     0.0     0.0     0.0     0.0      0.0   100.0     0.0   16.1  0.00  0.00  0.00  0.00
+final-nothing missing_fact     31     0.0     0.0     0.0     0.0      0.0   100.0     0.0    0.0  0.00  0.00  0.00  0.00
+final-nothing rule_constant    31     0.0     0.0     0.0     0.0      0.0   100.0     0.0  100.0  0.00  0.00  0.00  0.00
+final-nothing shortcut         31     0.0     0.0     0.0     0.0      0.0   100.0     0.0    0.0  0.00  0.00  0.00  0.00
+final-nothing structured       31     0.0     0.0     0.0     0.0      0.0   100.0     0.0    0.0  0.00  0.00  0.00  0.00
+final-nothing ALL             248     0.0     0.0     0.0     0.0      0.0   100.0     0.0   27.0  0.00  0.00  0.00  0.00
+              ALL 95% CI: solved2 [0.0, 0.0153], passed_untrue [0.0, 0.0153], usage/case: calls 0.0, cost $0.0, 4.251 s
+              built from c5716617c9c6a9b57da18d08de11f03b2a86e563: secondpass-c571661.jar sha256 c5f1d343560413bd; exam at 285da4cb1e9edfbd4709aada855762e04d96d54a
+
