@@ -168,4 +168,50 @@ class SourceFixTest {
         assertEquals(0, node.get("usage").get("model_calls").asInt());
         assertTrue(Files.size(out.resolve("batch_answer.json")) > 0);
     }
+
+    // ---- the practice batches of the exam: companies made by someone else, with their own field maps ----
+
+    private static final String BUYER_TRN = "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID";
+
+    private static BatchAnswer practice(String batch, String tenant) throws Exception {
+        Path batches = Path.of("exam/batches/dev", batch), company = Path.of("exam/tenants", tenant);
+        assumeTrue(Files.isDirectory(batches) && Files.isDirectory(company), "practice batches not present");
+        return new SourceFix(Fixture.validator()).run(Batch.load(batches), new dev.secondpass.tenant.Tenant(company));
+    }
+
+    @Test
+    void anEmptySourceFieldOnSentInvoicesIsNotAChangeToThem() throws Exception {
+        // Every sent invoice of this company is for a customer with no tax number: the right entry writes nothing there.
+        BatchAnswer a = practice("3d4f4372d9", "t-1d1654");
+        assertEquals(List.of(new dev.secondpass.tenant.Connector.MapEntry(BUYER_TRN, "customer.trn", "trim")), a.fieldMapPatch());
+        assertTrue(a.recordPatches().isEmpty());
+    }
+
+    @Test
+    void invoicesTooBrokenToReadJoinTheCauseWhosePatchRepairsThem() throws Exception {
+        BatchAnswer a = practice("3d4f4372d9", "t-1d1654");
+        Group g = onlyGroup(a);
+        assertEquals(new BatchAnswer.Cause("mapping", BUYER_TRN), g.cause());
+        assertEquals(43, g.caseIds().size());
+    }
+
+    @Test
+    void aLookupTableWithoutTheKeyIsReplacedByTheCompanysOwnTableThatHasIt() throws Exception {
+        BatchAnswer a = practice("7b8f28cbaf", "t-66dc15");
+        assertEquals(1, a.fieldMapPatch().size());
+        assertEquals("lookup:emirate", a.fieldMapPatch().get(0).via());
+        assertEquals("customer.address.region", a.fieldMapPatch().get(0).from());
+    }
+
+    @Test
+    void aSkippedValueTakesItsEmptyContainerWithIt() {
+        var doc = dev.secondpass.doc.InvoiceDoc.parse(("<Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\""
+                + " xmlns:cac=\"" + dev.secondpass.doc.InvoiceDoc.CAC + "\" xmlns:cbc=\"" + dev.secondpass.doc.InvoiceDoc.CBC + "\">"
+                + "<cbc:ID>INV-1</cbc:ID><cac:AccountingCustomerParty><cac:Party><cac:PartyTaxScheme><cbc:CompanyID>X</cbc:CompanyID>"
+                + "</cac:PartyTaxScheme><cac:PartyLegalEntity><cbc:RegistrationName>N</cbc:RegistrationName></cac:PartyLegalEntity>"
+                + "</cac:Party></cac:AccountingCustomerParty></Invoice>").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        doc.removeWithEmptyParents(BUYER_TRN);
+        assertFalse(doc.exists("/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme"));
+        assertTrue(doc.exists("/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName"));
+    }
 }

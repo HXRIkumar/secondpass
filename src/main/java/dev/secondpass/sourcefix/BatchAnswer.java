@@ -51,7 +51,9 @@ public record BatchAnswer(
             List<Trial> replayed,
             String decision,
             List<String> notes,
-            @JsonProperty("suspect_history") List<String> suspectHistory) {}
+            @JsonProperty("suspect_history") List<String> suspectHistory,
+            /** Invoices that could not be read rule by rule and joined the group because its patch alone makes them pass. */
+            int adopted) {}
 
     /** One candidate entry and what replay showed. -1 means the stage was not reached. */
     public record Trial(

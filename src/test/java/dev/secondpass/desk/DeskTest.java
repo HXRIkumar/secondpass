@@ -199,6 +199,10 @@ class DeskTest {
             }
         }
         assertEquals(mine.size(), seen, "every rejected invoice is in exactly one group");
+        assertEquals(1, v.path("groups").size(), () -> "one field-map mistake explains the whole batch: " + v.path("groups"));
+        JsonNode replay = v.path("groups").get(0).path("replay");
+        assertEquals(mine.size(), replay.path("now_pass").asInt() + replay.path("also_pass").asInt(), "every invoice passes with the proposed entry");
+        assertEquals(0, replay.path("history_changed").asInt());
         assertTrue(desk.causes(tenant).path("cached").asBoolean(), "nothing changed, so the engine is not run again");
         assertEquals(0, desk.causes("noor").path("groups").size(), "another company sees none of it");
     }
