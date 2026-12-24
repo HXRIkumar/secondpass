@@ -251,7 +251,7 @@ public final class Kernel {
             String name = path.substring(path.lastIndexOf('/') + 1).replaceAll("\\[\\d+]", "");
             List<String> values = new ArrayList<>();
             for (Finding f : report.findings()) {
-                if (!f.fatal() || f.test() == null || !f.test().contains(name)) continue;
+                if (!f.fatal() || f.test() == null || !concerns(f, path, name)) continue;
                 for (String lit : Checker.literals(f.test())) if (!values.contains(lit)) values.add(lit);
                 Set<String> named = new LinkedHashSet<>();
                 Matcher m = BASIC.matcher(f.test());
@@ -289,15 +289,20 @@ public final class Kernel {
         if (best == null || !alone) return List.of();
         List<Op> out = new ArrayList<>();
         for (int i = 0; i < paths.size(); i++) {
-            String name = paths.get(i).substring(paths.get(i).lastIndexOf('/') + 1).replaceAll("\\[\\d+]", "");
+            String at = paths.get(i), name = at.substring(at.lastIndexOf('/') + 1).replaceAll("\\[\\d+]", "");
             Set<String> gone = left;
             Finding rule = report.findings().stream()
-                    .filter(f -> f.fatal() && f.test() != null && f.test().contains(name) && gone.stream().noneMatch(k -> k.startsWith(f.ruleId() + "@")))
+                    .filter(f -> f.fatal() && f.test() != null && concerns(f, at, name) && gone.stream().noneMatch(k -> k.startsWith(f.ruleId() + "@")))
                     .findFirst().orElse(null);
             if (rule == null) return List.of();
             out.add(Op.add(paths.get(i), best.get(i), Proof.rule(rule.ruleId())));
         }
         return out;
+    }
+
+    /** A rule concerns a value when it fails on that very value or its test names the kind of field. */
+    private static boolean concerns(Finding f, String path, String name) {
+        return f.test().contains(name) || path.equals(Locations.address(f.location()));
     }
 
     /** The plain value the format says is missing, read from its own message; null when it does not name one. */
@@ -321,9 +326,18 @@ public final class Kernel {
             }
             // The message lists what may come next in order; the last one is the one that has to.
             String last = wanted.substring(wanted.lastIndexOf(',') + 1).strip();
-            if (!last.contains("CommonBasicComponents")) continue;
-            String child = "cbc:" + last.substring(last.lastIndexOf(':') + 1) + "[1]";
-            for (String parent : parents) if (!doc.exists(parent + "/" + child)) return parent + "/" + child;
+            String name = last.substring(last.lastIndexOf(':') + 1);
+            for (String parent : parents) {
+                if (last.contains("CommonBasicComponents")) {
+                    if (!doc.exists(parent + "/cbc:" + name + "[1]")) return parent + "/cbc:" + name + "[1]";
+                    continue;
+                }
+                // A missing group holds its value where the same group holds it elsewhere in this invoice (the
+                // seller's tax scheme, for the buyer's). Only a group with one value can be named this way.
+                String step = parent.substring(parent.lastIndexOf('/') + 1).replaceAll("\\[\\d+]", "");
+                List<String> leaves = leavesOf(doc, doc.elements(), parent, step, "cac:" + name);
+                if (leaves.size() == 1 && !doc.exists(leaves.get(0))) return leaves.get(0);
+            }
         }
         return null;
     }
