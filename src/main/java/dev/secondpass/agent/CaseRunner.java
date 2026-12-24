@@ -307,13 +307,17 @@ public final class CaseRunner {
         }
 
         List<String[]> questions = new ArrayList<>();
+        // A question about a whole group ("which buyer identifier?") cannot be answered into a field. It is kept
+        // aside and asked only when the search has no question about one value inside that group.
+        List<String[]> vague = new ArrayList<>();
         if (!r.report().passes()) {
             if (last != null) {
                 for (JsonNode q : last.path("questions")) {
                     String path = Evidence.canonical(q.path("path").asText(), original.docType());
                     if (ops.stream().noneMatch(o -> o.path().equals(path)) && questions.stream().noneMatch(x -> x[0].equals(path))
                             && !answers.containsKey(path)) {
-                        questions.add(new String[]{path, q.path("question").asText()});
+                        String step = path.substring(path.lastIndexOf('/') + 1);
+                        (step.startsWith("cbc:") || step.startsWith("@") ? questions : vague).add(new String[]{path, q.path("question").asText()});
                     }
                 }
             }
@@ -327,6 +331,9 @@ public final class CaseRunner {
                         + " " + o.note() + " The company's data does not prove a value. What is the correct value for "
                         + path.substring(path.lastIndexOf(':') + 1).replaceAll("\\[\\d+]", "") + "?"});
             }
+        }
+        for (String[] v : vague) {
+            if (questions.stream().noneMatch(q -> q[0].startsWith(v[0] + "/")) && answers.keySet().stream().noneMatch(told -> told.startsWith(v[0] + "/"))) questions.add(v);
         }
         for (String path : unfinished) {
             if (answers.containsKey(path) || questions.stream().anyMatch(q -> q[0].equals(path) || Answers.sameBlock(q[0], path))) continue;
