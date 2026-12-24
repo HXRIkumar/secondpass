@@ -46,7 +46,9 @@ final class Prompts {
               date:<pattern>, decimal:<n>.
             - "document": the value is written in a linked document. source = the document id, quote = one sentence or
               line copied character by character from the document, span = the exact characters inside the quote that
-              are the value, via as above. Not allowed from a message for identifying values.
+              are the value, via as above. Not allowed from a message for identifying values. When the mapping
+              reads this address through a code table (via lookup:<table>), use that same via: span is the word as
+              the document writes it, value is the code the table gives for that word.
             - "compute": the value follows from other values of the invoice. expr = a formula over invoice addresses
               with + - * / (put spaces around /), brackets, round(x, n) and sum(address with [*]), for example
               round(/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxableAmount[1] * 0.05, 2) or
