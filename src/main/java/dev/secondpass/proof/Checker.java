@@ -375,6 +375,9 @@ public final class Checker {
             // from a planted one, so it can point a person at a value and never prove one.
             return no("A message is what someone outside the company says. It proves nothing by itself, so a person has to confirm the value.");
         }
+        if (Values.lookalike(op.value())) {
+            return no("The value uses digits other than 0-9, hidden characters, or letters of two alphabets in one word, so a person has to type it.");
+        }
         String docType = op.path().substring(1, op.path().indexOf('/', 1));
         Evidence.Mapped m = mappedAt(op.path(), docType);
         if (m == null || m.ref() == null) return no("No record feeds this field, so the document cannot be tied to the right party.");

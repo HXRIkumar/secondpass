@@ -362,6 +362,30 @@ class ForgedProofTest {
         refused(setReference(t, "Buyer reference: PO-AE-999", "PO-AE-999"), REF_PATH, "PO-AE-999");
     }
 
+    /** Digits of another script read as a number to a person and as something else to the system that receives the invoice. */
+    @Test
+    void digitsOfAnotherScript() throws IOException {
+        String value = "\u0664\u0668\u0662\u0663";
+        Path t = tenantWithBlankReference("purchase_order", "PURCHASE ORDER\nBuyer reference: " + value);
+        refused(setReference(t, "Buyer reference: " + value, value), REF_PATH, value);
+    }
+
+    /** A Cyrillic letter inside a Latin reference looks identical on screen and is a different reference. */
+    @Test
+    void letterOfAnotherAlphabetInsideAWord() throws IOException {
+        String value = "PO-A\u0415-999";
+        Path t = tenantWithBlankReference("purchase_order", "PURCHASE ORDER\nBuyer reference: " + value);
+        refused(setReference(t, "Buyer reference: " + value, value), REF_PATH, value);
+    }
+
+    /** A name written wholly in Arabic is one alphabet, not a lookalike. */
+    @Test
+    void oneAlphabetIsNotALookalike() {
+        assertFalse(dev.secondpass.proof.Values.lookalike("\u0634\u0631\u0643\u0629 \u0627\u0644\u0646\u0648\u0631"));
+        assertFalse(dev.secondpass.proof.Values.lookalike("Noor Electronics L.L.C. 2025-02-13"));
+        assertTrue(dev.secondpass.proof.Values.lookalike("4823\u200B6990"));
+    }
+
     /** Example and breakdown proofs used by a proposer on a tax number are refused. */
     @Test
     void kernelOnlyKindsOnAMappedField() {
