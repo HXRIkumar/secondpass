@@ -154,4 +154,14 @@ class DeskTest {
         assertEquals(1, f.path("passing_today").asInt());
         assertEquals(f.path("invoices").size(), f.path("would_be_rejected").asInt());
     }
+
+    @Test
+    void aSentInvoiceIsKeptOnceAndOnlyInItsOwnCompany() {
+        byte[] xml = Fixture.invoice().getBytes(StandardCharsets.UTF_8);
+        assertTrue(desk.archive("noor", "h-1", xml));
+        assertFalse(desk.archive("noor", "h-1", xml), "the same invoice twice adds nothing");
+        assertThrows(IllegalArgumentException.class, () -> desk.archive("noor", "h-1", Fixture.brokenTrn().getBytes(StandardCharsets.UTF_8)));
+        assertEquals(1, desk.archived("noor"));
+        assertEquals(0, desk.archived("acme"));
+    }
 }

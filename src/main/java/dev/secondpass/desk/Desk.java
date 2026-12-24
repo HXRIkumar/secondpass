@@ -14,6 +14,7 @@ import dev.secondpass.rules.Report;
 import dev.secondpass.rules.RulePack;
 import dev.secondpass.rules.Validator;
 import dev.secondpass.send.Outbox;
+import dev.secondpass.store.Archive;
 import dev.secondpass.store.Blobs;
 import dev.secondpass.store.Canonical;
 import dev.secondpass.store.CaseLog;
@@ -72,7 +73,7 @@ public final class Desk implements AutoCloseable {
     public record Decision(boolean ok, String reason, Outbox.Row row) {}
 
     private record Room(String id, Network network, Tenant source, TenantStore store, CaseLog log, Outbox outbox,
-                        Blobs blobs, Memory memory) {}
+                        Blobs blobs, Archive archive, Memory memory) {}
 
     private final Path dataDir;
     private final Validator validator;
@@ -93,8 +94,9 @@ public final class Desk implements AutoCloseable {
     public void register(String tenantId, Path sourceDir, Network network) throws IOException {
         TenantStore store = Stores.open(dataDir, tenantId);
         Memory memory = arm.memory() ? new Memory(Stores.file(dataDir, tenantId).getParent().resolve("memory")) : null;
+        Blobs blobs = new Blobs(store);
         Room room = new Room(tenantId, network, new Tenant(sourceDir), store, new CaseLog(store), new Outbox(store),
-                new Blobs(store), memory);
+                blobs, new Archive(store, blobs), memory);
         Room old = rooms.put(tenantId, room);
         if (old != null) old.store().close();
     }
@@ -267,6 +269,21 @@ public final class Desk implements AutoCloseable {
                 case Outbox.Refused r -> new Decision(false, "Refused: " + r.reason() + ".", r.live());
             };
         });
+    }
+
+    /**
+     * Keeps an invoice the company already sent, and that passes, in its own archive. Proposed changes at
+     * the source are replayed against these (see {@link #causes}). Adding the same invoice again changes nothing.
+     *
+     * @return true when it was not there before
+     */
+    public boolean archive(String tenantId, String id, byte[] xml) {
+        return room(tenantId).archive().add(id, xml);
+    }
+
+    /** How many sent invoices the company's archive holds. */
+    public int archived(String tenantId) {
+        return room(tenantId).archive().size();
     }
 
     /** Cases that have no proposed version for their latest answers, for example after a restart. */
