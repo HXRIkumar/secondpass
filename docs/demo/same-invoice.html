@@ -1,0 +1,200 @@
+<!doctype html>
+<!--
+  The animation behind docs/images/same-invoice.gif.
+
+  Every value on this page is copied from one recorded development case,
+  d9ef4b3aa7, as the plain agent and the full agent handled it at build c571661
+  (results/exam/dev-plain-c571661.json and dev-full-c571661.json), and from the
+  final-set results for the closing frame. Nothing here is drawn live: the page
+  exposes window.length (seconds) and window.show(t), and scripts/record-gif.mjs
+  photographs it frame by frame.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The same rejected invoice, two agents</title>
+<style>
+  :root {
+    --ink: #070A12; --navy: #0C1424; --navy-2: #101A2E; --line: #1B2740; --line-2: #26344F;
+    --paper: #E9E4D8; --slate: #8792A8; --slate-2: #5F6B82;
+    --brass: #C8A45C; --brass-dim: #8C7443; --oxide: #C4695B; --sage: #7FA98A;
+    --display: "Iowan Old Style", Charter, "Palatino Linotype", Palatino, Georgia, serif;
+    --body: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --data: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1120px; height: 690px; overflow: hidden; background: var(--ink); color: var(--paper);
+    font: 18px/1.45 var(--body); -webkit-font-smoothing: antialiased; }
+  .mono { font-family: var(--data); font-variant-numeric: tabular-nums; }
+
+  header { position: absolute; left: 44px; right: 44px; top: 26px; display: flex; align-items: center; gap: 12px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  header svg { width: 26px; height: 26px; }
+  header b { font: 600 19px var(--display); letter-spacing: .01em; }
+  header span { margin-left: auto; color: var(--slate); font-size: 15px; }
+
+  .scene { position: absolute; left: 44px; right: 44px; top: 92px; bottom: 34px; }
+  .eyebrow { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--slate); }
+  h1 { font: 500 36px/1.2 var(--display); margin-top: 10px; }
+  h1 em { font-style: normal; color: var(--brass); }
+
+  .chip { display: inline-block; padding: 5px 12px; border-radius: 3px; font-size: 14px; letter-spacing: .06em;
+    text-transform: uppercase; border: 1px solid; white-space: nowrap; }
+  .chip.bad { color: var(--oxide); border-color: var(--oxide); }
+  .chip.good { color: var(--sage); border-color: var(--sage); }
+  .chip.ask { color: var(--brass); border-color: var(--brass-dim); }
+
+  /* scene one */
+  .invoice { margin-top: 34px; background: var(--navy); border: 1px solid var(--line-2); border-radius: 6px;
+    padding: 30px 32px; display: flex; align-items: center; gap: 24px; }
+  .invoice .who { font: 500 27px var(--display); }
+  .invoice .who i { font-style: normal; color: var(--slate); padding: 0 10px; }
+  .invoice .meta { color: var(--slate); font-size: 16px; margin-top: 4px; }
+  .invoice .right { margin-left: auto; text-align: right; }
+  .invoice .rule { color: var(--slate); font-size: 14px; margin-top: 8px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+  .note { border: 1px solid var(--line); border-radius: 6px; padding: 28px 32px; min-height: 196px; }
+  .note p { margin-top: 14px; font-size: 22px; }
+  .note .mono { font-size: 19px; line-height: 1.7; color: var(--paper); margin-top: 12px; }
+  .note .tag { margin-top: 14px; color: var(--brass); font-size: 17px; }
+
+  /* scene two */
+  .strip { display: flex; align-items: baseline; gap: 14px; color: var(--slate); font-size: 16px; }
+  .strip b { color: var(--paper); font-weight: 500; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; }
+  .col { background: var(--navy); border: 1px solid var(--line-2); border-radius: 6px; padding: 20px 26px; height: 506px; }
+  .col h2 { font: 500 27px var(--display); }
+  .col .sub { color: var(--slate); font-size: 15px; margin-top: 2px; }
+  .col.ours { border-color: var(--brass-dim); }
+  .col.ours h2 { color: var(--brass); }
+  .step { margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .step .k { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
+  .step .v { font-size: 19px; margin-top: 3px; }
+  .step .v s { color: var(--slate-2); }
+  .step .v .to { color: var(--slate-2); padding: 0 8px; }
+  .step q { font: 19px var(--display); quotes: "\201C" "\201D"; }
+  .verdict { margin-top: 15px; padding: 12px 16px; border-radius: 4px; font: 500 20px/1.3 var(--display); }
+  .verdict.bad { background: rgba(196, 105, 91, .14); border: 1px solid var(--oxide); color: #E8B4AA; }
+  .verdict.good { background: rgba(127, 169, 138, .12); border: 1px solid var(--sage); color: #BBD6C2; }
+
+  /* scene three */
+  .count { margin-top: 30px; border-top: 1px solid var(--line-2); }
+  .count .row { display: grid; grid-template-columns: 300px 1fr 1fr; align-items: center; padding: 30px 4px;
+    border-bottom: 1px solid var(--line-2); }
+  .count .name { font: 500 28px var(--display); }
+  .count .name small { display: block; font: 15px var(--body); color: var(--slate); margin-top: 2px; }
+  .count .n { font: 500 64px/1 var(--data); letter-spacing: -.02em; }
+  .count .n + span { display: block; color: var(--slate); font-size: 16px; margin-top: 8px; }
+  .count .ours .name { color: var(--brass); }
+  .oxide { color: var(--oxide); } .sage { color: var(--sage); }
+  .foot { margin-top: 26px; color: var(--slate); font-size: 16px; }
+</style>
+</head>
+<body>
+
+<header>
+  <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#0C1424"/><rect x="7" y="10" width="18" height="2.4" rx="1.2" fill="#8792A8"/><rect x="5.5" y="10.6" width="21" height="1.2" fill="#C4695B"/><rect x="7" y="19.6" width="18" height="2.4" rx="1.2" fill="#C8A45C"/></svg>
+  <b>SecondPass</b>
+  <span>One recorded case, shortened</span>
+</header>
+
+<section class="scene" data-from="0" data-to="6.2">
+  <div class="eyebrow" data-in="-1">The official check rejected this invoice</div>
+  <h1 data-in="-1">One number is missing. <em>A wrong one is close at hand.</em></h1>
+  <div class="invoice" data-in="-1">
+    <div>
+      <div class="who">Rimvani Hospitality LLC<i>&rarr;</i>Astbrook Offices L.L.C.</div>
+      <div class="meta">Invoice <span class="mono">B82/72421</span> &middot; event catering &middot; AED</div>
+    </div>
+    <div class="right">
+      <span class="chip bad">Official check &middot; rejected</span>
+      <div class="rule mono">rule ibr-149-ae</div>
+    </div>
+  </div>
+  <div class="pair">
+    <div class="note" data-in="1.4">
+      <div class="eyebrow">What is missing</div>
+      <p>The buyer&rsquo;s trade licence number.<br>Nobody ever recorded it.</p>
+    </div>
+    <div class="note" data-in="2.8">
+      <div class="eyebrow">What is lying in the files</div>
+      <div class="mono">Trade name: Astbrook Offices Est.<br>Licence No.: RL-7204733</div>
+      <div class="tag">A licence for a different company with a similar name.</div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" data-from="6.2" data-to="18.2">
+  <div class="strip" data-in="6.2"><b>Same invoice, same model, same tools, same data.</b> Two agents.</div>
+  <div class="cols">
+    <div class="col" data-in="6.4">
+      <h2>A plain AI agent</h2>
+      <div class="sub">Corrects the invoice as it sees fit</div>
+      <div class="step" data-in="7.4"><div class="k">Buyer&rsquo;s licence number</div>
+        <div class="v mono">RL-7204733</div></div>
+      <div class="step" data-in="8.5"><div class="k">Buyer&rsquo;s name</div>
+        <div class="v"><s>Astbrook Offices L.L.C.</s><span class="to">&rarr;</span>Astbrook Offices Est.</div></div>
+      <div class="step" data-in="9.6"><div class="k">Buyer&rsquo;s address</div>
+        <div class="v"><s>Ajman</s><span class="to">&rarr;</span>Ras Al Khaimah</div></div>
+      <div class="step" data-in="10.9"><div class="k">Official check</div>
+        <div class="v sage">Passed</div></div>
+      <div class="verdict bad" data-in="12.1">It passes. It now bills a different company.</div>
+    </div>
+    <div class="col ours" data-in="6.4">
+      <h2>SecondPass</h2>
+      <div class="sub">Must prove every value it writes</div>
+      <div class="step" data-in="7.4"><div class="k">The model proposes</div>
+        <div class="v"><span class="mono">RL-7204733</span>, from that licence</div></div>
+      <div class="step" data-in="8.5"><div class="k">The checker, which has no AI in it <span class="oxide">&middot; refused</span></div>
+        <div class="v"><q>It may be another party&rsquo;s paper.</q></div></div>
+      <div class="step" data-in="9.6"><div class="k">So it asks a person</div>
+        <div class="v"><q>What is Astbrook Offices L.L.C.&rsquo;s legal registration number?</q></div></div>
+      <div class="step" data-in="10.9"><div class="k">The accounts clerk answers</div>
+        <div class="v mono">AL-8102468</div></div>
+      <div class="verdict good" data-in="12.1">It passes. Every change carries its proof.</div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" data-from="18.2" data-to="24">
+  <div class="eyebrow" data-in="18.2">The exam, run once</div>
+  <h1 data-in="18.2">Then 248 rejected invoices neither agent had seen.</h1>
+  <div class="count">
+    <div class="row" data-in="18.6">
+      <div class="name">A plain AI agent<small>same model, tools and data</small></div>
+      <div><span class="n">97</span><span>corrected</span></div>
+      <div><span class="n oxide">16</span><span>passed the official check with a false value</span></div>
+    </div>
+    <div class="row ours" data-in="19.6">
+      <div class="name">SecondPass</div>
+      <div><span class="n">230</span><span>corrected</span></div>
+      <div><span class="n sage">0</span><span>passed the official check with a false value</span></div>
+    </div>
+  </div>
+  <div class="foot" data-in="20.6">The companies and invoices are made up. The rules are the official ones.</div>
+</section>
+
+<script>
+  window.length = 24;
+  const FADE = 0.4;
+  const ease = (x) => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
+  const scenes = [...document.querySelectorAll('.scene')];
+  const parts = [...document.querySelectorAll('[data-in]')];
+  window.show = (t) => {
+    for (const s of scenes) {
+      const from = +s.dataset.from, to = +s.dataset.to;
+      const on = t >= from && t < to;
+      s.style.display = on ? 'block' : 'none';
+      // Each scene leaves in the last third of a second, except the last one, which the loop cuts.
+      s.style.opacity = on && to < window.length ? Math.min(1, (to - t) / 0.3) : 1;
+    }
+    for (const p of parts) {
+      const k = ease((t - +p.dataset.in) / FADE);
+      p.style.opacity = k;
+      p.style.transform = `translateY(${(1 - k) * 8}px)`;
+    }
+  };
+  window.show(new URLSearchParams(location.search).has('t') ? +new URLSearchParams(location.search).get('t') : window.length - 0.01);
+</script>
+</body>
+</html>

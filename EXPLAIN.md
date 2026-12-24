@@ -484,7 +484,7 @@ after those runs, at commit `30288f4`, and also sat the set once:
   Selection cuts the model's input by 24%. I report this as it is: on this exam they are
   not what makes the system work.
 
-The development table, the notes on each row and the weak spots are in `README.md`. The files
+The development table, the notes on each row and the weak spots are in `docs/results.md`. The files
 are in `results/exam/`, and `results/exam/README.md` explains the samples and the cost field.
 
 ### Load
