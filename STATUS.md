@@ -29,8 +29,12 @@ for what I tried and dropped.
 - No number appears in any document unless a results file in this repository holds it.
 - The final exam set was run once per arm at the frozen commit. Do not tune against it. If the
   agent changes, the final set needs new cases before it can be used again.
-- The repository stays private. Rule wording once sat in a results file and is still in the
-  git history, so the history must be rewritten before this could ever be made public.
+- This repository is a cleaned copy of my private working repository, made on 25 December 2026.
+  I took out the first version of one results file, which quoted official rule wording that I
+  may not redistribute, and one line of a local ignore file. Every other file in every commit
+  is unchanged. Commit ids in the results and documents are the ids from the working
+  repository. Here the same commits are `c571661` → `dc99676`, `30288f4` → `6aa3494` and
+  `a038d24` → `df5aa65`. Pull request numbers in merge commits refer to the working repository.
 
 ## What is built and merged
 
